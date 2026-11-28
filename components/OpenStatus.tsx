@@ -61,7 +61,10 @@ function areaChips(rows: Resort[]): AreaChip[] {
     g.count += n;
     groups.set(c.group, g);
   }
-  const big = [...groups.values()].filter((g) => g.count >= MIN_AREA);
+  // スキー場の多いエリアから順に並べる（同数ならエリアの並び順のまま）。「その他」は最後
+  const big = [...groups.values()]
+    .filter((g) => g.count >= MIN_AREA)
+    .sort((a, b) => b.count - a.count);
   const small = [...groups.values()].filter((g) => g.count < MIN_AREA);
   if (small.length > 0 && big.length > 0) {
     big.push({
