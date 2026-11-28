@@ -152,11 +152,11 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
   // 「すべて」タブは県が混ざるのでエリアのチップを出さない
   const chips = active.prefs ? areaChips(prefRows) : [];
   const chip = chips.find((c) => c.key === area);
-  // スマホ表示用に「すべて」＋エリアのチップを2段に分ける（前半を上段、後半を下段）。
+  // スマホ表示用にエリアのチップ＋「すべて」（最後）を2段に分ける（前半を上段、後半を下段）。
   // チップが少ない県（4つ以下）は1段のまま
   const chipItems = [
-    { key: "all", label: "すべて", count: prefRows.length },
     ...chips,
+    { key: "all", label: "すべて", count: prefRows.length },
   ];
   const half =
     chipItems.length <= 4 ? chipItems.length : Math.ceil(chipItems.length / 2);
