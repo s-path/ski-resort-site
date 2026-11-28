@@ -89,7 +89,8 @@ const ROTATION = TABS.filter((t) => t.prefs).map((t) => t.key);
  */
 export function OpenStatus({ resorts }: { resorts: Resort[] }) {
   const [tab, setTab] = useState("gunma");
-  const [area, setArea] = useState("all");
+  // エリアチップの選択。"" は「先頭（いちばん多いエリア）」、"all" は「すべて」
+  const [area, setArea] = useState("");
   const [auto, setAuto] = useState(true);
   // 表にマウスが乗っている間・画面外にある間は一時停止
   const [hovered, setHovered] = useState(false);
@@ -137,7 +138,7 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
   const next = () => {
     const i = ROTATION.indexOf(tab);
     setTab(ROTATION[(i + 1) % ROTATION.length]);
-    setArea("all");
+    setArea("");
   };
   const running = auto && visible && !hovered;
   // 営業中 → オープン予定（日付順） → 確認中 の順に並べる
@@ -154,7 +155,10 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
   const prefRows = rowsFor(active.prefs);
   // 「すべて」タブは県が混ざるのでエリアのチップを出さない
   const chips = active.prefs ? areaChips(prefRows) : [];
-  const chip = chips.find((c) => c.key === area);
+  const chip =
+    area === "all"
+      ? undefined
+      : (chips.find((c) => c.key === area) ?? chips[0]);
   // スマホ表示用にエリアのチップ＋「すべて」（最後）を2段に分ける（前半を上段、後半を下段）。
   // チップが少ない県（4つ以下）は1段のまま
   const chipItems = [
@@ -197,7 +201,7 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
                 data-tab={t.key}
                 onClick={() => {
                   setTab(t.key);
-                  setArea("all");
+                  setArea("");
                   setAuto(false);
                 }}
                 className={`chip relative inline-flex min-h-10 shrink-0 items-center gap-2 overflow-hidden rounded-full border px-4 text-sm font-semibold ${
@@ -253,7 +257,7 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
               // PCでは段の区切りをなくし（contents）、すべてのチップを1つの折り返し行に並べる
               <div key={row[0]?.key} className="flex gap-1.5 sm:contents">
                 {row.map((c) => {
-                  const on = c.key === area || (c.key === "all" && !chip);
+                  const on = c.key === "all" ? !chip : c.key === chip?.key;
                   return (
                     <button
                       key={c.key}
