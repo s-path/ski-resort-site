@@ -11,9 +11,12 @@ import { type ShortVideo, videoDateLabel } from "@/lib/videos";
 export function ShortVideoCard({
   video,
   className = "",
+  compact = false,
 }: {
   video: ShortVideo;
   className?: string;
+  /** タイトル・公開日を出さない（横に説明を置くときなど） */
+  compact?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -62,7 +65,7 @@ export function ShortVideoCard({
         </span>
         <span className="sr-only">{video.title}を再生</span>
       </button>
-      <figcaption className="flex flex-col gap-0.5">
+      <figcaption className={compact ? "sr-only" : "flex flex-col gap-0.5"}>
         <span className="text-[13px] font-bold leading-[1.5] text-navy-950">
           {video.title}
         </span>

@@ -10,6 +10,7 @@ import { Icon, type IconName, IconTile } from "./Icons";
 
 /** 特集ページ（一覧ページ）の一覧。フッターや関連リンクで使う */
 export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
+  { href: "/open-status", label: "いまのオープン状況", icon: "open" },
   { href: "/opening", label: "オープン日一覧（2026-27）", icon: "calendar" },
   { href: "/tickets", label: "リフト券の料金比較", icon: "ticket" },
   { href: "/early-bird", label: "早割リフト券まとめ", icon: "deal" },

@@ -217,6 +217,12 @@ export default async function Home() {
         <OpenStatus resorts={resorts} />
         <div className="flex flex-wrap gap-x-6 gap-y-2">
           <Link
+            href="/open-status"
+            className="tlink text-sm font-semibold text-navy-700"
+          >
+            オープン状況をくわしく見る →
+          </Link>
+          <Link
             href="/opening"
             className="tlink text-sm font-semibold text-navy-700"
           >
