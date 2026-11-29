@@ -14,6 +14,7 @@ import {
   MapPin,
   Moon,
   Mountain,
+  Play,
   Search,
   SlidersHorizontal,
   Snowflake,
@@ -22,6 +23,7 @@ import {
   Sun,
   Ticket,
   TrainFront,
+  X,
 } from "lucide-react";
 
 // サイト全体で使うアイコン。サーバーからクライアントへは名前（文字列）で渡す
@@ -48,6 +50,8 @@ export const ICONS = {
   sparkle: Sparkles,
   data: Database,
   play: Clapperboard,
+  playCircle: Play,
+  close: X,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;
