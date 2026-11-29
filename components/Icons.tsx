@@ -85,7 +85,7 @@ export function IconTile({
   const icon = { sm: 15, md: 18, lg: 22 }[size];
   return (
     <span
-      className={`inline-flex ${box} shrink-0 items-center justify-center rounded-lg bg-[#EAF0FA] text-navy-700`}
+      className={`inline-flex ${box} shrink-0 items-center justify-center rounded-lg bg-[#E6F2FF] text-navy-700`}
       aria-hidden="true"
     >
       <Icon name={name} size={icon} />

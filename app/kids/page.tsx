@@ -66,7 +66,7 @@ export default function KidsPage() {
           <IconTile name="kids" />
           キッズパーク・雪遊びエリアがあるスキー場
         </h2>
-        <p className="text-sm leading-[1.8] text-[#3A4456]">
+        <p className="text-sm leading-[1.8] text-[#4B5563]">
           そり遊びや雪あそびができるエリアがあるスキー場です。まだ滑れない小さなこどもも一緒に楽しめます。
         </p>
         <ResortList items={parks} note={(r) => childNote(r.id)} />
@@ -77,7 +77,7 @@ export default function KidsPage() {
           <IconTile name="sparkle" />
           家族で行くときのコツ
         </h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#3A4456]">
+        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#4B5563]">
           <li>
             未就学児はほとんどのスキー場でリフト無料ですが、保護者1人につき人数の上限があることがあります。
           </li>

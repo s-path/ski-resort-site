@@ -7,6 +7,7 @@ import { IconTile } from "@/components/Icons";
 import { NearbyHotels } from "@/components/NearbyHotels";
 import { ResortMap } from "@/components/ResortMap";
 import { SnowNearResort } from "@/components/SnowReport";
+import { Tag } from "@/components/Tag";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
 import { getResort, NO_VALUE, type Resort, resorts } from "@/lib/resorts";
@@ -175,7 +176,7 @@ export default async function ResortPage({ params }: Props) {
                 </dd>
               </div>
             </dl>
-            <p className="text-sm leading-[1.8] text-[#3A4456]">
+            <p className="text-sm leading-[1.8] text-[#4B5563]">
               {r.name}は{r.prefecture}・{r.areaLabel}のスキー場です。
               {openingSentence(r)}
               オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。
@@ -242,7 +243,7 @@ export default async function ResortPage({ params }: Props) {
                     {FORECAST_BARS.map((h, i) => (
                       <div
                         key={DAYS[i]}
-                        className="grow rounded-t bg-[#D3DDEE]"
+                        className="grow rounded-t bg-[#CFE6FF]"
                         style={{
                           height: `${h}%`,
                           animationDelay: `${0.3 + i * 0.08}s`,
@@ -309,15 +310,15 @@ export default async function ResortPage({ params }: Props) {
                     <div
                       style={{
                         width: `${d.levels.advanced}%`,
-                        background: "#0A1F44",
+                        background: "#0A74DA",
                       }}
                     />
                   </div>
-                  <div className="flex flex-wrap gap-5 text-[13px] text-[#3A4456]">
+                  <div className="flex flex-wrap gap-5 text-[13px] text-[#4B5563]">
                     {[
                       ["初級", d.levels.beginner, "#9DB4DB"],
                       ["中級", d.levels.intermediate, "#3F68B0"],
-                      ["上級", d.levels.advanced, "#0A1F44"],
+                      ["上級", d.levels.advanced, "#0A74DA"],
                     ].map(([label, v, color]) => (
                       <span key={label} className="flex items-center gap-1.5">
                         <span
@@ -381,12 +382,7 @@ export default async function ResortPage({ params }: Props) {
               <span className="text-[15px] font-bold">特徴</span>
               <div className="flex flex-wrap gap-2">
                 {r.tags.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-md bg-mist px-2.5 py-1 text-xs text-[#3A4456]"
-                  >
-                    {t}
-                  </span>
+                  <Tag key={t} label={t} />
                 ))}
               </div>
             </div>
@@ -421,7 +417,7 @@ function GroupSection({ resort: r }: { resort: Resort }) {
         <IconTile name="layers" />
         {r.group}のほかのスキー場
       </h2>
-      <p className="text-sm leading-[1.8] text-[#3A4456]">
+      <p className="text-sm leading-[1.8] text-[#4B5563]">
         {r.group}の{siblings.length + 1}
         スキー場は、全山共通リフト券1枚で滑れます。
       </p>
