@@ -79,6 +79,8 @@ def s1(t):
     for i,(s,col,sz) in enumerate(zip(V["titleLines"],[BLUE,INK,INK],[124,124,124])):
         L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
         k=ease((t-0.15-0.12*i)/0.45)
+        # 右の隠れる範囲に入らないよう、長い行は文字を小さくする
+        while sz>72 and ld.textlength(s,font=font("Black",sz))>SAFE_RIGHT-100: sz-=4
         ld.text((80-int(60*(1-k)),700+i*170),s,font=font("Black",sz),fill=col)
         alpha_layer(img,L,k)
     L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
@@ -91,11 +93,14 @@ def s1(t):
 
 # ---- scene 2: list (7.5s)
 ROW_H=100; TOP=330; GAP=14; ROW_W=SAFE_RIGHT-60
+def label_font(label):
+    """日付・金額は大きく、文字だけのラベル（いつでも無料 など）は少し小さく"""
+    return font("Black",40 if re.search(r"\d",label or "") else 32)
 def s2(t):
     img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
     logo(d,80,110,0.8)
     d.text((80,210),V["listHeading"],font=font("Black",72),fill=INK)
-    d.text((80+d.textlength(V["listHeading"],font=font("Black",72))+20,236),f"{len(ITEMS)}か所",font=font("Black",48),fill=BLUE)
+    d.text((80+d.textlength(V["listHeading"],font=font("Black",72))+20,236),V.get("listCount") or f"{len(ITEMS)}か所",font=font("Black",48),fill=BLUE)
     for i,r in enumerate(ITEMS):
         k=back((t-0.1-0.13*i)/0.5); a=ease((t-0.1-0.13*i)/0.3)
         if a<=0: continue
@@ -103,15 +108,17 @@ def s2(t):
         y=TOP+i*(ROW_H+GAP); x=60+int(700*(1-k))
         rrect(ld,[x,y,x+ROW_W-60,y+ROW_H],24,(255,255,255),outline=LINE,width=2)
         dd,wd=md(r.get("label"))
-        f=font("Black",40); w=ld.textlength(dd,font=f); fw=font("Bold",22); ww=ld.textlength(f"({wd})",font=fw) if wd else 0
+        f=label_font(dd); w=ld.textlength(dd,font=f); fw=font("Bold",22); ww=ld.textlength(f"({wd})",font=fw) if wd else 0
         bw=int(w+ww+40); rrect(ld,[x+18,y+16,x+18+bw,y+ROW_H-16],18,LEMON)
-        ld.text((x+34,y+20),dd,font=f,fill=(61,46,0)); wd and ld.text((x+38+w,y+36),f"({wd})",font=fw,fill=(61,46,0))
+        ld.text((x+34,y+20 if f.size==40 else y+26),dd,font=f,fill=(61,46,0)); wd and ld.text((x+38+w,y+36),f"({wd})",font=fw,fill=(61,46,0))
+        # どの行も名前の位置をそろえる（いちばん幅の広いラベルに合わせる）
+        nx=max(238, 18+max(int(ld.textlength(md(it.get("label"))[0],font=label_font(md(it.get("label"))[0]))+(ld.textlength(f"({md(it.get('label'))[1]})",font=fw) if md(it.get("label"))[1] else 0)+40) for it in ITEMS)+22)
         name=r["name"]; fn=font("Black",36)
-        while ld.textlength(name,font=fn)>ROW_W-60-250-24: name=name[:-2]+"…"
-        ld.text((x+238,y+8),name,font=fn,fill=INK)
+        while ld.textlength(name,font=fn)>ROW_W-60-nx-24: name=name[:-2]+"…"
+        ld.text((x+nx,y+8),name,font=fn,fill=INK)
         bgc,fgc=PREF[r["pref"]]; fp=font("Black",22); pw=ld.textlength(r["pref"],font=fp)
-        rrect(ld,[x+238,y+58,x+238+pw+24,y+90],16,bgc); ld.text((x+250,y+59),r["pref"],font=fp,fill=fgc)
-        ld.text((x+238+pw+38,y+58),r["area"],font=font("Medium",24),fill=SUB)
+        rrect(ld,[x+nx,y+58,x+nx+pw+24,y+90],16,bgc); ld.text((x+nx+12,y+59),r["pref"],font=fp,fill=fgc)
+        ld.text((x+nx+pw+38,y+58),r["area"],font=font("Medium",24),fill=SUB)
         alpha_layer(img,L,a)
     return img
 

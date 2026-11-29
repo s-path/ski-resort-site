@@ -11,7 +11,7 @@ import { getSnowReport } from "@/lib/amedas";
 import { AREA_GROUPS, resorts } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
-import { videos } from "@/lib/videos";
+import { publishedVideos } from "@/lib/videos";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -43,6 +43,7 @@ const QUICK: { key: string; label: string; icon: IconName }[] = [
 export const revalidate = 3600;
 
 export default async function Home() {
+  const videos = publishedVideos();
   const snow = await getSnowReport();
   return (
     <>

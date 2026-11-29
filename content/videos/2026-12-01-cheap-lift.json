@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-01-cheap-lift",
+  "template": "list",
+  "title": "リフト券が安いスキー場TOP5（関東から行ける）",
+  "date": "2026-12-01",
+  "duration": 15,
+  "description": "関東から行けるスキー場の大人1日券を比べて、いちばん安く買える5か所をまとめました。",
+  "intro": "関東から行けるスキー場の大人1日券を、最安の料金（早割・平日・シーズン初めなどの料金を含む）で比べました。いちばん安いのは長野のシャトレーゼスキーバレー小海で、3,300円から。群馬・栃木・埼玉の4か所が3,500〜4,000円で続きます。",
+  "video": {
+    "badge": "大人1日券",
+    "titleLines": ["リフト券が", "安いスキー場"],
+    "subtitle": "関東から行ける107か所で比較",
+    "listHeading": "安い順",
+    "listCount": "TOP5"
+  },
+  "sections": [
+    {
+      "heading": "リフト券が安いスキー場TOP5",
+      "note": "大人1日券の最安の料金順。期間や曜日、買い方で料金は変わります。",
+      "items": [
+        {
+          "resortId": "chateraise-koumi",
+          "label": "3,300円〜"
+        },
+        {
+          "resortId": "katashina",
+          "label": "3,500円〜"
+        },
+        {
+          "resortId": "kusatsu",
+          "label": "3,500円〜"
+        },
+        {
+          "resortId": "edelweiss",
+          "label": "3,500円〜"
+        },
+        {
+          "resortId": "sayama",
+          "label": "4,000円〜",
+          "note": "屋内ゲレンデ"
+        }
+      ]
+    }
+  ]
+}

@@ -5,10 +5,18 @@ import { ResortList } from "@/components/GuidePage";
 import { IconTile } from "@/components/Icons";
 import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
-import { getVideo, sectionResorts, videoDateLabel, videos } from "@/lib/videos";
+import {
+  getVideo,
+  publishedVideos,
+  sectionResorts,
+  videoDateLabel,
+} from "@/lib/videos";
+
+// 公開日前の動画は 404。公開日を迎えたら、最初のアクセスで作られる（以後は1時間ごとに作り直す）
+export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return videos.map((v) => ({ id: v.id }));
+  return publishedVideos().map((v) => ({ id: v.id }));
 }
 
 export async function generateMetadata({
@@ -42,6 +50,7 @@ export default async function VideoPage({
   const v = getVideo(id);
   if (!v) notFound();
 
+  const videos = publishedVideos();
   const index = videos.findIndex((x) => x.id === v.id);
   const newer = videos[index - 1];
   const older = videos[index + 1];

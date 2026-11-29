@@ -1,0 +1,67 @@
+{
+  "id": "2026-12-02-kids-free",
+  "template": "list",
+  "title": "子どものリフト券が無料のスキー場（関東から行ける）",
+  "date": "2026-12-02",
+  "duration": 15,
+  "description": "子どものリフト券が無料になるスキー場を、いつでも無料・平日だけ無料に分けてまとめました。",
+  "intro": "家族でスキーに行くと、リフト券代がかさみます。関東から行けるスキー場のうち、子どものリフト券がいつでも無料のスキー場は6か所。平日だけ無料、スキーこどもの日だけ無料のスキー場もあります。対象の年齢や条件はスキー場ごとに違うので、出かける前に公式サイトで確認してください。",
+  "video": {
+    "badge": "子連れにうれしい",
+    "titleLines": ["子どもの", "リフト券が無料"],
+    "subtitle": "関東から行けるスキー場",
+    "listHeading": "子ども無料"
+  },
+  "sections": [
+    {
+      "heading": "子どものリフト券が無料のスキー場",
+      "note": "対象年齢（小学生以下など）や条件はスキー場ごとに違います。",
+      "items": [
+        {
+          "resortId": "karuizawa-prince",
+          "label": "いつでも無料"
+        },
+        {
+          "resortId": "kagura",
+          "label": "いつでも無料"
+        },
+        {
+          "resortId": "okutone",
+          "label": "いつでも無料"
+        },
+        {
+          "resortId": "naeba",
+          "label": "いつでも無料"
+        },
+        {
+          "resortId": "manza",
+          "label": "いつでも無料"
+        },
+        {
+          "resortId": "suginohara",
+          "label": "いつでも無料"
+        },
+        {
+          "resortId": "shiga-yakebitaiyama",
+          "label": "こども券無料",
+          "note": "焼額山エリア券のみ"
+        },
+        {
+          "resortId": "hunter",
+          "label": "平日無料"
+        },
+        {
+          "resortId": "tambara",
+          "label": "平日無料",
+          "note": "年末年始などの特定日を除く"
+        }
+      ]
+    }
+  ],
+  "stat": {
+    "label": "無料の日がある",
+    "value": 13,
+    "unit": "か所",
+    "caption": "スキーこどもの日（神立・湯沢高原・GALA湯沢・舞子）を含む"
+  }
+}
