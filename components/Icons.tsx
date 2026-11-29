@@ -8,7 +8,9 @@ import {
   Clock,
   Database,
   Gift,
+  House,
   Layers,
+  List,
   type LucideIcon,
   Map as MapIcon,
   MapPin,
@@ -52,6 +54,8 @@ export const ICONS = {
   play: Clapperboard,
   playCircle: Play,
   close: X,
+  home: House,
+  list: List,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;
