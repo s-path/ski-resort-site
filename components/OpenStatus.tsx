@@ -416,8 +416,8 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
 
 function OpenBadge({ status }: { status: Resort["status"] }) {
   return status === "open" ? (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#15803D] px-2.5 py-1 text-xs font-semibold text-white">
-      <span className="pulse h-1.5 w-1.5 rounded-full bg-white" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2EE06F] px-2.5 py-1 text-xs font-semibold text-[#05301A]">
+      <span className="pulse h-1.5 w-1.5 rounded-full bg-[#05301A]" />
       営業中
     </span>
   ) : status === "planned" ? (

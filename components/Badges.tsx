@@ -23,14 +23,14 @@ export function StatusBadge({ resort }: { resort: Resort }) {
     <span
       className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${
         open
-          ? "bg-[#15803D] text-white"
+          ? "bg-[#2EE06F] text-[#05301A]"
           : planned
             ? "bg-sun-400 text-[#3D2E00]"
             : "bg-[#F1F2F4] text-sub"
       }`}
     >
       <span
-        className={`h-1.5 w-1.5 rounded-full ${open ? "pulse bg-white" : planned ? "bg-[#3D2E00]" : "bg-muted"}`}
+        className={`h-1.5 w-1.5 rounded-full ${open ? "pulse bg-[#05301A]" : planned ? "bg-[#3D2E00]" : "bg-muted"}`}
       />
       {statusLabel(resort)}
     </span>

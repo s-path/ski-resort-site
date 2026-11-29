@@ -63,7 +63,7 @@ body {
   border-color: #b9dcff;
 }
 
-/* 営業中の点滅（緑のバッジの上の白い点） */
+/* 営業中の点滅（緑のバッジの上の濃い点から、白い輪が広がる） */
 @keyframes pulse-ring {
   0% {
     box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.8);
