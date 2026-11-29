@@ -4,12 +4,14 @@ import { AreaTabs } from "@/components/AreaTabs";
 import { Icon, type IconName, IconTile } from "@/components/Icons";
 import { OpenStatus } from "@/components/OpenStatus";
 import { RotatingPlace } from "@/components/RotatingPlace";
+import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { Snowfall } from "@/components/Snowfall";
 import { SnowAreas } from "@/components/SnowReport";
 import { getSnowReport } from "@/lib/amedas";
 import { AREA_GROUPS, resorts } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { videos } from "@/lib/videos";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -37,9 +39,6 @@ const QUICK: { key: string; label: string; icon: IconName }[] = [
   { key: "kids", label: "キッズパーク", icon: "kids" },
 ];
 
-const field =
-  "h-11 rounded-lg border border-field bg-white px-3 text-[15px] text-ink";
-
 // 積雪（アメダス）を1時間ごとに取り直す
 export const revalidate = 3600;
 
@@ -63,18 +62,18 @@ export default async function Home() {
         />
         <Snowfall />
 
-        <div className="reveal relative mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pb-12 pt-10 sm:gap-8 sm:px-6 sm:pb-[72px] sm:pt-[88px]">
+        <div className="reveal relative mx-auto flex max-w-[1200px] flex-col gap-4 px-4 pb-6 pt-5 sm:gap-5 sm:px-6 sm:pb-10 sm:pt-12">
           <div className="relative flex flex-wrap items-center gap-x-14 gap-y-2 sm:gap-y-6">
-            <div className="flex max-w-[760px] flex-col gap-4">
+            <div className="flex max-w-[760px] flex-col gap-2 sm:gap-3">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[13px] font-semibold tracking-[0.08em] text-navy-700">
+                <p className="text-[11px] font-semibold tracking-[0.08em] text-navy-700 sm:text-xs">
                   2026–27 SEASON
                   <span className="mx-2 text-muted">/</span>
                   <RotatingPlace />
                 </p>
                 <span aria-hidden="true" className="-my-3 shrink-0 sm:hidden">
                   <span
-                    className="write -rotate-6 whitespace-nowrap font-script text-[38px] leading-none text-navy-700"
+                    className="write -rotate-6 whitespace-nowrap font-script text-[28px] leading-none text-navy-700"
                     style={{
                       padding: "0.1em 0.2em 0.15em 0.1em",
                       animationDuration: "3s",
@@ -86,14 +85,14 @@ export default async function Home() {
               </div>
               <h1
                 className="font-mincho font-bold leading-[1.4] tracking-[0.04em] text-navy-900"
-                style={{ fontSize: "clamp(24px, 4vw, 52px)" }}
+                style={{ fontSize: "clamp(18px, 2.6vw, 32px)" }}
               >
                 <span className="block whitespace-nowrap">
                   関東から行けるスキー場の、
                 </span>
                 <span className="block whitespace-nowrap">いまがわかる。</span>
               </h1>
-              <p className="text-[15px] leading-[1.8] text-sub sm:text-[17px]">
+              <p className="text-xs leading-[1.7] text-sub sm:text-[13px]">
                 群馬・栃木・長野・山梨から越後湯沢まで。営業状況、積雪、アクセス時間をひとつの画面で比べられます。
               </p>
             </div>
@@ -101,7 +100,7 @@ export default async function Home() {
               aria-hidden="true"
               className="snowmark hidden font-script leading-none text-white sm:flex sm:flex-col"
               style={{
-                fontSize: "clamp(56px, 14vw, 210px)",
+                fontSize: "clamp(48px, 9vw, 130px)",
                 textShadow:
                   "0 2px 18px rgba(10,31,68,0.35), 0 1px 2px rgba(10,31,68,0.25)",
                 padding: "0.1em 0.25em",
@@ -128,26 +127,26 @@ export default async function Home() {
           {/* 検索はスキー場一覧ページで行う（絞り込みパネルを開いた状態で表示） */}
           <Link
             href="/resorts?filter=open"
-            className="btn inline-flex h-11 w-fit items-center gap-2 rounded-lg border border-field bg-white px-[18px] text-sm font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
+            className="btn inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
           >
-            <Icon name="search" size={16} />
+            <Icon name="search" size={14} />
             条件でスキー場を検索
             <span aria-hidden="true" className="text-sub">
               →
             </span>
           </Link>
 
-          <div className="flex flex-col gap-2">
-            <span className="text-[13px] text-sub">よく使う条件</span>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[11px] text-sub">よく使う条件</span>
             {/* 1行に並べ、はみ出す分は横スクロール（スクロールバーは出さない） */}
-            <div className="no-scrollbar -mx-4 flex max-w-[100vw] gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
+            <div className="no-scrollbar -mx-4 flex max-w-[100vw] gap-1.5 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
               {QUICK.map((q) => (
                 <Link
                   key={q.key}
                   href={`/resorts?f=${q.key}`}
-                  className="chip inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-field bg-white px-3.5 py-2 text-[13px] text-ink"
+                  className="chip inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-field bg-white px-3 py-1.5 text-xs text-ink"
                 >
-                  <Icon name={q.icon} size={14} className="text-navy-700" />
+                  <Icon name={q.icon} size={12} className="text-navy-700" />
                   {q.label}
                 </Link>
               ))}
@@ -156,9 +155,46 @@ export default async function Home() {
         </div>
       </section>
 
+      {videos.length > 0 && (
+        <section
+          id="shorts"
+          className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-4 px-4 pt-8 sm:gap-5 sm:px-6 sm:pt-12"
+          style={{ animationDelay: "0.1s" }}
+        >
+          <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
+                SHORTS
+              </p>
+              <h2 className="flex items-center gap-2.5 text-2xl font-bold text-navy-950 sm:text-[28px]">
+                <IconTile name="play" />
+                ショート動画
+              </h2>
+            </div>
+            <Link
+              href="/videos"
+              className="tlink shrink-0 text-sm font-semibold text-navy-700"
+            >
+              動画一覧 →
+            </Link>
+          </div>
+          {/* スマホは横スクロール（スクロールバーは出さない）。PCは4列 */}
+          <ul className="no-scrollbar -mx-4 flex max-w-[100vw] gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:max-w-none sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0">
+            {videos.slice(0, 4).map((v) => (
+              <li
+                key={v.id}
+                className="w-[42vw] max-w-[200px] shrink-0 sm:w-auto sm:max-w-none"
+              >
+                <ShortVideoCard video={v} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section
         id="open"
-        className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-6 px-4 sm:px-6 pb-6 pt-12 sm:pt-[72px]"
+        className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-6 px-4 sm:px-6 pb-6 pt-12 sm:pt-14"
         style={{ animationDelay: "0.2s" }}
       >
         <div className="flex flex-wrap items-end justify-between gap-4">

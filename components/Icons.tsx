@@ -4,6 +4,7 @@ import {
   BedDouble,
   CalendarDays,
   CircleCheck,
+  Clapperboard,
   Clock,
   Database,
   Gift,
@@ -46,6 +47,7 @@ export const ICONS = {
   filter: SlidersHorizontal,
   sparkle: Sparkles,
   data: Database,
+  play: Clapperboard,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

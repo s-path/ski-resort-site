@@ -1,0 +1,52 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { IconTile } from "@/components/Icons";
+import { ShortVideoCard } from "@/components/ShortVideoCard";
+import { videos } from "@/lib/videos";
+
+const title = "ショート動画一覧｜関東から行けるスキー場のオープン情報";
+const description =
+  "関東から行けるスキー場のオープン情報やランキングを、15秒前後の縦型ショート動画でまとめています。";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/videos" },
+  openGraph: { url: "/videos", title, description },
+};
+
+export default function VideosPage() {
+  return (
+    <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pb-16 pt-6 sm:gap-8 sm:px-6 sm:pb-[88px] sm:pt-10">
+      <div className="reveal flex flex-col gap-2">
+        <p className="text-[13px] text-sub">
+          <Link href="/" className="tlink text-sub">
+            トップ
+          </Link>{" "}
+          / ショート動画
+        </p>
+        <h1 className="flex items-center gap-2.5 text-[28px] font-bold text-navy-950 sm:text-[32px]">
+          <IconTile name="play" />
+          ショート動画
+        </h1>
+        <p className="text-sm leading-[1.8] text-sub">
+          オープン情報やランキングを短い動画でまとめています。オープン日は積雪によって変わることがあるので、出かける前に公式サイトで確認してください。
+        </p>
+      </div>
+      {videos.length === 0 ? (
+        <p className="text-sm text-sub">まだ動画はありません。</p>
+      ) : (
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+          {videos.map((v) => (
+            <li key={v.id}>
+              <ShortVideoCard video={v} />
+              <p className="mt-2 text-xs leading-[1.7] text-sub">
+                {v.description}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
