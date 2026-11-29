@@ -1,0 +1,28 @@
+/**
+ * 動画づくりの下準備：content/videos/<id>.json を読み、スキー場の名前・県・エリアを足した
+ * JSON を書き出す（make.py はこの JSON だけを見て動画を作る）。
+ *   使い方: pnpm video <id>
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { getResort } from "../../lib/resorts";
+import type { VideoSpec } from "../../lib/videos";
+
+const id = process.argv[2];
+if (!id)
+  throw new Error(
+    "動画の id を指定してください（例: pnpm video 2026-11-30-open-week）",
+  );
+const spec: VideoSpec = JSON.parse(
+  readFileSync(`content/videos/${id}.json`, "utf8"),
+);
+const sections = spec.sections.map((s) => ({
+  ...s,
+  items: s.items.map((item) => {
+    const r = getResort(item.resortId);
+    if (!r) throw new Error(`スキー場が見つかりません: ${item.resortId}`);
+    return { ...item, name: r.name, pref: r.prefecture, area: r.areaLabel };
+  }),
+}));
+const out = `/tmp/video-${id}.json`;
+writeFileSync(out, JSON.stringify({ ...spec, sections }, null, 2));
+console.log(out);
