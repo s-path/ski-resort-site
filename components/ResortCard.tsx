@@ -6,7 +6,10 @@ import { adultPriceLabel, getTickets } from "@/lib/tickets";
 import { ExternalIcon, PrefChip, StatusBadge } from "./Badges";
 import { FavoriteStar } from "./FavoriteButton";
 
-/** スキー場一覧のカード。右上に県の色ラベル、下に詳細と公式サイトへのリンク */
+/**
+ * スキー場一覧のカード。カード全体が詳細ページへのリンク（名前のリンクをカード全面に広げる）。
+ * お気に入りの星と公式サイトのボタンは、その上に重ねて個別に押せるようにしている
+ */
 export function ResortCard({
   resort: r,
   compact,
@@ -18,7 +21,7 @@ export function ResortCard({
   const c = prefColor(r.prefecture);
   const t = getTickets(r.id);
   return (
-    <div className="lift relative flex min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-xl border border-line bg-white px-5 pb-5 pt-10 sm:px-6 sm:pb-6">
+    <div className="lift group relative flex min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-xl border border-line bg-white px-5 pb-5 pt-10 sm:px-6 sm:pb-6">
       <span
         className="absolute right-0 top-0 inline-flex h-7 items-center px-4 text-xs font-bold tracking-[0.08em]"
         style={{ background: c.bg, color: c.fg, borderRadius: "0 11px 0 10px" }}
@@ -33,12 +36,15 @@ export function ResortCard({
             <span className="text-xs text-sub">{r.areaLabel}</span>
           </div>
           <h3 className="text-xl font-bold text-navy-950">
-            <Link href={`/resorts/${r.id}`} className="tlink">
+            <Link
+              href={`/resorts/${r.id}`}
+              className="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-navy-700"
+            >
               {r.name}
             </Link>
           </h3>
         </div>
-        <span className="-mr-2 -mt-1.5 flex items-center gap-1">
+        <span className="relative z-10 -mr-2 -mt-1.5 flex items-center gap-1">
           <StatusBadge resort={r} />
           <FavoriteStar id={r.id} name={r.name} />
         </span>
@@ -88,19 +94,20 @@ export function ResortCard({
       )}
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
-        <Link
-          href={`/resorts/${r.id}`}
-          className="tlink py-2 text-[13px] font-semibold text-navy-700"
+        {/* 見た目の目印だけ（カード全体がリンク） */}
+        <span
+          aria-hidden="true"
+          className="py-2 text-[13px] font-semibold text-navy-700 group-hover:underline"
         >
           詳細を見る →
-        </Link>
+        </span>
         {r.url ? (
           <a
             href={r.url}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${r.name} 公式サイト（新しいタブで開く）`}
-            className="btn inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-[13px] font-semibold text-ink"
+            className="btn relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-[13px] font-semibold text-ink"
           >
             公式サイト
             <ExternalIcon />
