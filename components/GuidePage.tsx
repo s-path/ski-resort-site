@@ -158,9 +158,12 @@ export function openingText(r: Resort) {
 export function ResortList({
   items,
   note,
+  compact = false,
 }: {
   items: Resort[];
   note?: (r: Resort) => ReactNode;
+  /** オープン日の欄を省く（バッジに同じ日付が出ているので、幅の狭いブロック用） */
+  compact?: boolean;
 }) {
   return (
     <ol className="divide-y divide-line overflow-hidden rounded-xl border border-line">
@@ -188,7 +191,7 @@ export function ResortList({
               )}
             </div>
             <dl className="flex shrink-0 gap-6 text-sm sm:text-right">
-              <div>
+              <div className={compact ? "hidden" : undefined}>
                 <dt className="text-xs text-sub">オープン</dt>
                 <dd className="font-semibold tabular-nums">{openingText(r)}</dd>
               </div>
@@ -203,5 +206,51 @@ export function ResortList({
         );
       })}
     </ol>
+  );
+}
+
+/**
+ * スマホでは perPage 件ずつのブロックに分けて横スクロール（縦に長くなりすぎないように）。
+ * PC（sm 以上）は従来どおり1つの一覧で表示する
+ */
+export function ResortPager({
+  items,
+  perPage = 4,
+}: {
+  items: Resort[];
+  perPage?: number;
+}) {
+  const pages: Resort[][] = [];
+  for (let i = 0; i < items.length; i += perPage) {
+    pages.push(items.slice(i, i + perPage));
+  }
+  return (
+    <>
+      <div className="sm:hidden">
+        {pages.length > 1 && (
+          <p className="mb-2 text-xs text-sub">
+            全{items.length}件・横にスワイプ →
+          </p>
+        )}
+        <div className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1">
+          {pages.map((page, i) => (
+            <div
+              key={page[0]?.id}
+              className={`flex shrink-0 snap-start flex-col gap-1.5 ${pages.length > 1 ? "w-[86vw]" : "w-full"}`}
+            >
+              <ResortList items={page} compact />
+              {pages.length > 1 && (
+                <p className="text-right text-[11px] tabular-nums text-muted">
+                  {i * perPage + 1}〜{i * perPage + page.length}件目
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="hidden sm:block">
+        <ResortList items={items} />
+      </div>
+    </>
   );
 }
