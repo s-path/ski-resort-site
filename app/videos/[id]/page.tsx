@@ -1,0 +1,184 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ResortList } from "@/components/GuidePage";
+import { IconTile } from "@/components/Icons";
+import { jsonLdString } from "@/lib/seo";
+import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { getVideo, sectionResorts, videoDateLabel, videos } from "@/lib/videos";
+
+export function generateStaticParams() {
+  return videos.map((v) => ({ id: v.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const v = getVideo(id);
+  if (!v) return {};
+  const path = `/videos/${v.id}`;
+  return {
+    title: `${v.title}｜ゲレンデ速報`,
+    description: v.description,
+    alternates: { canonical: path },
+    openGraph: {
+      url: path,
+      title: v.title,
+      description: v.description,
+      images: [{ url: v.poster, width: 540, height: 960 }],
+    },
+  };
+}
+
+export default async function VideoPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const v = getVideo(id);
+  if (!v) notFound();
+
+  const index = videos.findIndex((x) => x.id === v.id);
+  const newer = videos[index - 1];
+  const older = videos[index + 1];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: v.title,
+    description: v.description,
+    thumbnailUrl: [absoluteUrl(v.poster)],
+    contentUrl: absoluteUrl(v.src),
+    uploadDate: `${v.date}T18:00:00+09:00`,
+    duration: `PT${v.duration}S`,
+    publisher: { "@type": "Organization", name: SITE_NAME },
+  };
+
+  return (
+    <article className="mx-auto flex max-w-[960px] flex-col gap-8 px-4 pb-16 pt-6 sm:px-6 sm:pb-[88px] sm:pt-10">
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: 自前のデータをエスケープして埋め込む構造化データ
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
+      <nav aria-label="パンくずリスト" className="text-[13px] text-sub">
+        <Link href="/" className="tlink text-sub">
+          トップ
+        </Link>{" "}
+        /{" "}
+        <Link href="/videos" className="tlink text-sub">
+          ゲレンデ速報
+        </Link>{" "}
+        / <span aria-current="page">{v.title}</span>
+      </nav>
+
+      <header className="reveal flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-8">
+        {/* biome-ignore lint/a11y/useMediaCaption: 音声のない動画で、同じ内容をこのページの本文に載せている */}
+        <video
+          src={v.src}
+          poster={v.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          disablePictureInPicture
+          aria-label={v.title}
+          className="mx-auto aspect-[9/16] w-[220px] shrink-0 rounded-2xl border border-line bg-mist object-cover sm:mx-0 sm:w-[260px]"
+        />
+        <div className="flex flex-col gap-3">
+          <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
+            SNOW NEWS・{videoDateLabel(v.date)}公開
+          </p>
+          <h1 className="text-[24px] font-bold leading-tight text-navy-950 sm:text-[32px]">
+            {v.title}
+          </h1>
+          <p className="text-[15px] leading-[1.9] text-[#4B5563]">{v.intro}</p>
+          {v.stat && (
+            <p className="flex w-fit items-baseline gap-2 rounded-xl border border-line bg-white px-4 py-3">
+              <span className="text-[13px] font-semibold text-sub">
+                {v.stat.label}
+              </span>
+              <span className="text-[28px] font-bold leading-none text-navy-700">
+                {v.stat.value}
+              </span>
+              <span className="text-sm font-semibold text-sub">
+                {v.stat.unit}
+              </span>
+            </p>
+          )}
+          {v.stat?.caption && (
+            <p className="text-xs text-sub">{v.stat.caption}</p>
+          )}
+        </div>
+      </header>
+
+      {v.sections.map((s) => {
+        const rows = sectionResorts(s);
+        const byId = new Map(rows.map((r) => [r.resort.id, r.item]));
+        return (
+          <section key={s.heading} className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1">
+              <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950 sm:text-2xl">
+                <IconTile name="calendar" />
+                {s.heading}
+                <span className="text-base font-semibold text-navy-700">
+                  {rows.length}か所
+                </span>
+              </h2>
+              {s.note && <p className="text-[13px] text-sub">{s.note}</p>}
+            </div>
+            <ResortList
+              items={rows.map((r) => r.resort)}
+              // 日付などのラベルは動画用（一覧には同じ日付がバッジで出る）。補足だけ表示する
+              note={(r) => byId.get(r.id)?.note ?? null}
+            />
+          </section>
+        );
+      })}
+
+      <p className="rounded-xl border border-line bg-mist px-4 py-3 text-[13px] leading-[1.8] text-sub">
+        内容は公開日時点の情報です。オープン日や料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。最新の状況は
+        <Link href="/open-status" className="tlink font-semibold text-navy-700">
+          オープン状況ページ
+        </Link>
+        にまとめています。
+      </p>
+
+      {(newer || older) && (
+        <nav
+          aria-label="ほかのゲレンデ速報"
+          className="flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:justify-between"
+        >
+          {older ? (
+            <Link
+              href={`/videos/${older.id}`}
+              className="tlink text-sm text-navy-700"
+            >
+              ← {older.title}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <Link
+              href={`/videos/${newer.id}`}
+              className="tlink text-sm text-navy-700 sm:text-right"
+            >
+              {newer.title} →
+            </Link>
+          )}
+        </nav>
+      )}
+      <Link
+        href="/videos"
+        className="tlink w-fit text-sm font-semibold text-navy-700"
+      >
+        ゲレンデ速報の一覧へ →
+      </Link>
+    </article>
+  );
+}

@@ -1,0 +1,214 @@
+"""
+ゲレンデ速報の縦型ショート動画（1080x1920・30fps・音なし）を作る。
+使い方は scripts/video/README.md。
+"""
+import json, math, os, random, re, subprocess, sys
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+W,H,FPS=1080,1920,30
+# SNSの安全領域：下 約20%（キャプション等）と右 約150px（いいね等のボタン）に大事な文字を置かない
+SAFE_BOTTOM=1500; SAFE_RIGHT=W-150
+F="/usr/share/fonts/opentype/noto/NotoSansCJK-%s.ttc"
+def font(w,s): return ImageFont.truetype(F%w, s, index=0)
+INK=(30,41,59); SUB=(91,100,114); BLUE=(10,116,218); LEMON=(255,229,0); LINE=(229,231,235)
+PREF={"群馬":((30,144,255),(255,255,255)),"新潟":((45,212,191),(5,59,53)),"長野":((139,92,246),(255,255,255)),
+      "栃木":((255,138,31),(58,24,0)),"静岡":((240,71,155),(255,255,255)),"埼玉":((100,116,139),(255,255,255)),"山梨":((255,229,0),(61,46,0))}
+# content/videos/<id>.json から export.ts が作った JSON を読む
+ID=sys.argv[1]
+SPEC=json.load(open(f"/tmp/video-{ID}.json"))
+V=SPEC["video"]
+ITEMS=SPEC["sections"][0]["items"]
+STAT=SPEC.get("stat")
+OUT_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","public","videos")
+WORK=f"/tmp/video-work-{ID}"; os.makedirs(WORK,exist_ok=True)
+def md(label):
+    """ "12/1（火）" → ("12/1", "火")。曜日がなければ ("…", "") """
+    m=re.match(r"^(.+?)（(.)）$", label or "")
+    return (m.group(1), m.group(2)) if m else (label or "", "")
+def ease(t): t=max(0,min(1,t)); return 1-(1-t)**3
+def back(t):
+    t=max(0,min(1,t)); c=1.5; return 1+(c+1)*(t-1)**3+c*(t-1)**2
+
+# background with gradient + mountains, cached
+def make_bg():
+    bg=Image.new("RGB",(W,H))
+    d=ImageDraw.Draw(bg)
+    for y in range(H):
+        k=y/H; c=tuple(int(a+(b-a)*k) for a,b in zip((214,234,255),(250,252,255)))
+        d.line([(0,y),(W,y)],fill=c)
+    m=Image.new("RGBA",(W,H),(0,0,0,0)); md_=ImageDraw.Draw(m)
+    md_.polygon([(-100,H),(300,1380),(520,1560),(760,1300),(1200,H)],fill=(186,214,245,255))
+    md_.polygon([(300,1380),(370,1440),(330,1460),(270,1420)],fill=(255,255,255,255))
+    md_.polygon([(760,1300),(830,1370),(790,1390),(720,1350)],fill=(255,255,255,255))
+    md_.polygon([(-100,H),(200,1600),(600,H)],fill=(160,196,238,255))
+    bg.paste(m,(0,0),m)
+    return bg
+BG=make_bg()
+random.seed(3)
+FLAKES=[(random.uniform(0,W),random.uniform(0,H),random.uniform(3,9),random.uniform(40,110),random.uniform(0,6.28)) for _ in range(70)]
+def snow(img,t):
+    d=ImageDraw.Draw(img)
+    for x,y,r,v,ph in FLAKES:
+        yy=(y+v*t)%(H+40)-20; xx=x+18*math.sin(t*0.8+ph)
+        d.ellipse([xx-r,yy-r,xx+r,yy+r],fill=(255,255,255))
+def rrect(d,box,r,fill,outline=None,width=0): d.rounded_rectangle(box,r,fill=fill,outline=outline,width=width)
+def text_c(d,cx,y,s,f,fill):
+    w=d.textlength(s,font=f); d.text((cx-w/2,y),s,font=f,fill=fill)
+def alpha_layer(base,layer,a):
+    if a<=0: return
+    if a<1:
+        al=layer.getchannel("A").point(lambda v:int(v*a)); layer.putalpha(al)
+    base.paste(layer,(0,0),layer)
+def logo(d,x,y,s=1.0):
+    rrect(d,[x,y,x+int(64*s),y+int(64*s)],int(16*s),BLUE)
+    d.polygon([(x+12*s,y+48*s),(x+28*s,y+22*s),(x+36*s,y+34*s),(x+42*s,y+26*s),(x+54*s,y+48*s)],fill=(255,255,255))
+    d.polygon([(x+28*s,y+22*s),(x+32*s,y+29*s),(x+28*s,y+31*s),(x+24*s,y+27*s)],fill=LEMON)
+    d.text((x+84*s,y+6*s),"SNOWLINE",font=font("Black",int(42*s)),fill=INK)
+    d.text((x+84*s+d.textlength("SNOWLINE",font=font("Black",int(42*s)))+14*s,y+18*s),"関東",font=font("Bold",int(26*s)),fill=SUB)
+
+# ---- scene 1: title (2.8s)
+def s1(t):
+    img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
+    logo(d,80,140)
+    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+    k=ease(t/0.6)
+    # lemon badge
+    ld_y=560+int(40*(1-k))
+    rrect(ld,[90,ld_y,600,ld_y+92],46,LEMON)
+    ld.text((128,ld_y+14),V["badge"],font=font("Black",48),fill=(61,46,0))
+    alpha_layer(img,L,k)
+    for i,(s,col,sz) in enumerate(zip(V["titleLines"],[BLUE,INK,INK],[124,124,124])):
+        L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+        k=ease((t-0.15-0.12*i)/0.45)
+        ld.text((80-int(60*(1-k)),700+i*170),s,font=font("Black",sz),fill=col)
+        alpha_layer(img,L,k)
+    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+    k=ease((t-0.55)/0.45)
+    ld.text((86,1080),V["subtitle"],font=font("Bold",58),fill=SUB)
+    # underline grows
+    ww=int(560*ease((t-0.7)/0.5)); ld.rectangle([86,1170,86+ww,1182],fill=LEMON)
+    alpha_layer(img,L,k)
+    return img
+
+# ---- scene 2: list (7.5s)
+ROW_H=100; TOP=330; GAP=14; ROW_W=SAFE_RIGHT-60
+def s2(t):
+    img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
+    logo(d,80,110,0.8)
+    d.text((80,210),V["listHeading"],font=font("Black",72),fill=INK)
+    d.text((80+d.textlength(V["listHeading"],font=font("Black",72))+20,236),f"{len(ITEMS)}か所",font=font("Black",48),fill=BLUE)
+    for i,r in enumerate(ITEMS):
+        k=back((t-0.1-0.13*i)/0.5); a=ease((t-0.1-0.13*i)/0.3)
+        if a<=0: continue
+        L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+        y=TOP+i*(ROW_H+GAP); x=60+int(700*(1-k))
+        rrect(ld,[x,y,x+ROW_W-60,y+ROW_H],24,(255,255,255),outline=LINE,width=2)
+        dd,wd=md(r.get("label"))
+        f=font("Black",40); w=ld.textlength(dd,font=f); fw=font("Bold",22); ww=ld.textlength(f"({wd})",font=fw) if wd else 0
+        bw=int(w+ww+40); rrect(ld,[x+18,y+16,x+18+bw,y+ROW_H-16],18,LEMON)
+        ld.text((x+34,y+20),dd,font=f,fill=(61,46,0)); wd and ld.text((x+38+w,y+36),f"({wd})",font=fw,fill=(61,46,0))
+        name=r["name"]; fn=font("Black",36)
+        while ld.textlength(name,font=fn)>ROW_W-60-250-24: name=name[:-2]+"…"
+        ld.text((x+238,y+8),name,font=fn,fill=INK)
+        bgc,fgc=PREF[r["pref"]]; fp=font("Black",22); pw=ld.textlength(r["pref"],font=fp)
+        rrect(ld,[x+238,y+58,x+238+pw+24,y+90],16,bgc); ld.text((x+250,y+59),r["pref"],font=fp,fill=fgc)
+        ld.text((x+238+pw+38,y+58),r["area"],font=font("Medium",24),fill=SUB)
+        alpha_layer(img,L,a)
+    return img
+
+# ---- scene 3: already open (2.8s)
+def s3(t):
+    img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
+    logo(d,80,140)
+    k=ease(t/0.5)
+    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+    if V.get("statBadge"):
+        rrect(ld,[80,560,440,650],45,(46,224,111))
+        ld.ellipse([118,592,146,620],fill=(5,48,26))
+        ld.text((166,572),V["statBadge"],font=font("Black",54),fill=(5,48,26))
+    ld.text((80,700),STAT["label"],font=font("Black",110),fill=INK)
+    alpha_layer(img,L,k)
+    n=STAT["value"]; cur=int(round(n*ease((t-0.4)/1.0)))
+    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+    s=str(cur); f=font("Black",300); ld.text((70,840),s,font=f,fill=BLUE)
+    ld.text((90+ld.textlength(s,font=f),1060),STAT["unit"],font=font("Black",96),fill=INK)
+    alpha_layer(img,L,ease((t-0.3)/0.4))
+    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+    # 補足（スキー場名の例など）。" / " 区切りの単位で折り返し、名前の途中では改行しない
+    toks=[x for x in (V.get("statNote") or "").split(" / ") if x]
+    fn=font("Bold",36); lines=[]; cur_=""
+    for tok in toks:
+        piece=tok if not cur_ else " / "+tok
+        if cur_ and ld.textlength(cur_+piece,font=fn)>SAFE_RIGHT-90:
+            lines.append(cur_+" /"); cur_=tok
+        else: cur_+=piece
+    if cur_: lines.append(cur_)
+    for i,l in enumerate(lines[:3]): ld.text((86,1260+i*56),l,font=fn,fill=SUB)
+    alpha_layer(img,L,ease((t-1.0)/0.6))
+    return img
+
+# ---- scene 4: end (3.2s)
+def s4(t):
+    img=Image.new("RGB",(W,H),BLUE); d=ImageDraw.Draw(img)
+    random.seed(5)
+    for x,y,r,v,ph in FLAKES:
+        yy=(y+v*t)%(H+40)-20; xx=x+18*math.sin(t*0.8+ph); d.ellipse([xx-r,yy-r,xx+r,yy+r],fill=(120,184,245))
+    k=back(t/0.6)
+    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+    s=1.0+0.6*k
+    cx=W//2; size=int(140*k) if k>0 else 0
+    if size>4:
+        x0=cx-size//2; y0=560
+        ld.rounded_rectangle([x0,y0,x0+size,y0+size],int(size*0.24),fill=(255,255,255))
+        sc=size/64
+        ld.polygon([(x0+12*sc,y0+48*sc),(x0+28*sc,y0+22*sc),(x0+36*sc,y0+34*sc),(x0+42*sc,y0+26*sc),(x0+54*sc,y0+48*sc)],fill=BLUE)
+        ld.polygon([(x0+28*sc,y0+22*sc),(x0+32*sc,y0+29*sc),(x0+28*sc,y0+31*sc),(x0+24*sc,y0+27*sc)],fill=LEMON)
+    img.paste(L,(0,0),L)
+    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+    text_c(ld,cx,760,"SNOWLINE 関東",font("Black",96),(255,255,255))
+    text_c(ld,cx,900,"関東から行けるスキー場の、",font("Bold",50),(230,242,255))
+    text_c(ld,cx,970,"いまがわかる。",font("Bold",50),(230,242,255))
+    alpha_layer(img,L,ease((t-0.35)/0.5))
+    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
+    rrect(ld,[170,1135,910,1235],50,LEMON)
+    text_c(ld,cx,1160,"最新情報はプロフィールの",font("Black",46),(61,46,0))
+    text_c(ld,cx,1270,"リンクからチェック",font("Bold",46),(255,255,255))
+    yy=int(30*(1-ease((t-0.8)/0.5)))
+    L2=Image.new("RGBA",(W,H),(0,0,0,0)); L2.paste(L,(0,yy))
+    alpha_layer(img,L2,ease((t-0.8)/0.5))
+    return img
+
+SCENES=[("s1",s1,2.0),("s2",s2,7.0)]+([("s3",s3,3.0)] if STAT else [])+[("s4",s4,3.0)]
+
+def render(name,fn,dur):
+    n=int(round(dur*FPS)); tmp=f"{WORK}/{name}.tmp.mp4"
+    p=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
+        "-c:v","libx264","-crf","18","-preset","veryfast","-pix_fmt","yuv420p","-r",str(FPS),tmp],stdin=subprocess.PIPE)
+    for i in range(n):
+        t=i/FPS; im=fn(t)
+        # 場面の頭は白からふわっと出す（最初の場面以外）
+        if name!="s1" and t<0.2:
+            im=Image.blend(Image.new("RGB",(W,H),(255,255,255)),im,t/0.2)
+        p.stdin.write(im.tobytes())
+    p.stdin.close(); assert p.wait()==0
+    os.replace(tmp,f"{WORK}/{name}.mp4")
+
+if __name__=="__main__":
+    if "stills" in sys.argv:
+        # 確認用：各場面の最後のコマを書き出す（guide で隠れる範囲を赤枠で表示）
+        for name,fn,dur in SCENES:
+            im=fn(dur-0.1); d=ImageDraw.Draw(im)
+            if "guide" in sys.argv:
+                d.rectangle([0,SAFE_BOTTOM,W,H],outline=(255,0,0),width=6); d.rectangle([SAFE_RIGHT,0,W,H],outline=(255,0,0),width=6)
+            im.save(f"{WORK}/still-{name}.png")
+        print(WORK)
+    else:
+        for name,fn,dur in SCENES: render(name,fn,dur)
+        with open(f"{WORK}/list.txt","w") as f:
+            for name,_,_ in SCENES: f.write(f"file '{WORK}/{name}.mp4'\n")
+        os.makedirs(OUT_DIR,exist_ok=True)
+        out=os.path.join(OUT_DIR,f"{ID}.mp4"); tmp=f"{WORK}/out.tmp.mp4"
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",f"{WORK}/list.txt","-c","copy",tmp],check=True)
+        os.replace(tmp,out)
+        # サムネイル（一覧の画面が出そろったところ）
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","5.5","-i",out,"-frames:v","1","-vf","scale=540:960","-q:v","4",os.path.join(OUT_DIR,f"{ID}.jpg")],check=True)
+        print(out)

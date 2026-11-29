@@ -43,6 +43,12 @@ export default function VideosPage() {
               <p className="mt-2 text-xs leading-[1.7] text-sub">
                 {v.description}
               </p>
+              <Link
+                href={`/videos/${v.id}`}
+                className="tlink mt-1 inline-block text-xs font-semibold text-navy-700"
+              >
+                記事で読む →
+              </Link>
             </li>
           ))}
         </ul>

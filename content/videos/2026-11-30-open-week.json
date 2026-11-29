@@ -1,0 +1,69 @@
+{
+  "id": "2026-11-30-open-week",
+  "template": "list",
+  "title": "今週オープンするスキー場（11/30〜12/6）",
+  "date": "2026-11-29",
+  "duration": 15,
+  "description": "11/30〜12/6にオープン予定の9か所と、すでに営業中の16か所をまとめました。",
+  "intro": "11月30日（月）〜12月6日（日）の1週間で、関東から行けるスキー場のうち9か所がオープンする予定です。白馬・志賀高原・群馬の人気どころが続々とシーズンを迎えます。すでに営業中のスキー場も合わせて、週末の行き先選びに使ってください。",
+  "video": {
+    "badge": "2026-27 シーズン",
+    "titleLines": ["今週オープン", "するスキー場"],
+    "subtitle": "11/30（月）〜 12/6（日）",
+    "listHeading": "今週オープン",
+    "statBadge": "営業中",
+    "statNote": "軽井沢プリンスホテル / スノーパーク イエティ / 狭山 / ハンターマウンテン塩原 / たんばらスキーパーク / 鹿沢スノーエリア / ほか"
+  },
+  "sections": [
+    {
+      "heading": "今週オープンするスキー場",
+      "note": "オープン予定日の早い順。オープン日は積雪によって前後することがあります。",
+      "items": [
+        {
+          "resortId": "happo",
+          "label": "12/1（火）"
+        },
+        {
+          "resortId": "tsugaike",
+          "label": "12/1（火）"
+        },
+        {
+          "resortId": "marunuma",
+          "label": "12/4（金）"
+        },
+        {
+          "resortId": "shiga-yakebitaiyama",
+          "label": "12/4（金）",
+          "note": "プレオープン"
+        },
+        {
+          "resortId": "kawaba",
+          "label": "12/5（土）"
+        },
+        {
+          "resortId": "shiga-ichinose-family",
+          "label": "12/5（土）"
+        },
+        {
+          "resortId": "shiga-takamagahara",
+          "label": "12/5（土）"
+        },
+        {
+          "resortId": "ryuo",
+          "label": "12/5（土）"
+        },
+        {
+          "resortId": "palcall",
+          "label": "12/6（日）",
+          "note": "公式サイトでは12/5の表記もあり"
+        }
+      ]
+    }
+  ],
+  "stat": {
+    "label": "すでに滑れる",
+    "value": 16,
+    "unit": "か所",
+    "caption": "11/29時点で営業中のスキー場の数（菅平高原・しらかば2in1を含む）"
+  }
+}

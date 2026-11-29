@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icons";
 import { type ShortVideo, videoDateLabel } from "@/lib/videos";
@@ -66,9 +67,13 @@ export function ShortVideoCard({
         <span className="sr-only">{video.title}を再生</span>
       </button>
       <figcaption className={compact ? "sr-only" : "flex flex-col gap-0.5"}>
-        <span className="text-[13px] font-bold leading-[1.5] text-navy-950">
+        {/* 同じ内容を文字で読める記事ページへ */}
+        <Link
+          href={`/videos/${video.id}`}
+          className="tlink text-[13px] font-bold leading-[1.5] text-navy-950"
+        >
           {video.title}
-        </span>
+        </Link>
         <span className="text-xs text-sub">
           {videoDateLabel(video.date)}公開
         </span>
