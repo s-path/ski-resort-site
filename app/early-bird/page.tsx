@@ -56,7 +56,7 @@ export default function EarlyBirdPage() {
               </div>
               <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
                 {d.until && (
-                  <span className="rounded-md bg-[#FFF5CC] px-2 py-0.5 text-xs font-semibold text-[#7A5600]">
+                  <span className="rounded-md bg-[#FFFBD1] px-2 py-0.5 text-xs font-semibold text-[#7A5600]">
                     {formatShortDate(d.until)}まで
                   </span>
                 )}

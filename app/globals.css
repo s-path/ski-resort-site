@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  /* 明るいブルー・イエロー・グレーを基本にした配色
+  /* 明るいブルー・レモンイエロー・グレーを基本にした配色
      （navy-* はトークン名だけ残し、見出し＝濃いグレー、アクセント＝明るいブルー） */
   --color-navy-950: #1e293b;
   --color-navy-900: #475569;
   --color-navy-700: #0a74da;
   --color-navy-600: #3b9cff;
   --color-navy-100: #e6f2ff;
-  --color-sun-400: #ffc41f;
-  --color-sun-100: #fff5cc;
+  --color-sun-400: #ffe500;
+  --color-sun-100: #fffbd1;
   --color-sun-700: #7a5600;
   --color-ink: #1f2937;
   --color-sub: #5b6472;
@@ -166,7 +166,7 @@ body {
   right: 0;
   bottom: -6px;
   height: 3px;
-  background: #ffc41f;
+  background: #ffe500;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;

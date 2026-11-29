@@ -11,7 +11,7 @@ export const PREF_COLORS: Record<Prefecture, Palette> = {
   栃木: { bg: "#C2410C", fg: "#FFFFFF", dot: "#EA580C" },
   新潟: { bg: "#0F766E", fg: "#FFFFFF", dot: "#14B8A6" },
   長野: { bg: "#7C3AED", fg: "#FFFFFF", dot: "#8B5CF6" },
-  山梨: { bg: "#FFC41F", fg: "#3D2E00", dot: "#FFC41F" },
+  山梨: { bg: "#FFE500", fg: "#3D2E00", dot: "#FFE500" },
   静岡: { bg: "#DB2777", fg: "#FFFFFF", dot: "#EC4899" },
   埼玉: { bg: "#475569", fg: "#FFFFFF", dot: "#64748B" },
 };

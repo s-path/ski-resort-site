@@ -68,7 +68,7 @@ function HotelCard({ hotel: h }: { hotel: Hotel }) {
           </span>
           {h.reviewAverage ? (
             <span className="text-xs text-sub">
-              <span className="text-[#E0A000]" aria-hidden="true">
+              <span className="text-[#F2D000]" aria-hidden="true">
                 ★
               </span>{" "}
               {h.reviewAverage.toFixed(2)}

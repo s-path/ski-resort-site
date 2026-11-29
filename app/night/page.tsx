@@ -120,7 +120,7 @@ function NightCard({
       )}
       <p className="flex flex-wrap items-center gap-x-3 text-xs text-sub">
         {seasonNote && (
-          <span className="rounded bg-[#FFF5CC] px-1.5 py-0.5 font-semibold text-[#7A5600]">
+          <span className="rounded bg-[#FFFBD1] px-1.5 py-0.5 font-semibold text-[#7A5600]">
             {seasonNote}
           </span>
         )}

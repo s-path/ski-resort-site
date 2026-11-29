@@ -7,7 +7,7 @@ const RULES: { test: RegExp; bg: string; fg: string }[] = [
     fg: "#FFFFFF",
   },
   { test: /初心者/, bg: "#047857", fg: "#FFFFFF" },
-  { test: /春|早期/, bg: "#FFC41F", fg: "#3D2E00" },
+  { test: /春|早期/, bg: "#FFE500", fg: "#3D2E00" },
   { test: /パーク/, bg: "#C2410C", fg: "#FFFFFF" },
   { test: /パウダー|非圧雪/, bg: "#2563EB", fg: "#FFFFFF" },
   { test: /ゴンドラ|ロープウェイ/, bg: "#0E7490", fg: "#FFFFFF" },

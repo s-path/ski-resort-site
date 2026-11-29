@@ -127,7 +127,7 @@ export function TicketSection({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold text-navy-950">{d.title}</span>
                   {d.until && (
-                    <span className="rounded-md bg-[#FFF5CC] px-2 py-0.5 text-xs font-semibold text-[#7A5600]">
+                    <span className="rounded-md bg-[#FFFBD1] px-2 py-0.5 text-xs font-semibold text-[#7A5600]">
                       {formatShortDate(d.until)}まで
                     </span>
                   )}
