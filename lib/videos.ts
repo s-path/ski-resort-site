@@ -19,7 +19,7 @@ const VIDEOS: ShortVideo[] = [
     title: "今週オープンするスキー場（11/30〜12/6）",
     date: "2026-11-29",
     description:
-      "11/30〜12/6にオープン予定の10か所と、すでに営業中のスキー場の数をまとめました。",
+      "11/30〜12/6にオープン予定の9か所と、すでに営業中のスキー場の数をまとめました。",
     src: "/videos/2026-11-30-open-week.mp4",
     poster: "/videos/2026-11-30-open-week.jpg",
     duration: 15,
