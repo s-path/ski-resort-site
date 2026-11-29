@@ -805,7 +805,8 @@ const MORE_TOSHIN: Resort[] = [
     areaKey: "sugadaira",
     areaLabel: "菅平",
     status: "planned",
-    openingLabel: "11月下旬",
+    // 公式発表：11/28（土）オープン
+    openingDate: "2026-11-28",
     stats: [{ label: "コース数", value: "60" }],
     tags: ["ナイター", "キッズパーク", "駐車場無料"],
   }),
@@ -863,7 +864,8 @@ const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "白樺湖",
     status: "planned",
-    openingLabel: "11月下旬",
+    // 公式発表：11/21予定から延期し11/27（金）オープン
+    openingDate: "2026-11-27",
     stats: [
       { label: "コース数", value: "9" },
       { label: "リフト数", value: "6" },
