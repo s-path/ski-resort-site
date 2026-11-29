@@ -1,34 +1,69 @@
-/** サイトに載せるショート動画（新しい順に並べて使う） */
-export type ShortVideo = {
+import openWeek20261130 from "@/content/videos/2026-11-30-open-week.json";
+import { getResort, type Resort } from "@/lib/resorts";
+
+/**
+ * ゲレンデ速報（ショート動画）。
+ * 1本ごとに content/videos/<id>.json を1つ書くと、同じ内容から
+ * 動画（scripts/video）と、サイトの記事ページ（/videos/<id>）の両方を作る。
+ */
+export type VideoItem = {
+  resortId: string;
+  /** 日付など、名前の横に出す短いラベル */
+  label?: string;
+  note?: string;
+};
+
+export type VideoSection = {
+  heading: string;
+  note?: string;
+  items: VideoItem[];
+};
+
+export type VideoSpec = {
   id: string;
+  /** 動画のテンプレート（scripts/video/make.py が使う） */
+  template: string;
   title: string;
   /** 公開日（YYYY-MM-DD） */
   date: string;
-  /** 動画の説明（一覧ページに表示） */
+  /** 再生時間（秒） */
+  duration: number;
+  /** 一覧・検索結果に出す説明 */
   description: string;
+  /** 記事ページの導入文 */
+  intro: string;
+  /** 動画だけで使う表記（タイトル画面の文字など） */
+  video: Record<string, unknown>;
+  sections: VideoSection[];
+  stat?: { label: string; value: number; unit: string; caption?: string };
+};
+
+export type ShortVideo = VideoSpec & {
   /** public/ 以下のパス */
   src: string;
   poster: string;
-  /** 再生時間（秒） */
-  duration: number;
 };
 
-const VIDEOS: ShortVideo[] = [
-  {
-    id: "2026-11-30-open-week",
-    title: "今週オープンするスキー場（11/30〜12/6）",
-    date: "2026-11-29",
-    description:
-      "11/30〜12/6にオープン予定の9か所と、すでに営業中のスキー場の数をまとめました。",
-    src: "/videos/2026-11-30-open-week.mp4",
-    poster: "/videos/2026-11-30-open-week.jpg",
-    duration: 15,
-  },
-];
+// 新しい動画を作ったら、JSON をここに1行追加する
+const SPECS: VideoSpec[] = [openWeek20261130];
 
-export const videos: ShortVideo[] = [...VIDEOS].sort((a, b) =>
-  b.date.localeCompare(a.date),
-);
+export const videos: ShortVideo[] = SPECS.map((s) => ({
+  ...s,
+  src: `/videos/${s.id}.mp4`,
+  poster: `/videos/${s.id}.jpg`,
+})).sort((a, b) => b.date.localeCompare(a.date));
+
+export function getVideo(id: string) {
+  return videos.find((v) => v.id === id);
+}
+
+/** セクションのスキー場をデータと結びつける（見つからない id は飛ばす） */
+export function sectionResorts(section: VideoSection) {
+  return section.items.flatMap((item) => {
+    const resort = getResort(item.resortId);
+    return resort ? [{ item, resort }] : [];
+  }) as { item: VideoItem; resort: Resort }[];
+}
 
 /** "2026-11-29" → "11/29" */
 export function videoDateLabel(date: string) {
