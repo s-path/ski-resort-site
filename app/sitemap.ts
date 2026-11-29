@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     ...[
+      "/open-status",
       "/opening",
       "/early-bird",
       "/kids-free",

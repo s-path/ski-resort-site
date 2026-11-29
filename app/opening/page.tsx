@@ -4,8 +4,7 @@ import { byOpening } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
 
 const title = "関東から行けるスキー場のオープン日一覧【2026-27】";
-const description =
-  "群馬・栃木・新潟・長野・山梨など、関東から行けるスキー場35か所の2026-27シーズンのオープン日を早い順にまとめました。営業中のスキー場と大人1日券の料金も一覧で比べられます。";
+const description = `群馬・栃木・新潟・長野・山梨など、関東から行けるスキー場${resorts.length}か所の2026-27シーズンのオープン日を早い順にまとめました。営業中のスキー場と大人1日券の料金も一覧で比べられます。`;
 
 export const metadata: Metadata = {
   title,
