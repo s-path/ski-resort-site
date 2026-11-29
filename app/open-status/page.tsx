@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GuidePage, ResortList } from "@/components/GuidePage";
+import { GuidePage, ResortPager } from "@/components/GuidePage";
 import { Icon, type IconName, IconTile } from "@/components/Icons";
 import { OpenStatus } from "@/components/OpenStatus";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
@@ -91,7 +91,7 @@ function Section({
         <p className="text-[13px] text-sub">{note}</p>
       </div>
       {items.length > 0 ? (
-        <ResortList items={items} />
+        <ResortPager items={items} />
       ) : (
         <p className="rounded-xl border border-line bg-mist px-4 py-5 text-sm text-sub">
           {empty}
