@@ -164,18 +164,21 @@ export default async function Home() {
           <div className="flex items-end justify-between gap-4">
             <div className="flex flex-col gap-1.5">
               <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
-                SHORTS
+                SNOW NEWS
               </p>
               <h2 className="flex items-center gap-2.5 text-2xl font-bold text-navy-950 sm:text-[28px]">
                 <IconTile name="play" />
-                ショート動画
+                ゲレンデ速報
               </h2>
+              <p className="text-[13px] text-sub">
+                今週のオープン情報を、15秒前後の動画でチェック
+              </p>
             </div>
             <Link
               href="/videos"
               className="tlink shrink-0 text-sm font-semibold text-navy-700"
             >
-              動画一覧 →
+              すべて見る →
             </Link>
           </div>
           {/* スマホは横スクロール（スクロールバーは出さない）。PCは4列 */}

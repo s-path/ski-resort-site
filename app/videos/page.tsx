@@ -4,9 +4,9 @@ import { IconTile } from "@/components/Icons";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { videos } from "@/lib/videos";
 
-const title = "ショート動画一覧｜関東から行けるスキー場のオープン情報";
+const title = "動画でわかる ゲレンデ速報｜関東から行けるスキー場のオープン情報";
 const description =
-  "関東から行けるスキー場のオープン情報やランキングを、15秒前後の縦型ショート動画でまとめています。";
+  "関東から行けるスキー場の今週のオープン情報やランキングを、15秒前後の動画でまとめています。";
 
 export const metadata: Metadata = {
   title,
@@ -23,14 +23,14 @@ export default function VideosPage() {
           <Link href="/" className="tlink text-sub">
             トップ
           </Link>{" "}
-          / ショート動画
+          / ゲレンデ速報
         </p>
         <h1 className="flex items-center gap-2.5 text-[28px] font-bold text-navy-950 sm:text-[32px]">
           <IconTile name="play" />
-          ショート動画
+          ゲレンデ速報
         </h1>
         <p className="text-sm leading-[1.8] text-sub">
-          オープン情報やランキングを短い動画でまとめています。オープン日は積雪によって変わることがあるので、出かける前に公式サイトで確認してください。
+          今週オープンするスキー場やランキングを、15秒前後の動画でまとめています。オープン日は積雪によって変わることがあるので、出かける前に公式サイトで確認してください。
         </p>
       </div>
       {videos.length === 0 ? (
