@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PrefChip } from "@/components/Badges";
 import { AMEDAS_SOURCE, type SnowObs, type SnowReport } from "@/lib/amedas";
 import { AREA_GROUPS, type AreaKey } from "@/lib/resorts";
 import { Icon } from "./Icons";
@@ -44,23 +45,47 @@ export function SnowAreas({ report }: { report: SnowReport }) {
       </div>
     );
   }
+  // 県ごとにまとめる（スマホは県ごとに横スクロール、PCはこれまでどおり1つのグリッド）
+  const prefs = AREA_GROUPS.map((g) => ({
+    label: g.label,
+    areas: areas.filter((a) => a.pref === g.label),
+  })).filter((g) => g.areas.length > 0);
   return (
     <>
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-4">
-        {areas.map((a) => (
-          <Link
-            key={a.key}
-            href={`/resorts?area=${a.key}`}
-            className="lift flex flex-col gap-3 rounded-xl border border-line p-5"
+      <div className="flex flex-col gap-6 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(230px,1fr))] sm:gap-4">
+        {prefs.map((g) => (
+          <section
+            key={g.label}
+            aria-label={`${g.label}の積雪`}
+            className="flex flex-col gap-3 sm:contents"
           >
-            <span className="flex items-baseline justify-between gap-2">
-              <span className="text-[15px] font-bold text-navy-950">
-                {a.label}
+            <h3 className="flex items-center gap-2 text-sm font-bold text-navy-950 sm:hidden">
+              <PrefChip prefecture={g.label} />
+              <span className="text-xs font-medium text-sub">
+                {g.areas.length}エリア
               </span>
-              <span className="text-xs text-sub">{a.pref}</span>
-            </span>
-            <SnowNumbers obs={a.obs as SnowObs} />
-          </Link>
+            </h3>
+            {/* スマホ：横スクロール（スクロールバーは出さない）。PC：contents でグリッドに並べる */}
+            <div className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:contents">
+              {g.areas.map((a) => (
+                <Link
+                  key={a.key}
+                  href={`/resorts?area=${a.key}`}
+                  className="lift flex w-[72vw] max-w-[280px] shrink-0 snap-start flex-col gap-3 rounded-xl border border-line bg-white p-5 sm:w-auto sm:max-w-none"
+                >
+                  <span className="flex items-baseline justify-between gap-2">
+                    <span className="text-[15px] font-bold text-navy-950">
+                      {a.label}
+                    </span>
+                    <span className="hidden text-xs text-sub sm:inline">
+                      {a.pref}
+                    </span>
+                  </span>
+                  <SnowNumbers obs={a.obs as SnowObs} />
+                </Link>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
       <SourceNote time={report.time} />
