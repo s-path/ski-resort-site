@@ -92,6 +92,13 @@ export default function RootLayout({
               <span>
                 積雪：気象庁ホームページ（アメダス）のデータを加工して作成
               </span>
+              <Link
+                href="/site-map"
+                className="tlink mt-3 inline-flex w-fit items-center gap-1.5"
+              >
+                <Icon name="list" size={14} className="opacity-70" />
+                サイトマップ
+              </Link>
             </div>
           </div>
         </footer>
