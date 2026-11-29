@@ -8,7 +8,7 @@ import { Icon, type IconName, IconTile } from "./Icons";
 
 const NAV: NavLink[] = [
   { href: "/resorts", label: "スキー場を探す", icon: "search" },
-  { href: "/#open", label: "オープン状況", icon: "calendar" },
+  { href: "/open-status", label: "オープン状況", icon: "calendar" },
   { href: "/#area", label: "エリア", icon: "map" },
   { href: "/#snow", label: "積雪・天気", icon: "snow" },
   { href: "/videos", label: "ゲレンデ速報", icon: "play" },
