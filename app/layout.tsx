@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1f44",
+  themeColor: "#0a74da",
 };
 
 export default function RootLayout({
@@ -53,7 +53,7 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-white font-sans text-ink">
         <SiteHeader guides={GUIDE_LINKS} />
         <main className="flex-1">{children}</main>
-        <footer className="bg-navy-950 text-[#C9D2E3]">
+        <footer className="bg-navy-950 text-[#CBD5E1]">
           <div className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-8 px-6 py-12 text-[13px] leading-[1.9]">
             <div className="flex flex-col gap-2">
               <span className="text-base font-bold text-white">

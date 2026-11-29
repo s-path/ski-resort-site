@@ -206,8 +206,8 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
                 }}
                 className={`chip relative inline-flex min-h-10 shrink-0 items-center gap-2 overflow-hidden rounded-full border px-4 text-sm font-semibold ${
                   on
-                    ? "border-navy-950 bg-navy-950 text-white"
-                    : "border-line bg-white text-[#3A4456] sm:border-transparent sm:bg-transparent"
+                    ? "border-navy-700 bg-navy-700 text-white"
+                    : "border-line bg-white text-[#4B5563] sm:border-transparent sm:bg-transparent"
                 }`}
               >
                 {t.label}
@@ -222,7 +222,7 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
                   <span
                     key={tab}
                     aria-hidden="true"
-                    className="meter absolute inset-x-0 bottom-0 h-[3px] origin-left bg-sky-300"
+                    className="meter absolute inset-x-0 bottom-0 h-[3px] origin-left bg-sun-400"
                     style={{
                       animationDuration: `${INTERVAL}ms`,
                       animationPlayState: running ? "running" : "paused",
@@ -269,8 +269,8 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
                       }}
                       className={`chip inline-flex h-8 shrink-0 items-center whitespace-nowrap gap-1.5 rounded-full border px-3 text-xs font-semibold ${
                         on
-                          ? "border-navy-700 bg-[#EAF0FA] text-navy-700"
-                          : "border-line bg-white text-[#3A4456]"
+                          ? "border-navy-700 bg-[#E6F2FF] text-navy-700"
+                          : "border-line bg-white text-[#4B5563]"
                       }`}
                     >
                       {c.label}
@@ -416,13 +416,13 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
 
 function OpenBadge({ status }: { status: Resort["status"] }) {
   return status === "open" ? (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-100 px-2.5 py-1 text-xs font-semibold text-navy-700">
-      <span className="pulse h-1.5 w-1.5 rounded-full bg-navy-700" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2EE06F] px-2.5 py-1 text-xs font-semibold text-[#05301A]">
+      <span className="pulse h-1.5 w-1.5 rounded-full bg-[#05301A]" />
       営業中
     </span>
   ) : status === "planned" ? (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF0F3] px-2.5 py-1 text-xs font-semibold text-sub">
-      <span className="h-1.5 w-1.5 rounded-full bg-muted" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-sun-400 px-2.5 py-1 text-xs font-semibold text-[#3D2E00]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#3D2E00]" />
       オープン予定
     </span>
   ) : (

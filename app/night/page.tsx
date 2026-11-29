@@ -51,7 +51,7 @@ export default function NightPage() {
           <IconTile name="sparkle" />
           ナイターを楽しむコツ
         </h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#3A4456]">
+        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#4B5563]">
           <li>
             夜は昼より5度ほど冷えます。ネックウォーマーやインナーを1枚多めに。
           </li>
@@ -114,13 +114,13 @@ function NightCard({
         </div>
       </dl>
       {(n.area || n.note) && (
-        <p className="text-[13px] leading-[1.7] text-[#3A4456]">
+        <p className="text-[13px] leading-[1.7] text-[#4B5563]">
           {[n.area && `コース：${n.area}`, n.note].filter(Boolean).join("。")}
         </p>
       )}
       <p className="flex flex-wrap items-center gap-x-3 text-xs text-sub">
         {seasonNote && (
-          <span className="rounded bg-[#FFF4E5] px-1.5 py-0.5 font-semibold text-[#9A5B00]">
+          <span className="rounded bg-[#FFFBD1] px-1.5 py-0.5 font-semibold text-[#7A5600]">
             {seasonNote}
           </span>
         )}

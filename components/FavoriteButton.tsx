@@ -63,7 +63,7 @@ export function FavoriteStar({
       aria-pressed={fav}
       aria-label={`${name}をお気に入り${fav ? "から外す" : "に追加"}`}
       title={fav ? "お気に入りから外す" : "お気に入りに追加"}
-      className={`inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-mist ${fav ? "text-[#E0A100]" : "text-muted"} ${className}`}
+      className={`inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-mist ${fav ? "text-[#F2D000]" : "text-muted"} ${className}`}
     >
       <StarIcon filled={fav} size={20} />
     </button>
