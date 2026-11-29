@@ -190,12 +190,17 @@ export function ResortList({
                 <span className="text-[13px] text-[#4B5563]">{note(r)}</span>
               )}
             </div>
-            <dl className="flex shrink-0 gap-6 text-sm sm:text-right">
-              <div className={compact ? "hidden" : undefined}>
+            {/* スマホは「項目名 値」を1行に、PC は項目名の下に値（右寄せ） */}
+            <dl className="flex shrink-0 flex-col gap-0.5 text-sm sm:flex-row sm:gap-6 sm:text-right">
+              <div
+                className={
+                  compact ? "hidden" : "flex items-baseline gap-2 sm:block"
+                }
+              >
                 <dt className="text-xs text-sub">オープン</dt>
                 <dd className="font-semibold tabular-nums">{openingText(r)}</dd>
               </div>
-              <div>
+              <div className="flex items-baseline gap-2 sm:block">
                 <dt className="text-xs text-sub">大人1日券</dt>
                 <dd className="font-semibold tabular-nums">
                   {t ? adultPriceLabel(t) : "確認中"}
