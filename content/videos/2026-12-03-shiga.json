@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-03-shiga",
+  "template": "list",
+  "title": "志賀高原のスキー場 オープンの順番（2026-27）",
+  "date": "2026-12-03",
+  "duration": 15,
+  "description": "共通券1枚で18スキー場を滑れる志賀高原の、2026-27シーズンのオープンの順番をまとめました。",
+  "intro": "志賀高原は、共通リフト券1枚で18のスキー場を滑れる日本最大級のスキーエリアです。横手山・熊の湯はすでに営業中。12/4に焼額山、12/5に中央エリア（一の瀬ファミリー・高天ヶ原マンモス）、12/12に奥志賀高原と、12月中旬にかけて順番にオープンします。",
+  "video": {
+    "badge": "エリア特集",
+    "titleLines": ["志賀高原", "オープンの順番"],
+    "subtitle": "共通券1枚で18スキー場",
+    "listHeading": "志賀高原",
+    "statBadge": "共通券",
+    "listCount": "オープン順"
+  },
+  "sections": [
+    {
+      "heading": "志賀高原のオープンの順番",
+      "note": "中央エリアのほかのスキー場（丸池・蓮池・ジャイアントなど）は、12月上旬以降に順次オープンの予定です。",
+      "items": [
+        {
+          "resortId": "shiga-yokoteyama",
+          "label": "営業中"
+        },
+        {
+          "resortId": "shiga-kumanoyu",
+          "label": "営業中"
+        },
+        {
+          "resortId": "shiga-yakebitaiyama",
+          "label": "12/4（金）",
+          "note": "プレオープン"
+        },
+        {
+          "resortId": "shiga-ichinose-family",
+          "label": "12/5（土）"
+        },
+        {
+          "resortId": "shiga-takamagahara",
+          "label": "12/5（土）"
+        },
+        {
+          "resortId": "shiga-okushiga",
+          "label": "12/12（土）"
+        }
+      ]
+    }
+  ],
+  "stat": {
+    "label": "1枚で滑れる",
+    "value": 18,
+    "unit": "スキー場",
+    "caption": "志賀高原の共通リフト券で滑れるスキー場の数"
+  }
+}

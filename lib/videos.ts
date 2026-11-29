@@ -1,5 +1,10 @@
 import openWeek20261130 from "@/content/videos/2026-11-30-open-week.json";
+import cheapLift20261201 from "@/content/videos/2026-12-01-cheap-lift.json";
+import kidsFree20261202 from "@/content/videos/2026-12-02-kids-free.json";
+import shiga20261203 from "@/content/videos/2026-12-03-shiga.json";
+import weekend20261204 from "@/content/videos/2026-12-04-weekend.json";
 import { getResort, type Resort } from "@/lib/resorts";
+import { todayInTokyo } from "@/lib/site";
 
 /**
  * ゲレンデ速報（ショート動画）。
@@ -45,16 +50,31 @@ export type ShortVideo = VideoSpec & {
 };
 
 // 新しい動画を作ったら、JSON をここに1行追加する
-const SPECS: VideoSpec[] = [openWeek20261130];
+const SPECS: VideoSpec[] = [
+  openWeek20261130,
+  cheapLift20261201,
+  kidsFree20261202,
+  shiga20261203,
+  weekend20261204,
+];
 
-export const videos: ShortVideo[] = SPECS.map((s) => ({
+const ALL: ShortVideo[] = SPECS.map((s) => ({
   ...s,
   src: `/videos/${s.id}.mp4`,
   poster: `/videos/${s.id}.jpg`,
 })).sort((a, b) => b.date.localeCompare(a.date));
 
+/**
+ * 公開日（東京の日付）を過ぎた動画だけを新しい順に返す。
+ * 先の日付の動画は前もって入れておけば、その日になると自動で出る（使う側のページは定期的に作り直す）
+ */
+export function publishedVideos(): ShortVideo[] {
+  const today = todayInTokyo();
+  return ALL.filter((v) => v.date <= today);
+}
+
 export function getVideo(id: string) {
-  return videos.find((v) => v.id === id);
+  return publishedVideos().find((v) => v.id === id);
 }
 
 /** セクションのスキー場をデータと結びつける（見つからない id は飛ばす） */

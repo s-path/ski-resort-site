@@ -2,7 +2,10 @@ import type { MetadataRoute } from "next";
 import { PREF_PAGES } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
 import { absoluteUrl, DATA_UPDATED_AT } from "@/lib/site";
-import { videos } from "@/lib/videos";
+import { publishedVideos } from "@/lib/videos";
+
+// 公開日を迎えた動画を載せるため、定期的に作り直す
+export const revalidate = 3600;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(`${DATA_UPDATED_AT}T00:00:00+09:00`);
@@ -32,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily" as const,
       priority: 0.85,
     })),
-    ...videos.map((v) => ({
+    ...publishedVideos().map((v) => ({
       url: absoluteUrl(`/videos/${v.id}`),
       lastModified: new Date(`${v.date}T00:00:00+09:00`),
       changeFrequency: "monthly" as const,

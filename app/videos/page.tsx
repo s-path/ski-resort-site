@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconTile } from "@/components/Icons";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
-import { videos } from "@/lib/videos";
+import { publishedVideos } from "@/lib/videos";
 
 const title = "動画でわかる ゲレンデ速報｜関東から行けるスキー場のオープン情報";
 const description =
@@ -15,7 +15,11 @@ export const metadata: Metadata = {
   openGraph: { url: "/videos", title, description },
 };
 
+// 公開日を迎えた動画を出すため、1時間ごとに作り直す
+export const revalidate = 3600;
+
 export default function VideosPage() {
+  const videos = publishedVideos();
   return (
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pb-16 pt-6 sm:gap-8 sm:px-6 sm:pb-[88px] sm:pt-10">
       <div className="reveal flex flex-col gap-2">
