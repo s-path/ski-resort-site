@@ -853,7 +853,8 @@ const MORE_TOSHIN: Resort[] = [
     areaKey: "saku",
     areaLabel: "佐久穂",
     status: "planned",
-    openingDate: "2026-11-30",
+    // 当初11/30予定 → 人工降雪が進み11/27に前倒し（公式発表）
+    openingDate: "2026-11-27",
   }),
   more({
     id: "shirakaba-2in1",
