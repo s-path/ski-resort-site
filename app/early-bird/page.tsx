@@ -52,11 +52,11 @@ export default function EarlyBirdPage() {
                   </Link>
                 </span>
                 <span className="font-semibold text-navy-950">{d.title}</span>
-                <span className="text-[13px] text-[#3A4456]">{d.detail}</span>
+                <span className="text-[13px] text-[#4B5563]">{d.detail}</span>
               </div>
               <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end">
                 {d.until && (
-                  <span className="rounded-md bg-[#FFF4E5] px-2 py-0.5 text-xs font-semibold text-[#9A5B00]">
+                  <span className="rounded-md bg-[#FFF5CC] px-2 py-0.5 text-xs font-semibold text-[#7A5600]">
                     {formatShortDate(d.until)}まで
                   </span>
                 )}

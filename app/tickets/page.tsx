@@ -53,7 +53,7 @@ export default function TicketsPage() {
         </Link>
         <Link
           href="/kids-free"
-          className="chip inline-flex h-11 items-center rounded-lg border border-line px-[18px] text-sm font-semibold text-[#3A4456]"
+          className="chip inline-flex h-11 items-center rounded-lg border border-line px-[18px] text-sm font-semibold text-[#4B5563]"
         >
           小学生無料のスキー場
         </Link>
@@ -123,7 +123,7 @@ export default function TicketsPage() {
                   <td className="hidden px-4 py-3 tabular-nums sm:table-cell">
                     {c === undefined ? "—" : yen(c)}
                   </td>
-                  <td className="hidden px-4 py-3 text-xs text-[#3A4456] md:table-cell">
+                  <td className="hidden px-4 py-3 text-xs text-[#4B5563] md:table-cell">
                     {d.length > 0 ? d.map((x) => x.title).join("、") : "—"}
                   </td>
                 </tr>
@@ -138,7 +138,7 @@ export default function TicketsPage() {
           <IconTile name="sparkle" />
           リフト券を安く買うコツ
         </h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#3A4456]">
+        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#4B5563]">
           <li>
             早割は秋〜12月に販売されることが多く、窓口より2〜4割安くなることもあります。
           </li>

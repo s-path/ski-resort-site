@@ -97,7 +97,7 @@ export function GuidePage({ path, title, lead, items, children }: Props) {
             {title}
           </h1>
         </div>
-        <p className="text-[15px] leading-[1.8] text-[#3A4456]">{lead}</p>
+        <p className="text-[15px] leading-[1.8] text-[#4B5563]">{lead}</p>
         <p className="text-xs text-sub">
           <time dateTime={DATA_UPDATED_AT}>
             {formatJaDate(DATA_UPDATED_AT)}
@@ -121,7 +121,7 @@ export function GuidePage({ path, title, lead, items, children }: Props) {
             <li key={g.href}>
               <Link
                 href={g.href}
-                className="chip inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-[#3A4456]"
+                className="chip inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-[#4B5563]"
               >
                 <Icon name={g.icon} size={15} className="text-navy-700" />
                 {g.label}
@@ -131,7 +131,7 @@ export function GuidePage({ path, title, lead, items, children }: Props) {
           <li>
             <Link
               href="/resorts"
-              className="chip inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-[#3A4456]"
+              className="chip inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-semibold text-[#4B5563]"
             >
               <Icon name="filter" size={15} className="text-navy-700" />
               条件で絞り込んで探す
@@ -183,7 +183,7 @@ export function ResortList({
                 <StatusBadge resort={r} />
               </span>
               {note && (
-                <span className="text-[13px] text-[#3A4456]">{note(r)}</span>
+                <span className="text-[13px] text-[#4B5563]">{note(r)}</span>
               )}
             </div>
             <dl className="flex shrink-0 gap-6 text-sm sm:text-right">

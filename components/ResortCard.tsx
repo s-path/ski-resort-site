@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Tag } from "@/components/Tag";
 import { prefColor } from "@/lib/prefectures";
 import { NO_VALUE, type Resort } from "@/lib/resorts";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
@@ -19,8 +20,8 @@ export function ResortCard({
   return (
     <div className="lift relative flex min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-xl border border-line bg-white px-5 pb-5 pt-10 sm:px-6 sm:pb-6">
       <span
-        className="absolute right-0 top-0 inline-flex h-7 items-center px-4 text-xs font-bold tracking-[0.08em] text-white"
-        style={{ background: c.fg, borderRadius: "0 11px 0 10px" }}
+        className="absolute right-0 top-0 inline-flex h-7 items-center px-4 text-xs font-bold tracking-[0.08em]"
+        style={{ background: c.bg, color: c.fg, borderRadius: "0 11px 0 10px" }}
       >
         {r.prefecture}
       </span>
@@ -81,12 +82,7 @@ export function ResortCard({
       {r.tags.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {r.tags.map((t) => (
-            <span
-              key={t}
-              className="rounded-md bg-mist px-2.5 py-1 text-xs text-[#3A4456]"
-            >
-              {t}
-            </span>
+            <Tag key={t} label={t} />
           ))}
         </div>
       )}

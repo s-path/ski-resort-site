@@ -15,17 +15,22 @@ export function PrefChip({ prefecture }: { prefecture: string }) {
   );
 }
 
-/** 営業状況のバッジ。営業中だけ点滅させる */
+/** 営業状況のバッジ。営業中＝緑、オープン予定＝黄、確認中＝グレー。営業中だけ点滅させる */
 export function StatusBadge({ resort }: { resort: Resort }) {
   const open = resort.status === "open";
+  const planned = resort.status === "planned";
   return (
     <span
       className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${
-        open ? "bg-navy-100 text-navy-700" : "bg-[#EEF0F3] text-sub"
+        open
+          ? "bg-[#15803D] text-white"
+          : planned
+            ? "bg-sun-400 text-[#3D2E00]"
+            : "bg-[#F1F2F4] text-sub"
       }`}
     >
       <span
-        className={`h-1.5 w-1.5 rounded-full ${open ? "pulse bg-navy-700" : "bg-muted"}`}
+        className={`h-1.5 w-1.5 rounded-full ${open ? "pulse bg-white" : planned ? "bg-[#3D2E00]" : "bg-muted"}`}
       />
       {statusLabel(resort)}
     </span>

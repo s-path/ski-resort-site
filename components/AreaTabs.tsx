@@ -56,8 +56,8 @@ export function AreaTabs({ resorts }: { resorts: Item[] }) {
                 onClick={() => setTab(t.label)}
                 className={`chip min-h-10 rounded-full border px-[18px] text-sm font-semibold ${
                   on
-                    ? "border-navy-950 bg-navy-950 text-white"
-                    : "border-transparent text-[#3A4456]"
+                    ? "border-navy-700 bg-navy-700 text-white"
+                    : "border-transparent text-[#4B5563]"
                 }`}
               >
                 {t.label}

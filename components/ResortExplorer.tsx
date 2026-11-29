@@ -258,7 +258,7 @@ export function ResortExplorer({
                           title={a.label}
                           className={`chip inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[13px] font-semibold ${
                             on
-                              ? "border-navy-700 bg-[#EAF0FA] text-navy-700"
+                              ? "border-navy-700 bg-[#E6F2FF] text-navy-700"
                               : "border-line bg-white text-sub"
                           }`}
                         >

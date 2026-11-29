@@ -57,7 +57,7 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-x-6 px-4 sm:px-6 md:h-[68px]">
         <Link href="/" className="flex items-center gap-2.5 text-navy-950">
           <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="#0A1F44" />
+            <rect width="28" height="28" rx="7" fill="#0A74DA" />
             <path d="M6 20 L12 10 L16 16 L18 13 L22 20 Z" fill="#FFFFFF" />
           </svg>
           <span className="text-[17px] font-bold tracking-[0.02em]">
@@ -191,7 +191,7 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
                       href={g.href}
                       onClick={() => setOpen(false)}
                       aria-current={isCurrent(g.href) ? "page" : undefined}
-                      className={`flex min-h-11 items-center gap-2.5 text-sm ${isCurrent(g.href) ? "font-semibold text-navy-700" : "text-[#3A4456]"}`}
+                      className={`flex min-h-11 items-center gap-2.5 text-sm ${isCurrent(g.href) ? "font-semibold text-navy-700" : "text-[#4B5563]"}`}
                     >
                       {g.icon && (
                         <Icon

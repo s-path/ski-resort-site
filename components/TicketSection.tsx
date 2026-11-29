@@ -127,12 +127,12 @@ export function TicketSection({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold text-navy-950">{d.title}</span>
                   {d.until && (
-                    <span className="rounded-md bg-[#FFF4E5] px-2 py-0.5 text-xs font-semibold text-[#9A5B00]">
+                    <span className="rounded-md bg-[#FFF5CC] px-2 py-0.5 text-xs font-semibold text-[#7A5600]">
                       {formatShortDate(d.until)}まで
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-[#3A4456]">{d.detail}</p>
+                <p className="text-sm text-[#4B5563]">{d.detail}</p>
                 {d.url && (
                   <a
                     href={d.url}
