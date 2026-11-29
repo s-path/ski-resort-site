@@ -7,7 +7,7 @@ import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { byOpening } from "@/lib/guides";
 import { type Resort, resorts } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
-import { videos } from "@/lib/videos";
+import { publishedVideos } from "@/lib/videos";
 
 /** ページの見出し（h1）。検索結果に出すタイトルは SEO_TITLE */
 const title = "スキー場のオープン状況【2026-27】";
@@ -112,7 +112,7 @@ export default function OpenStatusPage() {
   );
   const later = planned.filter((r) => !thisWeek.includes(r));
   const unknown = all.filter((r) => r.status === "unknown");
-  const latestVideo = videos[0];
+  const latestVideo = publishedVideos()[0];
 
   return (
     <GuidePage
