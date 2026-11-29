@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/opening",
       "/early-bird",
       "/kids-free",
+      "/videos",
       ...PREF_PAGES.map((p) => `/area/${p.slug}`),
     ].map((path) => ({
       url: absoluteUrl(path),
