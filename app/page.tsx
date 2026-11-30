@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AreaTabs } from "@/components/AreaTabs";
+import { PrefChip } from "@/components/Badges";
 import { Icon, type IconName, IconTile } from "@/components/Icons";
 import { OpenStatus } from "@/components/OpenStatus";
 import { RotatingPlace } from "@/components/RotatingPlace";
@@ -8,7 +9,8 @@ import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { Snowfall } from "@/components/Snowfall";
 import { SnowAreas } from "@/components/SnowReport";
 import { getSnowReport } from "@/lib/amedas";
-import { AREA_GROUPS, resorts } from "@/lib/resorts";
+import { nightsByClosing } from "@/lib/night";
+import { AREA_GROUPS, getResort, resorts } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
@@ -44,6 +46,10 @@ export const revalidate = 3600;
 
 export default async function Home() {
   const videos = publishedVideos();
+  const nights = nightsByClosing().flatMap((n) => {
+    const r = getResort(n.id);
+    return r ? [{ n, r }] : [];
+  });
   const snow = await getSnowReport();
   return (
     <>
@@ -243,6 +249,87 @@ export default async function Home() {
           </Link>
         </div>
       </section>
+
+      {nights.length > 0 && (
+        <section
+          id="night"
+          className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-4 px-4 pb-6 pt-12 sm:gap-5 sm:px-6 sm:pt-14"
+          style={{ animationDelay: "0.25s" }}
+        >
+          <div className="flex items-end justify-between gap-4">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
+                NIGHT SKI
+              </p>
+              <h2 className="flex items-center gap-2.5 text-2xl font-bold text-navy-950 sm:text-[28px]">
+                <IconTile name="moon" />
+                ナイター
+              </h2>
+              <p className="text-[13px] text-sub">
+                夜遅くまで滑れる順。営業日はスキー場ごとに違うので要確認
+              </p>
+            </div>
+            <Link
+              href="/night"
+              className="tlink shrink-0 text-sm font-semibold text-navy-700"
+            >
+              すべて見る →
+            </Link>
+          </div>
+          {/* PC・スマホとも横スクロール（スクロールバーは出さない） */}
+          <ul className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:max-w-none sm:gap-4 sm:px-0">
+            {nights.map(({ n, r }) => (
+              <li
+                key={r.id}
+                className="w-[64vw] max-w-[260px] shrink-0 snap-start sm:w-[260px]"
+              >
+                <Link
+                  href={`/resorts/${r.id}`}
+                  className="group flex h-full flex-col gap-3 rounded-2xl bg-[#1e293b] p-4 text-white transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
+                >
+                  <span className="flex items-center gap-2 text-xs text-white/70">
+                    <PrefChip prefecture={r.prefecture} />
+                    {r.areaLabel}
+                  </span>
+                  <span className="line-clamp-2 min-h-[2.6em] text-[15px] font-bold leading-snug group-hover:underline">
+                    {r.name}
+                  </span>
+                  <span className="flex flex-col gap-0.5">
+                    <span className="text-[11px] font-semibold text-sun-400">
+                      営業時間
+                    </span>
+                    <span className="text-lg font-black leading-tight tabular-nums">
+                      {n.hours.split("（")[0]}
+                    </span>
+                    {/* 「（土曜は〜23:00）」などの補足は小さく別の行に */}
+                    {n.hours.includes("（") && (
+                      <span className="text-xs font-semibold text-sun-400">
+                        {n.hours
+                          .slice(n.hours.indexOf("（") + 1)
+                          .replace(/）$/, "")}
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-auto flex flex-col gap-1 border-t border-white/15 pt-3 text-xs text-white/80">
+                    <span className="line-clamp-1">{n.days}</span>
+                    <span>
+                      ナイター券{" "}
+                      <span className="font-bold text-white">
+                        {n.price?.adult ?? "—"}
+                      </span>
+                      {n.season !== "current" && (
+                        <span className="ml-1 text-white/60">
+                          （{n.season === "previous" ? "昨季" : "未確認"}）
+                        </span>
+                      )}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section
         id="area"
