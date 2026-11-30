@@ -668,7 +668,8 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "小谷",
     status: "planned",
-    openingLabel: "12月中旬（例年）",
+    // 2026-27の予定（白馬バレー各スキー場の発表のまとめより）
+    openingDate: "2026-12-12",
     tags: ["温泉"],
   }),
   more({
@@ -678,7 +679,8 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
-    openingLabel: "12月中旬（例年）",
+    // 2026-27の予定（白馬バレー各スキー場の発表のまとめより）
+    openingDate: "2026-12-12",
     tags: ["キッズパーク"],
   }),
   more({
@@ -688,7 +690,8 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
-    openingLabel: "12月中旬（例年）",
+    // 2026-27の予定
+    openingDate: "2026-12-11",
   }),
   more({
     id: "madarao",
@@ -1241,7 +1244,8 @@ export const resorts: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "白馬",
     status: "planned",
-    openingDate: "2026-12-01",
+    // 12/1予定から前倒し：11/21（土）11時プレオープン、11/22グランドオープン（公式・白馬村観光局）
+    openingDate: "2026-11-21",
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
