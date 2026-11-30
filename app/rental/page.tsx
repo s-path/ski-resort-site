@@ -11,9 +11,10 @@ import {
 } from "@/lib/rentals";
 import { formatShortDate, getResort } from "@/lib/resorts";
 
-const title = "スキー・スノボのレンタル料金比較【2026-27】手ぶらで行く方法も";
+const title =
+  "スキー・スノボのレンタル料金比較【2026-27】関東から行けるスキー場";
 const description =
-  "関東から行けるスキー場の現地レンタル料金（大人1日のセット・ウェア）を比較。手ぶらで行くときの総額の目安、現地レンタル・宅配レンタル・購入の違い、レンタルを安く済ませるコツをまとめました。";
+  "関東から行けるスキー場の現地レンタル料金（大人1日のセット・ウェア）を比較。セットとウェアを両方借りたときの合計、現地レンタル・宅配レンタル・購入の違い、レンタルを安く済ませるコツをまとめました。";
 
 export const metadata: Metadata = {
   title,
@@ -27,7 +28,7 @@ export const revalidate = 21600;
 const ways = [
   {
     name: "スキー場で現地レンタル",
-    good: "予約なしでも借りられる。手ぶらで行ける。サイズが合わなければその場で交換しやすい",
+    good: "予約なしでも借りられる。道具を持って行かなくていい。サイズが合わなければその場で交換しやすい",
     bad: "土日の朝は受付が混む。人気サイズや新しいモデルは早くなくなる",
     fit: "年1〜2回だけ行く人、まず試してみたい人",
   },
@@ -61,7 +62,7 @@ export default function RentalPage() {
     <GuidePage
       path="/rental"
       title={title}
-      lead={`現地レンタルの料金がわかるスキー場${rows.length}か所を、大人1日のセット料金が安い順に並べました。いちばん安いのは${cheapest ? `${cheapest.resort.name}（${rentalYen(cheapest.rental.adultSet, cheapest.rental.from)}）` : "—"}です。板・ブーツのセットにウェアを足すと、手ぶらで行くときの目安になります。`}
+      lead={`現地レンタルの料金がわかるスキー場${rows.length}か所を、大人1日のセット料金が安い順に並べました。いちばん安いのは${cheapest ? `${cheapest.resort.name}（${rentalYen(cheapest.rental.adultSet, cheapest.rental.from)}）` : "—"}です。ウェアも借りる場合は「セット＋ウェア」の列が合計の目安です。`}
       items={rows.map((x) => x.resort)}
     >
       <div className="overflow-hidden rounded-xl border border-line">
@@ -87,7 +88,7 @@ export default function RentalPage() {
                 scope="col"
                 className="hidden px-4 py-3 font-medium sm:table-cell"
               >
-                手ぶらの目安
+                セット＋ウェア
               </th>
               <th
                 scope="col"
@@ -129,7 +130,7 @@ export default function RentalPage() {
                       </span>
                     )}
                     <span className="mt-0.5 block text-xs font-normal text-sub sm:hidden">
-                      手ぶら{" "}
+                      ＋ウェア{" "}
                       {full === undefined ? "—" : rentalYen(full, x.from)}
                     </span>
                   </td>
