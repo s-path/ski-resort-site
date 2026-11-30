@@ -75,7 +75,7 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
           {/* ロゴ：青い角丸の四角に SNOW / LINE（LINE はレモンイエロー） */}
           <span
             aria-hidden="true"
-            className="flex size-9 flex-col items-center justify-center rounded-[8px] bg-[#0A74DA] text-[11px] font-black leading-[0.9] tracking-[-0.01em] md:size-10 md:text-[12px]"
+            className="flex size-[38px] flex-col items-center justify-center rounded-[8px] bg-[#0A74DA] text-[11px] font-black leading-[0.9] tracking-[-0.01em] md:size-[42px] md:text-[12px]"
           >
             <span className="text-white">SNOW</span>
             <span className="text-[#FFE500]">LINE</span>
