@@ -136,8 +136,12 @@ def s3(t):
     alpha_layer(img,L,k)
     n=STAT["value"]; cur=int(round(n*ease((t-0.4)/1.0)))
     L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
-    s=str(cur); f=font("Black",300); ld.text((70,840),s,font=f,fill=BLUE)
-    ld.text((90+ld.textlength(s,font=f),1060),STAT["unit"],font=font("Black",96),fill=INK)
+    s=f"{cur:,}"; fu=font("Black",96)
+    # 数字＋単位が右の安全範囲に入らないよう、最終値の幅で文字サイズを決める
+    sz=300
+    while sz>160 and 90+ld.textlength(f"{n:,}",font=font("Black",sz))+ld.textlength(STAT["unit"],font=fu)>SAFE_RIGHT: sz-=10
+    f=font("Black",sz); ld.text((70,840+(300-sz)),s,font=f,fill=BLUE)
+    ld.text((90+ld.textlength(s,font=f),1060),STAT["unit"],font=fu,fill=INK)
     alpha_layer(img,L,ease((t-0.3)/0.4))
     L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
     # 補足（スキー場名の例など）。" / " 区切りの単位で折り返し、名前の途中では改行しない

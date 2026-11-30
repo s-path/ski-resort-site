@@ -5,8 +5,10 @@ import { formatShortDate, type Resort } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl, DATA_UPDATED_AT, formatJaDate } from "@/lib/site";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
+import { videoDateLabel, videoForPath } from "@/lib/videos";
 import { PrefChip, StatusBadge } from "./Badges";
 import { Icon, type IconName, IconTile } from "./Icons";
+import { ShortVideoCard } from "./ShortVideoCard";
 
 /** 特集ページ（一覧ページ）の一覧。フッターや関連リンクで使う */
 export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
@@ -75,6 +77,7 @@ export function GuidePage({ path, title, lead, items, children }: Props) {
     },
   ];
 
+  const video = videoForPath(path);
   const ld = items.length > 0 ? jsonLd : jsonLd.slice(0, 1);
   return (
     <div className="mx-auto flex max-w-[960px] flex-col gap-8 px-4 pb-16 pt-6 sm:px-6 sm:pb-[88px] sm:pt-10">
@@ -111,6 +114,36 @@ export function GuidePage({ path, title, lead, items, children }: Props) {
       </header>
 
       {children}
+
+      {video && (
+        <section className="flex flex-col gap-3 rounded-xl border border-line p-5 sm:p-6">
+          <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
+            <IconTile name="play" />
+            この特集を動画で
+          </h2>
+          <div className="flex items-start gap-4">
+            <ShortVideoCard
+              video={video}
+              compact
+              className="w-[120px] shrink-0 sm:w-[150px]"
+            />
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs text-sub">
+                {videoDateLabel(video.date)}公開
+              </p>
+              <Link
+                href={`/videos/${video.id}`}
+                className="tlink font-bold text-navy-950"
+              >
+                {video.title}
+              </Link>
+              <p className="text-sm leading-[1.7] text-[#4B5563]">
+                {video.description}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       <nav
         aria-label="ほかの特集"
