@@ -14,7 +14,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/opening", label: "オープン日一覧（2026-27）", icon: "calendar" },
   { href: "/tickets", label: "リフト券の料金比較", icon: "ticket" },
   { href: "/early-bird", label: "早割リフト券まとめ", icon: "deal" },
-  { href: "/rental", label: "レンタル料金と手ぶらで行く方法", icon: "rental" },
+  { href: "/rental", label: "レンタル料金の比較", icon: "rental" },
   { href: "/shops", label: "スノーボードショップ特集", icon: "shop" },
   { href: "/night", label: "ナイター営業のスキー場", icon: "moon" },
   { href: "/kids", label: "子連れ・ファミリー向け", icon: "kids" },
