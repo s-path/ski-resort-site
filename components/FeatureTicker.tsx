@@ -44,7 +44,7 @@ export function FeatureTicker({ items }: { items: Feature[] }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className={`group flex min-w-0 max-w-full items-center gap-1.5 rounded-full px-2 py-1 transition-opacity duration-[400ms] ease-out motion-reduce:transition-none xl:gap-2 xl:bg-mist xl:px-3 xl:py-1.5 ${shown ? "opacity-100" : "opacity-0"}`}
+      className={`group flex min-w-0 max-w-full items-center gap-1.5 rounded-full bg-mist px-3 py-1.5 transition-opacity duration-[400ms] ease-out motion-reduce:transition-none xl:gap-2 ${shown ? "opacity-100" : "opacity-0"}`}
     >
       <span className="hidden shrink-0 rounded-full bg-sun-400 px-2 py-0.5 text-[11px] font-bold text-[#3D2E00] xl:inline">
         特集
@@ -56,7 +56,7 @@ export function FeatureTicker({ items }: { items: Feature[] }) {
           className="shrink-0 text-navy-700 xl:hidden"
         />
       )}
-      <span className="line-clamp-2 text-center text-[12px] font-semibold leading-tight text-navy-950 group-hover:text-navy-700 xl:truncate xl:text-left xl:text-[13px]">
+      <span className="truncate text-[12px] font-semibold text-navy-950 group-hover:text-navy-700 xl:text-[13px]">
         {/* 「（2026-27）」のような補足は狭いヘッダーでは省く */}
         {f.label.replace(/（[^）]*）/g, "")}
       </span>
