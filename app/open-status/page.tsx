@@ -79,7 +79,7 @@ function Section({
   empty: string;
 }) {
   return (
-    <section id={id} className="flex scroll-mt-20 flex-col gap-3">
+    <section id={id} className="flex scroll-mt-4 flex-col gap-3">
       <div className="flex flex-col gap-1">
         <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950 sm:text-2xl">
           <IconTile name={icon} />
@@ -202,7 +202,7 @@ export default function OpenStatusPage() {
         empty="ほかにオープン予定日が発表されているスキー場はありません。"
       />
 
-      <section id="by-area" className="flex scroll-mt-20 flex-col gap-3">
+      <section id="by-area" className="flex scroll-mt-4 flex-col gap-3">
         <div className="flex flex-col gap-1">
           <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950 sm:text-2xl">
             <IconTile name="map" />
