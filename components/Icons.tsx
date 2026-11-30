@@ -18,10 +18,12 @@ import {
   Mountain,
   Play,
   Search,
+  Shirt,
   SlidersHorizontal,
   Snowflake,
   Sparkles,
   Star,
+  Store,
   Sun,
   Ticket,
   TrainFront,
@@ -55,6 +57,8 @@ export const ICONS = {
   playCircle: Play,
   close: X,
   home: House,
+  rental: Shirt,
+  shop: Store,
   list: List,
 } satisfies Record<string, LucideIcon>;
 

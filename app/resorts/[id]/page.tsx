@@ -5,11 +5,13 @@ import { ExternalIcon, PrefChip, StatusBadge } from "@/components/Badges";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { IconTile } from "@/components/Icons";
 import { NearbyHotels } from "@/components/NearbyHotels";
+import { RentalSection } from "@/components/RentalSection";
 import { ResortMap } from "@/components/ResortMap";
 import { SnowNearResort } from "@/components/SnowReport";
 import { Tag } from "@/components/Tag";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
+import { getRental } from "@/lib/rentals";
 import { getResort, NO_VALUE, type Resort, resorts } from "@/lib/resorts";
 import {
   jsonLdString,
@@ -335,6 +337,7 @@ export default async function ResortPage({ params }: Props) {
           )}
 
           <TicketSection tickets={getTickets(r.id)} officialUrl={r.url} />
+          <RentalSection rental={getRental(r.id)} />
 
           <ResortMap resort={r} />
 
