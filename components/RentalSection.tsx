@@ -24,7 +24,7 @@ export function RentalSection({ rental: r }: { rental?: Rental }) {
   if (r.wear !== undefined)
     rows.push(["ウェア上下", rentalYen(r.wear, r.from)]);
   if (full !== undefined && !r.wearIncluded)
-    rows.push(["手ぶらの目安（セット＋ウェア）", rentalYen(full, r.from)]);
+    rows.push(["セット＋ウェアの合計", rentalYen(full, r.from)]);
   return (
     <section className="flex flex-col gap-4">
       <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
