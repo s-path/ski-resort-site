@@ -27,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/opening",
       "/early-bird",
       "/tickets",
+      "/rental",
+      "/shops",
       "/night",
       "/kids",
       "/kids-free",
