@@ -19,6 +19,9 @@ type NavLink = { href: string; label: string; icon?: IconName };
 export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // 特集と県別ページはメニューで分けて見せる
+  const features = guides.filter((g) => !g.href.startsWith("/area/"));
+  const areas = guides.filter((g) => g.href.startsWith("/area/"));
   // 少しでもスクロールしたら、上部に固定したヘッダーに影をつける
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -69,16 +72,16 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
     >
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-x-6 px-4 sm:px-6 md:h-[68px]">
         <Link href="/" className="flex items-center gap-2.5 text-navy-950">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="#0A74DA" />
-            <path d="M6 20 L12 10 L16 16 L18 13 L22 20 Z" fill="#FFFFFF" />
-          </svg>
-          <span className="text-[17px] font-bold tracking-[0.02em]">
-            SNOWLINE
-            <span className="ml-1.5 text-[13px] font-medium text-sub">
-              関東
-            </span>
+          {/* ロゴ：青い角丸の四角に SNOW / LINE（LINE はレモンイエロー） */}
+          <span
+            aria-hidden="true"
+            className="flex size-9 flex-col items-center justify-center rounded-[8px] bg-[#0A74DA] text-[11px] font-black leading-[0.9] tracking-[-0.01em] md:size-10 md:text-[12px]"
+          >
+            <span className="text-white">SNOW</span>
+            <span className="text-[#FFE500]">LINE</span>
           </span>
+          <span className="sr-only">SNOWLINE</span>
+          <span className="text-[13px] font-semibold text-sub">関東</span>
         </Link>
 
         <nav
@@ -160,8 +163,12 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
         className={`fixed inset-x-0 bottom-0 top-14 overflow-y-auto bg-white transition-[opacity,visibility] duration-200 motion-reduce:transition-none md:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
         inert={!open}
       >
-        <nav aria-label="メニュー" className="flex flex-col px-4 pb-10 pt-2">
-          <ul className="flex flex-col divide-y divide-line border-b border-line">
+        <nav
+          aria-label="メニュー"
+          className="flex flex-col gap-6 px-4 pb-10 pt-4"
+        >
+          {/* メイン：2カラムのタイル */}
+          <ul className="grid grid-cols-2 gap-2">
             {[
               ...NAV,
               {
@@ -175,38 +182,35 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
                   href={n.href}
                   onClick={() => setOpen(false)}
                   aria-current={isCurrent(n.href) ? "page" : undefined}
-                  className={`flex h-14 items-center justify-between text-[15px] font-semibold ${isCurrent(n.href) ? "text-navy-700" : "text-navy-950"}`}
+                  className={`flex h-14 items-center gap-2.5 rounded-xl border px-3 text-[14px] font-semibold ${isCurrent(n.href) ? "border-navy-700 bg-navy-100 text-navy-700" : "border-line text-navy-950"}`}
                 >
-                  <span className="flex items-center gap-3">
-                    {n.icon && <IconTile name={n.icon} size="sm" />}
-                    {n.label}
-                  </span>
-                  <span aria-hidden="true" className="text-sub">
-                    →
-                  </span>
+                  {n.icon && <IconTile name={n.icon} size="sm" />}
+                  {n.label}
                 </Link>
               </li>
             ))}
           </ul>
-          {guides.length > 0 && (
-            <>
-              <p className="mb-2 mt-6 text-xs font-semibold tracking-[0.08em] text-sub">
+
+          {features.length > 0 && (
+            <section className="flex flex-col gap-2.5">
+              <h2 className="flex items-center gap-2 text-base font-bold text-navy-950">
+                <IconTile name="sparkle" size="sm" />
                 特集
-              </p>
-              <ul className="flex flex-col">
-                {guides.map((g) => (
+              </h2>
+              <ul className="grid grid-cols-2 gap-2">
+                {features.map((g) => (
                   <li key={g.href}>
                     <Link
                       href={g.href}
                       onClick={() => setOpen(false)}
                       aria-current={isCurrent(g.href) ? "page" : undefined}
-                      className={`flex min-h-11 items-center gap-2.5 text-sm ${isCurrent(g.href) ? "font-semibold text-navy-700" : "text-[#4B5563]"}`}
+                      className={`flex h-full min-h-14 items-center gap-2 rounded-xl px-3 py-2.5 text-[13px] font-semibold leading-snug ${isCurrent(g.href) ? "bg-navy-700 text-white" : "bg-mist text-navy-950"}`}
                     >
                       {g.icon && (
                         <Icon
                           name={g.icon}
                           size={16}
-                          className="text-navy-700"
+                          className={`shrink-0 ${isCurrent(g.href) ? "text-white" : "text-navy-700"}`}
                         />
                       )}
                       {g.label}
@@ -214,7 +218,30 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
                   </li>
                 ))}
               </ul>
-            </>
+            </section>
+          )}
+
+          {areas.length > 0 && (
+            <section className="flex flex-col gap-2.5">
+              <h2 className="flex items-center gap-2 text-base font-bold text-navy-950">
+                <IconTile name="pin" size="sm" />
+                県から探す
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {areas.map((g) => (
+                  <li key={g.href}>
+                    <Link
+                      href={g.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={isCurrent(g.href) ? "page" : undefined}
+                      className={`chip inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-semibold ${isCurrent(g.href) ? "border-navy-700 bg-navy-700 text-white" : "border-line text-[#4B5563]"}`}
+                    >
+                      {g.label.replace(/のスキー場$/, "")}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </nav>
       </div>
