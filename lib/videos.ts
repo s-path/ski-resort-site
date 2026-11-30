@@ -3,6 +3,7 @@ import cheapLift20261201 from "@/content/videos/2026-12-01-cheap-lift.json";
 import kidsFree20261202 from "@/content/videos/2026-12-02-kids-free.json";
 import shiga20261203 from "@/content/videos/2026-12-03-shiga.json";
 import weekend20261204 from "@/content/videos/2026-12-04-weekend.json";
+import rental20261205 from "@/content/videos/2026-12-05-rental.json";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
@@ -41,6 +42,8 @@ export type VideoSpec = {
   video: Record<string, unknown>;
   sections: VideoSection[];
   stat?: { label: string; value: number; unit: string; caption?: string };
+  /** この動画のもとになった特集ページ（特集ページを作ったら動画を1本作り、ここで紐付ける） */
+  related?: { href: string; label: string };
 };
 
 export type ShortVideo = VideoSpec & {
@@ -56,6 +59,7 @@ const SPECS: VideoSpec[] = [
   kidsFree20261202,
   shiga20261203,
   weekend20261204,
+  rental20261205,
 ];
 
 const ALL: ShortVideo[] = SPECS.map((s) => ({
@@ -89,4 +93,9 @@ export function sectionResorts(section: VideoSection) {
 export function videoDateLabel(date: string) {
   const [, m, d] = date.split("-");
   return `${Number(m)}/${Number(d)}`;
+}
+
+/** 特集ページに紐付いた、公開済みの最新の動画 */
+export function videoForPath(path: string) {
+  return publishedVideos().find((v) => v.related?.href === path);
 }

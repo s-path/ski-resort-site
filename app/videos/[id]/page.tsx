@@ -150,9 +150,13 @@ export default async function VideoPage({
       })}
 
       <p className="rounded-xl border border-line bg-mist px-4 py-3 text-[13px] leading-[1.8] text-sub">
-        内容は公開日時点の情報です。オープン日や料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。最新の状況は
-        <Link href="/open-status" className="tlink font-semibold text-navy-700">
-          オープン状況ページ
+        内容は公開日時点の情報です。オープン日や料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
+        {v.related ? "くわしくは" : "最新の状況は"}
+        <Link
+          href={v.related?.href ?? "/open-status"}
+          className="tlink font-semibold text-navy-700"
+        >
+          {v.related?.label ?? "オープン状況ページ"}
         </Link>
         にまとめています。
       </p>
