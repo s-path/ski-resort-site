@@ -28,6 +28,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* ページ内リンクで移動したとき、上部に固定したヘッダーの下に見出しが隠れないように */
+  scroll-padding-top: 56px;
+}
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 68px;
+  }
 }
 
 body {

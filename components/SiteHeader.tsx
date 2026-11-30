@@ -19,6 +19,14 @@ type NavLink = { href: string; label: string; icon?: IconName };
 export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  // 少しでもスクロールしたら、上部に固定したヘッダーに影をつける
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -54,7 +62,11 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
     href === "/resorts" ? pathname.startsWith("/resorts") : pathname === href;
 
   return (
-    <header className="relative z-40 border-b border-line bg-white">
+    <header
+      // スクロールしても画面の上に固定する。
+      // backdrop-filter などを付けると中の fixed（スマホのメニュー）の基準がヘッダーになって崩れるので付けない
+      className={`sticky top-0 z-40 border-b border-line bg-white transition-shadow duration-200 ${scrolled ? "shadow-[0_2px_12px_rgba(30,41,59,0.08)]" : ""}`}
+    >
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-x-6 px-4 sm:px-6 md:h-[68px]">
         <Link href="/" className="flex items-center gap-2.5 text-navy-950">
           <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
@@ -126,11 +138,7 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
             aria-expanded={open}
             aria-controls={menuId}
             aria-label={open ? "メニューを閉じる" : "メニューを開く"}
-            onClick={() => {
-              // ヘッダーは固定していないので、少しスクロールした状態で開くとメニューの上に隙間ができる。先頭に戻してから開く
-              if (!open && window.scrollY > 0) window.scrollTo({ top: 0 });
-              setOpen((v) => !v);
-            }}
+            onClick={() => setOpen((v) => !v)}
           >
             <span className="relative block h-4 w-5" aria-hidden="true">
               <span
