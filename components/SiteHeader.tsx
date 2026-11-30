@@ -72,16 +72,16 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
     >
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-x-6 px-4 sm:px-6 md:h-[68px]">
         <Link href="/" className="flex items-center gap-2.5 text-navy-950">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-            <rect width="28" height="28" rx="7" fill="#0A74DA" />
-            <path d="M6 20 L12 10 L16 16 L18 13 L22 20 Z" fill="#FFFFFF" />
-          </svg>
-          <span className="text-[17px] font-bold tracking-[0.02em]">
-            SNOWLINE
-            <span className="ml-1.5 text-[13px] font-medium text-sub">
-              関東
-            </span>
+          {/* ロゴ：青い角丸の四角に SNOW / LINE（LINE はレモンイエロー） */}
+          <span
+            aria-hidden="true"
+            className="flex size-9 flex-col items-center justify-center rounded-[8px] bg-[#0A74DA] text-[11px] font-black leading-[0.9] tracking-[-0.01em] md:size-10 md:text-[12px]"
+          >
+            <span className="text-white">SNOW</span>
+            <span className="text-[#FFE500]">LINE</span>
           </span>
+          <span className="sr-only">SNOWLINE</span>
+          <span className="text-[13px] font-semibold text-sub">関東</span>
         </Link>
 
         <nav
