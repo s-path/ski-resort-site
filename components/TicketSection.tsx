@@ -73,14 +73,14 @@ export function TicketSection({
           <caption className="sr-only">1日券の料金</caption>
           <thead className="bg-mist text-left text-xs text-sub">
             <tr>
-              <th scope="col" className="px-5 py-3 font-medium">
+              <th scope="col" className="px-3 py-3 font-medium sm:px-5">
                 1日券
               </th>
-              <th scope="col" className="px-5 py-3 font-medium">
+              <th scope="col" className="px-3 py-3 font-medium sm:px-5">
                 大人
               </th>
               {hasChild && (
-                <th scope="col" className="px-5 py-3 font-medium">
+                <th scope="col" className="px-3 py-3 font-medium sm:px-5">
                   こども
                 </th>
               )}
@@ -89,14 +89,20 @@ export function TicketSection({
           <tbody>
             {t.rows.map((r) => (
               <tr key={r.label} className="border-t border-line">
-                <th scope="row" className="px-5 py-3 text-left font-normal">
+                <th
+                  scope="row"
+                  className="px-3 py-3 text-left font-normal sm:px-5"
+                >
                   {r.label}
                 </th>
-                <td className="px-5 py-3 font-bold tabular-nums text-navy-950">
+                {/* 料金は「7,000円」が途中で折り返さないよう1行に（項目名の列で折り返す） */}
+                <td className="whitespace-nowrap px-3 py-3 font-bold tabular-nums text-navy-950 sm:px-5">
                   {r.adult}
                 </td>
                 {hasChild && (
-                  <td className="px-5 py-3 tabular-nums">{r.child ?? "—"}</td>
+                  <td className="whitespace-nowrap px-3 py-3 tabular-nums sm:px-5">
+                    {r.child ?? "—"}
+                  </td>
                 )}
               </tr>
             ))}
