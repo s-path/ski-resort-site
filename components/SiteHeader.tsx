@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { FavoriteCount } from "./FavoriteButton";
+import { FeatureTicker } from "./FeatureTicker";
 import { Icon, type IconName, IconTile } from "./Icons";
 
 const NAV: NavLink[] = [
@@ -70,7 +71,7 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
       // backdrop-filter などを付けると中の fixed（スマホのメニュー）の基準がヘッダーになって崩れるので付けない
       className={`sticky top-0 z-40 border-b border-line bg-white transition-shadow duration-200 ${scrolled ? "shadow-[0_2px_12px_rgba(30,41,59,0.08)]" : ""}`}
     >
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-x-6 px-4 sm:px-6 md:h-[68px]">
+      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-x-3 px-4 sm:px-6 md:h-[68px] md:gap-x-6">
         <Link href="/" className="flex items-center gap-2.5 text-navy-950">
           {/* ロゴ：青い角丸の四角に SNOW / LINE（LINE はレモンイエロー） */}
           <span
@@ -84,9 +85,16 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
           <span className="text-[13px] font-semibold text-sub">関東</span>
         </Link>
 
+        {/* 特集を5秒ごとに切り替えて見せる。SPは中央、PCは広い画面（xl）だけロゴの横に */}
+        {features.length > 0 && (
+          <div className="flex min-w-0 flex-1 justify-center md:hidden xl:flex xl:justify-start">
+            <FeatureTicker items={features} />
+          </div>
+        )}
+
         <nav
           aria-label="メイン"
-          className="hidden gap-7 py-2 text-sm font-medium md:flex"
+          className="hidden shrink-0 gap-7 py-2 text-sm font-medium md:flex"
         >
           {NAV.map((n) => (
             <Link
