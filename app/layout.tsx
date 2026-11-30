@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { GUIDE_LINKS } from "@/components/GuidePage";
 import { SiteHeader } from "@/components/SiteHeader";
+import { amazonTag } from "@/lib/gear";
 import { hotelsEnabled } from "@/lib/hotels";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 // フォントは自前で配信（Google Fonts への外部リクエストをなくして表示を速くする）
@@ -62,9 +63,14 @@ export default function RootLayout({
               <span>
                 営業状況・料金は必ず各スキー場の公式サイトでご確認ください。
               </span>
-              {hotelsEnabled() && (
+              {(hotelsEnabled() || amazonTag()) && (
                 <span>
-                  当サイトはアフィリエイト広告（楽天アフィリエイトなど）を利用しています。
+                  当サイトはアフィリエイト広告（楽天アフィリエイト・Amazonアソシエイトなど）を利用しています。
+                </span>
+              )}
+              {amazonTag() && (
+                <span>
+                  Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。
                 </span>
               )}
             </div>

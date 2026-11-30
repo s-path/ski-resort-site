@@ -14,3 +14,9 @@
   - `content/videos/<日付>-<名前>.json` に `related` で特集ページを紐付ける
   - 手順は `scripts/video/README.md`
 - 料金・オープン日は出典と確認日を残し、昨季の値なら「昨季」と明記する。推測した値は入れない
+
+## アフィリエイト
+
+- Amazonアソシエイトは `AMAZON_ASSOCIATE_TAG`（例: `xxxx-22`）を Vercel の環境変数に入れると有効になる。未設定ならリンクも開示文も出ない
+- リンクには `rel="sponsored noopener noreferrer"` を付け、商品ごとに選ぶ理由を書く（並べるだけにしない）
+- 価格はサイトに載せない（Amazon側で変わるため）

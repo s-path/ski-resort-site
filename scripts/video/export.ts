@@ -18,6 +18,10 @@ const spec: VideoSpec = JSON.parse(
 const sections = spec.sections.map((s) => ({
   ...s,
   items: s.items.map((item) => {
+    if (!item.resortId) {
+      if (!item.name) throw new Error("resortId か name のどちらかが必要です");
+      return { ...item, name: item.name, pref: null, area: item.sub ?? "" };
+    }
     const r = getResort(item.resortId);
     if (!r) throw new Error(`スキー場が見つかりません: ${item.resortId}`);
     return { ...item, name: r.name, pref: r.prefecture, area: r.areaLabel };

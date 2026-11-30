@@ -73,7 +73,9 @@ def s1(t):
     k=ease(t/0.6)
     # lemon badge
     ld_y=560+int(40*(1-k))
-    rrect(ld,[90,ld_y,600,ld_y+92],46,LEMON)
+    # 文字の長さに合わせてバッジの幅を決める（最低でも従来の幅）
+    bw=max(600,int(128+ld.textlength(V["badge"],font=font("Black",48))+40))
+    rrect(ld,[90,ld_y,bw,ld_y+92],46,LEMON)
     ld.text((128,ld_y+14),V["badge"],font=font("Black",48),fill=(61,46,0))
     alpha_layer(img,L,k)
     for i,(s,col,sz) in enumerate(zip(V["titleLines"],[BLUE,INK,INK],[124,124,124])):
@@ -116,9 +118,13 @@ def s2(t):
         name=r["name"]; fn=font("Black",36)
         while ld.textlength(name,font=fn)>ROW_W-60-nx-24: name=name[:-2]+"…"
         ld.text((x+nx,y+8),name,font=fn,fill=INK)
-        bgc,fgc=PREF[r["pref"]]; fp=font("Black",22); pw=ld.textlength(r["pref"],font=fp)
-        rrect(ld,[x+nx,y+58,x+nx+pw+24,y+90],16,bgc); ld.text((x+nx+12,y+59),r["pref"],font=fp,fill=fgc)
-        ld.text((x+nx+pw+38,y+58),r["area"],font=font("Medium",24),fill=SUB)
+        if r.get("pref"):
+            bgc,fgc=PREF[r["pref"]]; fp=font("Black",22); pw=ld.textlength(r["pref"],font=fp)
+            rrect(ld,[x+nx,y+58,x+nx+pw+24,y+90],16,bgc); ld.text((x+nx+12,y+59),r["pref"],font=fp,fill=fgc)
+            ld.text((x+nx+pw+38,y+58),r["area"],font=font("Medium",24),fill=SUB)
+        elif r.get("area"):
+            # スキー場ではない行：県のチップの代わりに短い説明だけ
+            ld.text((x+nx,y+58),r["area"],font=font("Medium",24),fill=SUB)
         alpha_layer(img,L,a)
     return img
 
@@ -129,7 +135,8 @@ def s3(t):
     k=ease(t/0.5)
     L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
     if V.get("statBadge"):
-        rrect(ld,[80,560,440,650],45,(46,224,111))
+        sw=max(440,int(166+ld.textlength(V["statBadge"],font=font("Black",54))+40))
+        rrect(ld,[80,560,sw,650],45,(46,224,111))
         ld.ellipse([118,592,146,620],fill=(5,48,26))
         ld.text((166,572),V["statBadge"],font=font("Black",54),fill=(5,48,26))
     ld.text((80,700),STAT["label"],font=font("Black",110),fill=INK)
