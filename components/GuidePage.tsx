@@ -14,6 +14,8 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/opening", label: "オープン日一覧（2026-27）", icon: "calendar" },
   { href: "/tickets", label: "リフト券の料金比較", icon: "ticket" },
   { href: "/early-bird", label: "早割リフト券まとめ", icon: "deal" },
+  { href: "/rental", label: "レンタル料金と手ぶらで行く方法", icon: "rental" },
+  { href: "/shops", label: "スノーボードショップ特集", icon: "shop" },
   { href: "/night", label: "ナイター営業のスキー場", icon: "moon" },
   { href: "/kids", label: "子連れ・ファミリー向け", icon: "kids" },
   {
@@ -32,7 +34,7 @@ type Props = {
   path: string;
   title: string;
   lead: string;
-  /** JSON-LD の ItemList に入れるスキー場 */
+  /** JSON-LD の ItemList に入れるスキー場（空なら ItemList を出さない） */
   items: Resort[];
   children: ReactNode;
 };
@@ -73,12 +75,13 @@ export function GuidePage({ path, title, lead, items, children }: Props) {
     },
   ];
 
+  const ld = items.length > 0 ? jsonLd : jsonLd.slice(0, 1);
   return (
     <div className="mx-auto flex max-w-[960px] flex-col gap-8 px-4 pb-16 pt-6 sm:px-6 sm:pb-[88px] sm:pt-10">
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: 自前のデータをエスケープして埋め込む構造化データ
-        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(ld) }}
       />
       <nav aria-label="パンくずリスト" className="text-[13px] text-sub">
         <Link href="/" className="tlink text-sub">
