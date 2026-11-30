@@ -126,6 +126,44 @@ export default async function VideoPage({
       </header>
 
       {v.sections.map((s) => {
+        // スキー場ではない行（小物など）だけのセクションは、名前と説明の一覧で出す
+        if (s.items.every((it) => !it.resortId)) {
+          return (
+            <section key={s.heading} className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950 sm:text-2xl">
+                  <IconTile name="sparkle" />
+                  {s.heading}
+                </h2>
+                {s.note && <p className="text-[13px] text-sub">{s.note}</p>}
+              </div>
+              <ol className="flex flex-col divide-y divide-line rounded-xl border border-line">
+                {s.items.map((it, i) => (
+                  <li key={it.name ?? i} className="flex gap-3 px-4 py-3">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-navy-700 text-xs font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <span className="flex flex-col gap-0.5">
+                      <span className="flex flex-wrap items-center gap-2 font-bold text-navy-950">
+                        {it.name}
+                        {it.label && (
+                          <span className="rounded bg-sun-400 px-1.5 text-xs text-[#3D2E00]">
+                            {it.label}
+                          </span>
+                        )}
+                      </span>
+                      {it.note && (
+                        <span className="text-sm leading-[1.7] text-[#4B5563]">
+                          {it.note}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          );
+        }
         const rows = sectionResorts(s);
         const byId = new Map(rows.map((r) => [r.resort.id, r.item]));
         return (
