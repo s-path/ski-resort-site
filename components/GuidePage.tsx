@@ -18,6 +18,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/early-bird", label: "早割リフト券まとめ", icon: "deal" },
   { href: "/rental", label: "レンタル料金の比較", icon: "rental" },
   { href: "/shops", label: "スノーボードショップ特集", icon: "shop" },
+  { href: "/gear", label: "持っていく小物リスト", icon: "gear" },
   { href: "/night", label: "ナイター営業のスキー場", icon: "moon" },
   { href: "/kids", label: "子連れ・ファミリー向け", icon: "kids" },
   {

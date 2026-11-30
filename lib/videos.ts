@@ -4,6 +4,7 @@ import kidsFree20261202 from "@/content/videos/2026-12-02-kids-free.json";
 import shiga20261203 from "@/content/videos/2026-12-03-shiga.json";
 import weekend20261204 from "@/content/videos/2026-12-04-weekend.json";
 import rental20261205 from "@/content/videos/2026-12-05-rental.json";
+import gear20261206 from "@/content/videos/2026-12-06-gear.json";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
@@ -13,7 +14,11 @@ import { todayInTokyo } from "@/lib/site";
  * 動画（scripts/video）と、サイトの記事ページ（/videos/<id>）の両方を作る。
  */
 export type VideoItem = {
-  resortId: string;
+  /** スキー場の行。スキー場ではない行（小物など）は resortId の代わりに name / sub を書く */
+  resortId?: string;
+  name?: string;
+  /** name の下に出す短い説明（スキー場の行では県・エリアが出る） */
+  sub?: string;
   /** 日付など、名前の横に出す短いラベル */
   label?: string;
   note?: string;
@@ -60,6 +65,7 @@ const SPECS: VideoSpec[] = [
   shiga20261203,
   weekend20261204,
   rental20261205,
+  gear20261206,
 ];
 
 const ALL: ShortVideo[] = SPECS.map((s) => ({
@@ -84,7 +90,7 @@ export function getVideo(id: string) {
 /** セクションのスキー場をデータと結びつける（見つからない id は飛ばす） */
 export function sectionResorts(section: VideoSection) {
   return section.items.flatMap((item) => {
-    const resort = getResort(item.resortId);
+    const resort = item.resortId ? getResort(item.resortId) : undefined;
     return resort ? [{ item, resort }] : [];
   }) as { item: VideoItem; resort: Resort }[];
 }

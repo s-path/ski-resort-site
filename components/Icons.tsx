@@ -1,5 +1,6 @@
 import {
   Baby,
+  Backpack,
   BadgePercent,
   BedDouble,
   CalendarDays,
@@ -58,6 +59,7 @@ export const ICONS = {
   close: X,
   home: House,
   rental: Shirt,
+  gear: Backpack,
   shop: Store,
   list: List,
 } satisfies Record<string, LucideIcon>;
