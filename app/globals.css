@@ -156,9 +156,20 @@ body {
     border-color 0.2s ease,
     color 0.2s ease;
 }
-.chip:hover {
+.chip:hover,
+.chip:active,
+.chip:focus-visible {
   background: #0a74da;
   border-color: #0a74da;
+  color: #fff;
+}
+/* 背景が青になったらアイコンも白に（アイコンの青と背景の青が同化しないように） */
+.chip svg {
+  transition: color 0.2s ease;
+}
+.chip:hover svg,
+.chip:active svg,
+.chip:focus-visible svg {
   color: #fff;
 }
 
