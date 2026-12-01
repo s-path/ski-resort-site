@@ -95,12 +95,12 @@ export default async function Home() {
                 style={{ fontSize: "clamp(18px, 2.6vw, 32px)" }}
               >
                 <span className="block whitespace-nowrap">
-                  関東から行けるスキー場の、
+                  雪山を、もっと気軽に。
                 </span>
-                <span className="block whitespace-nowrap">いまがわかる。</span>
               </h1>
               <p className="text-xs leading-[1.7] text-sub sm:text-[13px]">
-                群馬・栃木・長野・山梨から越後湯沢まで。営業状況、積雪、アクセス時間をひとつの画面で比べられます。
+                関東から行ける{resorts.length}
+                か所のスキー場の、オープン状況・積雪・リフト券やレンタルの料金をまとめてチェック。
               </p>
             </div>
             <span
