@@ -95,9 +95,6 @@ export default async function Home() {
                 style={{ fontSize: "clamp(18px, 2.6vw, 32px)" }}
               >
                 <span className="block whitespace-nowrap">
-                  今週末、どこで滑る？
-                </span>
-                <span className="block whitespace-nowrap">
                   雪山を、もっと気軽に。
                 </span>
               </h1>
