@@ -7,8 +7,7 @@ import { AREA_GROUPS, resorts } from "@/lib/resorts";
 import { publishedVideos } from "@/lib/videos";
 
 const title = "サイトマップ";
-const description =
-  "SNOWLINE 関東のすべてのページの一覧です。特集、県別ページ、スキー場107か所の詳細、ゲレンデ速報へ移動できます。";
+const description = `SNOWLINE 関東のすべてのページの一覧です。特集、県別ページ、スキー場${resorts.length}か所の詳細、ゲレンデ速報へ移動できます。`;
 
 export const metadata: Metadata = {
   title,
