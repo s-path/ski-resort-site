@@ -1,6 +1,6 @@
 # ski-resort-site
 
-関東から行けるスキー場の情報サイト（Next.js App Router / Tailwind v4 / Biome / pnpm）。
+関東から行けるスキー場の情報サイト（Next.js App Router / Tailwind v4 / Biome / pnpm）。本番は https://snowline-ski.com（旧URLの ski-resort-site.vercel.app からは next.config.ts で転送）。
 
 ## 進め方
 
