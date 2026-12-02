@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { prefColor } from "@/lib/prefectures";
 import {
   AREA_GROUPS,
@@ -160,6 +160,12 @@ export function ResortExplorer({
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   const filterKey = `${[...selected].join()}|${[...features].join()}|${query}|${sort}|${prefSel}`;
+  // カードの登場アニメーションは最初の表示だけ。絞り込みのたびに全カードを作り直して
+  // アニメーションさせると、スマホで切り替わりが遅く見える（押しても変わらないように見える）ため
+  const firstKey = useRef(filterKey);
+  const changed = useRef(false);
+  if (filterKey !== firstKey.current) changed.current = true;
+  const animate = !changed.current;
 
   return (
     <div className="flex flex-wrap items-start gap-8">
@@ -427,9 +433,13 @@ export function ResortExplorer({
         >
           {list.map((r, i) => (
             <div
-              key={`${r.id}-${filterKey}`}
-              className="reveal flex"
-              style={{ animationDelay: `${0.05 + i * 0.04}s` }}
+              key={r.id}
+              className={animate ? "reveal flex" : "flex"}
+              style={
+                animate
+                  ? { animationDelay: `${0.05 + Math.min(i, 8) * 0.04}s` }
+                  : undefined
+              }
             >
               <ResortCard resort={r} compact={two} />
             </div>
