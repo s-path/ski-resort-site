@@ -82,6 +82,8 @@ export function ResortExplorer({
   const [query, setQuery] = useState(initialQuery ?? "");
   const [minutes, setMinutes] = useState(150);
   const [sort, setSort] = useState<SortKey>(initialSort ?? "recommended");
+  // 県のボタンで選んだ県（"all" はすべて）。エリアの絞り込みとは別に、県名でそのまま絞る
+  const [prefSel, setPrefSel] = useState<string>("all");
   const [panelOpen, setPanelOpen] = useState(initialPanelOpen ?? false);
 
   const countBy = useMemo(() => {
@@ -95,6 +97,7 @@ export function ResortExplorer({
     const filtered = resorts.filter(
       (r) =>
         selected.has(r.areaKey) &&
+        (prefSel === "all" || r.prefecture === prefSel) &&
         FEATURES.every((f) => !features.has(f.key) || f.test(r)) &&
         (!q ||
           r.name.includes(q) ||
@@ -113,7 +116,7 @@ export function ResortExplorer({
           PREF_ORDER.indexOf(a.prefecture) - PREF_ORDER.indexOf(b.prefecture),
       );
     return filtered;
-  }, [resorts, selected, features, query, sort]);
+  }, [resorts, selected, features, query, sort, prefSel]);
 
   const toggleArea = (key: AreaKey) =>
     setSelected((prev) => {
@@ -142,11 +145,21 @@ export function ResortExplorer({
       return next;
     });
 
+  // 県のボタン：件数の多い順、「すべて」は最後
+  const prefButtons = [
+    ...resorts.reduce(
+      (m, r) => m.set(r.prefecture, (m.get(r.prefecture) ?? 0) + 1),
+      new Map<string, number>(),
+    ),
+  ]
+    .map(([label, count]) => ({ label, count }))
+    .sort((a, b) => b.count - a.count);
+
   const two = list.length >= 5;
   const activeCount = (selected.size < ALL_KEYS.length ? 1 : 0) + features.size;
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
-  const filterKey = `${[...selected].join()}|${[...features].join()}|${query}|${sort}`;
+  const filterKey = `${[...selected].join()}|${[...features].join()}|${query}|${sort}|${prefSel}`;
 
   return (
     <div className="flex flex-wrap items-start gap-8">
@@ -160,7 +173,10 @@ export function ResortExplorer({
           <div className="flex gap-3">
             <button
               type="button"
-              onClick={() => setSelected(new Set(ALL_KEYS))}
+              onClick={() => {
+                setSelected(new Set(ALL_KEYS));
+                setPrefSel("all");
+              }}
               className="cursor-pointer py-2 text-[13px] text-navy-700"
             >
               すべて
@@ -171,6 +187,7 @@ export function ResortExplorer({
                 setSelected(new Set());
                 setFeatures(new Set());
                 setQuery("");
+                setPrefSel("all");
               }}
               className="cursor-pointer py-2 text-[13px] text-sub"
             >
@@ -329,6 +346,50 @@ export function ResortExplorer({
         aria-label="検索結果"
         className="flex min-w-0 flex-[999_1_560px] flex-col gap-4"
       >
+        <fieldset
+          className="reveal no-scrollbar -mx-4 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0"
+          style={{ animationDelay: "0.12s" }}
+        >
+          <legend className="sr-only">県で絞り込む</legend>
+          <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
+            {[...prefButtons, { label: "すべて", count: resorts.length }].map(
+              (b) => {
+                const value = b.label === "すべて" ? "all" : b.label;
+                const on = prefSel === value;
+                return (
+                  <button
+                    key={b.label}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      setPrefSel(value);
+                      // 県を選んだらエリアの絞り込みは解除して、その県を全部見せる
+                      setSelected(new Set(ALL_KEYS));
+                    }}
+                    className={`chip inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold ${
+                      on
+                        ? "border-navy-700 bg-[#E6F2FF] text-navy-700"
+                        : "border-line bg-white text-[#4B5563]"
+                    }`}
+                  >
+                    {value !== "all" && (
+                      <span
+                        aria-hidden="true"
+                        className="size-2 rounded-full"
+                        style={{ background: prefColor(b.label).dot }}
+                      />
+                    )}
+                    {b.label}
+                    <span className="chip-count text-[11px] font-medium tabular-nums text-sub">
+                      {b.count}
+                    </span>
+                  </button>
+                );
+              },
+            )}
+          </div>
+        </fieldset>
+
         <div
           className="reveal flex flex-wrap items-center justify-between gap-3"
           style={{ animationDelay: "0.15s" }}
@@ -348,7 +409,10 @@ export function ResortExplorer({
             >
               <option value="recommended">おすすめ順</option>
               <option value="opening">オープンが早い順</option>
-              <option value="prefecture">県ごと</option>
+              {/* 県ごとの並びは上の県ボタンで。URL の ?sort=prefecture で来たときだけ選択肢を残す */}
+              {sort === "prefecture" && (
+                <option value="prefecture">県ごと</option>
+              )}
               <option value="name">名前順</option>
             </select>
           </label>
