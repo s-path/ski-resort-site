@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PREF_PAGES } from "@/lib/guides";
+import { countPrefs } from "@/lib/prefCount";
 import { formatShortDate, type Resort } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl, DATA_UPDATED_AT, formatJaDate } from "@/lib/site";
@@ -8,6 +9,7 @@ import { adultPriceLabel, getTickets } from "@/lib/tickets";
 import { videoDateLabel, videoForPath } from "@/lib/videos";
 import { PrefChip, StatusBadge } from "./Badges";
 import { Icon, type IconName, IconTile } from "./Icons";
+import { PrefFilter } from "./PrefFilter";
 import { ShortVideoCard } from "./ShortVideoCard";
 
 /** 特集ページ（一覧ページ）の一覧。フッターや関連リンクで使う */
@@ -39,11 +41,23 @@ type Props = {
   lead: string;
   /** JSON-LD の ItemList に入れるスキー場（空なら ItemList を出さない） */
   items: Resort[];
+  /** カード（data-pref 付き）を県で切り替えるチップを本文の先頭に出す */
+  prefFilter?: boolean;
+  /** チップの件数を数える対象（ページに並ぶカードと同じもの）。省略時は items */
+  prefItems?: Resort[];
   children: ReactNode;
 };
 
 /** 特集ページの共通レイアウト：パンくず・見出し・リード・更新日・関連リンク・構造化データ */
-export function GuidePage({ path, title, lead, items, children }: Props) {
+export function GuidePage({
+  path,
+  title,
+  lead,
+  items,
+  prefFilter = false,
+  prefItems,
+  children,
+}: Props) {
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -114,7 +128,13 @@ export function GuidePage({ path, title, lead, items, children }: Props) {
         </p>
       </header>
 
-      {children}
+      {prefFilter ? (
+        <PrefFilter prefs={countPrefs(prefItems ?? items)}>
+          {children}
+        </PrefFilter>
+      ) : (
+        children
+      )}
 
       {video && (
         <section className="flex flex-col gap-3 rounded-xl border border-line p-5 sm:p-6">
@@ -203,12 +223,16 @@ export function ResortList({
   compact?: boolean;
 }) {
   return (
-    <ol className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+    <ol
+      data-pref-list
+      className="divide-y divide-line overflow-hidden rounded-xl border border-line"
+    >
       {items.map((r) => {
         const t = getTickets(r.id);
         return (
           <li
             key={r.id}
+            data-pref={r.prefecture}
             className="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
           >
             <div className="flex min-w-0 flex-col gap-1.5">

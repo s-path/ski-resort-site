@@ -26,6 +26,7 @@ export default function KidsFreePage() {
       title={title}
       lead={`小学生のリフト券がいつでも無料なのは${always.length}か所、平日や「スキーこどもの日」など条件つきで無料になるのは${partial.length}か所です。未就学児はほとんどのスキー場で無料ですが、保護者1人につき人数の上限があることがあります。`}
       items={[...always, ...partial.map((p) => p.resort)]}
+      prefFilter
     >
       <section className="flex flex-col gap-4">
         <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">

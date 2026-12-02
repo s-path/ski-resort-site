@@ -25,6 +25,7 @@ export default function OpeningPage() {
       title={title}
       lead={`関東から行けるスキー場${items.length}か所の今季のオープン日を、早い順に並べました。いま営業中なのは${open}か所です。オープン日は積雪によって前後することがあります。`}
       items={items}
+      prefFilter
     >
       <ResortList items={items} />
     </GuidePage>
