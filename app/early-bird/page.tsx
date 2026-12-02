@@ -29,16 +29,21 @@ export default function EarlyBirdPage() {
       title={title}
       lead={`いま買える早割・Web割のリフト券は${rows.length}件です。窓口より大幅に安くなるものが多いので、行く予定のスキー場があれば締め切り前にチェックしてください。`}
       items={items}
+      prefFilter
     >
       {rows.length === 0 ? (
         <p className="rounded-xl border border-line p-6 text-sub">
           いま販売中の早割はありません。
         </p>
       ) : (
-        <ol className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+        <ol
+          data-pref-list
+          className="divide-y divide-line overflow-hidden rounded-xl border border-line"
+        >
           {rows.map(({ resort: r, deal: d }) => (
             <li
               key={`${r.id}-${d.title}`}
+              data-pref={r.prefecture}
               className="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
             >
               <div className="flex min-w-0 flex-col gap-1.5">

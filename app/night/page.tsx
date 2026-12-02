@@ -39,8 +39,9 @@ export default function NightPage() {
       title={title}
       lead={`ナイター営業があるスキー場${rows.length}か所を、閉まる時間が遅い順に並べました。22時以降まで滑れるのは${late}か所。仕事帰りや、昼に出発して夕方から滑るのにも便利です。営業日が週末だけのスキー場も多いので、日付を確かめてから出かけてください。`}
       items={rows.map(({ r }) => r)}
+      prefFilter
     >
-      <ol className="flex flex-col gap-3">
+      <ol data-pref-list className="flex flex-col gap-3">
         {rows.map(({ n, r }) => (
           <NightCard key={r.id} resort={r} info={n} />
         ))}
@@ -79,7 +80,10 @@ function NightCard({
 }) {
   const seasonNote = SEASON_NOTE[n.season];
   return (
-    <li className="flex flex-col gap-3 rounded-xl border border-line p-4 sm:p-5">
+    <li
+      data-pref={r.prefecture}
+      className="flex flex-col gap-3 rounded-xl border border-line p-4 sm:p-5"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex flex-wrap items-center gap-2">
           <PrefChip prefecture={r.prefecture} />
