@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { prefColor } from "@/lib/prefectures";
 import {
   AREA_GROUPS,
@@ -58,6 +58,9 @@ const PREF_ORDER = AREA_GROUPS.map((g) => g.label);
 
 const checkbox = "h-[18px] w-[18px] accent-navy-700";
 
+/** 前回選んだ県を覚えておくキー */
+const PREF_STORAGE_KEY = "snowline:resorts-pref";
+
 export function ResortExplorer({
   resorts,
   initialArea,
@@ -65,6 +68,7 @@ export function ResortExplorer({
   initialFeatures,
   initialSort,
   initialPanelOpen,
+  initialPref,
 }: {
   resorts: Resort[];
   initialArea?: AreaKey;
@@ -72,6 +76,8 @@ export function ResortExplorer({
   initialFeatures?: FeatureKey[];
   initialSort?: SortKey;
   initialPanelOpen?: boolean;
+  /** URL の ?pref=新潟 で指定された県 */
+  initialPref?: string;
 }) {
   const [selected, setSelected] = useState<Set<AreaKey>>(
     () => new Set(initialArea ? [initialArea] : ALL_KEYS),
@@ -83,8 +89,38 @@ export function ResortExplorer({
   const [minutes, setMinutes] = useState(150);
   const [sort, setSort] = useState<SortKey>(initialSort ?? "recommended");
   // 県のボタンで選んだ県（"all" はすべて）。エリアの絞り込みとは別に、県名でそのまま絞る
-  const [prefSel, setPrefSel] = useState<string>("all");
+  const [prefSel, setPrefSel] = useState<string>(initialPref ?? "all");
   const [panelOpen, setPanelOpen] = useState(initialPanelOpen ?? false);
+
+  // URL で県やエリアの指定がないときは、前回選んだ県を復元する
+  useEffect(() => {
+    if (initialPref || initialArea) return;
+    try {
+      const saved = localStorage.getItem(PREF_STORAGE_KEY);
+      if (saved && resorts.some((r) => r.prefecture === saved)) {
+        setPrefSel(saved);
+      }
+    } catch {
+      // ストレージが使えない環境では何もしない
+    }
+  }, [initialPref, initialArea, resorts]);
+
+  /** 県のボタンを押したとき：選んだ県を覚えておき、URL にも ?pref= を反映する（共有・再読み込み用） */
+  const choosePref = (value: string) => {
+    setPrefSel(value);
+    // 県を選んだらエリアの絞り込みは解除して、その県を全部見せる
+    setSelected(new Set(ALL_KEYS));
+    try {
+      if (value === "all") localStorage.removeItem(PREF_STORAGE_KEY);
+      else localStorage.setItem(PREF_STORAGE_KEY, value);
+    } catch {
+      // 保存できなくても絞り込みは動く
+    }
+    const url = new URL(window.location.href);
+    if (value === "all") url.searchParams.delete("pref");
+    else url.searchParams.set("pref", value);
+    window.history.replaceState(null, "", url);
+  };
 
   const countBy = useMemo(() => {
     const m = new Map<AreaKey, number>();
@@ -160,6 +196,12 @@ export function ResortExplorer({
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   const filterKey = `${[...selected].join()}|${[...features].join()}|${query}|${sort}|${prefSel}`;
+  // カードの登場アニメーションは最初の表示だけ。絞り込みのたびに全カードを作り直して
+  // アニメーションさせると、スマホで切り替わりが遅く見える（押しても変わらないように見える）ため
+  const firstKey = useRef(filterKey);
+  const changed = useRef(false);
+  if (filterKey !== firstKey.current) changed.current = true;
+  const animate = !changed.current;
 
   return (
     <div className="flex flex-wrap items-start gap-8">
@@ -174,8 +216,7 @@ export function ResortExplorer({
             <button
               type="button"
               onClick={() => {
-                setSelected(new Set(ALL_KEYS));
-                setPrefSel("all");
+                choosePref("all");
               }}
               className="cursor-pointer py-2 text-[13px] text-navy-700"
             >
@@ -187,7 +228,8 @@ export function ResortExplorer({
                 setSelected(new Set());
                 setFeatures(new Set());
                 setQuery("");
-                setPrefSel("all");
+                choosePref("all");
+                setSelected(new Set());
               }}
               className="cursor-pointer py-2 text-[13px] text-sub"
             >
@@ -361,11 +403,7 @@ export function ResortExplorer({
                     key={b.label}
                     type="button"
                     aria-pressed={on}
-                    onClick={() => {
-                      setPrefSel(value);
-                      // 県を選んだらエリアの絞り込みは解除して、その県を全部見せる
-                      setSelected(new Set(ALL_KEYS));
-                    }}
+                    onClick={() => choosePref(value)}
                     className={`chip inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold ${
                       on
                         ? "border-navy-700 bg-[#E6F2FF] text-navy-700"
@@ -427,9 +465,13 @@ export function ResortExplorer({
         >
           {list.map((r, i) => (
             <div
-              key={`${r.id}-${filterKey}`}
-              className="reveal flex"
-              style={{ animationDelay: `${0.05 + i * 0.04}s` }}
+              key={r.id}
+              className={animate ? "reveal flex" : "flex"}
+              style={
+                animate
+                  ? { animationDelay: `${0.05 + Math.min(i, 8) * 0.04}s` }
+                  : undefined
+              }
             >
               <ResortCard resort={r} compact={two} />
             </div>

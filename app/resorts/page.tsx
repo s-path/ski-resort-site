@@ -47,6 +47,12 @@ export default async function ResortsPage({ searchParams }: Props) {
     sort === "opening" || sort === "name" || sort === "prefecture"
       ? sort
       : undefined;
+  // ?pref=新潟 で県を選んだ状態にする（掲載している県だけ受け付ける）
+  const prefParam = first(sp.pref);
+  const initialPref =
+    prefParam && resorts.some((r) => r.prefecture === prefParam)
+      ? prefParam
+      : undefined;
   const features: FeatureKey[] = [];
   if (f && FEATURE_KEYS.has(f)) features.push(f as FeatureKey);
 
@@ -63,7 +69,7 @@ export default async function ResortsPage({ searchParams }: Props) {
       </div>
       <ResortExplorer
         // 同じページ内でURLの条件だけが変わったとき（ヘッダーの「スキー場を探す」など）も、条件を読み直す
-        key={JSON.stringify([area, q, f, sort, filterOpen])}
+        key={JSON.stringify([area, q, f, sort, filterOpen, initialPref])}
         resorts={resorts}
         initialArea={
           area && AREA_KEYS.has(area) ? (area as AreaKey) : undefined
@@ -72,6 +78,7 @@ export default async function ResortsPage({ searchParams }: Props) {
         initialFeatures={features}
         initialSort={initialSort}
         initialPanelOpen={filterOpen}
+        initialPref={initialPref}
       />
     </div>
   );
