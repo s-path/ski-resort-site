@@ -45,6 +45,8 @@ export default function KidsPage() {
       lead={`家族で行くなら、こどものリフト代と、滑る以外の遊び場があるかがポイントです。小学生のリフト券がいつでも無料のスキー場は${always.length}か所、キッズパークや雪遊びエリアがあるスキー場は${parks.length}か所あります。`}
       items={all}
       prefFilter
+      // チップの件数はページに並ぶカード（いつでも無料＋キッズパーク）の数に合わせる
+      prefItems={[...always, ...parks]}
     >
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-3">

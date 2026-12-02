@@ -43,6 +43,8 @@ type Props = {
   items: Resort[];
   /** カード（data-pref 付き）を県で切り替えるチップを本文の先頭に出す */
   prefFilter?: boolean;
+  /** チップの件数を数える対象（ページに並ぶカードと同じもの）。省略時は items */
+  prefItems?: Resort[];
   children: ReactNode;
 };
 
@@ -53,6 +55,7 @@ export function GuidePage({
   lead,
   items,
   prefFilter = false,
+  prefItems,
   children,
 }: Props) {
   const jsonLd = [
@@ -126,7 +129,9 @@ export function GuidePage({
       </header>
 
       {prefFilter ? (
-        <PrefFilter prefs={countPrefs(items)}>{children}</PrefFilter>
+        <PrefFilter prefs={countPrefs(prefItems ?? items)}>
+          {children}
+        </PrefFilter>
       ) : (
         children
       )}
