@@ -1,6 +1,6 @@
-// サイト全体の設定。独自ドメインにしたら NEXT_PUBLIC_SITE_URL を Vercel に設定する。
+// サイト全体の設定。本番のURLは独自ドメイン。NEXT_PUBLIC_SITE_URL を設定すると上書きできる。
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://ski-resort-site.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://snowline-ski.com"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "SNOWLINE 関東";

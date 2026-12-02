@@ -27,7 +27,7 @@ GitHubにpushし、VercelでこのリポジトリをImportする。設定はす�
 
 キーはブラウザに見えるため、Google Cloud コンソールで必ず制限をかけてください。
 
-- アプリケーションの制限：ウェブサイト（`https://ski-resort-site.vercel.app/*`、プレビュー用に `https://*-solid11235llcs-projects.vercel.app/*`、独自ドメイン）
+- アプリケーションの制限：ウェブサイト（`https://snowline-ski.com/*`、`https://ski-resort-site.vercel.app/*`、プレビュー用に `https://*-solid11235llcs-projects.vercel.app/*`、独自ドメイン）
 - APIの制限：Maps Embed API のみ
 
 ## 楽天トラベル（近くの宿）
