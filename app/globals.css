@@ -169,7 +169,10 @@ body {
 }
 .chip:hover svg,
 .chip:active svg,
-.chip:focus-visible svg {
+.chip:focus-visible svg,
+.chip:hover .chip-count,
+.chip:active .chip-count,
+.chip:focus-visible .chip-count {
   color: #fff;
 }
 
@@ -337,4 +340,111 @@ tbody tr:hover {
   .video-dialog[open] {
     animation: none;
   }
+}
+
+/* 特集ページの県切り替え（components/PrefFilter.tsx）。選んだ県以外のカードを隠し、空になった一覧は案内文に置き換える */
+[data-pref-sel="群馬"] [data-pref]:not([data-pref="群馬"]) {
+  display: none;
+}
+[data-pref-sel="群馬"] [data-pref-list]:not(:has([data-pref="群馬"])) {
+  border: 0;
+}
+[data-pref-sel="群馬"] [data-pref-list]:not(:has([data-pref="群馬"]))::before {
+  content: "この県のスキー場はありません";
+  display: block;
+  border-radius: 12px;
+  background: #f5f6f7;
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+[data-pref-sel="栃木"] [data-pref]:not([data-pref="栃木"]) {
+  display: none;
+}
+[data-pref-sel="栃木"] [data-pref-list]:not(:has([data-pref="栃木"])) {
+  border: 0;
+}
+[data-pref-sel="栃木"] [data-pref-list]:not(:has([data-pref="栃木"]))::before {
+  content: "この県のスキー場はありません";
+  display: block;
+  border-radius: 12px;
+  background: #f5f6f7;
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+[data-pref-sel="新潟"] [data-pref]:not([data-pref="新潟"]) {
+  display: none;
+}
+[data-pref-sel="新潟"] [data-pref-list]:not(:has([data-pref="新潟"])) {
+  border: 0;
+}
+[data-pref-sel="新潟"] [data-pref-list]:not(:has([data-pref="新潟"]))::before {
+  content: "この県のスキー場はありません";
+  display: block;
+  border-radius: 12px;
+  background: #f5f6f7;
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+[data-pref-sel="長野"] [data-pref]:not([data-pref="長野"]) {
+  display: none;
+}
+[data-pref-sel="長野"] [data-pref-list]:not(:has([data-pref="長野"])) {
+  border: 0;
+}
+[data-pref-sel="長野"] [data-pref-list]:not(:has([data-pref="長野"]))::before {
+  content: "この県のスキー場はありません";
+  display: block;
+  border-radius: 12px;
+  background: #f5f6f7;
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+[data-pref-sel="山梨"] [data-pref]:not([data-pref="山梨"]) {
+  display: none;
+}
+[data-pref-sel="山梨"] [data-pref-list]:not(:has([data-pref="山梨"])) {
+  border: 0;
+}
+[data-pref-sel="山梨"] [data-pref-list]:not(:has([data-pref="山梨"]))::before {
+  content: "この県のスキー場はありません";
+  display: block;
+  border-radius: 12px;
+  background: #f5f6f7;
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+[data-pref-sel="静岡"] [data-pref]:not([data-pref="静岡"]) {
+  display: none;
+}
+[data-pref-sel="静岡"] [data-pref-list]:not(:has([data-pref="静岡"])) {
+  border: 0;
+}
+[data-pref-sel="静岡"] [data-pref-list]:not(:has([data-pref="静岡"]))::before {
+  content: "この県のスキー場はありません";
+  display: block;
+  border-radius: 12px;
+  background: #f5f6f7;
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
+[data-pref-sel="埼玉"] [data-pref]:not([data-pref="埼玉"]) {
+  display: none;
+}
+[data-pref-sel="埼玉"] [data-pref-list]:not(:has([data-pref="埼玉"])) {
+  border: 0;
+}
+[data-pref-sel="埼玉"] [data-pref-list]:not(:has([data-pref="埼玉"]))::before {
+  content: "この県のスキー場はありません";
+  display: block;
+  border-radius: 12px;
+  background: #f5f6f7;
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
 }

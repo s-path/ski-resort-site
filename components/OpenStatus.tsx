@@ -274,7 +274,7 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
                       }`}
                     >
                       {c.label}
-                      <span className="tabular-nums text-[11px] font-medium text-sub">
+                      <span className="chip-count tabular-nums text-[11px] font-medium text-sub">
                         {c.count}
                       </span>
                     </button>
