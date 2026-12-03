@@ -13,6 +13,7 @@ import {
   Gift,
   House,
   Layers,
+  Link2,
   List,
   type LucideIcon,
   Map as MapIcon,
@@ -65,6 +66,7 @@ export const ICONS = {
   shop: Store,
   list: List,
   copy: Copy,
+  link: Link2,
   check: Check,
 } satisfies Record<string, LucideIcon>;
 

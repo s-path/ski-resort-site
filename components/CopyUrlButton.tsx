@@ -40,9 +40,13 @@ export function CopyUrlButton({ url }: { url: string }) {
     <button
       type="button"
       onClick={copy}
-      className="chip inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-[18px] text-sm font-semibold text-navy-950"
+      className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D5D9DF] bg-[#F1F3F5] px-[18px] text-sm font-semibold text-[#4B5563] transition-colors hover:bg-[#E4E7EB] focus-visible:bg-[#E4E7EB]"
     >
-      <Icon name={state === "done" ? "check" : "copy"} size={16} />
+      <Icon
+        name={state === "done" ? "check" : "link"}
+        size={16}
+        className="text-[#6B7280]"
+      />
       <span aria-live="polite">
         {state === "done"
           ? "コピーしました"
