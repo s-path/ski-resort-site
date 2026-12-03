@@ -4,13 +4,16 @@ import {
   BadgePercent,
   BedDouble,
   CalendarDays,
+  Check,
   CircleCheck,
   Clapperboard,
   Clock,
+  Copy,
   Database,
   Gift,
   House,
   Layers,
+  Link2,
   List,
   type LucideIcon,
   Map as MapIcon,
@@ -62,6 +65,9 @@ export const ICONS = {
   gear: Backpack,
   shop: Store,
   list: List,
+  copy: Copy,
+  link: Link2,
+  check: Check,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

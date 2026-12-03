@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalIcon, PrefChip, StatusBadge } from "@/components/Badges";
+import { CopyUrlButton } from "@/components/CopyUrlButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { IconTile } from "@/components/Icons";
 import { NearbyHotels } from "@/components/NearbyHotels";
 import { RentalSection } from "@/components/RentalSection";
 import { ResortMap } from "@/components/ResortMap";
 import { SnowNearResort } from "@/components/SnowReport";
+import { SnsLinks } from "@/components/SnsLinks";
 import { Tag } from "@/components/Tag";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
@@ -21,6 +23,7 @@ import {
   resortTitle,
 } from "@/lib/seo";
 import { DATA_UPDATED_AT, formatJaDate, todayInTokyo } from "@/lib/site";
+import { getSns } from "@/lib/sns";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
 
 type Props = { params: Promise<{ id: string }> };
@@ -124,6 +127,7 @@ export default async function ResortPage({ params }: Props) {
                   <span className="sr-only">（新しいタブで開く）</span>
                 </a>
               )}
+              {r.url && <CopyUrlButton url={r.url} />}
               {r.links?.map((l) => (
                 <a
                   key={l.url}
@@ -138,6 +142,7 @@ export default async function ResortPage({ params }: Props) {
                 </a>
               ))}
             </div>
+            <SnsLinks items={getSns(r.id)} resortName={r.name} />
           </div>
         </div>
       </section>
