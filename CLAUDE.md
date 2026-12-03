@@ -6,6 +6,8 @@
 
 - ブランチは develop から切り、PR は develop 向け。リリースは develop → main の PR
 - マージするときは、PR本文かコメントにコードレビューとセキュリティレビューを書く
+- コミットの作成者は s-path（solid.path115@gmail.com）にする。Claude を作成者・共同作成者にしない（Co-Authored-By も付けない）
+  - 理由：リポジトリを private にしたとき、Vercel Hobby は Vercel アカウントの持ち主以外が作成したコミットのデプロイを止めるため
 - 確認：`pnpm exec biome check --write .` → `pnpm exec tsc --noEmit` → `pnpm build`
 
 ## 特集ページと動画
