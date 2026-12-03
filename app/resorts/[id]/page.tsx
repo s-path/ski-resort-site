@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalIcon, PrefChip, StatusBadge } from "@/components/Badges";
+import { CopyUrlButton } from "@/components/CopyUrlButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { IconTile } from "@/components/Icons";
 import { NearbyHotels } from "@/components/NearbyHotels";
@@ -126,6 +127,7 @@ export default async function ResortPage({ params }: Props) {
                   <span className="sr-only">（新しいタブで開く）</span>
                 </a>
               )}
+              {r.url && <CopyUrlButton url={r.url} />}
               {r.links?.map((l) => (
                 <a
                   key={l.url}
