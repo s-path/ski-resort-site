@@ -121,9 +121,10 @@ function shiga(o: {
   };
 }
 
+// 志賀高原の中央エリア（サンバレー〜一の瀬）は 12/5・6 の志賀高原スキー場開きから営業予定
 const CENTRAL_LATER = {
   status: "planned",
-  openingLabel: "12月上旬以降",
+  openingDate: "2026-12-05",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -384,7 +385,8 @@ const MORE_GUNMA_TOCHIGI: Resort[] = [
     prefecture: "群馬",
     areaKey: "minakami",
     areaLabel: "谷川岳",
-    status: "unknown",
+    status: "planned",
+    openingDate: "2026-12-19",
     tags: ["ロープウェイ", "非圧雪パウダー"],
     url: "https://tanigawadake-joch.com/mt-t/",
   }),
@@ -426,7 +428,7 @@ const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "嬬恋",
     status: "planned",
-    openingDate: "2026-12-06",
+    openingDate: "2026-12-05",
     tags: ["ゴンドラ"],
   }),
   more({
@@ -436,7 +438,7 @@ const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "nasu",
     areaLabel: "日光",
     status: "planned",
-    openingLabel: "12月下旬（例年）",
+    openingDate: "2026-12-25",
     stats: [
       { label: "コース数", value: "4" },
       { label: "リフト数", value: "3" },
@@ -505,7 +507,8 @@ const MORE_YUZAWA: Resort[] = [
     prefecture: "新潟",
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
-    status: "unknown",
+    status: "planned",
+    openingDate: "2026-12-26",
   }),
   more({
     id: "muika",
@@ -536,7 +539,7 @@ const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    openingLabel: "1月上旬（例年）",
+    openingDate: "2026-12-25",
     tags: ["ソリ専用ゲレンデ"],
   }),
   more({
@@ -622,7 +625,7 @@ const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    openingLabel: "12月下旬（例年）",
+    openingDate: "2026-12-19",
     tags: ["初心者ゲレンデ"],
   }),
 ];
@@ -731,7 +734,7 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "飯山",
     status: "planned",
-    openingLabel: "12月下旬（例年）",
+    openingDate: "2026-12-19",
     tags: ["ナイター", "温泉"],
   }),
   more({
@@ -741,7 +744,7 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "shiga",
     areaLabel: "北志賀",
     status: "planned",
-    openingLabel: "12月下旬（例年）",
+    openingDate: "2026-12-23",
     tags: ["スノーパーク", "キッズパーク"],
   }),
   more({
@@ -750,7 +753,8 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "shiga",
     areaLabel: "北志賀",
-    status: "unknown",
+    status: "planned",
+    openingDate: "2026-12-23",
     tags: ["温泉"],
   }),
   more({
@@ -767,7 +771,8 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "togakushi",
     areaLabel: "黒姫",
-    status: "unknown",
+    status: "planned",
+    openingDate: "2026-12-24",
     stats: [
       { label: "コース数", value: "13" },
       { label: "リフト数", value: "6" },
@@ -782,7 +787,7 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "戸隠",
     status: "planned",
-    openingLabel: "12月中旬（例年）",
+    openingDate: "2026-12-12",
     stats: [{ label: "コース数", value: "19" }],
     tags: ["キッズパーク", "非圧雪パウダー"],
     url: "https://www.togakusi.com/ski/",
@@ -794,7 +799,7 @@ const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "飯綱",
     status: "planned",
-    openingLabel: "12月下旬（例年）",
+    openingDate: "2026-12-24",
     stats: [{ label: "コース数", value: "12" }],
   }),
 ];
@@ -893,7 +898,7 @@ const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "白樺湖",
     status: "planned",
-    openingLabel: "12月中旬（例年）",
+    openingDate: "2026-12-12",
   }),
   more({
     id: "blanche",
@@ -901,7 +906,8 @@ const MORE_TOSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "yatsu",
     areaLabel: "長和",
-    status: "unknown",
+    status: "planned",
+    openingDate: "2026-12-12",
   }),
   more({
     id: "echo-valley",
@@ -918,7 +924,7 @@ const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "蓼科",
     status: "planned",
-    openingLabel: "12月中旬（例年）",
+    openingDate: "2026-12-18",
     tags: ["キッズパーク", "初心者ゲレンデ"],
   }),
 ];
@@ -1227,7 +1233,8 @@ export const resorts: Resort[] = [
     prefecture: "栃木",
     areaKey: "nasu",
     areaLabel: "日光",
-    status: "unknown",
+    status: "planned",
+    openingDate: "2026-12-19",
     stats: [
       SNOW,
       { label: "コース数", value: "10" },
@@ -1294,7 +1301,8 @@ export const resorts: Resort[] = [
     prefecture: "山梨",
     areaKey: "fuji",
     areaLabel: "御坂",
-    status: "unknown",
+    status: "planned",
+    openingDate: "2026-12-19",
     stats: [
       SNOW,
       { label: "標高", value: "850–1,050 m" },
