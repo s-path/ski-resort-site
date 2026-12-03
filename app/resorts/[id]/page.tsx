@@ -8,6 +8,7 @@ import { NearbyHotels } from "@/components/NearbyHotels";
 import { RentalSection } from "@/components/RentalSection";
 import { ResortMap } from "@/components/ResortMap";
 import { SnowNearResort } from "@/components/SnowReport";
+import { SnsLinks } from "@/components/SnsLinks";
 import { Tag } from "@/components/Tag";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
@@ -21,6 +22,7 @@ import {
   resortTitle,
 } from "@/lib/seo";
 import { DATA_UPDATED_AT, formatJaDate, todayInTokyo } from "@/lib/site";
+import { getSns } from "@/lib/sns";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
 
 type Props = { params: Promise<{ id: string }> };
@@ -138,6 +140,7 @@ export default async function ResortPage({ params }: Props) {
                 </a>
               ))}
             </div>
+            <SnsLinks items={getSns(r.id)} resortName={r.name} />
           </div>
         </div>
       </section>
