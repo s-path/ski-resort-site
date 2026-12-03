@@ -1,6 +1,6 @@
 import type { SnsKind } from "@/lib/sns";
 
-/** SNSのロゴ（シンプルな図形で描いたもの） */
+/** SNSのロゴ（各サービスの色に合わせたシンプルな図形） */
 function SnsGlyph({ kind }: { kind: SnsKind }) {
   const common = {
     width: 16,
@@ -12,44 +12,76 @@ function SnsGlyph({ kind }: { kind: SnsKind }) {
   switch (kind) {
     case "instagram":
       return (
-        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle
-            cx="17.5"
-            cy="6.5"
-            r="1.2"
-            fill="currentColor"
-            stroke="none"
-          />
+        <svg {...common} fill="none">
+          <defs>
+            <linearGradient id="sns-ig" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stopColor="#FEDA75" />
+              <stop offset="0.3" stopColor="#FA7E1E" />
+              <stop offset="0.6" stopColor="#D62976" />
+              <stop offset="1" stopColor="#4F5BD5" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#sns-ig)" />
+          <circle cx="12" cy="12" r="4.2" stroke="#fff" strokeWidth="2" />
+          <circle cx="17.3" cy="6.7" r="1.3" fill="#fff" />
         </svg>
       );
     case "x":
       return (
-        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2.2">
-          <path d="M4 4l16 16M20 4L4 20" strokeLinecap="round" />
+        <svg {...common}>
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#000" />
+          <path
+            d="M7.5 7l9 10M16.5 7l-9 10"
+            stroke="#fff"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         </svg>
       );
     case "youtube":
       return (
-        <svg {...common} fill="currentColor">
-          <rect x="2" y="5" width="20" height="14" rx="4" />
-          <path d="M10 9l5 3-5 3z" fill="#fff" />
+        <svg {...common}>
+          <rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000" />
+          <path d="M10 9l5.2 3-5.2 3z" fill="#fff" />
         </svg>
       );
     case "tiktok":
       return (
-        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2.2">
+        <svg {...common}>
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#000" />
           <path
-            d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5"
+            d="M13.3 6v8.3a2.6 2.6 0 1 1-2.6-2.6M13.3 6c.4 1.8 1.8 3.2 3.7 3.3"
+            fill="none"
+            stroke="#25F4EE"
+            strokeWidth="2"
+            strokeLinecap="round"
+            transform="translate(-0.6 0.4)"
+          />
+          <path
+            d="M13.3 6v8.3a2.6 2.6 0 1 1-2.6-2.6M13.3 6c.4 1.8 1.8 3.2 3.7 3.3"
+            fill="none"
+            stroke="#FE2C55"
+            strokeWidth="2"
+            strokeLinecap="round"
+            transform="translate(0.6 -0.4)"
+          />
+          <path
+            d="M13.3 6v8.3a2.6 2.6 0 1 1-2.6-2.6M13.3 6c.4 1.8 1.8 3.2 3.7 3.3"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="2"
             strokeLinecap="round"
           />
         </svg>
       );
     case "facebook":
       return (
-        <svg {...common} fill="none" stroke="currentColor" strokeWidth="2.2">
-          <path d="M15 4h-2a3 3 0 0 0-3 3v14M7 11h7" strokeLinecap="round" />
+        <svg {...common}>
+          <circle cx="12" cy="12" r="10.5" fill="#1877F2" />
+          <path
+            d="M13.2 21.5v-7h2.3l.4-2.8h-2.7V10c0-.8.3-1.4 1.4-1.4h1.4V6.2c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v2.2H8.4v2.8h2.3v7"
+            fill="#fff"
+          />
         </svg>
       );
   }
