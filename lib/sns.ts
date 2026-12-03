@@ -1,6 +1,7 @@
 /**
  * スキー場の公式SNS。プロフィールに「公式」とあるか、プロフィールのリンクが公式サイトのものだけを載せる。
  * スクールやホテル、ファンのアカウントは載せない。
+ * ここに載っているスキー場は「確認済み」。載っていないSNSは「公式なし」としてグレーアウトで表示する。
  */
 export const SNS_CHECKED_AT = "2026-12-03";
 
@@ -91,20 +92,38 @@ const ALLOWED_HOSTS: Record<SnsKind, string[]> = {
   facebook: ["www.facebook.com", "facebook.com"],
 };
 
-/** 表示する順に並べた公式SNS。想定外のURLは出さない */
-export function getSns(resortId: string) {
+/** グレーアウトでも常に並べるSNS（Facebook は公式があるときだけ出す） */
+const ALWAYS_SHOWN: SnsKind[] = ["instagram", "x", "youtube", "tiktok"];
+
+export type SnsItem = {
+  kind: SnsKind;
+  label: string;
+  /** 公式アカウントがないときは undefined（グレーアウトで表示） */
+  url?: string;
+};
+
+function safeUrl(kind: SnsKind, url?: string) {
+  if (!url) return undefined;
+  try {
+    const u = new URL(url);
+    if (u.protocol !== "https:" || !ALLOWED_HOSTS[kind].includes(u.hostname))
+      return undefined;
+    return url;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * 表示する順に並べた公式SNS。想定外のURLは出さない。
+ * まだ確認していないスキー場は空配列（行ごと出さない）。確認済みで公式がないSNSは url なしで返す
+ */
+export function getSns(resortId: string): SnsItem[] {
   const s = SNS[resortId];
   if (!s) return [];
   return SNS_ORDER.flatMap((kind) => {
-    const url = s[kind];
-    if (!url) return [];
-    try {
-      const u = new URL(url);
-      if (u.protocol !== "https:" || !ALLOWED_HOSTS[kind].includes(u.hostname))
-        return [];
-    } catch {
-      return [];
-    }
-    return [{ kind, url, label: SNS_LABEL[kind] }];
+    const url = safeUrl(kind, s[kind]);
+    if (!url && !ALWAYS_SHOWN.includes(kind)) return [];
+    return [{ kind, label: SNS_LABEL[kind], url }];
   });
 }

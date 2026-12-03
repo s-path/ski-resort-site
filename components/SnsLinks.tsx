@@ -1,4 +1,4 @@
-import type { SnsKind } from "@/lib/sns";
+import type { SnsItem, SnsKind } from "@/lib/sns";
 
 /** SNSのロゴ（各サービスの色に合わせたシンプルな図形） */
 function SnsGlyph({ kind }: { kind: SnsKind }) {
@@ -92,7 +92,7 @@ export function SnsLinks({
   items,
   resortName,
 }: {
-  items: { kind: SnsKind; url: string; label: string }[];
+  items: SnsItem[];
   resortName: string;
 }) {
   if (items.length === 0) return null;
@@ -100,22 +100,38 @@ export function SnsLinks({
     <div className="flex flex-wrap items-center gap-2">
       <span className="text-xs font-semibold text-sub">公式SNS</span>
       <ul className="flex flex-wrap gap-2">
-        {items.map((s) => (
-          <li key={s.kind}>
-            <a
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="chip inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-[13px] font-semibold text-navy-950"
-            >
-              <SnsGlyph kind={s.kind} />
-              {s.label}
-              <span className="sr-only">
-                （{resortName}の公式{s.label}・新しいタブで開く）
+        {items.map((s) =>
+          s.url ? (
+            <li key={s.kind}>
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="chip inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-[13px] font-semibold text-navy-950"
+              >
+                <SnsGlyph kind={s.kind} />
+                {s.label}
+                <span className="sr-only">
+                  （{resortName}の公式{s.label}・新しいタブで開く）
+                </span>
+              </a>
+            </li>
+          ) : (
+            // 公式アカウントがないSNSはグレーアウト（押せない）
+            <li key={s.kind}>
+              <span
+                title={`公式${s.label}はありません`}
+                className="inline-flex h-9 cursor-default items-center gap-1.5 rounded-full border border-dashed border-line bg-mist px-3.5 text-[13px] font-semibold text-[#A3AAB5]"
+              >
+                <span className="opacity-40 grayscale">
+                  <SnsGlyph kind={s.kind} />
+                </span>
+                {s.label}
+                <span className="sr-only">（公式アカウントなし）</span>
               </span>
-            </a>
-          </li>
-        ))}
+            </li>
+          ),
+        )}
       </ul>
     </div>
   );
