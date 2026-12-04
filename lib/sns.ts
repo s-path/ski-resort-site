@@ -26,6 +26,14 @@ export const SNS_ORDER: SnsKind[] = [
   "facebook",
 ];
 
+/** 志賀高原全体の公式（志賀高原観光協会） */
+const SHIGA_KOGEN: ResortSns = {
+  instagram: "https://www.instagram.com/shigakogen.jpn/",
+  x: "https://x.com/shigaofficial",
+  youtube: "https://www.youtube.com/@shigaofficial",
+  facebook: "https://www.facebook.com/shigakogen",
+};
+
 const SNS: Record<string, ResortSns> = {
   marunuma: {
     instagram: "https://www.instagram.com/marunumaig/",
@@ -245,6 +253,183 @@ const SNS: Record<string, ResortSns> = {
   "yuzawa-park": {
     instagram: "https://www.instagram.com/yuzawapark_ski/",
   },
+  // 2026-12-04 追加（長野）
+  blanche: {
+    x: "https://x.com/blanche_ski",
+    youtube: "https://www.youtube.com/@infoblanche",
+  },
+  "chateraise-koumi": {
+    instagram: "https://www.instagram.com/chateraiseskivalleykoumi/",
+    x: "https://x.com/reex_ski",
+  },
+  "chateraise-nobeyama": {
+    instagram: "https://www.instagram.com/chateraiseski_n/",
+    x: "https://x.com/chateraiseski",
+  },
+  cortina: {
+    instagram: "https://www.instagram.com/hakubacortina/",
+  },
+  "echo-valley": {},
+  "fujimi-panorama": {
+    x: "https://x.com/fujimi_panorama",
+    youtube: "https://www.youtube.com/@fujimipanorama1",
+  },
+  iizuna: {
+    instagram: "https://www.instagram.com/iizunaresort/",
+    x: "https://x.com/1127resort",
+  },
+  iwatake: {
+    instagram: "https://www.instagram.com/hakuba_iwatake_mountain_resort/",
+    x: "https://x.com/HakubaIwatake",
+  },
+  jigatake: {
+    instagram: "https://www.instagram.com/jigatake_snow_resort/",
+  },
+  kashimayari: {
+    instagram: "https://www.instagram.com/kashimayari.ski_park/",
+    x: "https://x.com/kashimayariSV",
+    youtube: "https://www.youtube.com/@kashimayari.ski_park",
+    tiktok: "https://www.tiktok.com/@kashimayari.ski_park",
+  },
+  komaruyama: {
+    instagram: "https://www.instagram.com/komaru1966/",
+    x: "https://x.com/komaruyama2001",
+  },
+  kurohime: {
+    instagram: "https://www.instagram.com/kurohime_kogen_snowpark/",
+    x: "https://x.com/kurohime_kogen",
+  },
+  kurumayama: {
+    instagram: "https://www.instagram.com/kurumayama_skypark/",
+    x: "https://x.com/skypark1925",
+    youtube: "https://www.youtube.com/@kurumayamaTV",
+    tiktok: "https://www.tiktok.com/@kurumayama_skypark",
+    facebook: "https://www.facebook.com/Kurumayama1925/",
+  },
+  madarao: {
+    instagram: "https://www.instagram.com/madarao.ski/",
+    x: "https://x.com/the_madarao",
+  },
+  minenohara: {
+    instagram: "https://www.instagram.com/rewild_ninja_snow_highland/",
+    x: "https://x.com/NinjaSnowLand",
+  },
+  "norikura-hakuba": {
+    instagram: "https://www.instagram.com/hakunori_official/",
+    x: "https://x.com/hakubaalps",
+  },
+  parada: {
+    instagram: "https://www.instagram.com/sakuparada/",
+    x: "https://x.com/39parada",
+    youtube: "https://www.youtube.com/channel/UCiZo7IhhAfi6ZRrM0CIqKOA",
+  },
+  romance: {
+    instagram: "https://www.instagram.com/snowresort_romance/",
+    x: "https://x.com/romance_ski",
+  },
+  "royal-hill": {
+    instagram: "https://www.instagram.com/shirakabakoroyalhill/",
+    x: "https://x.com/_shirakabako",
+  },
+  ryuo: {
+    instagram: "https://www.instagram.com/soraterrace_ryuooski/",
+    x: "https://x.com/ryuooski",
+    youtube: "https://www.youtube.com/channel/UCA33NWdiXsHqJN7HqB46cZg",
+    tiktok: "https://www.tiktok.com/@soraterrace.ryuooskipark",
+    facebook: "https://www.facebook.com/soraterrace.ryuooski",
+  },
+  sanosaka: {
+    instagram: "https://www.instagram.com/wrh_sanosaka/",
+    x: "https://x.com/wrh_sanosaka",
+  },
+  "shiga-kumanoyu": {
+    instagram: "https://www.instagram.com/kumanoyu_ski_area/",
+    youtube: "https://www.youtube.com/channel/UC9rA3oJa94_m45Km0OJpO5w",
+    facebook: "https://www.facebook.com/kumanoyulift",
+  },
+  "shiga-okushiga": {
+    instagram: "https://www.instagram.com/okushigakogen_resort/",
+    x: "https://x.com/okushigakogen",
+  },
+  "shiga-shibutoge": {
+    instagram: "https://www.instagram.com/yokoteyama2307/",
+    x: "https://x.com/2307Mt",
+  },
+  "shiga-yakebitaiyama": {
+    x: "https://x.com/yakebiski",
+    youtube: "https://www.youtube.com/@officialshigakogenyakebita9269",
+  },
+  "shiga-yokoteyama": {
+    instagram: "https://www.instagram.com/yokoteyama2307/",
+    x: "https://x.com/2307Mt",
+  },
+  "shirakaba-2in1": {
+    instagram: "https://www.instagram.com/2in1ski_official/",
+    x: "https://x.com/shirakaba2in1",
+  },
+  "shirakaba-kokusai": {
+    instagram: "https://www.instagram.com/shirakabakokusai/",
+    x: "https://x.com/shirakabakogen",
+  },
+  sugadaira: {
+    instagram: "https://www.instagram.com/sugadaira_snowresort/",
+    x: "https://x.com/sugadaira_snow",
+    youtube: "https://www.youtube.com/channel/UCQynGaPHMEd9NdPG4yutrIQ",
+    tiktok: "https://www.tiktok.com/@sugadaira_snowresort",
+    facebook: "https://www.facebook.com/sugadairasnowresort/",
+  },
+  takamine: {
+    instagram: "https://www.instagram.com/takamine_mountainresort/",
+  },
+  tangram: {
+    instagram: "https://www.instagram.com/tangram.madarao/",
+  },
+  "tateshina-tokyu": {
+    instagram: "https://www.instagram.com/tateshina109gc/",
+  },
+  togakushi: {
+    x: "https://x.com/togacky",
+    youtube: "https://www.youtube.com/channel/UCf6Ri9HfEyIw3I-_zs1lK8A",
+  },
+  togari: {
+    x: "https://x.com/togari_jp_",
+    youtube: "https://www.youtube.com/user/togariski",
+  },
+  tsugaike: {
+    instagram: "https://www.instagram.com/tsugaike_kogen/",
+    x: "https://x.com/gogotsugaike",
+    youtube: "https://www.youtube.com/channel/UCoqB-h-vzcV__rp538kSmBQ",
+    facebook: "https://www.facebook.com/tsugaikeresort",
+  },
+  "x-jam": {
+    instagram: "https://www.instagram.com/xjam_takaifuji/",
+    x: "https://x.com/JamzoX",
+  },
+  yachiho: {
+    instagram: "https://www.instagram.com/yachiho_ski/",
+    x: "https://x.com/yachiho_ski",
+    youtube: "https://www.youtube.com/channel/UC7ktQfHR0K-srzbmBbB5iGQ",
+  },
+  yomase: {},
+  yunomaru: {
+    x: "https://x.com/info_yunomaru",
+    youtube:
+      "https://www.youtube.com/@%E5%85%AC%E5%BC%8F%E4%BF%A1%E5%B7%9E%E6%B9%AF%E3%81%AE%E4%B8%B8%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4",
+  },
+  // 志賀高原の中央エリアは単独の公式SNSがないため、志賀高原全体の公式を載せる
+  "shiga-giant": SHIGA_KOGEN,
+  "shiga-hasuike": SHIGA_KOGEN,
+  "shiga-higashitateyama": SHIGA_KOGEN,
+  "shiga-hoppo-bunadaira": SHIGA_KOGEN,
+  "shiga-ichinose-diamond": SHIGA_KOGEN,
+  "shiga-ichinose-family": SHIGA_KOGEN,
+  "shiga-ichinose-yamanokami": SHIGA_KOGEN,
+  "shiga-maruike": SHIGA_KOGEN,
+  "shiga-nishitateyama": SHIGA_KOGEN,
+  "shiga-sunvalley": SHIGA_KOGEN,
+  "shiga-takamagahara": SHIGA_KOGEN,
+  "shiga-tanne": SHIGA_KOGEN,
+  "shiga-terakoya": SHIGA_KOGEN,
 };
 
 const ALLOWED_HOSTS: Record<SnsKind, string[]> = {
