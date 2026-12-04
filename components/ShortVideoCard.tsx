@@ -94,7 +94,7 @@ export function ShortVideoCard({
       >
         <div className="relative">
           {open && (
-            // biome-ignore lint/a11y/useMediaCaption: 音声のない動画で、内容は画面内の文字とタイトルで伝えている
+            // 音声のない動画で、内容は画面内の文字とタイトルで伝えている（字幕トラックは付けない）
             // 再生ボタンなどの操作パネルは出さず、開いたら自動でくり返し再生する。
             // 音声のない動画なので muted にしておく（スマホの自動再生の条件）
             <video

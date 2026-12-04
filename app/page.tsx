@@ -11,7 +11,7 @@ import { Snowfall } from "@/components/Snowfall";
 import { SnowAreas } from "@/components/SnowReport";
 import { getSnowReport } from "@/lib/amedas";
 import { nightsByClosing } from "@/lib/night";
-import { AREA_GROUPS, getResort, resorts } from "@/lib/resorts";
+import { getResort, resorts } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
