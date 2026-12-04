@@ -67,7 +67,6 @@ export function ResortExplorer({
   initialQuery,
   initialFeatures,
   initialSort,
-  initialPanelOpen,
   initialPref,
 }: {
   resorts: Resort[];
@@ -75,7 +74,6 @@ export function ResortExplorer({
   initialQuery?: string;
   initialFeatures?: FeatureKey[];
   initialSort?: SortKey;
-  initialPanelOpen?: boolean;
   /** URL の ?pref=新潟 で指定された県 */
   initialPref?: string;
 }) {
@@ -90,7 +88,7 @@ export function ResortExplorer({
   const [sort, setSort] = useState<SortKey>(initialSort ?? "recommended");
   // 県のボタンで選んだ県（"all" はすべて）。エリアの絞り込みとは別に、県名でそのまま絞る
   const [prefSel, setPrefSel] = useState<string>(initialPref ?? "all");
-  const [panelOpen, setPanelOpen] = useState(initialPanelOpen ?? false);
+  const [panelOpen, setPanelOpen] = useState(false);
 
   // URL で県やエリアの指定がないときは、前回選んだ県を復元する
   useEffect(() => {

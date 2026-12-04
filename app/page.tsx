@@ -11,7 +11,7 @@ import { Snowfall } from "@/components/Snowfall";
 import { SnowAreas } from "@/components/SnowReport";
 import { getSnowReport } from "@/lib/amedas";
 import { nightsByClosing } from "@/lib/night";
-import { AREA_GROUPS, getResort, resorts } from "@/lib/resorts";
+import { getResort, resorts } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
@@ -132,9 +132,9 @@ export default async function Home() {
             </span>
           </div>
 
-          {/* 検索はスキー場一覧ページで行う（絞り込みパネルを開いた状態で表示） */}
+          {/* 検索はスキー場一覧ページで行う（スマホでは絞り込みパネルを閉じた状態で表示。PCは常に表示） */}
           <Link
-            href="/resorts?filter=open"
+            href="/resorts"
             className="btn inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
           >
             <Icon name="search" size={14} />
