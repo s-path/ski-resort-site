@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrefChip } from "@/components/Badges";
+import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
 import { IconTile } from "@/components/Icons";
 import { childMin, earlyBirdDeals, resortsByAdultPrice } from "@/lib/guides";
@@ -97,11 +98,12 @@ export default function TicketsPage() {
                     <span className="flex flex-col gap-1">
                       <Link
                         href={`/resorts/${r.id}`}
-                        className="tlink w-fit font-bold text-navy-950"
+                        className="tlink group inline-flex w-fit items-center gap-0.5 font-bold text-navy-950"
                       >
                         {r.group
                           ? `${r.group}（${groupSize(r.group)}スキー場共通）`
                           : r.name}
+                        <Chevron size={16} />
                       </Link>
                       <span className="flex items-center gap-2 text-xs text-sub">
                         <PrefChip prefecture={r.prefecture} />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Chevron } from "@/components/Chevron";
 import { PREF_PAGES } from "@/lib/guides";
 import { countPrefs } from "@/lib/prefCount";
 import { formatShortDate, type Resort } from "@/lib/resorts";
@@ -233,41 +234,46 @@ export function ResortList({
           <li
             key={r.id}
             data-pref={r.prefecture}
-            className="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
+            className="group relative flex items-center gap-2 py-4 pl-4 pr-2 transition-colors hover:bg-mist sm:gap-4 sm:pl-5 sm:pr-3"
           >
-            <div className="flex min-w-0 flex-col gap-1.5">
-              <Link
-                href={`/resorts/${r.id}`}
-                className="tlink w-fit text-base font-bold text-navy-950"
-              >
-                {r.name}
-              </Link>
-              <span className="flex flex-wrap items-center gap-2 text-xs text-sub">
-                <PrefChip prefecture={r.prefecture} />
-                {r.areaLabel}
-                <StatusBadge resort={r} />
-              </span>
-              {note && (
-                <span className="text-[13px] text-[#4B5563]">{note(r)}</span>
-              )}
+            <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <div className="flex min-w-0 flex-col gap-1.5">
+                <Link
+                  href={`/resorts/${r.id}`}
+                  className="tlink w-fit text-base font-bold text-navy-950 after:absolute after:inset-0 after:content-['']"
+                >
+                  {r.name}
+                </Link>
+                <span className="flex flex-wrap items-center gap-2 text-xs text-sub">
+                  <PrefChip prefecture={r.prefecture} />
+                  {r.areaLabel}
+                  <StatusBadge resort={r} />
+                </span>
+                {note && (
+                  <span className="text-[13px] text-[#4B5563]">{note(r)}</span>
+                )}
+              </div>
+              {/* スマホは「項目名 値」を1行に、PC は項目名の下に値（右寄せ） */}
+              <dl className="flex shrink-0 flex-col gap-0.5 text-sm sm:flex-row sm:gap-6 sm:text-right">
+                <div
+                  className={
+                    compact ? "hidden" : "flex items-baseline gap-2 sm:block"
+                  }
+                >
+                  <dt className="text-xs text-sub">オープン</dt>
+                  <dd className="font-semibold tabular-nums">
+                    {openingText(r)}
+                  </dd>
+                </div>
+                <div className="flex items-baseline gap-2 sm:block">
+                  <dt className="text-xs text-sub">大人1日券</dt>
+                  <dd className="font-semibold tabular-nums">
+                    {t ? adultPriceLabel(t) : "確認中"}
+                  </dd>
+                </div>
+              </dl>
             </div>
-            {/* スマホは「項目名 値」を1行に、PC は項目名の下に値（右寄せ） */}
-            <dl className="flex shrink-0 flex-col gap-0.5 text-sm sm:flex-row sm:gap-6 sm:text-right">
-              <div
-                className={
-                  compact ? "hidden" : "flex items-baseline gap-2 sm:block"
-                }
-              >
-                <dt className="text-xs text-sub">オープン</dt>
-                <dd className="font-semibold tabular-nums">{openingText(r)}</dd>
-              </div>
-              <div className="flex items-baseline gap-2 sm:block">
-                <dt className="text-xs text-sub">大人1日券</dt>
-                <dd className="font-semibold tabular-nums">
-                  {t ? adultPriceLabel(t) : "確認中"}
-                </dd>
-              </div>
-            </dl>
+            <Chevron />
           </li>
         );
       })}

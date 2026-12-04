@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalIcon, PrefChip, StatusBadge } from "@/components/Badges";
+import { Chevron } from "@/components/Chevron";
 import { CopyUrlButton } from "@/components/CopyUrlButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { IconTile } from "@/components/Icons";
@@ -434,7 +435,7 @@ function GroupSection({ resort: r }: { resort: Resort }) {
           <li key={x.id}>
             <Link
               href={`/resorts/${x.id}`}
-              className="lift flex h-full items-center justify-between gap-3 rounded-lg border border-line px-4 py-3"
+              className="lift group flex h-full items-center justify-between gap-3 rounded-lg border border-line py-3 pl-4 pr-2"
             >
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-sm font-semibold text-navy-950">
@@ -442,7 +443,10 @@ function GroupSection({ resort: r }: { resort: Resort }) {
                 </span>
                 <span className="text-xs text-sub">{x.areaLabel}</span>
               </span>
-              <StatusBadge resort={x} />
+              <span className="flex shrink-0 items-center gap-1">
+                <StatusBadge resort={x} />
+                <Chevron />
+              </span>
             </Link>
           </li>
         ))}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalIcon, PrefChip } from "@/components/Badges";
+import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
 import { earlyBirdDeals } from "@/lib/guides";
 import { formatShortDate } from "@/lib/resorts";
@@ -51,9 +52,10 @@ export default function EarlyBirdPage() {
                   <PrefChip prefecture={r.prefecture} />
                   <Link
                     href={`/resorts/${r.id}`}
-                    className="tlink text-sm font-bold text-navy-950"
+                    className="tlink group inline-flex items-center gap-0.5 text-sm font-bold text-navy-950"
                   >
                     {r.name}
+                    <Chevron size={16} />
                   </Link>
                 </span>
                 <span className="font-semibold text-navy-950">{d.title}</span>

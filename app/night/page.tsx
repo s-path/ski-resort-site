@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalIcon, PrefChip } from "@/components/Badges";
+import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
 import { Icon, IconTile } from "@/components/Icons";
 import { nightsByClosing } from "@/lib/night";
@@ -89,9 +90,10 @@ function NightCard({
           <PrefChip prefecture={r.prefecture} />
           <Link
             href={`/resorts/${r.id}`}
-            className="tlink text-base font-bold text-navy-950"
+            className="tlink group inline-flex items-center gap-0.5 text-base font-bold text-navy-950"
           >
             {r.name}
+            <Chevron size={16} />
           </Link>
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-950 px-3 py-1 text-sm font-bold tabular-nums text-white">
