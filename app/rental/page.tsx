@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalIcon, PrefChip } from "@/components/Badges";
+import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
 import { IconTile } from "@/components/Icons";
 import {
@@ -107,9 +108,10 @@ export default function RentalPage() {
                     <span className="flex flex-col gap-1">
                       <Link
                         href={`/resorts/${r.id}`}
-                        className="tlink w-fit font-bold text-navy-950"
+                        className="tlink group inline-flex items-center gap-0.5 w-fit font-bold text-navy-950"
                       >
                         {r.name}
+                        <Chevron size={16} />
                       </Link>
                       <span className="flex items-center gap-2 text-xs text-sub">
                         <PrefChip prefecture={r.prefecture} />
