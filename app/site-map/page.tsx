@@ -24,6 +24,7 @@ const MAIN = [
   { href: "/open-status", label: "オープン状況" },
   { href: "/videos", label: "ゲレンデ速報（動画）" },
   { href: "/favorites", label: "お気に入り" },
+  { href: "/privacy", label: "プライバシーポリシー" },
 ];
 
 function Heading({ children }: { children: React.ReactNode }) {
