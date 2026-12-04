@@ -114,6 +114,8 @@ export function resortsByAdultPrice() {
   const seenGroups = new Set<string>();
   return resorts
     .filter((r) => {
+      // 今季休業のスキー場は料金の比較に出さない
+      if (r.status === "closed") return false;
       // 共通券のスキー場（志賀高原など）は1行にまとめる
       if (!r.group) return true;
       if (seenGroups.has(r.group)) return false;

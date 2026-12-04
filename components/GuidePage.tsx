@@ -204,6 +204,7 @@ export function GuidePage({
 
 /** オープン日の短い表記 */
 export function openingText(r: Resort) {
+  if (r.status === "closed") return "今季休業";
   if (r.openingDate)
     return r.status === "open"
       ? `${formatShortDate(r.openingDate)}から営業中`
