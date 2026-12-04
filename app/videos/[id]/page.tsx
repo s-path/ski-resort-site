@@ -85,7 +85,7 @@ export default async function VideoPage({
       </nav>
 
       <header className="reveal flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-8">
-        {/* biome-ignore lint/a11y/useMediaCaption: 音声のない動画で、同じ内容をこのページの本文に載せている */}
+        {/* 音声のない動画で、同じ内容をこのページの本文に載せている（字幕トラックは付けない） */}
         <video
           src={v.src}
           poster={v.poster}
