@@ -169,12 +169,18 @@ export default async function ResortPage({ params }: Props) {
               </div>
               <div className="-mb-px border-b border-line p-5 sm:border-r sm:border-b-0">
                 <dt className="text-xs text-sub">
-                  {r.status === "open" ? "営業開始" : "オープン予定"}
+                  {r.status === "open"
+                    ? "営業開始"
+                    : r.status === "closed"
+                      ? "今季の営業"
+                      : "オープン予定"}
                 </dt>
                 <dd className="mt-1.5 text-lg font-bold tabular-nums text-navy-950">
-                  {r.openingDate
-                    ? formatJaDate(r.openingDate).replace(/^\d+年/, "")
-                    : (r.openingLabel ?? "確認中")}
+                  {r.status === "closed"
+                    ? "休止"
+                    : r.openingDate
+                      ? formatJaDate(r.openingDate).replace(/^\d+年/, "")
+                      : (r.openingLabel ?? "確認中")}
                 </dd>
               </div>
               <div className="p-5">

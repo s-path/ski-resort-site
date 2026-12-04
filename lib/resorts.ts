@@ -31,8 +31,11 @@ export type AreaKey =
   | "fuji"
   | "sayama";
 
-/** open: 営業中 / planned: オープン予定日が出ている / unknown: まだ確認できていない */
-export type ResortStatus = "open" | "planned" | "unknown";
+/**
+ * open: 営業中 / planned: オープン予定日が出ている / unknown: まだ確認できていない /
+ * closed: 今季は営業しないと公式に発表済み
+ */
+export type ResortStatus = "open" | "planned" | "unknown" | "closed";
 
 export type Stat = { label: string; value: string };
 
@@ -1104,7 +1107,8 @@ export const resorts: Resort[] = [
     prefecture: "群馬",
     areaKey: "minakami",
     areaLabel: "水上",
-    status: "unknown",
+    // 2026-27シーズンは設備更新のため営業休止（公式X @whitevalleyski 2026-09-25 の投稿。2026-12-04 確認）
+    status: "closed",
     stats: [
       SNOW,
       { label: "コース数", value: NO_VALUE },
@@ -1657,6 +1661,7 @@ export function openingSortKey(r: Resort): string {
 
 export function statusLabel(r: Resort): string {
   if (r.status === "open") return "営業中";
+  if (r.status === "closed") return "今季休業";
   if (r.status === "planned" && r.openingDate)
     return `${formatShortDate(r.openingDate)} オープン予定`;
   if (r.status === "planned" && r.openingLabel)
