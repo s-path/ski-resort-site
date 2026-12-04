@@ -1,13 +1,6 @@
+import { mapQuery, routeUrl } from "@/lib/maps";
 import type { Resort } from "@/lib/resorts";
 import { Icon, IconTile } from "./Icons";
-
-/** Googleマップで探すときの検索語。同名のスキー場と取り違えないよう、まとまり名と県を付ける */
-export function mapQuery(r: Resort) {
-  return (
-    r.mapQuery ??
-    [r.group, r.name, `${r.prefecture}県`].filter(Boolean).join(" ")
-  );
-}
 
 /**
  * スキー場詳細の地図。Maps Embed API（無料）で埋め込む。
@@ -17,7 +10,7 @@ export function ResortMap({ resort: r }: { resort: Resort }) {
   const q = mapQuery(r);
   const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY;
   const open = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-  const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}`;
+  const route = routeUrl(r);
   return (
     <section className="flex flex-col gap-4" aria-labelledby="map-heading">
       <h2

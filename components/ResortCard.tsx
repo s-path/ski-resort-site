@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { Chevron } from "@/components/Chevron";
 import { Tag } from "@/components/Tag";
+import { routeUrl } from "@/lib/maps";
 import { prefColor } from "@/lib/prefectures";
 import { NO_VALUE, type Resort } from "@/lib/resorts";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
 import { ExternalIcon, PrefChip, StatusBadge } from "./Badges";
 import { FavoriteStar } from "./FavoriteButton";
+import { Icon } from "./Icons";
 
 /**
  * スキー場一覧のカード。カード全体が詳細ページへのリンク（名前のリンクをカード全面に広げる）。
- * お気に入りの星と公式サイトのボタンは、その上に重ねて個別に押せるようにしている
+ * お気に入りの星・ルート・公式サイトのボタンは、その上に重ねて個別に押せるようにしている
  */
 export function ResortCard({
   resort: r,
@@ -95,28 +97,41 @@ export function ResortCard({
         </div>
       )}
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
+      {/* 詳細を見る（1行目）と、ルート・公式サイトのボタン（2行目）。スマホの幅でもボタンが1行に収まるように分ける */}
+      <div className="mt-auto flex flex-col gap-2 border-t border-line pt-3.5">
         {/* 見た目の目印だけ（カード全体がリンク） */}
         <span
           aria-hidden="true"
-          className="py-2 text-[13px] font-semibold text-navy-700 group-hover:underline"
+          className="py-1 text-[13px] font-semibold text-navy-700 group-hover:underline"
         >
           詳細を見る →
         </span>
-        {r.url ? (
+        <span className="flex items-center gap-2">
           <a
-            href={r.url}
+            href={routeUrl(r)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${r.name} 公式サイト（新しいタブで開く）`}
-            className="btn relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-[13px] font-semibold text-ink"
+            aria-label={`${r.name}までのルートをGoogleマップで調べる（新しいタブで開く）`}
+            className="chip relative z-10 inline-flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-[#4B5563] sm:flex-none sm:px-3"
           >
-            公式サイト
-            <ExternalIcon />
+            <Icon name="pin" size={14} className="text-navy-700" />
+            Googleマップでルート
           </a>
-        ) : (
-          <span className="text-xs text-muted">公式サイト確認中</span>
-        )}
+          {r.url ? (
+            <a
+              href={r.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${r.name} 公式サイト（新しいタブで開く）`}
+              className="btn relative z-10 inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-field bg-white px-3 text-xs font-semibold text-ink"
+            >
+              公式サイト
+              <ExternalIcon />
+            </a>
+          ) : (
+            <span className="text-xs text-muted">公式サイト確認中</span>
+          )}
+        </span>
       </div>
     </div>
   );
