@@ -3,7 +3,7 @@
  * スクールやホテル、ファンのアカウントは載せない。
  * ここに載っているスキー場は「確認済み」。載っていないSNSは「公式なし」としてグレーアウトで表示する。
  */
-export const SNS_CHECKED_AT = "2026-12-03";
+export const SNS_CHECKED_AT = "2026-12-04";
 
 export type SnsKind = "instagram" | "x" | "youtube" | "tiktok" | "facebook";
 
@@ -81,6 +81,94 @@ const SNS: Record<string, ResortSns> = {
   },
   "karuizawa-prince": {
     instagram: "https://www.instagram.com/karusuki_official/",
+  },
+  // 2026-12-04 追加（群馬・栃木・埼玉・山梨）
+  sayama: {
+    instagram: "https://www.instagram.com/sayamaski_official/",
+    x: "https://x.com/Sayama_ski",
+  },
+  fujiten: {
+    x: "https://x.com/fujiten_now",
+  },
+  "kamui-misaka": {
+    instagram: "https://www.instagram.com/kamuimisaka_official/",
+    x: "https://x.com/kamuimisaka_ski",
+  },
+  sunmeadows: {
+    instagram: "https://www.instagram.com/sunmeadows3302/",
+    x: "https://x.com/sunmeadows",
+  },
+  edelweiss: {
+    instagram: "https://www.instagram.com/edelweiss_ski/",
+  },
+  "nikko-yumoto": {
+    x: "https://x.com/yumotoski01",
+  },
+  fujiwara: {},
+  houdaigi: {
+    instagram: "https://www.instagram.com/hodaigi.ski/",
+    x: "https://x.com/houdaigiskiarea",
+    youtube: "https://www.youtube.com/channel/UCZ1YJE_2SIDmazp4NyRt3-g",
+    facebook: "https://www.facebook.com/houdaigiskiarea",
+  },
+  "karuizawa-snowpark": {
+    instagram: "https://www.instagram.com/karuizawa_snowpark/",
+    x: "https://x.com/karuizawasnow",
+  },
+  katashina: {
+    instagram: "https://www.instagram.com/katashinakogen/",
+    youtube: "https://www.youtube.com/@user-ru1gd8ko6c",
+    facebook: "https://www.facebook.com/katashinakogen/",
+  },
+  kazawa: {
+    instagram: "https://www.instagram.com/kazawasnowarea.kazawagreenarea/",
+    x: "https://x.com/kazawasnow",
+    youtube: "https://www.youtube.com/channel/UC1IsRxNxL5RE0Zor93oDpBw",
+  },
+  kusatsu: {
+    x: "https://x.com/snowspa932",
+  },
+  manza: {
+    x: "https://x.com/manzaspa_snow",
+  },
+  "minakami-kogen": {
+    instagram: "https://www.instagram.com/minakamikogenresort200/",
+    x: "https://x.com/minakami200l",
+  },
+  "mt-t": {
+    x: "https://x.com/tenjindaira",
+  },
+  norn: {
+    instagram: "https://www.instagram.com/nornsnow/",
+    x: "https://x.com/nornsnow",
+    youtube: "https://www.youtube.com/user/nornsnow6688",
+    facebook: "https://www.facebook.com/nornminakami",
+  },
+  "oguna-hotaka": {
+    instagram: "https://www.instagram.com/ognahotaka/",
+    x: "https://x.com/ognahotaka",
+    youtube: "https://www.youtube.com/channel/UCsTsJ04qEyoZoNU-YxOWa1A",
+    facebook: "https://www.facebook.com/ognahotaka/",
+  },
+  okutone: {
+    instagram: "https://www.instagram.com/okutone.snowpark/",
+    x: "https://x.com/minakamiokutone",
+    youtube: "https://www.youtube.com/@okutonesnowpark",
+    facebook: "https://www.facebook.com/okutone.snowpark/",
+  },
+  "oze-iwakura": {
+    instagram: "https://www.instagram.com/ozeiwakura_skiresort/",
+    x: "https://x.com/ozeiwakura_2011",
+  },
+  "oze-tokura": {
+    instagram: "https://www.instagram.com/ozetokura/",
+  },
+  palcall: {
+    instagram: "https://www.instagram.com/palcall/",
+    youtube: "https://www.youtube.com/channel/UCRAw8yfrBhMF2KDWCZvvzRA",
+  },
+  whitevalley: {
+    x: "https://x.com/whitevalleyski",
   },
 };
 
