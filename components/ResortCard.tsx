@@ -97,24 +97,25 @@ export function ResortCard({
         </div>
       )}
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-3.5">
+      {/* 詳細を見る（1行目）と、ルート・公式サイトのボタン（2行目）。スマホの幅でもボタンが1行に収まるように分ける */}
+      <div className="mt-auto flex flex-col gap-2 border-t border-line pt-3.5">
         {/* 見た目の目印だけ（カード全体がリンク） */}
         <span
           aria-hidden="true"
-          className="py-2 text-[13px] font-semibold text-navy-700 group-hover:underline"
+          className="py-1 text-[13px] font-semibold text-navy-700 group-hover:underline"
         >
           詳細を見る →
         </span>
-        <span className="flex flex-wrap items-center gap-2">
+        <span className="flex items-center gap-2">
           <a
             href={routeUrl(r)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${r.name}までのルートをGoogleマップで調べる（新しいタブで開く）`}
-            className="chip relative z-10 inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-white px-3 text-[13px] font-semibold text-[#4B5563]"
+            className="chip relative z-10 inline-flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-[#4B5563] sm:flex-none sm:px-3"
           >
             <Icon name="pin" size={14} className="text-navy-700" />
-            ルート
+            Googleマップでルート
           </a>
           {r.url ? (
             <a
@@ -122,7 +123,7 @@ export function ResortCard({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${r.name} 公式サイト（新しいタブで開く）`}
-              className="btn relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-[13px] font-semibold text-ink"
+              className="btn relative z-10 inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-field bg-white px-3 text-xs font-semibold text-ink"
             >
               公式サイト
               <ExternalIcon />
