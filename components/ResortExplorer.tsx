@@ -471,7 +471,7 @@ export function ResortExplorer({
         </fieldset>
 
         {areaButtons.length > 1 && (
-          <fieldset className="no-scrollbar -mx-4 -mt-1 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
+          <fieldset className="no-scrollbar -mx-4 -mt-2 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
             <legend className="sr-only">{prefSel}のエリアで絞り込む</legend>
             <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
               {[
@@ -508,7 +508,7 @@ export function ResortExplorer({
         )}
 
         {featureButtons.length > 0 && (
-          <fieldset className="no-scrollbar -mx-4 -mt-1 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
+          <fieldset className="no-scrollbar -mx-4 -mt-2 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
             <legend className="sr-only">
               設備・特徴で絞り込む（複数選べます）
             </legend>
