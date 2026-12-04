@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Chevron } from "@/components/Chevron";
 import type { Resort } from "@/lib/resorts";
 import { AREA_GROUPS, formatShortDate, openingSortKey } from "@/lib/resorts";
 import { PrefChip } from "./Badges";
@@ -325,6 +326,7 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
                       {r.status === "open" && " から"}
                     </span>
                   </span>
+                  <Chevron />
                 </span>
               </Link>
               <FavoriteStar id={r.id} name={r.name} />
@@ -375,9 +377,10 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
                 <td className="px-5 py-4 font-semibold">
                   <Link
                     href={`/resorts/${r.id}`}
-                    className="tlink text-ink after:absolute after:inset-0 after:content-['']"
+                    className="tlink group inline-flex items-center gap-0.5 text-ink after:absolute after:inset-0 after:content-['']"
                   >
                     {r.name}
+                    <Chevron size={16} />
                   </Link>
                 </td>
                 <td className="px-5 py-4">

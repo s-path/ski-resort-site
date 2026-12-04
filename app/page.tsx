@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AreaTabs } from "@/components/AreaTabs";
 import { PrefChip } from "@/components/Badges";
+import { Chevron } from "@/components/Chevron";
 import { Icon, type IconName, IconTile } from "@/components/Icons";
 import { OpenStatus } from "@/components/OpenStatus";
 import { RotatingPlace } from "@/components/RotatingPlace";
@@ -291,8 +292,11 @@ export default async function Home() {
                     <PrefChip prefecture={r.prefecture} />
                     {r.areaLabel}
                   </span>
-                  <span className="line-clamp-2 min-h-[2.6em] text-[15px] font-bold leading-snug group-hover:underline">
-                    {r.name}
+                  <span className="flex min-h-[2.6em] items-start justify-between gap-1">
+                    <span className="line-clamp-2 text-[15px] font-bold leading-snug group-hover:underline">
+                      {r.name}
+                    </span>
+                    <Chevron className="mt-px text-white/60" />
                   </span>
                   <span className="flex flex-col gap-0.5">
                     <span className="text-[11px] font-semibold text-sun-400">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Chevron } from "@/components/Chevron";
 import { Tag } from "@/components/Tag";
 import { prefColor } from "@/lib/prefectures";
 import { NO_VALUE, type Resort } from "@/lib/resorts";
@@ -38,9 +39,10 @@ export function ResortCard({
           <h3 className="text-xl font-bold text-navy-950">
             <Link
               href={`/resorts/${r.id}`}
-              className="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-navy-700"
+              className="inline-flex items-center gap-1 after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-navy-700"
             >
               {r.name}
+              <Chevron size={20} />
             </Link>
           </h3>
         </div>
