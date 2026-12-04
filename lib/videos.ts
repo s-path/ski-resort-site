@@ -6,6 +6,7 @@ import weekend20261204 from "@/content/videos/2026-12-04-weekend.json";
 import rental20261205 from "@/content/videos/2026-12-05-rental.json";
 import gear20261206 from "@/content/videos/2026-12-06-gear.json";
 import nightCheap20261207 from "@/content/videos/2026-12-07-night-cheap.json";
+import shops20261208 from "@/content/videos/2026-12-08-shops.json";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
@@ -68,6 +69,7 @@ const SPECS: VideoSpec[] = [
   rental20261205,
   gear20261206,
   nightCheap20261207,
+  shops20261208,
 ];
 
 const ALL: ShortVideo[] = SPECS.map((s) => ({
