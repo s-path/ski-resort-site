@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { prefColor } from "@/lib/prefectures";
 import {
@@ -21,9 +22,16 @@ export type FeatureKey =
 const FEATURES: {
   key: FeatureKey;
   label: string;
+  /** 一覧の上のボタンに出す短い名前 */
+  short?: string;
   test: (r: Resort) => boolean;
 }[] = [
-  { key: "open", label: "営業中のみ", test: (r) => r.status === "open" },
+  {
+    key: "open",
+    label: "営業中のみ",
+    short: "営業中",
+    test: (r) => r.status === "open",
+  },
   {
     key: "night",
     label: "ナイター",
@@ -32,6 +40,7 @@ const FEATURES: {
   {
     key: "gondola",
     label: "ゴンドラ・ロープウェイ",
+    short: "ゴンドラ",
     test: (r) => r.tags.some((t) => t === "ゴンドラ" || t === "ロープウェイ"),
   },
   {
@@ -47,6 +56,7 @@ const FEATURES: {
   {
     key: "shinkansen",
     label: "新幹線で行ける",
+    short: "新幹線",
     test: (r) => r.tags.includes("新幹線で行ける"),
   },
 ];
@@ -211,6 +221,17 @@ export function ResortExplorer({
         ]
           .map(([key, count]) => ({ key, count }))
           .sort((a, b) => b.count - a.count);
+
+  // 設備・特徴のボタン：選んでいる県・エリアの中で当てはまる件数（0件のものは出さない）
+  const scope = resorts.filter(
+    (r) =>
+      (prefSel === "all" || r.prefecture === prefSel) &&
+      (areaSel === "all" || r.areaKey === areaSel),
+  );
+  const featureButtons = FEATURES.map((f) => ({
+    ...f,
+    count: scope.filter(f.test).length,
+  })).filter((f) => f.count > 0 || features.has(f.key));
 
   const two = list.length >= 5;
   const activeCount = (selected.size < ALL_KEYS.length ? 1 : 0) + features.size;
@@ -478,6 +499,38 @@ export function ResortExplorer({
                       : (AREA_NAME.get(a.key) ?? a.key)}
                     <span className="chip-count text-[10px] font-medium tabular-nums text-sub">
                       {a.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+
+        {featureButtons.length > 0 && (
+          <fieldset className="no-scrollbar -mx-4 -mt-1 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
+            <legend className="sr-only">
+              設備・特徴で絞り込む（複数選べます）
+            </legend>
+            <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
+              {featureButtons.map((f) => {
+                const on = features.has(f.key);
+                return (
+                  <button
+                    key={f.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => toggleFeature(f.key)}
+                    className={`chip inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2.5 text-xs font-semibold ${
+                      on
+                        ? "border-navy-700 bg-[#E6F2FF] text-navy-700"
+                        : "border-line bg-white text-[#4B5563]"
+                    }`}
+                  >
+                    {on && <Check aria-hidden size={12} strokeWidth={3} />}
+                    {f.short ?? f.label}
+                    <span className="chip-count text-[10px] font-medium tabular-nums text-sub">
+                      {f.count}
                     </span>
                   </button>
                 );
