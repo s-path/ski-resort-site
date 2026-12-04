@@ -28,3 +28,9 @@ export function todayInTokyo() {
     new Date(),
   );
 }
+
+/** Google アナリティクス（GA4）の測定ID（G-XXXXXXX）。未設定なら GA のタグもプライバシーポリシーの GA の項も出さない */
+export function gaId() {
+  const id = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  return id && /^G-[A-Z0-9]+$/.test(id) ? id : undefined;
+}

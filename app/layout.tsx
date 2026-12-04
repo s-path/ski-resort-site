@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
@@ -6,7 +7,7 @@ import { GUIDE_LINKS } from "@/components/GuidePage";
 import { SiteHeader } from "@/components/SiteHeader";
 import { amazonTag } from "@/lib/gear";
 import { hotelsEnabled } from "@/lib/hotels";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { gaId, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 // フォントは自前で配信（Google Fonts への外部リクエストをなくして表示を速くする）
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
@@ -105,12 +106,20 @@ export default function RootLayout({
                 <Icon name="list" size={14} className="opacity-70" />
                 サイトマップ
               </Link>
+              <Link
+                href="/privacy"
+                className="tlink inline-flex w-fit items-center gap-1.5"
+              >
+                <Icon name="list" size={14} className="opacity-70" />
+                プライバシーポリシー
+              </Link>
             </div>
           </div>
         </footer>
         <Analytics />
         <SpeedInsights />
       </body>
+      {gaId() && <GoogleAnalytics gaId={gaId() as string} />}
     </html>
   );
 }
