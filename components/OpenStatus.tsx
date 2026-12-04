@@ -142,6 +142,34 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
     setArea("");
   };
   const running = auto && visible && !hovered;
+
+  // 切り替えはタイマーで行う（下のメーターは見た目だけ）。
+  // 「動きを減らす」設定ではアニメーションが止まるため、アニメーションの終わりを待つと進まなくなる。
+  // 一時停止しても経過時間を覚えておき、再開したら残りの時間だけ待つ。タブが変わったら0から
+  const elapsedRef = useRef(0);
+  const nextRef = useRef(next);
+  nextRef.current = next;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: タブが変わったときに経過時間を0に戻すため tab を見る
+  useEffect(() => {
+    elapsedRef.current = 0;
+  }, [tab]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: タブが変わったら同じタイマーを作り直すため tab を見る
+  useEffect(() => {
+    if (!running) return;
+    const start = Date.now();
+    const id = window.setTimeout(
+      () => nextRef.current(),
+      Math.max(0, INTERVAL - elapsedRef.current),
+    );
+    return () => {
+      window.clearTimeout(id);
+      elapsedRef.current += Date.now() - start;
+    };
+  }, [running, tab]);
+
+  // マウスが乗っている間は一時停止。ただし「再開」を押したあとは、一度マウスが外れるまで止めない。
+  // タッチ操作では mouseleave が来ず止まったままになるため、マウスのときだけ見る
+  const skipHoverRef = useRef(false);
   // 営業中 → オープン予定（日付順） → 確認中 → 今季休業 の順に並べる
   const ORDER = { open: 0, planned: 1, unknown: 2, closed: 3 } as const;
   const withDates = [...resorts].sort(
@@ -176,12 +204,19 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
     : prefRows;
 
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: マウスが乗っている間だけ自動切り替えを一時停止する補助で、操作は「自動切り替えを停止」ボタンでもできる
+    // マウスが乗っている間だけ自動切り替えを一時停止する補助で、操作は「自動切り替えを停止」ボタンでもできる
     <div
       ref={rootRef}
       className="flex flex-col gap-4"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse" && !skipHoverRef.current)
+          setHovered(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        skipHoverRef.current = false;
+        setHovered(false);
+      }}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
@@ -228,7 +263,6 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
                       animationDuration: `${INTERVAL}ms`,
                       animationPlayState: running ? "running" : "paused",
                     }}
-                    onAnimationEnd={next}
                   />
                 )}
               </button>
@@ -237,7 +271,14 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
         </div>
         <button
           type="button"
-          onClick={() => setAuto((v) => !v)}
+          onClick={() => {
+            if (!auto) {
+              // 再開：ボタンの上にマウスがあっても、すぐに進める
+              skipHoverRef.current = true;
+              setHovered(false);
+            }
+            setAuto((v) => !v);
+          }}
           aria-pressed={auto}
           className="tlink inline-flex items-center gap-1.5 text-xs font-semibold text-sub"
         >
