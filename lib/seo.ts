@@ -9,6 +9,7 @@ export function resortTitle(r: Resort) {
 
 /** 今季の営業状況を1文で */
 export function openingSentence(r: Resort) {
+  if (r.status === "closed") return "今季は営業を休止しています。";
   if (r.status === "open" && r.openingDate)
     return `${formatShortDate(r.openingDate)}から営業中です。`;
   if (r.status === "planned" && r.openingDate)
@@ -23,7 +24,8 @@ export function resortDescription(r: Resort, t?: TicketInfo, today?: string) {
   const parts = [
     `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}`,
   ];
-  if (t) {
+  // 今季休業のスキー場は昨季の料金を出さない
+  if (t && r.status !== "closed") {
     const season = t.season === "previous" ? "（昨季）" : "";
     parts.push(`大人1日券は${adultPriceLabel(t)}${season}。`);
     const deal = today ? activeDeals(t, today)[0] : t.deals[0];

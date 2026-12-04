@@ -142,8 +142,8 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
     setArea("");
   };
   const running = auto && visible && !hovered;
-  // 営業中 → オープン予定（日付順） → 確認中 の順に並べる
-  const ORDER = { open: 0, planned: 1, unknown: 2 } as const;
+  // 営業中 → オープン予定（日付順） → 確認中 → 今季休業 の順に並べる
+  const ORDER = { open: 0, planned: 1, unknown: 2, closed: 3 } as const;
   const withDates = [...resorts].sort(
     (a, b) =>
       ORDER[a.status] - ORDER[b.status] ||
@@ -427,6 +427,10 @@ function OpenBadge({ status }: { status: Resort["status"] }) {
     <span className="inline-flex items-center gap-1.5 rounded-full bg-sun-400 px-2.5 py-1 text-xs font-semibold text-[#3D2E00]">
       <span className="h-1.5 w-1.5 rounded-full bg-[#3D2E00]" />
       オープン予定
+    </span>
+  ) : status === "closed" ? (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E4E7EB] px-2.5 py-1 text-xs font-semibold text-[#4B5563]">
+      今季休業
     </span>
   ) : (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-field px-2.5 py-1 text-xs font-semibold text-muted">
