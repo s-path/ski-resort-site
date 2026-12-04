@@ -31,6 +31,18 @@ export function todayInTokyo() {
 
 /** Google アナリティクス（GA4）の測定ID（G-XXXXXXX）。未設定なら GA のタグもプライバシーポリシーの GA の項も出さない */
 export function gaId() {
-  const id = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  return normalizeGaId(process.env.NEXT_PUBLIC_GA_ID);
+}
+
+/**
+ * 環境変数に入れた測定IDを G-XXXXXXX の形にそろえる。
+ * 全角の文字・前後の空白や引用符・小文字が混ざっていても受け付け、形が合わなければ undefined
+ */
+export function normalizeGaId(raw: string | undefined) {
+  const id = raw
+    ?.normalize("NFKC")
+    .replace(/[\s"'`]/g, "")
+    .replace(/[‐-―−ー]/g, "-")
+    .toUpperCase();
   return id && /^G-[A-Z0-9]+$/.test(id) ? id : undefined;
 }

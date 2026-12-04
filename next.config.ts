@@ -1,4 +1,23 @@
 import type { NextConfig } from "next";
+import { normalizeGaId } from "./lib/site";
+
+// ビルドのログに GA4 の測定IDが入っているかを出す（Vercel の Build Logs で確認できる。IDの途中は伏せる）
+{
+  const raw = process.env.NEXT_PUBLIC_GA_ID;
+  const id = normalizeGaId(raw);
+  if (!raw)
+    console.log(
+      "[GA4] NEXT_PUBLIC_GA_ID は未設定です（GA4 のタグは出しません）",
+    );
+  else if (!id)
+    console.warn(
+      `[GA4] NEXT_PUBLIC_GA_ID の形が G-XXXXXXXXXX ではないため使いません（${raw.length}文字、先頭「${raw.slice(0, 2)}」）`,
+    );
+  else
+    console.log(
+      `[GA4] 測定ID ${id.slice(0, 4)}…${id.slice(-2)} でタグを出します`,
+    );
+}
 
 const nextConfig: NextConfig = {
   async redirects() {
