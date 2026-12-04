@@ -1,5 +1,6 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { prefColor } from "@/lib/prefectures";
 import {
@@ -21,9 +22,16 @@ export type FeatureKey =
 const FEATURES: {
   key: FeatureKey;
   label: string;
+  /** 一覧の上のボタンに出す短い名前 */
+  short?: string;
   test: (r: Resort) => boolean;
 }[] = [
-  { key: "open", label: "営業中のみ", test: (r) => r.status === "open" },
+  {
+    key: "open",
+    label: "営業中のみ",
+    short: "営業中",
+    test: (r) => r.status === "open",
+  },
   {
     key: "night",
     label: "ナイター",
@@ -32,6 +40,7 @@ const FEATURES: {
   {
     key: "gondola",
     label: "ゴンドラ・ロープウェイ",
+    short: "ゴンドラ",
     test: (r) => r.tags.some((t) => t === "ゴンドラ" || t === "ロープウェイ"),
   },
   {
@@ -47,11 +56,16 @@ const FEATURES: {
   {
     key: "shinkansen",
     label: "新幹線で行ける",
+    short: "新幹線",
     test: (r) => r.tags.includes("新幹線で行ける"),
   },
 ];
 
 const ALL_KEYS = AREA_GROUPS.flatMap((g) => g.areas.map((a) => a.key));
+/** エリアのボタンに出す名前（狭いので short があればそちら） */
+const AREA_NAME = new Map<AreaKey, string>(
+  AREA_GROUPS.flatMap((g) => g.areas.map((a) => [a.key, a.short ?? a.label])),
+);
 
 export type SortKey = "recommended" | "opening" | "name" | "prefecture";
 const PREF_ORDER = AREA_GROUPS.map((g) => g.label);
@@ -88,6 +102,8 @@ export function ResortExplorer({
   const [sort, setSort] = useState<SortKey>(initialSort ?? "recommended");
   // 県のボタンで選んだ県（"all" はすべて）。エリアの絞り込みとは別に、県名でそのまま絞る
   const [prefSel, setPrefSel] = useState<string>(initialPref ?? "all");
+  // 県のボタンの下に出すエリアのボタンで選んだエリア（"all" はその県すべて）
+  const [areaSel, setAreaSel] = useState<AreaKey | "all">("all");
   const [panelOpen, setPanelOpen] = useState(false);
 
   // URL で県やエリアの指定がないときは、前回選んだ県を復元する
@@ -108,6 +124,7 @@ export function ResortExplorer({
     setPrefSel(value);
     // 県を選んだらエリアの絞り込みは解除して、その県を全部見せる
     setSelected(new Set(ALL_KEYS));
+    setAreaSel("all");
     try {
       if (value === "all") localStorage.removeItem(PREF_STORAGE_KEY);
       else localStorage.setItem(PREF_STORAGE_KEY, value);
@@ -132,6 +149,7 @@ export function ResortExplorer({
       (r) =>
         selected.has(r.areaKey) &&
         (prefSel === "all" || r.prefecture === prefSel) &&
+        (areaSel === "all" || r.areaKey === areaSel) &&
         FEATURES.every((f) => !features.has(f.key) || f.test(r)) &&
         (!q ||
           r.name.includes(q) ||
@@ -150,7 +168,7 @@ export function ResortExplorer({
           PREF_ORDER.indexOf(a.prefecture) - PREF_ORDER.indexOf(b.prefecture),
       );
     return filtered;
-  }, [resorts, selected, features, query, sort, prefSel]);
+  }, [resorts, selected, features, query, sort, prefSel, areaSel]);
 
   const toggleArea = (key: AreaKey) =>
     setSelected((prev) => {
@@ -189,11 +207,37 @@ export function ResortExplorer({
     .map(([label, count]) => ({ label, count }))
     .sort((a, b) => b.count - a.count);
 
+  // エリアのボタン：選んだ県のエリアを件数の多い順、「すべて」は最後。エリアが1つだけの県では出さない
+  const areaButtons =
+    prefSel === "all"
+      ? []
+      : [
+          ...resorts
+            .filter((r) => r.prefecture === prefSel)
+            .reduce(
+              (m, r) => m.set(r.areaKey, (m.get(r.areaKey) ?? 0) + 1),
+              new Map<AreaKey, number>(),
+            ),
+        ]
+          .map(([key, count]) => ({ key, count }))
+          .sort((a, b) => b.count - a.count);
+
+  // 設備・特徴のボタン：選んでいる県・エリアの中で当てはまる件数（0件のものは出さない）
+  const scope = resorts.filter(
+    (r) =>
+      (prefSel === "all" || r.prefecture === prefSel) &&
+      (areaSel === "all" || r.areaKey === areaSel),
+  );
+  const featureButtons = FEATURES.map((f) => ({
+    ...f,
+    count: scope.filter(f.test).length,
+  })).filter((f) => f.count > 0 || features.has(f.key));
+
   const two = list.length >= 5;
   const activeCount = (selected.size < ALL_KEYS.length ? 1 : 0) + features.size;
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
-  const filterKey = `${[...selected].join()}|${[...features].join()}|${query}|${sort}|${prefSel}`;
+  const filterKey = `${[...selected].join()}|${[...features].join()}|${query}|${sort}|${prefSel}|${areaSel}`;
   // カードの登場アニメーションは最初の表示だけ。絞り込みのたびに全カードを作り直して
   // アニメーションさせると、スマホで切り替わりが遅く見える（押しても変わらないように見える）ため
   const firstKey = useRef(filterKey);
@@ -425,6 +469,75 @@ export function ResortExplorer({
             )}
           </div>
         </fieldset>
+
+        {areaButtons.length > 1 && (
+          <fieldset className="no-scrollbar -mx-4 -mt-2 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
+            <legend className="sr-only">{prefSel}のエリアで絞り込む</legend>
+            <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
+              {[
+                ...areaButtons,
+                {
+                  key: "all" as const,
+                  count: areaButtons.reduce((n, a) => n + a.count, 0),
+                },
+              ].map((a) => {
+                const on = areaSel === a.key;
+                return (
+                  <button
+                    key={a.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => setAreaSel(a.key)}
+                    className={`chip inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 text-xs font-semibold ${
+                      on
+                        ? "border-navy-700 bg-[#E6F2FF] text-navy-700"
+                        : "border-line bg-white text-[#4B5563]"
+                    }`}
+                  >
+                    {a.key === "all"
+                      ? `${prefSel}すべて`
+                      : (AREA_NAME.get(a.key) ?? a.key)}
+                    <span className="chip-count text-[10px] font-medium tabular-nums text-sub">
+                      {a.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+
+        {featureButtons.length > 0 && (
+          <fieldset className="no-scrollbar -mx-4 -mt-2 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0">
+            <legend className="sr-only">
+              設備・特徴で絞り込む（複数選べます）
+            </legend>
+            <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
+              {featureButtons.map((f) => {
+                const on = features.has(f.key);
+                return (
+                  <button
+                    key={f.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => toggleFeature(f.key)}
+                    className={`chip inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2.5 text-xs font-semibold ${
+                      on
+                        ? "border-navy-700 bg-[#E6F2FF] text-navy-700"
+                        : "border-line bg-white text-[#4B5563]"
+                    }`}
+                  >
+                    {on && <Check aria-hidden size={12} strokeWidth={3} />}
+                    {f.short ?? f.label}
+                    <span className="chip-count text-[10px] font-medium tabular-nums text-sub">
+                      {f.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
 
         <div
           className="reveal flex flex-wrap items-center justify-between gap-3"
