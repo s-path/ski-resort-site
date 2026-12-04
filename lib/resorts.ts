@@ -595,8 +595,9 @@ const MORE_MYOKO: Resort[] = [
     prefecture: "新潟",
     areaKey: "myoko",
     areaLabel: "妙高",
+    // 公式発表：12/19（土）営業開始予定（alpenblick-resort.com 2026-11-12 のお知らせ。2026-12-04 確認）
     status: "planned",
-    openingDate: "2026-12-12",
+    openingDate: "2026-12-19",
     tags: ["キッズパーク", "温泉"],
   }),
   more({
@@ -827,7 +828,9 @@ const MORE_TOSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "sugadaira",
     areaLabel: "菅平",
-    status: "unknown",
+    // 12/12（土）から。土日祝と12/28〜1/5などの特定日のみ営業（スノーナビ 2026-10-21 の記事。2026-12-04 確認）
+    status: "planned",
+    openingDate: "2026-12-12",
   }),
   more({
     id: "yunomaru",
@@ -845,7 +848,10 @@ const MORE_TOSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "saku",
     areaLabel: "小諸",
-    status: "unknown",
+    // 11/23（月祝）プレオープン、11/28（土）グランドオープン（公式 asama2000.com 2026-11-26 のお知らせ。2026-12-04 確認）
+    status: "open",
+    openingDate: "2026-11-23",
+    url: "https://asama2000.com/",
     tags: ["キッズパーク"],
   }),
   more({
