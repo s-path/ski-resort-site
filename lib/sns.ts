@@ -170,6 +170,81 @@ const SNS: Record<string, ResortSns> = {
   whitevalley: {
     x: "https://x.com/whitevalleyski",
   },
+  // 2026-12-04 追加（新潟）
+  "akakura-kanko": {
+    instagram: "https://www.instagram.com/akakurakanko_ski_sky/",
+  },
+  "akakura-onsen": {
+    instagram: "https://www.instagram.com/akakuraonsenskiarea/",
+    x: "https://x.com/akakuraakakura",
+  },
+  arai: {
+    instagram: "https://www.instagram.com/lottearairesort/",
+  },
+  "charmant-hiuchi": {
+    instagram: "https://www.instagram.com/insidercharmant/",
+    x: "https://x.com/insidercharmant",
+    youtube: "https://www.youtube.com/@charmant_hiuchi",
+  },
+  "chateau-shiozawa": {
+    youtube: "https://www.youtube.com/channel/UCDH6Go0Sp3Ed0fluqm0Gz0A",
+  },
+  "hakkaisan-sanroku": {
+    x: "https://x.com/hakkaisanroku36",
+  },
+  ikenotaira: {
+    instagram: "https://www.instagram.com/alpenblick.resort/",
+    x: "https://x.com/ikenotairainfo",
+    youtube: "https://www.youtube.com/channel/UCQLTDS8disWMxx1_jB3Ad2A",
+  },
+  iwappara: {
+    instagram: "https://www.instagram.com/iwappara_ig/",
+    x: "https://x.com/iwappara",
+    youtube: "https://www.youtube.com/@iwapparachannel",
+  },
+  "joetsu-kokusai": {
+    instagram: "https://www.instagram.com/jokoku_ig/",
+    x: "https://x.com/jokoku_tw",
+    youtube: "https://www.youtube.com/user/jkokusaichannel",
+  },
+  kagura: {
+    instagram: "https://www.instagram.com/kagura__gram/",
+    x: "https://x.com/kaguraski9221",
+  },
+  maiko: {
+    instagram: "https://www.instagram.com/maikosnowresort/",
+    x: "https://x.com/maiko_snow",
+    youtube: "https://www.youtube.com/@maikosnowresort",
+  },
+  muika: {
+    instagram: "https://www.instagram.com/muicasnowresort/",
+    x: "https://x.com/muicasnowresort",
+  },
+  "muikamachi-hakkaisan": {
+    instagram: "https://www.instagram.com/hakkaisanski/",
+    x: "https://x.com/hakkai39",
+  },
+  "myoko-runrun": {},
+  naspa: {
+    instagram: "https://www.instagram.com/naspa_ski_official/",
+    x: "https://x.com/naspanewotani",
+  },
+  okutadami: {
+    x: "https://x.com/OkutaShipski",
+  },
+  suginohara: {
+    instagram: "https://www.instagram.com/suginohara_official/",
+  },
+  "yuzawa-kogen": {
+    instagram: "https://www.instagram.com/yuzawakogen/",
+    x: "https://x.com/yuzawakogen",
+  },
+  "yuzawa-nakazato": {
+    x: "https://x.com/yuzawa_nakazato",
+  },
+  "yuzawa-park": {
+    instagram: "https://www.instagram.com/yuzawapark_ski/",
+  },
 };
 
 const ALLOWED_HOSTS: Record<SnsKind, string[]> = {
