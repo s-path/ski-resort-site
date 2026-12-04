@@ -3,10 +3,14 @@ import Link from "next/link";
 import { ExternalIcon } from "@/components/Badges";
 import { GuidePage } from "@/components/GuidePage";
 import { IconTile } from "@/components/Icons";
+import { ShopExplorer } from "@/components/ShopExplorer";
+import { SHOPS, SHOPS_CHECKED_AT } from "@/lib/shops";
+import { formatJaDate } from "@/lib/site";
 
-const title = "スノーボードショップ特集｜神田のスポーツ店街と買い時のコツ";
+const title =
+  "スノーボードショップ特集｜関東で目的別に選ぶ・神田のスポーツ店街";
 const description =
-  "スノーボード・スキー用品を買うならどこ？専門店が集まる神田小川町スポーツ店街のお店、チューンナップに強いショップ、郊外の大型チェーン、初めての道具選びと買い時のコツをまとめました。";
+  "スノーボード用品を買うならどこ？はじめての一式・ブーツの悩み・チューンナップ・品ぞろえの4つの目的から、神田小川町スポーツ店街と関東各地の専門店を選べます。道具選びと買い時のコツも。";
 
 export const metadata: Metadata = {
   title,
@@ -14,64 +18,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/shops" },
   openGraph: { url: "/shops", title, description },
 };
-
-type Shop = { name: string; kind: string; text: string };
-
-const KANDA: Shop[] = [
-  {
-    name: "石井スポーツ 神田本館",
-    kind: "スキー・スノボ専門の大型店",
-    text: "駿河台下にある大型店。板・ブーツ・ウェアまでひととおり見比べられるので、最初の1軒に。",
-  },
-  {
-    name: "ヴィクトリア 御茶ノ水本店",
-    kind: "総合スポーツ店",
-    text: "靖国通り沿いの大型店。ウィンタースポーツ用品のほか、ほかのスポーツ用品もまとめて見られます。",
-  },
-  {
-    name: "ムラサキスポーツ 神田小川町店",
-    kind: "横乗り系チェーンの旗艦店",
-    text: "スノーボードの品ぞろえが豊富。2号店の「ボーダーズ神田店」はグラトリ系のギアやトレンドのウェアが中心で、道具を試せるコーナーもあります。",
-  },
-  {
-    name: "THE SUNS 神田小川町店",
-    kind: "スノボ・サーフィン専門",
-    text: "ムラサキスポーツが手がける3フロアの大型店。新作ウェアや小物をまとめてチェックしたいときに。",
-  },
-  {
-    name: "BUMPS 神田店",
-    kind: "路地裏の老舗スノボショップ",
-    text: "靖国通りから1本入ったところにある老舗。大型店とは違う、相談しやすい雰囲気が魅力です。",
-  },
-  {
-    name: "JUICE",
-    kind: "チューンナップに強い",
-    text: "小川町駅の近く。ワックスやエッジのメンテナンスに力を入れていて、マニアックなアイテムもそろいます。",
-  },
-  {
-    name: "ワンメイク チューンナップショップ",
-    kind: "メンテナンス専門",
-    text: "チューンナップの専門店。買った板の手入れや、シーズン前の仕上げを頼みたいときに。",
-  },
-];
-
-const OTHERS = [
-  "switcheast（スノーボード専門）",
-  "SELECT（スノーボード専門）",
-  "カンダハー（スキー・山の道具）",
-  "さかいやスポーツ（山・アウトドア）",
-];
-
-const CHAINS = [
-  {
-    name: "ムラサキスポーツ",
-    text: "関東各地のショッピングモールに店舗があります（例：イオンモール高崎・太田、さいたまコクーンシティ、越谷レイクタウン、宇都宮福田屋）。近くの店でサイズを合わせられるのが便利。",
-  },
-  {
-    name: "石井スポーツ",
-    text: "スキー・スノーボード用品の専門チェーン。家電量販店の中に売り場がある店舗もあり、ネット通販も使えます。",
-  },
-];
 
 const TIPS = [
   {
@@ -97,37 +43,26 @@ export default function ShopsPage() {
     <GuidePage
       path="/shops"
       title={title}
-      lead="スノーボードやスキーの道具を買うなら、実物を見て、試し履きして、店員さんに相談できるお店がいちばん。専門店が集まる東京・神田のスポーツ店街を中心に、メンテナンスに強いお店や郊外のチェーン店、買い時のコツを紹介します。"
+      lead={`スノーボードの道具を買うなら、実物を見て、試し履きして、店員さんに相談できるお店がいちばん。神田のスポーツ店街と関東各地の専門店${SHOPS.length}店を、「はじめての一式」「ブーツ・足の悩み」「チューンナップ」「品ぞろえ」の目的別に選べるようにしました。`}
       items={[]}
+      note={
+        <>
+          <time dateTime={SHOPS_CHECKED_AT}>
+            {formatJaDate(SHOPS_CHECKED_AT)}
+          </time>
+          に確認。営業時間・定休日は季節で変わる店が多いので、行く前に各店の公式サイトやSNSで確かめてください。
+        </>
+      }
     >
       <section className="flex flex-col gap-4">
         <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="pin" />
-          神田小川町スポーツ店街
+          <IconTile name="shop" />
+          目的と地域から選ぶ
         </h2>
         <p className="text-[15px] leading-[1.8] text-[#4B5563]">
-          靖国通りの駿河台下交差点から小川町交差点までの約400mに、スキー・スノーボード・登山などのお店が並ぶ通りです。20店舗以上が加盟する「神田スポーツ店連絡協議会」があり、1日で何軒もはしごして見比べられます。最寄り駅は都営新宿線の小川町駅、東京メトロの新御茶ノ水駅・淡路町駅・神保町駅、JR御茶ノ水駅。
+          はじめて一式そろえるのか、ブーツで足が痛いのか、板の手入れを頼みたいのかで、向いているお店は変わります。下のチップで目的を選ぶと、そのお店だけが地域ごとに並びます。
         </p>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {KANDA.map((s) => (
-            <li
-              key={s.name}
-              className="flex flex-col gap-1.5 rounded-xl border border-line p-5"
-            >
-              <span className="w-fit rounded-full bg-navy-100 px-2.5 py-0.5 text-xs font-semibold text-navy-700">
-                {s.kind}
-              </span>
-              <h3 className="text-base font-bold text-navy-950">{s.name}</h3>
-              <p className="text-sm leading-[1.7] text-[#4B5563]">{s.text}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="text-sm leading-[1.8] text-[#4B5563]">
-          ほかにも {OTHERS.join("、")} などがあります。
-        </p>
-        <p className="text-xs text-sub">
-          営業時間・定休日は季節で変わる店が多いので、行く前に各店の公式サイトやSNSで確認してください。
-        </p>
+        <ShopExplorer />
       </section>
 
       <section className="flex flex-col gap-3 rounded-xl bg-sun-100 p-5 sm:p-6">
@@ -147,24 +82,6 @@ export default function ShopsPage() {
           神田スポーツ店連絡協議会
           <ExternalIcon />
         </a>
-      </section>
-
-      <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="map" />
-          神田まで行けないときは
-        </h2>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {CHAINS.map((c) => (
-            <li
-              key={c.name}
-              className="flex flex-col gap-1.5 rounded-xl border border-line p-5"
-            >
-              <h3 className="text-base font-bold text-navy-950">{c.name}</h3>
-              <p className="text-sm leading-[1.7] text-[#4B5563]">{c.text}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="flex flex-col gap-4">

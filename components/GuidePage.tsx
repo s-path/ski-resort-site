@@ -46,6 +46,8 @@ type Props = {
   prefFilter?: boolean;
   /** チップの件数を数える対象（ページに並ぶカードと同じもの）。省略時は items */
   prefItems?: Resort[];
+  /** リード下の注意書き（スキー場ではないページ用）。省略時は更新日とスキー場の公式確認のお願い */
+  note?: ReactNode;
   children: ReactNode;
 };
 
@@ -57,6 +59,7 @@ export function GuidePage({
   items,
   prefFilter = false,
   prefItems,
+  note,
   children,
 }: Props) {
   const jsonLd = [
@@ -122,10 +125,14 @@ export function GuidePage({
         </div>
         <p className="text-[15px] leading-[1.8] text-[#4B5563]">{lead}</p>
         <p className="text-xs text-sub">
-          <time dateTime={DATA_UPDATED_AT}>
-            {formatJaDate(DATA_UPDATED_AT)}
-          </time>
-          更新。オープン日・料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
+          {note ?? (
+            <>
+              <time dateTime={DATA_UPDATED_AT}>
+                {formatJaDate(DATA_UPDATED_AT)}
+              </time>
+              更新。オープン日・料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
+            </>
+          )}
         </p>
       </header>
 
