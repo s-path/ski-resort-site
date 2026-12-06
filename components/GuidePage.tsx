@@ -17,6 +17,7 @@ import { ShortVideoCard } from "./ShortVideoCard";
 export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/open-status", label: "いまのオープン状況", icon: "open" },
   { href: "/opening", label: "オープン日一覧（2026-27）", icon: "calendar" },
+  { href: "/new-year", label: "年末年始に滑れるスキー場", icon: "sparkle" },
   { href: "/tickets", label: "リフト券の料金比較", icon: "ticket" },
   { href: "/early-bird", label: "早割リフト券まとめ", icon: "deal" },
   { href: "/rental", label: "レンタル料金の比較", icon: "rental" },
