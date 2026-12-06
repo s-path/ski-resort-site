@@ -39,27 +39,23 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
   },
   kagura: {
     description:
-      "かぐら・みつまた・田代の3エリアからなる大きなスキー場。標高が高く、春先までパウダースノーを楽しめます。最長6kmのコースがあり、苗場とはドラゴンドラでつながっています。",
+      "かぐら・みつまた・田代の3つのエリアからなる30コースのスキー場。標高差は1,225mあり、最長6,000mのロングコースを滑れます。かぐら・みつまたエリアは5月中旬ごろまでと営業期間が長く、田代エリアの下には苗場とつながる「苗場ドラゴンドラ」（5,481m）の山頂駅があります。",
     specs: [
-      { label: "標高", value: "620–1,845 m" },
       { label: "標高差", value: "1,225 m" },
-      { label: "コース数", value: "32" },
+      { label: "コース数", value: "30" },
       { label: "最長滑走距離", value: "6,000 m" },
       { label: "最大斜度", value: "32°" },
     ],
-    access: [
-      { label: "車", value: "関越道 湯沢ICから約15分（みつまた）" },
-      {
-        label: "電車",
-        value: "上越新幹線 越後湯沢駅からバスで約20分（みつまた）",
-      },
-    ],
-    source: NIIGATA(10682),
+    source: {
+      label: "かぐらスキー場 公式サイト（プリンスホテルズ＆リゾーツ）",
+      url: "https://www.princehotels.co.jp/ski/kagura/winter/coursemap/",
+    },
     checkedAt: "2026-12-06",
   },
+
   gala: {
     description:
-      "新幹線のガーラ湯沢駅を降りるとすぐゲレンデ。標高800mのゴンドラ山頂駅から3つのエリアが広がり、緩急さまざまな16コースがあります。温泉やプールのある日帰り施設も併設。",
+      "北エリア6・中央エリア5・南エリア4の3つのエリアと下山コースを合わせて16コース。ゲレンデ面積は70haで、初級35%・中級45%・上級20%とバランスのよい構成です。最長2,500m、最大斜度33°のコースがあります。",
     specs: [
       { label: "標高", value: "358–1,181 m" },
       { label: "標高差", value: "823 m" },
@@ -68,13 +64,14 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
       { label: "最大斜度", value: "33°" },
     ],
     levels: { beginner: 35, intermediate: 45, advanced: 20 },
-    access: [
-      { label: "車", value: "関越道 湯沢ICから約5分" },
-      { label: "電車", value: "上越新幹線 ガーラ湯沢駅に直結" },
-    ],
-    source: NIIGATA(10692),
+    lifts: [{ label: "リフト", count: 11 }],
+    source: {
+      label: "GALA湯沢スキー場 公式サイト",
+      url: "https://gala.co.jp/winter/?p=7",
+    },
     checkedAt: "2026-12-06",
   },
+
   kandatsu: {
     description:
       "湯沢ICから車で約3分。最長3,500mのコースに、パーク・パウダー・モーグルなど4つのエリアがあり、いろいろな滑り方を楽しめます。大浴場や仮眠スペースのある施設もあります。",
@@ -232,6 +229,29 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
     source: {
       label: "焼額山スキー場 公式サイト（プリンスホテルズ＆リゾーツ）",
       url: "https://www.princehotels.co.jp/ski/shiga/winter/coursemap/",
+    },
+    checkedAt: "2026-12-06",
+  },
+  kawaba: {
+    description:
+      "初級4・中級4・上級4の12コースで、上級者向けは最大34°の「無名峰トライアル」など滑りがいのある斜面がそろっています。非圧雪のパウダー専用エリア「OFF THE PISTE」は、講習動画の視聴と受付での手続き（ココヘリの携帯）をした人だけが入れます。営業前に雪上車で山頂へ上がる「ファーストトラック」（WEB予約）もあります。ゲレンデ直結の立体駐車場は900台です。",
+    specs: [
+      { label: "コース数", value: "12" },
+      { label: "最長滑走距離", value: "2,000 m（クリスタルコース）" },
+      { label: "最大斜度", value: "34°" },
+    ],
+    lifts: [{ label: "リフト", count: 5 }],
+    access: [
+      { label: "車", value: "関越道 沼田ICからいちばん近いスキー場" },
+      {
+        label: "シャトル",
+        value:
+          "道の駅 川場田園プラザ（第4駐車場）から無料シャトルバス（2026年3月22日まで）",
+      },
+    ],
+    source: {
+      label: "川場スキー場 公式サイト",
+      url: "https://www.kawaba.co.jp/gelande/",
     },
     checkedAt: "2026-12-06",
   },
