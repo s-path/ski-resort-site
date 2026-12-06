@@ -12,6 +12,11 @@ const NIIGATA = (id: number) => ({
   url: `https://niigata-kankou.or.jp/ski/${id}`,
 });
 
+const GLTJP = (id: number) => ({
+  label: "Good Luck Trip（掲載施設が確認した情報）",
+  url: `https://www.gltjp.com/ja/directory/item/${id}/`,
+});
+
 export const RESORT_DETAILS: Record<string, ResortDetail> = {
   naeba: {
     description:
@@ -160,6 +165,74 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
       { label: "電車", value: "JR上越線 六日町駅からバスで約30分（終点下車）" },
     ],
     source: NIIGATA(10701),
+    checkedAt: "2026-12-06",
+  },
+  happo: {
+    description:
+      "1998年の長野冬季オリンピックでアルペン競技の会場になった、単体では国内最大級のスキー場。山頂（1,831m）からは白馬三山などの北アルプスを一望できます。子どもや初めての人向けの「なきやまスノーランド」もあります。",
+    specs: [{ label: "山頂標高", value: "1,831 m" }],
+    source: GLTJP(14194),
+    checkedAt: "2026-12-06",
+  },
+  nozawa: {
+    description:
+      "野沢温泉の温泉街のすぐそばにある大きなスキー場で、40以上のコースがあり、約4割は初心者向け。子ども用のコースやソリ・チュービングのコースもあり、家族で一日楽しめます。",
+    specs: [{ label: "コース数", value: "40以上" }],
+    access: [{ label: "車", value: "上信越道 豊田飯山ICから約25分" }],
+    source: GLTJP(14233),
+    checkedAt: "2026-12-06",
+  },
+  marunuma: {
+    description:
+      "日光白根山ロープウェイを中心に広がる、標高2,000mのスキー場。例年11月下旬から5月初めごろまでと営業期間が長く、山頂からの4kmのロングコースを楽しめます。センターステーションには日帰り温泉（座禅温泉）があります。",
+    specs: [
+      { label: "山頂標高", value: "2,000 m" },
+      { label: "コース数", value: "12" },
+      { label: "最長滑走距離", value: "4,000 m" },
+    ],
+    access: [{ label: "車", value: "練馬ICから約2時間30分" }],
+    source: GLTJP(15202),
+    checkedAt: "2026-12-06",
+  },
+  tambara: {
+    description:
+      "8コースのうち約8割が初中級者向けで、子どものスキーデビューにも向いたスキー場。第1リフト降り場からのファミリーコースは約750mで、平均5度のゆるやかな斜面です。雪遊び専用エリア「たんばランド」もあります。",
+    specs: [{ label: "コース数", value: "8" }],
+    access: [
+      { label: "車", value: "東京から関越道で約2時間" },
+      { label: "電車", value: "JR沼田駅から無料シャトルバス" },
+    ],
+    source: GLTJP(15335),
+    checkedAt: "2026-12-06",
+  },
+  fujiten: {
+    description:
+      "富士山のふもと、鳴沢村にあるスキー場。初心者から上級者までの7コースがあり、振り返ると富士山が見えます。ソリや雪遊びができる「ちびっこ愛ランド」や、スノーボーダー向けのパークもあります。",
+    specs: [{ label: "コース数", value: "7" }],
+    lifts: [{ label: "リフト", count: 4 }],
+    access: [
+      { label: "車", value: "中央道 河口湖ICから約20分" },
+      { label: "電車", value: "富士急行線 河口湖駅からタクシーで約20分" },
+    ],
+    source: {
+      label: "富士の国やまなし観光ネット（山梨県公式観光情報）",
+      url: "https://www.yamanashi-kankou.jp/kankou/spot/p2_3201.html",
+    },
+    checkedAt: "2026-12-06",
+  },
+  "shiga-yakebitaiyama": {
+    description:
+      "針葉樹林の中を滑る林間コースが特徴の、志賀高原のスキー場。初級者から上級者まで楽しめる20コースがあり、整備（グルーミング）の行き届いたゲレンデで知られています。",
+    specs: [
+      { label: "標高差", value: "440 m" },
+      { label: "コース数", value: "20" },
+      { label: "最長滑走距離", value: "2,430 m" },
+      { label: "最大斜度", value: "39°" },
+    ],
+    source: {
+      label: "焼額山スキー場 公式サイト（プリンスホテルズ＆リゾーツ）",
+      url: "https://www.princehotels.co.jp/ski/shiga/winter/coursemap/",
+    },
     checkedAt: "2026-12-06",
   },
 };

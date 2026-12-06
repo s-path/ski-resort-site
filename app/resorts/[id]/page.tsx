@@ -65,14 +65,29 @@ const hasValue = (v: string) => !v.startsWith(NO_VALUE);
 
 const card = "rounded-xl border border-line";
 
+/** 同じ項目とみなすラベル（カードの短い名前 → 詳しい情報の名前） */
+const SPEC_ALIAS: Record<string, string> = {
+  最長滑走: "最長滑走距離",
+  山頂標高: "標高",
+  最高地点: "標高",
+};
+
 export default async function ResortPage({ params }: Props) {
   const { id } = await params;
   const r = getResort(id);
   if (!r) notFound();
   const d = r.detail;
-  const specs = (d?.specs ?? r.stats.filter((s) => s.label !== "積雪")).filter(
-    (s) => hasValue(s.value),
-  );
+  // 詳しい情報（出典付き）を先に、カードの数字のうち同じ項目でないものを後ろに足す
+  const same = (label: string) => SPEC_ALIAS[label] ?? label;
+  const detailSpecs = d?.specs ?? [];
+  const specs = [
+    ...detailSpecs,
+    ...r.stats.filter(
+      (s) =>
+        s.label !== "積雪" &&
+        !detailSpecs.some((x) => same(x.label) === same(s.label)),
+    ),
+  ].filter((s) => hasValue(s.value));
   const t = getTickets(r.id);
   const snow = await getSnowReport();
 
@@ -353,7 +368,7 @@ export default async function ResortPage({ params }: Props) {
               )}
               {d?.source && (
                 <p className="text-xs leading-[1.7] text-sub">
-                  出典：
+                  解説・アクセスと詳しいデータの出典：
                   <a
                     href={d.source.url}
                     target="_blank"
