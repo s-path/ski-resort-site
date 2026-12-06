@@ -6,7 +6,7 @@ import { gaId } from "@/lib/site";
 
 const title = "プライバシーポリシー";
 const description =
-  "SNOWLINE 関東で使っているアクセス解析（Google アナリティクス・Vercel Analytics）、地図の埋め込み、お気に入りの保存、アフィリエイト広告について説明します。";
+  "SNOWLINE 関東で使っているアクセス解析（Google アナリティクス）、地図の埋め込み、お気に入りの保存、アフィリエイト広告について説明します。";
 
 export const metadata: Metadata = {
   title,
@@ -106,28 +106,21 @@ export default function PrivacyPage() {
         </Section>
       )}
 
-      <Section heading="アクセス解析（Vercel Analytics）">
-        <p>
-          表示の速さやページごとの閲覧数を見るために、Vercel Inc. の Vercel
-          Analytics と Speed Insights を使っています。これらは Cookie
-          を使わず、個人を特定できる情報も集めません。計測を止める方法は下の「このサイトでの計測を止める」をご覧ください。
-        </p>
-      </Section>
-
-      <Section heading="このサイトでの計測を止める">
-        <p>
-          このサイトでの計測だけを止めたいときは「
-          <NotrackLink value="1">計測を止める</NotrackLink>
-          」を開いてください。お使いのブラウザに印（localStorage）を残し、以降は
-          {gaId() ? "Google アナリティクスと " : ""}
-          Vercel Analytics・Speed Insights に送りません。元に戻すときは「
-          <NotrackLink value="0">計測を再開する</NotrackLink>
-          」を開いてください。
-        </p>
-        <p>
-          印はブラウザごとに残ります。別のブラウザや端末で見るとき、閲覧データを消したときは、もう一度開いてください。
-        </p>
-      </Section>
+      {gaId() && (
+        <Section heading="このサイトでの計測を止める">
+          <p>
+            このサイトでの計測だけを止めたいときは「
+            <NotrackLink value="1">計測を止める</NotrackLink>
+            」を開いてください。お使いのブラウザに印（localStorage）を残し、以降は
+            Google アナリティクスに送りません。元に戻すときは「
+            <NotrackLink value="0">計測を再開する</NotrackLink>
+            」を開いてください。
+          </p>
+          <p>
+            印はブラウザごとに残ります。別のブラウザや端末で見るとき、閲覧データを消したときは、もう一度開いてください。
+          </p>
+        </Section>
+      )}
 
       <Section heading="地図の埋め込み（Google マップ）">
         <p>
