@@ -40,6 +40,25 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
+/**
+ * 計測の停止・再開のリンク。印は components/SiteAnalytics.tsx が最初の読み込み時に付けるので、
+ * next/link（画面遷移だけ）ではなく通常のリンクでページを読み込み直す
+ */
+function NotrackLink({
+  value,
+  children,
+}: {
+  value: "0" | "1";
+  children: React.ReactNode;
+}) {
+  return (
+    // ページを読み込み直して印を付けるため、あえて通常のリンクにする
+    <a href={`/?notrack=${value}`} className="tlink font-semibold">
+      {children}
+    </a>
+  );
+}
+
 export default function PrivacyPage() {
   const affiliate = hotelsEnabled() || Boolean(amazonTag());
   return (
@@ -91,7 +110,22 @@ export default function PrivacyPage() {
         <p>
           表示の速さやページごとの閲覧数を見るために、Vercel Inc. の Vercel
           Analytics と Speed Insights を使っています。これらは Cookie
-          を使わず、個人を特定できる情報も集めません。
+          を使わず、個人を特定できる情報も集めません。計測を止める方法は下の「このサイトでの計測を止める」をご覧ください。
+        </p>
+      </Section>
+
+      <Section heading="このサイトでの計測を止める">
+        <p>
+          このサイトでの計測だけを止めたいときは「
+          <NotrackLink value="1">計測を止める</NotrackLink>
+          」を開いてください。お使いのブラウザに印（localStorage）を残し、以降は
+          {gaId() ? "Google アナリティクスと " : ""}
+          Vercel Analytics・Speed Insights に送りません。元に戻すときは「
+          <NotrackLink value="0">計測を再開する</NotrackLink>
+          」を開いてください。
+        </p>
+        <p>
+          印はブラウザごとに残ります。別のブラウザや端末で見るとき、閲覧データを消したときは、もう一度開いてください。
         </p>
       </Section>
 

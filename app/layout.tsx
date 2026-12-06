@@ -1,9 +1,7 @@
-import { GoogleAnalytics } from "@next/third-parties/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { GUIDE_LINKS } from "@/components/GuidePage";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SiteHeader } from "@/components/SiteHeader";
 import { amazonTag } from "@/lib/gear";
 import { hotelsEnabled } from "@/lib/hotels";
@@ -116,10 +114,8 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
-        <Analytics />
-        <SpeedInsights />
+        <SiteAnalytics gaId={gaId()} />
       </body>
-      {gaId() && <GoogleAnalytics gaId={gaId() as string} />}
     </html>
   );
 }
