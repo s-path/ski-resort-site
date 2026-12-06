@@ -68,6 +68,7 @@ const card = "rounded-xl border border-line";
 /** 同じ項目とみなすラベル（カードの短い名前 → 詳しい情報の名前） */
 const SPEC_ALIAS: Record<string, string> = {
   最長滑走: "最長滑走距離",
+  ダウンヒル: "最長滑走距離",
   山頂標高: "標高",
   最高地点: "標高",
 };
