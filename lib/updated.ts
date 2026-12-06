@@ -1,0 +1,57 @@
+import { GEAR_CHECKED_AT } from "./gear";
+import { RENTAL_CHECKED_AT } from "./rentals";
+import { type Resort, resorts } from "./resorts";
+import { SHOPS_CHECKED_AT } from "./shops";
+import { todayInTokyo } from "./site";
+import { SNS_CHECKED_AT } from "./sns";
+import { TICKETS_CHECKED_AT } from "./tickets";
+
+/**
+ * ページごとの更新日（YYYY-MM-DD）。sitemap の lastmod・ページに出す更新日・構造化データの dateModified に使う。
+ * サイト全体の更新日を全ページに付けるのではなく、そのページの中身が実際に変わった日を返す
+ */
+
+const latest = (...dates: (string | undefined)[]) =>
+  dates
+    .filter((d): d is string => Boolean(d))
+    .sort()
+    .at(-1) as string;
+
+/** スキー場の詳細ページ：料金・レンタル・SNS の確認日、個別に直した日、オープン予定日（その日に「営業中」に変わる）のうち最も新しい日 */
+export function resortUpdatedAt(r: Resort, today = todayInTokyo()) {
+  const opened =
+    r.openingDate && r.openingDate <= today ? r.openingDate : undefined;
+  return latest(
+    TICKETS_CHECKED_AT,
+    RENTAL_CHECKED_AT,
+    SNS_CHECKED_AT,
+    r.updatedAt,
+    opened,
+  );
+}
+
+/** スキー場の一覧を載せるページ：載せているスキー場の更新日のうち最も新しい日 */
+export function resortsUpdatedAt(
+  list: Resort[] = resorts,
+  today = todayInTokyo(),
+) {
+  return latest(...list.map((r) => resortUpdatedAt(r, today)));
+}
+
+/** 独自のデータを持つ特集ページ。ここにないページはスキー場一覧の更新日を使う */
+const PAGE_UPDATED: Record<string, string> = {
+  "/early-bird": TICKETS_CHECKED_AT,
+  "/rental": RENTAL_CHECKED_AT,
+  "/shops": SHOPS_CHECKED_AT,
+  "/gear": GEAR_CHECKED_AT,
+  "/privacy": "2026-12-06",
+};
+
+export function pageUpdatedAt(path: string, today = todayInTokyo()) {
+  return PAGE_UPDATED[path] ?? resortsUpdatedAt(resorts, today);
+}
+
+/** ゲレンデ速報の一覧：最新の動画の公開日 */
+export function videosUpdatedAt(dates: string[]) {
+  return latest(...dates);
+}

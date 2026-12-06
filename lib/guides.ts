@@ -128,3 +128,22 @@ export function resortsByAdultPrice() {
     })
     .sort((a, b) => a.tickets.adultMin - b.tickets.adultMin);
 }
+
+/** 年末年始の目安（この日までにオープン予定なら、年末年始に滑れるスキー場として載せる） */
+export const NEW_YEAR_BY = "2026-12-29";
+
+/**
+ * 年末年始に滑れるスキー場：営業中か、NEW_YEAR_BY までにオープン予定のスキー場（オープンが早い順）。
+ * 確認中・今季休業は入れない
+ */
+export function newYearResorts() {
+  return byOpening(
+    resorts.filter(
+      (r) =>
+        r.status === "open" ||
+        (r.status === "planned" &&
+          !!r.openingDate &&
+          r.openingDate <= NEW_YEAR_BY),
+    ),
+  );
+}
