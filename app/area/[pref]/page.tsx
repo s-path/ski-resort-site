@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuidePage, ResortList } from "@/components/GuidePage";
+import { PrefMap } from "@/components/PrefMap";
 import { PREF_PAGES, prefPage, resortsIn } from "@/lib/guides";
 
 type Props = { params: Promise<{ pref: string }> };
@@ -49,6 +50,7 @@ export default async function AreaPage({ params }: Props) {
       items={items}
     >
       <ResortList items={items} />
+      <PrefMap prefecture={p.prefecture} label={p.label} />
     </GuidePage>
   );
 }

@@ -12,3 +12,13 @@ export function mapQuery(r: Resort) {
 export function routeUrl(r: Resort) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery(r))}`;
 }
+
+/** 県内のスキー場を Googleマップで探すときの検索語（Google 側の検索結果なので、このサイトの一覧とは一致しない） */
+export function prefMapQuery(prefecture: string) {
+  return `${prefecture}県 スキー場`;
+}
+
+/** Googleマップで県内のスキー場の検索結果を開くURL */
+export function prefMapUrl(prefecture: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prefMapQuery(prefecture))}`;
+}
