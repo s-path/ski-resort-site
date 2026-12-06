@@ -1,8 +1,6 @@
 "use client";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { useEffect, useState } from "react";
 
 /** この端末を計測から外す印（localStorage のキー） */
@@ -17,7 +15,7 @@ function optedOut() {
 }
 
 /**
- * アクセス解析（GA4・Vercel Analytics・Speed Insights）。
+ * アクセス解析（GA4）。
  * 運営者の閲覧を数えないよう、?notrack=1 を一度開いた端末（ブラウザ）では計測しない。?notrack=0 で元に戻す。
  * 印は localStorage に残るので、次からは普通に見ても計測されない
  */
@@ -58,13 +56,8 @@ export function SiteAnalytics({ gaId }: { gaId?: string }) {
     return () => window.clearTimeout(id);
   }, [notice]);
 
-  // Vercel の計測は送る直前にも印を確かめる（あとから印を付けた場合も止まるように）
-  const skip = <T,>(e: T) => (optedOut() ? null : e);
-
   return (
     <>
-      <Analytics beforeSend={skip} />
-      <SpeedInsights beforeSend={skip} />
       {ready && !off && gaId && <GoogleAnalytics gaId={gaId} />}
       {notice && (
         <p
