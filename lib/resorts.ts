@@ -1343,7 +1343,7 @@ export const resorts: Resort[] = [
     openingDate: "2026-11-28",
     stats: [
       SNOW,
-      { label: "コース数", value: "23" },
+      { label: "コース数", value: "30" },
       { label: "最長滑走", value: "6,000 m" },
       { label: "リフト", value: "12基" },
     ],
@@ -1411,7 +1411,7 @@ export const resorts: Resort[] = [
     openingDate: "2026-12-19",
     stats: [
       SNOW,
-      { label: "コース数", value: "12" },
+      { label: "コース数", value: "16" },
       { label: "ガーラ湯沢駅から", value: "直結" },
       { label: "営業", value: "〜5/5" },
     ],
