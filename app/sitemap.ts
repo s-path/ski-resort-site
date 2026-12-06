@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...[
       "/open-status",
       "/opening",
+      "/new-year",
       "/early-bird",
       "/tickets",
       "/rental",
