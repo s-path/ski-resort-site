@@ -26,6 +26,7 @@ export function resortUpdatedAt(r: Resort, today = todayInTokyo()) {
     RENTAL_CHECKED_AT,
     SNS_CHECKED_AT,
     r.updatedAt,
+    r.detail?.checkedAt,
     opened,
   );
 }
