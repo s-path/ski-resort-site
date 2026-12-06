@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconTile } from "@/components/Icons";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
+import { jsonLdString } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
 
 const title = "動画でわかる ゲレンデ速報｜関東から行けるスキー場のオープン情報";
@@ -20,8 +22,51 @@ export const revalidate = 3600;
 
 export default function VideosPage() {
   const videos = publishedVideos();
+  // パンくずと動画の一覧（各動画の詳細は /videos/[id] の VideoObject）
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "トップ",
+          item: absoluteUrl("/"),
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "ゲレンデ速報",
+          item: absoluteUrl("/videos"),
+        },
+      ],
+    },
+    ...(videos.length > 0
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "ゲレンデ速報",
+            url: absoluteUrl("/videos"),
+            numberOfItems: videos.length,
+            itemListElement: videos.map((v, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: v.title,
+              url: absoluteUrl(`/videos/${v.id}`),
+            })),
+          },
+        ]
+      : []),
+  ];
   return (
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pb-16 pt-6 sm:gap-8 sm:px-6 sm:pb-[88px] sm:pt-10">
+      <script
+        type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: 自前のデータをエスケープして埋め込む構造化データ
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
       <div className="reveal flex flex-col gap-2">
         <p className="text-[13px] text-sub">
           <Link href="/" className="tlink text-sub">

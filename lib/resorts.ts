@@ -72,6 +72,8 @@ export type Resort = {
   /** 共通リフト券などでつながるスキー場のまとまり（例：「志賀高原」） */
   group?: string;
   detail?: ResortDetail;
+  /** このスキー場の情報（オープン日・営業状況など）を最後に確かめて直した日。ページの更新日に使う */
+  updatedAt?: string;
 };
 
 export const NO_VALUE = "—";
@@ -318,6 +320,7 @@ function more(o: {
   stats?: Stat[];
   tags?: string[];
   url?: string;
+  updatedAt?: string;
 }): Resort {
   const stats = o.stats ?? [];
   return {
@@ -596,6 +599,7 @@ const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     // 公式発表：12/19（土）営業開始予定（alpenblick-resort.com 2026-11-12 のお知らせ。2026-12-04 確認）
+    updatedAt: "2026-12-04",
     status: "planned",
     openingDate: "2026-12-19",
     tags: ["キッズパーク", "温泉"],
@@ -829,6 +833,7 @@ const MORE_TOSHIN: Resort[] = [
     areaKey: "sugadaira",
     areaLabel: "菅平",
     // 12/12（土）から。土日祝と12/28〜1/5などの特定日のみ営業（スノーナビ 2026-10-21 の記事。2026-12-04 確認）
+    updatedAt: "2026-12-04",
     status: "planned",
     openingDate: "2026-12-12",
   }),
@@ -849,6 +854,7 @@ const MORE_TOSHIN: Resort[] = [
     areaKey: "saku",
     areaLabel: "小諸",
     // 11/23（月祝）プレオープン、11/28（土）グランドオープン（公式 asama2000.com 2026-11-26 のお知らせ。2026-12-04 確認）
+    updatedAt: "2026-12-04",
     status: "open",
     openingDate: "2026-11-23",
     url: "https://asama2000.com/",
@@ -1114,6 +1120,7 @@ export const resorts: Resort[] = [
     areaKey: "minakami",
     areaLabel: "水上",
     // 2026-27シーズンは設備更新のため営業休止（公式X @whitevalleyski 2026-09-25 の投稿。2026-12-04 確認）
+    updatedAt: "2026-12-04",
     status: "closed",
     stats: [
       SNOW,

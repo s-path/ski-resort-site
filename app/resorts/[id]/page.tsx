@@ -23,9 +23,10 @@ import {
   resortJsonLd,
   resortTitle,
 } from "@/lib/seo";
-import { DATA_UPDATED_AT, formatJaDate, todayInTokyo } from "@/lib/site";
+import { formatJaDate, todayInTokyo } from "@/lib/site";
 import { getSns } from "@/lib/sns";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
+import { resortUpdatedAt } from "@/lib/updated";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -108,8 +109,8 @@ export default async function ResortPage({ params }: Props) {
                 {d?.description ?? resortDescription(r, t, todayInTokyo())}
               </p>
               <p className="text-xs text-sub">
-                <time dateTime={DATA_UPDATED_AT}>
-                  {formatJaDate(DATA_UPDATED_AT)}
+                <time dateTime={resortUpdatedAt(r)}>
+                  {formatJaDate(resortUpdatedAt(r))}
                 </time>
                 更新
               </p>

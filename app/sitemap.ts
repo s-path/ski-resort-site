@@ -1,14 +1,20 @@
 import type { MetadataRoute } from "next";
 import { PREF_PAGES } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
-import { absoluteUrl, DATA_UPDATED_AT } from "@/lib/site";
+import { absoluteUrl, todayInTokyo } from "@/lib/site";
+import { pageUpdatedAt, resortUpdatedAt, videosUpdatedAt } from "@/lib/updated";
 import { publishedVideos } from "@/lib/videos";
 
 // 公開日を迎えた動画を載せるため、定期的に作り直す
 export const revalidate = 3600;
 
+// 日付（YYYY-MM-DD）を日本時間の0時として lastmod にする
+const at = (date: string) => new Date(`${date}T00:00:00+09:00`);
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date(`${DATA_UPDATED_AT}T00:00:00+09:00`);
+  const today = todayInTokyo();
+  const videos = publishedVideos();
+  const lastModified = at(pageUpdatedAt("/", today));
   return [
     {
       url: absoluteUrl("/"),
@@ -39,11 +45,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...PREF_PAGES.map((p) => `/area/${p.slug}`),
     ].map((path) => ({
       url: absoluteUrl(path),
-      lastModified,
+      lastModified:
+        path === "/videos"
+          ? at(videosUpdatedAt(videos.map((v) => v.date)))
+          : at(pageUpdatedAt(path, today)),
       changeFrequency: "daily" as const,
       priority: 0.85,
     })),
-    ...publishedVideos().map((v) => ({
+    ...videos.map((v) => ({
       url: absoluteUrl(`/videos/${v.id}`),
       lastModified: new Date(`${v.date}T00:00:00+09:00`),
       changeFrequency: "monthly" as const,
@@ -51,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...resorts.map((r) => ({
       url: absoluteUrl(`/resorts/${r.id}`),
-      lastModified,
+      lastModified: at(resortUpdatedAt(r, today)),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),

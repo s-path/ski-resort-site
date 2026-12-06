@@ -1,6 +1,7 @@
 import { formatShortDate, type Resort } from "./resorts";
-import { absoluteUrl, DATA_UPDATED_AT, SITE_NAME, todayInTokyo } from "./site";
+import { absoluteUrl, SITE_NAME, todayInTokyo } from "./site";
 import { activeDeals, adultPriceLabel, type TicketInfo } from "./tickets";
+import { resortUpdatedAt } from "./updated";
 
 /** 詳細ページの title（「| SNOWLINE 関東」はレイアウトのテンプレートで付く） */
 export function resortTitle(r: Resort) {
@@ -25,13 +26,20 @@ export function resortDescription(r: Resort, t?: TicketInfo, today?: string) {
     `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}`,
   ];
   // 今季休業のスキー場は昨季の料金を出さない
-  if (t && r.status !== "closed") {
-    const season = t.season === "previous" ? "（昨季）" : "";
-    parts.push(`大人1日券は${adultPriceLabel(t)}${season}。`);
-    const deal = today ? activeDeals(t, today)[0] : t.deals[0];
-    if (deal) parts.push(`${deal.title}など、お得な買い方も紹介。`);
+  if (r.status !== "closed") {
+    if (t) {
+      const season = t.season === "previous" ? "（昨季）" : "";
+      parts.push(`大人1日券は${adultPriceLabel(t)}${season}。`);
+      const deal = today ? activeDeals(t, today)[0] : t.deals[0];
+      if (deal) parts.push(`${deal.title}など、お得な買い方も紹介。`);
+    } else {
+      parts.push("今季のリフト券料金は確認中です。");
+    }
   }
-  parts.push("アクセスやゲレンデ情報もまとめています。");
+  // 特徴（タグ）を3つまで。「志賀高原全山共通券」のような長いものは料金の文と重なるので外す
+  const features = r.tags.filter((x) => x.length <= 8).slice(0, 3);
+  if (features.length > 0) parts.push(`特徴：${features.join("・")}。`);
+  parts.push("地図・ルート案内と公式サイト・SNSへのリンクもまとめています。");
   return parts.join("");
 }
 
@@ -96,7 +104,7 @@ export function resortJsonLd(r: Resort, t?: TicketInfo) {
     "@type": "WebPage",
     url,
     name: `${resortTitle(r)} | ${SITE_NAME}`,
-    dateModified: DATA_UPDATED_AT,
+    dateModified: resortUpdatedAt(r),
     inLanguage: "ja",
     about: { "@id": `${url}#resort` },
   };
