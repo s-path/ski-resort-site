@@ -1077,8 +1077,8 @@ export const resorts: Resort[] = [
     openingDate: "2026-12-05",
     stats: [
       SNOW,
-      { label: "コース数", value: "11" },
-      { label: "最長滑走", value: "3.3 km" },
+      { label: "コース数", value: "12" },
+      { label: "最長滑走", value: "2.0 km" },
       { label: "沼田ICから", value: "約25分" },
     ],
     tags: ["非圧雪エリア", "人工降雪機", "キッズパーク"],

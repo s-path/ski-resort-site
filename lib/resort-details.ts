@@ -17,12 +17,6 @@ const GLTJP = (id: number) => ({
   url: `https://www.gltjp.com/ja/directory/item/${id}/`,
 });
 
-/** 「公式情報」の表示がない Good Luck Trip のページ */
-const GLTJP_PLAIN = (id: number, note?: string) => ({
-  label: note ? `Good Luck Trip（${note}）` : "Good Luck Trip",
-  url: `https://www.gltjp.com/ja/directory/item/${id}/`,
-});
-
 export const RESORT_DETAILS: Record<string, ResortDetail> = {
   naeba: {
     description:
@@ -243,55 +237,25 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
   },
   kawaba: {
     description:
-      "初級から上級者向けまでそろい、スカイラインやダウンヒルのコースが滑りがいのあるスキー場。講習を受けた人だけが入れる樹林の非圧雪エリア「OFF THE PISTE」では、川場ならではの軽いパウダーを楽しめます。営業前に雪上車で山頂へ上がる「FIRST TRACK CAT SERVICE」（要予約）もあります。約1,800台の立体駐車場からそのままゲレンデへ出られます。",
-    access: [{ label: "電車", value: "JR沼田駅から車で約40分" }],
-    source: GLTJP(15285),
-    checkedAt: "2026-12-06",
-  },
-  hunter: {
-    description:
-      "首都圏から近い大きなスキー場で、12コースと最長3,000mのダウンヒルがあります。初心者向けのゆるやかなコースもあり、ソリやチュービングで遊べるキッズパークも。夏はゲレンデがオートキャンプ場になります。",
+      "初級4・中級4・上級4の12コースで、上級者向けは最大34°の「無名峰トライアル」など滑りがいのある斜面がそろっています。非圧雪のパウダー専用エリア「OFF THE PISTE」は、講習動画の視聴と受付での手続き（ココヘリの携帯）をした人だけが入れます。営業前に雪上車で山頂へ上がる「ファーストトラック」（WEB予約）もあります。ゲレンデ直結の立体駐車場は900台です。",
     specs: [
       { label: "コース数", value: "12" },
-      { label: "最長滑走距離", value: "3,000 m" },
+      { label: "最長滑走距離", value: "2,000 m（クリスタルコース）" },
+      { label: "最大斜度", value: "34°" },
     ],
+    lifts: [{ label: "リフト", count: 5 }],
     access: [
+      { label: "車", value: "関越道 沼田ICからいちばん近いスキー場" },
       {
-        label: "電車",
-        value: "JR那須塩原駅から無料シャトルバスで約60分（予約制）",
+        label: "シャトル",
+        value:
+          "道の駅 川場田園プラザ（第4駐車場）から無料シャトルバス（2026年3月22日まで）",
       },
     ],
-    source: GLTJP_PLAIN(15898, "運営会社の東急リゾーツ&ステイが監修"),
-    checkedAt: "2026-12-06",
-  },
-  goryu: {
-    description:
-      "北アルプスを一望できる白馬のスキー場で、となりのHakuba47と共通のリフト券で行き来でき、合わせて24コース。ゴンドラで標高1,500mを超える「アルプス平ゲレンデ」へ上がれます。とおみ・いいもりゲレンデの一部ではナイター営業もあり、ベースセンター「エスカルプラザ」にはレストランや温泉があります。",
-    specs: [{ label: "コース数", value: "24（Hakuba47と合わせて）" }],
-    access: [{ label: "電車", value: "JR大糸線 神城駅から無料シャトルバス" }],
-    source: GLTJP(17754),
-    checkedAt: "2026-12-06",
-  },
-  tsugaike: {
-    description:
-      "広くなだらかな「鐘の鳴る丘ゲレンデ」から、急斜面とコブが続く「馬の背コース」まで10コース。最長5,000mのロングランを楽しめます。親子で雪遊びができる「SNOW WOW!」や、食事と足湯の「つがいけ横丁」もあります。",
-    specs: [
-      { label: "コース数", value: "10" },
-      { label: "最長滑走距離", value: "5,000 m" },
-    ],
-    access: [
-      {
-        label: "バス",
-        value: "JR長野駅から特急バス（アルピコ交通）で約1時間50分",
-      },
-    ],
-    source: GLTJP_PLAIN(16919),
-    checkedAt: "2026-12-06",
-  },
-  yeti: {
-    description:
-      "富士山の2合目、フジヤマリゾートの中にあるスキー場。A〜Dの4つのゲレンデのほか、YETI PARK、ソリ用のゲレンデや雪遊び広場があり、初めての子どもから上級者まで楽しめます。近くには遊園地「ぐりんぱ」や日帰り温泉もあります。",
-    source: GLTJP(15313),
+    source: {
+      label: "川場スキー場 公式サイト",
+      url: "https://www.kawaba.co.jp/gelande/",
+    },
     checkedAt: "2026-12-06",
   },
 };
