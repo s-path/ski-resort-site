@@ -1,3 +1,4 @@
+import { RESORT_DETAILS } from "./resort-details";
 import { todayInTokyo } from "./site";
 // スキー場のマスタデータ。
 // 標高・コース数・アクセス時間・営業開始日などは、公開情報で確認できた値だけを入れている。
@@ -46,6 +47,10 @@ export type ResortDetail = {
   lifts?: { label: string; count: number }[];
   facilities?: { label: string; available: boolean }[];
   access?: Stat[];
+  /** ゲレンデのデータ・アクセスの出典 */
+  source?: { label: string; url: string };
+  /** 出典で確かめた日（YYYY-MM-DD） */
+  checkedAt?: string;
 };
 
 export type Resort = {
@@ -1572,6 +1577,12 @@ export const resorts: Resort[] = [
   ...MORE_HAKUBA_HOKUSHIN,
   ...MORE_TOSHIN,
 ];
+
+// 詳しい情報（lib/resort-details.ts）を、まだ detail のないスキー場に付ける
+for (const r of resorts) {
+  const d = RESORT_DETAILS[r.id];
+  if (d && !r.detail) r.detail = d;
+}
 
 // オープン予定日を過ぎたスキー場は「営業中」として扱う。
 // 日付は表示のたびに判定する（ページは1時間〜6時間ごとに作り直すので、手で更新しなくても切り替わる）

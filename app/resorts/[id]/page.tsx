@@ -106,7 +106,7 @@ export default async function ResortPage({ params }: Props) {
                 {r.name}
               </h1>
               <p className="max-w-[640px] text-[15px] leading-[1.8] text-sub">
-                {d?.description ?? resortDescription(r, t, todayInTokyo())}
+                {resortDescription(r, t, todayInTokyo())}
               </p>
               <p className="text-xs text-sub">
                 <time dateTime={resortUpdatedAt(r)}>
@@ -285,6 +285,11 @@ export default async function ResortPage({ params }: Props) {
                 <IconTile name="mountain" />
                 ゲレンデ情報
               </h2>
+              {d?.description && (
+                <p className="text-[15px] leading-[1.8] text-[#4B5563]">
+                  {d.description}
+                </p>
+              )}
               <dl
                 className={`${card} grid grid-cols-2 overflow-hidden sm:grid-cols-3`}
               >
@@ -345,6 +350,22 @@ export default async function ResortPage({ params }: Props) {
                     ))}
                   </div>
                 </div>
+              )}
+              {d?.source && (
+                <p className="text-xs leading-[1.7] text-sub">
+                  出典：
+                  <a
+                    href={d.source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tlink"
+                  >
+                    {d.source.label}
+                    <span className="sr-only">（新しいタブで開く）</span>
+                  </a>
+                  {d.checkedAt && `（${formatJaDate(d.checkedAt)}に確認）`}
+                  。コースの数や長さは変わることがあります。
+                </p>
               )}
             </section>
           )}
