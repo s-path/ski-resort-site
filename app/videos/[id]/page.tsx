@@ -29,7 +29,7 @@ export async function generateMetadata({
   if (!v) return {};
   const path = `/videos/${v.id}`;
   return {
-    title: `${v.title}｜ゲレンデ速報`,
+    title: `${v.title}｜動画でわかるスキー場まとめ`,
     description: v.description,
     alternates: { canonical: path },
     openGraph: {
@@ -79,7 +79,7 @@ export default async function VideoPage({
         </Link>{" "}
         /{" "}
         <Link href="/videos" className="tlink text-sub">
-          ゲレンデ速報
+          動画まとめ
         </Link>{" "}
         / <span aria-current="page">{v.title}</span>
       </nav>
@@ -100,7 +100,7 @@ export default async function VideoPage({
         />
         <div className="flex flex-col gap-3">
           <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
-            SNOW NEWS・{videoDateLabel(v.date)}公開
+            VIDEO・{videoDateLabel(v.date)}公開
           </p>
           <h1 className="text-[24px] font-bold leading-tight text-navy-950 sm:text-[32px]">
             {v.title}
@@ -201,7 +201,7 @@ export default async function VideoPage({
 
       {(newer || older) && (
         <nav
-          aria-label="ほかのゲレンデ速報"
+          aria-label="ほかの動画"
           className="flex flex-col gap-2 border-t border-line pt-6 sm:flex-row sm:justify-between"
         >
           {older ? (
@@ -228,7 +228,7 @@ export default async function VideoPage({
         href="/videos"
         className="tlink w-fit text-sm font-semibold text-navy-700"
       >
-        ゲレンデ速報の一覧へ →
+        動画まとめの一覧へ →
       </Link>
     </article>
   );

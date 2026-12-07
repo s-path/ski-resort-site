@@ -12,7 +12,7 @@ const NAV: NavLink[] = [
   { href: "/open-status", label: "オープン状況", icon: "calendar" },
   { href: "/#area", label: "エリア", icon: "map" },
   { href: "/#snow", label: "積雪・天気", icon: "snow" },
-  { href: "/videos", label: "ゲレンデ速報", icon: "play" },
+  { href: "/videos", label: "動画まとめ", icon: "play" },
 ];
 
 type NavLink = { href: string; label: string; icon?: IconName };

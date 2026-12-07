@@ -52,7 +52,7 @@ export function pageUpdatedAt(path: string, today = todayInTokyo()) {
   return PAGE_UPDATED[path] ?? resortsUpdatedAt(resorts, today);
 }
 
-/** ゲレンデ速報の一覧：最新の動画の公開日 */
+/** 動画まとめの一覧：最新の動画の公開日 */
 export function videosUpdatedAt(dates: string[]) {
   return latest(...dates);
 }
