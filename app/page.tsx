@@ -172,14 +172,14 @@ export default async function Home() {
           <div className="flex items-end justify-between gap-4">
             <div className="flex flex-col gap-1.5">
               <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
-                SNOW NEWS
+                VIDEOS
               </p>
               <h2 className="flex items-center gap-2.5 text-2xl font-bold text-navy-950 sm:text-[28px]">
                 <IconTile name="play" />
-                ゲレンデ速報
+                動画でわかるスキー場まとめ
               </h2>
               <p className="text-[13px] text-sub">
-                今週のオープン情報を、15秒前後の動画でチェック
+                オープン情報・料金・ナイターなどを、30秒以内の動画で
               </p>
             </div>
             <Link

@@ -7,7 +7,7 @@ import { AREA_GROUPS, resorts } from "@/lib/resorts";
 import { publishedVideos } from "@/lib/videos";
 
 const title = "サイトマップ";
-const description = `SNOWLINE 関東のすべてのページの一覧です。特集、県別ページ、スキー場${resorts.length}か所の詳細、ゲレンデ速報へ移動できます。`;
+const description = `SNOWLINE 関東のすべてのページの一覧です。特集、県別ページ、スキー場${resorts.length}か所の詳細、動画まとめへ移動できます。`;
 
 export const metadata: Metadata = {
   title,
@@ -15,14 +15,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/site-map" },
 };
 
-// 公開日を迎えたゲレンデ速報を載せるため、1時間ごとに作り直す
+// 公開日を迎えた動画を載せるため、1時間ごとに作り直す
 export const revalidate = 3600;
 
 const MAIN = [
   { href: "/", label: "トップ" },
   { href: "/resorts", label: "スキー場を探す（条件で絞り込み）" },
   { href: "/open-status", label: "オープン状況" },
-  { href: "/videos", label: "ゲレンデ速報（動画）" },
+  { href: "/videos", label: "動画まとめ" },
   { href: "/favorites", label: "お気に入り" },
   { href: "/privacy", label: "プライバシーポリシー" },
 ];
@@ -149,7 +149,7 @@ export default function SiteMapPage() {
         <section className="flex flex-col gap-3">
           <Heading>
             <IconTile name="play" />
-            ゲレンデ速報
+            動画まとめ
           </Heading>
           <ul className="flex flex-col gap-1.5 text-sm">
             {videos.map((v) => (
