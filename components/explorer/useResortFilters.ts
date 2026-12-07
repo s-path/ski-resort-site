@@ -99,11 +99,11 @@ export function useResortFilters(resorts: Resort[], init: InitialFilters) {
   const toggleFeature = (key: FeatureKey) =>
     setFeatures((prev) => toggled(prev, key));
 
+  /** すべての条件を外して、全スキー場を表示する（並び替えはそのまま） */
   const clear = () => {
     setFeatures(new Set());
     setQuery("");
     choosePref("all");
-    setAreas(new Set());
   };
 
   const list = useMemo(

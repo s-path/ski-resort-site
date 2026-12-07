@@ -76,7 +76,6 @@ export function FilterPanel({ f }: { f: ResortFilters }) {
         className={`${open ? "flex" : "hidden"} flex-col gap-6 md:flex`}
       >
         <AreaChecks f={f} />
-        <DriveTime />
         <FeatureChecks f={f} />
       </div>
     </aside>
@@ -143,36 +142,6 @@ function AreaChecks({ f }: { f: ResortFilters }) {
           </div>
         );
       })}
-    </fieldset>
-  );
-}
-
-/** 練馬ICからの時間（所要時間のデータがまだないので、絞り込みには使っていない） */
-function DriveTime() {
-  const [minutes, setMinutes] = useState(150);
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return (
-    <fieldset className={section("gap-2.5")}>
-      <legend className={legend}>練馬ICからの時間</legend>
-      <input
-        type="range"
-        min={60}
-        max={240}
-        step={30}
-        value={minutes}
-        onChange={(e) => setMinutes(Number(e.target.value))}
-        aria-label="練馬ICからの最大時間"
-        className="accent-navy-700"
-      />
-      <div className="flex justify-between text-xs text-sub">
-        <span>1時間</span>
-        <span className="font-semibold text-ink">
-          {m ? `${h}時間${m}分` : `${h}時間`}以内
-        </span>
-        <span>4時間</span>
-      </div>
-      <p className="text-[11px] text-muted">所要時間のデータは準備中です</p>
     </fieldset>
   );
 }
