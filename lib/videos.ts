@@ -12,7 +12,7 @@ import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
 /**
- * ゲレンデ速報（ショート動画）。
+ * 動画まとめ（ショート動画）。
  * 1本ごとに content/videos/<id>.json を1つ書くと、同じ内容から
  * 動画（scripts/video）と、サイトの記事ページ（/videos/<id>）の両方を作る。
  */

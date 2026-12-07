@@ -24,7 +24,14 @@ const sections = spec.sections.map((s) => ({
     }
     const r = getResort(item.resortId);
     if (!r) throw new Error(`スキー場が見つかりません: ${item.resortId}`);
-    return { ...item, name: r.name, pref: r.prefecture, area: r.areaLabel };
+    // 説明（note）がない行は、スキー場の特徴タグを代わりに出す
+    return {
+      ...item,
+      name: r.name,
+      pref: r.prefecture,
+      area: r.areaLabel,
+      tags: r.tags.slice(0, 4),
+    };
   }),
 }));
 const out = `/tmp/video-${id}.json`;

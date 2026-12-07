@@ -6,9 +6,10 @@ import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
 
-const title = "動画でわかる ゲレンデ速報｜関東から行けるスキー場のオープン情報";
+const title =
+  "動画でわかるスキー場まとめ｜関東から行けるスキー場のオープン情報・料金";
 const description =
-  "関東から行けるスキー場の今週のオープン情報やランキングを、15秒前後の動画でまとめています。";
+  "関東から行けるスキー場のオープン情報、リフト券やレンタルの料金、ナイターなどを、30秒以内の動画でまとめています。";
 
 export const metadata: Metadata = {
   title,
@@ -37,7 +38,7 @@ export default function VideosPage() {
         {
           "@type": "ListItem",
           position: 2,
-          name: "ゲレンデ速報",
+          name: "動画でわかるスキー場まとめ",
           item: absoluteUrl("/videos"),
         },
       ],
@@ -47,7 +48,7 @@ export default function VideosPage() {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            name: "ゲレンデ速報",
+            name: "動画でわかるスキー場まとめ",
             url: absoluteUrl("/videos"),
             numberOfItems: videos.length,
             itemListElement: videos.map((v, i) => ({
@@ -72,14 +73,14 @@ export default function VideosPage() {
           <Link href="/" className="tlink text-sub">
             トップ
           </Link>{" "}
-          / ゲレンデ速報
+          / 動画まとめ
         </p>
         <h1 className="flex items-center gap-2.5 text-[28px] font-bold text-navy-950 sm:text-[32px]">
           <IconTile name="play" />
-          ゲレンデ速報
+          動画でわかるスキー場まとめ
         </h1>
         <p className="text-sm leading-[1.8] text-sub">
-          今週オープンするスキー場やランキングを、15秒前後の動画でまとめています。オープン日は積雪によって変わることがあるので、出かける前に公式サイトで確認してください。
+          オープン情報、リフト券やレンタルの料金、ナイターなどを、テーマごとに30秒以内の動画でまとめています。オープン日は積雪によって変わることがあるので、出かける前に公式サイトで確認してください。
         </p>
       </div>
       {videos.length === 0 ? (

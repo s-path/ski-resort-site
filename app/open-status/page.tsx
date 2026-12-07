@@ -161,17 +161,17 @@ export default function OpenStatusPage() {
           />
           <div className="flex flex-col gap-2">
             <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
-              SNOW NEWS
+              VIDEOS
             </p>
             <p className="text-[15px] font-bold leading-[1.6] text-navy-950">
-              今週のオープン情報を、15秒の動画でもまとめています
+              オープン情報などを、30秒以内の動画でもまとめています
             </p>
             <p className="text-xs text-sub">{latestVideo.title}</p>
             <Link
               href="/videos"
               className="tlink w-fit text-sm font-semibold text-navy-700"
             >
-              ゲレンデ速報を見る →
+              動画まとめを見る →
             </Link>
           </div>
         </section>

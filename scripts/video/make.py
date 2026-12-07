@@ -1,5 +1,5 @@
 """
-ゲレンデ速報の縦型ショート動画（1080x1920・30fps・音なし）を作る。
+スキー場まとめの縦型ショート動画（1080x1920・30fps・音なし）を作る。
 使い方は scripts/video/README.md。
 """
 import json, math, os, random, re, subprocess, sys
@@ -65,69 +65,159 @@ def logo(d,x,y,s=1.0):
     d.text((x+84*s,y+6*s),"SNOWLINE",font=font("Black",int(42*s)),fill=INK)
     d.text((x+84*s+d.textlength("SNOWLINE",font=font("Black",int(42*s)))+14*s,y+18*s),"関東",font=font("Bold",int(26*s)),fill=SUB)
 
-# ---- scene 1: title (2.8s)
+def wrap(d,text,f,maxw,maxlines):
+    """日本語を幅で折り返す（maxlines を超えたら最後を…にする）"""
+    lines=[]; cur=""
+    for ch in text or "":
+        if d.textlength(cur+ch,font=f)>maxw:
+            lines.append(cur); cur=ch
+        else: cur+=ch
+    if cur: lines.append(cur)
+    if len(lines)>maxlines:
+        lines=lines[:maxlines]; l=lines[-1]
+        while d.textlength(l+"…",font=f)>maxw: l=l[:-1]
+        lines[-1]=l+"…"
+    return lines
+def name_lines(d,name,maxw):
+    """名前は1行に収まる大きさを探し、無理なら2行に均等に分ける（1文字だけの行を作らない）"""
+    for size in range(88,63,-4):
+        if d.textlength(name,font=font("Black",size))<=maxw: return font("Black",size),[name]
+    f=font("Black",80); best=None
+    def kind(c):
+        if "\u30a0"<=c<="\u30ff": return "kana"
+        if "\u4e00"<=c<="\u9fff": return "kanji"
+        return "other"
+    for i in range(2,len(name)-1):
+        a,b=name[:i],name[i:]
+        if max(d.textlength(a,font=f),d.textlength(b,font=f))>maxw: continue
+        # 文字の種類が変わるところ（カタカナ→漢字など）で切ると読みやすいので優先する
+        # 「スキー場」「スノーリゾート」などの手前も切りやすい
+        natural=b.startswith(("スキー","スノー","マウンテン","リゾート","高原"))
+        score=(0 if natural else 1 if kind(a[-1])!=kind(b[0]) or a[-1] in "・＆ " else 2, abs(len(a)-len(b)))
+        if best is None or score<best[0]: best=(score,[a,b])
+    return f,(best[1] if best else wrap(d,name,f,maxw,2))
+def fit(d,text,weight,size,maxw,minsize):
+    while size>minsize and d.textlength(text,font=font(weight,size))>maxw: size-=4
+    return font(weight,size)
+def pref_chip(ld,x,y,pref,area,size=30):
+    """県のチップ＋エリア名。戻り値は右端のx"""
+    if pref:
+        bgc,fgc=PREF[pref]; fp=font("Black",size); pw=ld.textlength(pref,font=fp)
+        rrect(ld,[x,y,x+pw+size,y+int(size*1.5)],int(size*0.75),bgc); ld.text((x+size//2,y+1),pref,font=fp,fill=fgc)
+        x+=pw+size+16
+    if area:
+        fa=font("Bold",size); ld.text((x,y+1),area,font=fa,fill=SUB); x+=ld.textlength(area,font=fa)
+    return x
+def layer(): L=Image.new("RGBA",(W,H),(0,0,0,0)); return L,ImageDraw.Draw(L)
+LIST_HEADING=V["listHeading"]; LIST_COUNT=V.get("listCount") or f"{len(ITEMS)}か所"
+# 1件ずつ大きく見せるのは先頭から最大5件
+SPOT=ITEMS[:5]
+
+# ---- scene 1: title
 def s1(t):
     img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
     logo(d,80,140)
-    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
-    k=ease(t/0.6)
-    # lemon badge
-    ld_y=560+int(40*(1-k))
-    # 文字の長さに合わせてバッジの幅を決める（最低でも従来の幅）
-    bw=max(600,int(128+ld.textlength(V["badge"],font=font("Black",48))+40))
-    rrect(ld,[90,ld_y,bw,ld_y+92],46,LEMON)
-    ld.text((128,ld_y+14),V["badge"],font=font("Black",48),fill=(61,46,0))
+    L,ld=layer(); k=ease(t/0.6)
+    y=430+int(40*(1-k)); fb=font("Black",56)
+    bw=int(ld.textlength(V["badge"],font=fb))+100
+    rrect(ld,[80,y,80+bw,y+104],52,LEMON); ld.text((130,y+16),V["badge"],font=fb,fill=(61,46,0))
     alpha_layer(img,L,k)
-    for i,(s,col,sz) in enumerate(zip(V["titleLines"],[BLUE,INK,INK],[124,124,124])):
-        L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
-        k=ease((t-0.15-0.12*i)/0.45)
-        # 右の隠れる範囲に入らないよう、長い行は文字を小さくする
-        while sz>72 and ld.textlength(s,font=font("Black",sz))>SAFE_RIGHT-100: sz-=4
-        ld.text((80-int(60*(1-k)),700+i*170),s,font=font("Black",sz),fill=col)
+    for i,(line,col) in enumerate(zip(V["titleLines"],[BLUE,INK,INK])):
+        L,ld=layer(); k=ease((t-0.15-0.12*i)/0.45)
+        f=fit(ld,line,"Black",156,SAFE_RIGHT-90,84)
+        ld.text((80-int(60*(1-k)),600+i*200),line,font=f,fill=col)
         alpha_layer(img,L,k)
-    L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
-    k=ease((t-0.55)/0.45)
-    ld.text((86,1080),V["subtitle"],font=font("Bold",58),fill=SUB)
-    # underline grows
-    ww=int(560*ease((t-0.7)/0.5)); ld.rectangle([86,1170,86+ww,1182],fill=LEMON)
+    L,ld=layer(); k=ease((t-0.55)/0.45); yy=600+len(V["titleLines"])*200+30
+    f=fit(ld,V["subtitle"],"Bold",64,SAFE_RIGHT-90,40)
+    ld.text((86,yy),V["subtitle"],font=f,fill=SUB)
+    ww=int(min(ld.textlength(V["subtitle"],font=f),SAFE_RIGHT-90)*ease((t-0.7)/0.5)); ld.rectangle([86,yy+96,86+ww,yy+110],fill=LEMON)
     alpha_layer(img,L,k)
     return img
 
-# ---- scene 2: list (7.5s)
-ROW_H=100; TOP=330; GAP=14; ROW_W=SAFE_RIGHT-60
-def label_font(label):
-    """日付・金額は大きく、文字だけのラベル（いつでも無料 など）は少し小さく"""
-    return font("Black",40 if re.search(r"\d",label or "") else 32)
+# ---- scene 2: list (全体を一覧で)
+LIST_TOP=360; LIST_BOTTOM=SAFE_BOTTOM-40
 def s2(t):
     img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
     logo(d,80,110,0.8)
-    d.text((80,210),V["listHeading"],font=font("Black",72),fill=INK)
-    d.text((80+d.textlength(V["listHeading"],font=font("Black",72))+20,236),V.get("listCount") or f"{len(ITEMS)}か所",font=font("Black",48),fill=BLUE)
+    fh=fit(d,LIST_HEADING,"Black",80,SAFE_RIGHT-90-d.textlength(LIST_COUNT,font=font("Black",52))-24,52)
+    d.text((80,215),LIST_HEADING,font=fh,fill=INK)
+    d.text((80+d.textlength(LIST_HEADING,font=fh)+24,215+fh.size-52),LIST_COUNT,font=font("Black",52),fill=BLUE)
+    n=len(ITEMS); gap=16
+    rh=min(190,int((LIST_BOTTOM-LIST_TOP-gap*(n-1))/n))
+    big=rh>=150
+    fl=font("Black",56 if big else 42); fn=font("Black",50 if big else 38); chip=30 if big else 24
+    lw=max(int(d.textlength(it.get("label") or "",font=fl)) for it in ITEMS)+48
     for i,r in enumerate(ITEMS):
-        k=back((t-0.1-0.13*i)/0.5); a=ease((t-0.1-0.13*i)/0.3)
+        k=back((t-0.1-0.1*i)/0.5); a=ease((t-0.1-0.1*i)/0.3)
         if a<=0: continue
-        L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
-        y=TOP+i*(ROW_H+GAP); x=60+int(700*(1-k))
-        rrect(ld,[x,y,x+ROW_W-60,y+ROW_H],24,(255,255,255),outline=LINE,width=2)
-        dd,wd=md(r.get("label"))
-        f=label_font(dd); w=ld.textlength(dd,font=f); fw=font("Bold",22); ww=ld.textlength(f"({wd})",font=fw) if wd else 0
-        bw=int(w+ww+40); rrect(ld,[x+18,y+16,x+18+bw,y+ROW_H-16],18,LEMON)
-        ld.text((x+34,y+20 if f.size==40 else y+26),dd,font=f,fill=(61,46,0)); wd and ld.text((x+38+w,y+36),f"({wd})",font=fw,fill=(61,46,0))
-        # どの行も名前の位置をそろえる（いちばん幅の広いラベルに合わせる）
-        nx=max(238, 18+max(int(ld.textlength(md(it.get("label"))[0],font=label_font(md(it.get("label"))[0]))+(ld.textlength(f"({md(it.get('label'))[1]})",font=fw) if md(it.get("label"))[1] else 0)+40) for it in ITEMS)+22)
-        name=r["name"]; fn=font("Black",36)
-        while ld.textlength(name,font=fn)>ROW_W-60-nx-24: name=name[:-2]+"…"
-        ld.text((x+nx,y+8),name,font=fn,fill=INK)
-        if r.get("pref"):
-            bgc,fgc=PREF[r["pref"]]; fp=font("Black",22); pw=ld.textlength(r["pref"],font=fp)
-            rrect(ld,[x+nx,y+58,x+nx+pw+24,y+90],16,bgc); ld.text((x+nx+12,y+59),r["pref"],font=fp,fill=fgc)
-            ld.text((x+nx+pw+38,y+58),r["area"],font=font("Medium",24),fill=SUB)
-        elif r.get("area"):
-            # スキー場ではない行：県のチップの代わりに短い説明だけ
-            ld.text((x+nx,y+58),r["area"],font=font("Medium",24),fill=SUB)
+        L,ld=layer(); y=LIST_TOP+i*(rh+gap); x=60+int(700*(1-k)); right=SAFE_RIGHT
+        rrect(ld,[x,y,x+right-60,y+rh],28,(255,255,255),outline=LINE,width=2)
+        lab=r.get("label") or ""
+        rrect(ld,[x+20,y+20,x+20+lw,y+rh-20],22,LEMON)
+        lf=fit(ld,lab,"Black",fl.size,lw-32,26)
+        ld.text((x+20+(lw-ld.textlength(lab,font=lf))/2,y+(rh-lf.size)/2-lf.size*0.18),lab,font=lf,fill=(61,46,0))
+        nx=x+20+lw+28; maxw=x+right-60-nx-24
+        name=r["name"]; fnn=fit(ld,name,"Black",fn.size,maxw,32)
+        while ld.textlength(name,font=fnn)>maxw: name=name[:-2]+"…"
+        ty=y+(rh-(fn.size+chip*1.5+12))/2-6
+        ld.text((nx,ty+(fn.size-fnn.size)*0.6),name,font=fnn,fill=INK)
+        pref_chip(ld,nx,ty+fn.size+18,r.get("pref"),r.get("area"),chip)
         alpha_layer(img,L,a)
     return img
 
+# ---- scene 2b: 1件ずつ大きく（説明つき）
+def spot(i):
+    r=SPOT[i]
+    def fn_(t):
+        img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
+        logo(d,80,110,0.8)
+        d.text((80,215),LIST_HEADING,font=fit(d,LIST_HEADING,"Black",56,SAFE_RIGHT-300,36),fill=SUB)
+        cnt=f"{i+1}/{len(SPOT)}"; fc=font("Black",56)
+        d.text((SAFE_RIGHT-d.textlength(cnt,font=fc),215),cnt,font=fc,fill=BLUE)
+        k=ease(t/0.45); x=60+int(500*(1-k)); right=SAFE_RIGHT
+        iw=right-60-112
+        # 中身の高さを先に計って、カードを上下の真ん中に置く
+        L,ld=layer()
+        fname,nlines=name_lines(ld,r["name"],iw)
+        lab=r.get("label") or ""
+        fl=fit(ld,lab,"Black",120,iw-60,56) if lab else None
+        fnote=font("Bold",52); notes=wrap(ld,r.get("note") or "",fnote,iw,4)
+        # 説明がなければ特徴タグ（ナイター・ゴンドラなど）を並べる
+        tags=[] if notes else (r.get("tags") or [])
+        ftag=font("Bold",40); tag_rows=[]; row=[]; rw=0
+        for tg in tags:
+            w=ld.textlength(tg,font=ftag)+56
+            if row and rw+w>iw: tag_rows.append(row); row=[]; rw=0
+            row.append(tg); rw+=w+16
+        if row: tag_rows.append(row)
+        h=60+51+50+len(nlines)*(fname.size+26)+30+((fl.size+56+50) if fl else 0)+len(notes)*76+len(tag_rows)*86+50
+        top=max(330,int(330+(LIST_BOTTOM-330-h)/2)); y=top+60
+        rrect(ld,[x,top,x+right-60,top+h],40,(255,255,255),outline=LINE,width=2)
+        ix=x+56
+        pref_chip(ld,ix,y,r.get("pref"),r.get("area"),34); y+=51+50
+        for line in nlines:
+            ld.text((ix,y),line,font=fname,fill=INK); y+=fname.size+26
+        y+=30
+        if fl:
+            lw=ld.textlength(lab,font=fl)
+            rrect(ld,[ix,y,ix+lw+64,y+fl.size+56],36,LEMON); ld.text((ix+32,y+14),lab,font=fl,fill=(61,46,0))
+            y+=fl.size+56+50
+        alpha_layer(img,L,k)
+        if tag_rows:
+            L2,l2=layer()
+            for j,row in enumerate(tag_rows):
+                tx=ix
+                for tg in row:
+                    w=l2.textlength(tg,font=ftag)+56
+                    rrect(l2,[tx,y+j*86,tx+w,y+j*86+68],34,(230,242,255)); l2.text((tx+28,y+j*86+8),tg,font=ftag,fill=BLUE); tx+=w+16
+            alpha_layer(img,L2,ease((t-0.35)/0.4)*k)
+        if notes:
+            L2,l2=layer()
+            for j,line in enumerate(notes):
+                l2.text((ix,y+j*76),line,font=fnote,fill=SUB)
+            alpha_layer(img,L2,ease((t-0.35)/0.4)*k)
+        return img
+    return fn_
 # ---- scene 3: already open (2.8s)
 def s3(t):
     img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
@@ -139,7 +229,7 @@ def s3(t):
         rrect(ld,[80,560,sw,650],45,(46,224,111))
         ld.ellipse([118,592,146,620],fill=(5,48,26))
         ld.text((166,572),V["statBadge"],font=font("Black",54),fill=(5,48,26))
-    ld.text((80,700),STAT["label"],font=font("Black",110),fill=INK)
+    ld.text((80,700),STAT["label"],font=fit(ld,STAT["label"],"Black",120,SAFE_RIGHT-90,72),fill=INK)
     alpha_layer(img,L,k)
     n=STAT["value"]; cur=int(round(n*ease((t-0.4)/1.0)))
     L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
@@ -153,14 +243,14 @@ def s3(t):
     L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
     # 補足（スキー場名の例など）。" / " 区切りの単位で折り返し、名前の途中では改行しない
     toks=[x for x in (V.get("statNote") or "").split(" / ") if x]
-    fn=font("Bold",36); lines=[]; cur_=""
+    fn=font("Bold",46); lines=[]; cur_=""
     for tok in toks:
         piece=tok if not cur_ else " / "+tok
         if cur_ and ld.textlength(cur_+piece,font=fn)>SAFE_RIGHT-90:
             lines.append(cur_+" /"); cur_=tok
         else: cur_+=piece
     if cur_: lines.append(cur_)
-    for i,l in enumerate(lines[:3]): ld.text((86,1260+i*56),l,font=fn,fill=SUB)
+    for i,l in enumerate(lines[:3]): ld.text((86,1260+i*66),l,font=fn,fill=SUB)
     alpha_layer(img,L,ease((t-1.0)/0.6))
     return img
 
@@ -195,7 +285,13 @@ def s4(t):
     alpha_layer(img,L2,ease((t-0.8)/0.5))
     return img
 
-SCENES=[("s1",s1,2.0),("s2",s2,7.0)]+([("s3",s3,3.0)] if STAT else [])+[("s4",s4,3.0)]
+
+
+SPOT_DUR=2.6
+SCENES=([("s1",s1,2.5),("s2",s2,4.5)]
+        +[(f"spot{i}",spot(i),SPOT_DUR) for i in range(len(SPOT))]
+        +([("s3",s3,3.0)] if STAT else [])+[("s4",s4,2.5)])
+DURATION=sum(d for _,_,d in SCENES)
 
 def render(name,fn,dur):
     n=int(round(dur*FPS)); tmp=f"{WORK}/{name}.tmp.mp4"
@@ -228,5 +324,5 @@ if __name__=="__main__":
         subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",f"{WORK}/list.txt","-c","copy",tmp],check=True)
         os.replace(tmp,out)
         # サムネイル（一覧の画面が出そろったところ）
-        subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","5.5","-i",out,"-frames:v","1","-vf","scale=540:960","-q:v","4",os.path.join(OUT_DIR,f"{ID}.jpg")],check=True)
-        print(out)
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-ss","6.5","-i",out,"-frames:v","1","-vf","scale=540:960","-q:v","4",os.path.join(OUT_DIR,f"{ID}.jpg")],check=True)
+        print(out, f"{DURATION:g}s")
