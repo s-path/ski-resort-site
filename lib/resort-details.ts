@@ -1,4 +1,4 @@
-import type { ResortDetail } from "./resorts";
+import type { ResortDetail } from "./resort-types";
 
 /**
  * スキー場の詳しい情報（ゲレンデのデータ・アクセス・ひとこと解説）。

@@ -10,6 +10,12 @@
   - 理由：リポジトリを private にしたとき、Vercel Hobby は Vercel アカウントの持ち主以外が作成したコミットのデプロイを止めるため
 - 確認：`pnpm exec biome check --write .` → `pnpm exec tsc --noEmit` → `pnpm build`
 
+## データの置き場所
+
+- スキー場の基本データは `data/resorts/`（地域ごとのファイル。`index.ts` の並びが一覧の既定の順）、県・エリアの区分は `data/areas.ts`
+- 出典付きの詳しい情報は `lib/resort-details.ts`、型は `lib/resort-types.ts`
+- `lib/resorts.ts` はデータを読み込んで整える処理だけ（オープン日を過ぎたら営業中にする、並び順、日付の表示など）
+
 ## 特集ページと動画
 
 - 特集ページ（GuidePage を使うページ）を作るときは、ゲレンデ速報の動画も1本作る
