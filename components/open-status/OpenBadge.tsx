@@ -1,0 +1,35 @@
+import type { Resort } from "@/lib/resorts";
+
+const BASE =
+  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold";
+
+const BADGE: Record<
+  Resort["status"],
+  { cls: string; label: string; dot?: string }
+> = {
+  open: {
+    cls: "bg-[#2EE06F] text-[#05301A]",
+    label: "営業中",
+    dot: "pulse h-1.5 w-1.5 rounded-full bg-[#05301A]",
+  },
+  planned: {
+    cls: "bg-sun-400 text-[#3D2E00]",
+    label: "オープン予定",
+    dot: "h-1.5 w-1.5 rounded-full bg-[#3D2E00]",
+  },
+  closed: { cls: "bg-[#E4E7EB] text-[#4B5563]", label: "今季休業" },
+  unknown: {
+    cls: "border border-dashed border-field text-muted",
+    label: "確認中",
+  },
+};
+
+export function OpenBadge({ status }: { status: Resort["status"] }) {
+  const b = BADGE[status];
+  return (
+    <span className={`${BASE} ${b.cls}`}>
+      {b.dot && <span className={b.dot} />}
+      {b.label}
+    </span>
+  );
+}
