@@ -15,26 +15,25 @@ export function PrefChip({ prefecture }: { prefecture: string }) {
   );
 }
 
-/** 営業状況のバッジ。営業中＝緑、オープン予定＝黄、確認中・今季休業＝グレー。営業中だけ点滅させる */
+const BADGE: Record<Resort["status"], { cls: string; dot: string }> = {
+  open: { cls: "bg-[#2EE06F] text-[#05301A]", dot: "pulse bg-[#05301A]" },
+  paused: { cls: "bg-[#FFE4D5] text-[#9A3412]", dot: "bg-[#EA580C]" },
+  planned: { cls: "bg-sun-400 text-[#3D2E00]", dot: "bg-[#3D2E00]" },
+  closed: { cls: "bg-[#E4E7EB] text-[#4B5563]", dot: "bg-[#9CA3AF]" },
+  unknown: { cls: "bg-[#F1F2F4] text-sub", dot: "bg-muted" },
+};
+
+/**
+ * 営業状況のバッジ。営業中＝緑、一時休業＝オレンジ、オープン予定＝黄、確認中・今季休業＝グレー。
+ * 営業中だけ点滅させる
+ */
 export function StatusBadge({ resort }: { resort: Resort }) {
-  const open = resort.status === "open";
-  const planned = resort.status === "planned";
-  const closed = resort.status === "closed";
+  const b = BADGE[resort.status];
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${
-        open
-          ? "bg-[#2EE06F] text-[#05301A]"
-          : planned
-            ? "bg-sun-400 text-[#3D2E00]"
-            : closed
-              ? "bg-[#E4E7EB] text-[#4B5563]"
-              : "bg-[#F1F2F4] text-sub"
-      }`}
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${b.cls}`}
     >
-      <span
-        className={`h-1.5 w-1.5 rounded-full ${open ? "pulse bg-[#05301A]" : planned ? "bg-[#3D2E00]" : closed ? "bg-[#9CA3AF]" : "bg-muted"}`}
-      />
+      <span className={`h-1.5 w-1.5 rounded-full ${b.dot}`} />
       {statusLabel(resort)}
     </span>
   );

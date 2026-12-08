@@ -141,6 +141,7 @@ export function newYearResorts() {
     resorts.filter(
       (r) =>
         r.status === "open" ||
+        r.status === "paused" ||
         (r.status === "planned" &&
           !!r.openingDate &&
           r.openingDate <= NEW_YEAR_BY),

@@ -11,6 +11,8 @@ export function resortTitle(r: Resort) {
 /** 今季の営業状況を1文で */
 export function openingSentence(r: Resort) {
   if (r.status === "closed") return "今季は営業を休止しています。";
+  if (r.status === "paused")
+    return "今季は営業を始めていますが、現在は雨や雪不足などで一時休業中です。";
   if (r.status === "open" && r.openingDate)
     return `${formatShortDate(r.openingDate)}から営業中です。`;
   if (r.status === "planned" && r.openingDate)

@@ -106,6 +106,7 @@ export default function OpenStatusPage() {
   const weekEnd = addDays(today, 7);
   const all = byOpening(resorts);
   const open = all.filter((r) => r.status === "open");
+  const paused = all.filter((r) => r.status === "paused");
   const planned = all.filter((r) => r.status === "planned");
   const thisWeek = planned.filter(
     (r) => r.openingDate !== undefined && r.openingDate <= weekEnd,
@@ -118,7 +119,7 @@ export default function OpenStatusPage() {
     <GuidePage
       path="/open-status"
       title={title}
-      lead={`関東から行けるスキー場${all.length}か所のうち、いま営業中なのは${open.length}か所。これから7日以内に${thisWeek.length}か所がオープンする予定です。オープン日は積雪によって前後するため、出かける前に公式サイトも確認してください。`}
+      lead={`関東から行けるスキー場${all.length}か所のうち、いま営業中なのは${open.length}か所${paused.length > 0 ? `（ほかに雨・雪不足などで一時休業中が${paused.length}か所）` : ""}。これから7日以内に${thisWeek.length}か所がオープンする予定です。オープン日は積雪によって前後するため、出かける前に公式サイトも確認してください。`}
       items={[...open, ...thisWeek]}
     >
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">

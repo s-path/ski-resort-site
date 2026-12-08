@@ -12,6 +12,11 @@ const BADGE: Record<
     label: "営業中",
     dot: "pulse h-1.5 w-1.5 rounded-full bg-[#05301A]",
   },
+  paused: {
+    cls: "bg-[#FFE4D5] text-[#9A3412]",
+    label: "一時休業",
+    dot: "h-1.5 w-1.5 rounded-full bg-[#EA580C]",
+  },
   planned: {
     cls: "bg-sun-400 text-[#3D2E00]",
     label: "オープン予定",

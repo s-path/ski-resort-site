@@ -14,6 +14,7 @@
 
 - スキー場の基本データは `data/resorts/`（地域ごとのファイル。`index.ts` の並びが一覧の既定の順）、県・エリアの区分は `data/areas.ts`
 - 出典付きの詳しい情報は `lib/resort-details.ts`、型は `lib/resort-types.ts`
+- 雨・雪不足などの一時休業は `data/closures.ts`（公式サイトで確かめたものだけ。期間・理由・出典URL・確認日時を入れる）
 - `lib/resorts.ts` はデータを読み込んで整える処理だけ（オープン日を過ぎたら営業中にする、並び順、日付の表示など）
 
 ## 特集ページと動画

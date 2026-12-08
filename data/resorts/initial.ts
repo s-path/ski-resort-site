@@ -394,7 +394,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "苗場・三俣",
     status: "planned",
-    openingDate: "2026-11-28",
+    openingDate: "2026-12-02",
     stats: [
       SNOW,
       { label: "コース数", value: "30" },
