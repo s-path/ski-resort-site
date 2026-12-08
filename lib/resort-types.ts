@@ -28,10 +28,25 @@ export type AreaKey =
   | "sayama";
 
 /**
- * open: 営業中 / planned: オープン予定日が出ている / unknown: まだ確認できていない /
+ * open: 営業中 / paused: 雨・雪不足などで一時休業中（公式に発表済み） /
+ * planned: オープン予定日が出ている / unknown: まだ確認できていない /
  * closed: 今季は営業しないと公式に発表済み
  */
-export type ResortStatus = "open" | "planned" | "unknown" | "closed";
+export type ResortStatus = "open" | "paused" | "planned" | "unknown" | "closed";
+
+/** 一時休業（雨・雪不足など）。公式サイトで確かめたものだけ入れる */
+export type Closure = {
+  resortId: string;
+  /** 休業の初日（YYYY-MM-DD） */
+  from: string;
+  /** 休業の最終日。再開日が未定なら入れない */
+  until?: string;
+  /** 休業の理由（公式の発表のとおりに短く） */
+  reason: string;
+  source: { label: string; url: string };
+  /** 公式サイトで確かめた日時（YYYY-MM-DDTHH:mm、日本時間） */
+  checkedAt: string;
+};
 
 export type Stat = { label: string; value: string };
 
@@ -56,6 +71,8 @@ export type Resort = {
   /** カードに表示する細かいエリア名 */
   areaLabel: string;
   status: ResortStatus;
+  /** 一時休業中なら、その内容（lib/resorts.ts で data/closures.ts から付ける） */
+  closure?: Closure;
   /** 今シーズンの営業開始（予定）日 */
   openingDate?: string;
   /** 日付が出ていないときの目安（例：「12月中旬」） */

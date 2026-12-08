@@ -26,13 +26,15 @@ export default async function Image({
   }
   const t = getTickets(r.id);
   const opening =
-    r.status === "open" && r.openingDate
-      ? `${formatShortDate(r.openingDate)}から営業中`
-      : r.openingDate
-        ? `${formatShortDate(r.openingDate)} オープン予定`
-        : r.openingLabel
-          ? `${r.openingLabel} オープン予定`
-          : "オープン日 確認中";
+    r.status === "paused"
+      ? "一時休業中"
+      : r.status === "open" && r.openingDate
+        ? `${formatShortDate(r.openingDate)}から営業中`
+        : r.openingDate
+          ? `${formatShortDate(r.openingDate)} オープン予定`
+          : r.openingLabel
+            ? `${r.openingLabel} オープン予定`
+            : "オープン日 確認中";
   return renderOg({
     eyebrow: `${r.prefecture}・${r.areaLabel}　2026-27シーズン`,
     title: r.name,

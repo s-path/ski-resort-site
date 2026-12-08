@@ -88,9 +88,15 @@ export function areaChips(rows: Resort[]): AreaChip[] {
   return big.length > 1 ? big : [];
 }
 
-const STATUS_ORDER = { open: 0, planned: 1, unknown: 2, closed: 3 } as const;
+const STATUS_ORDER = {
+  open: 0,
+  paused: 1,
+  planned: 2,
+  unknown: 3,
+  closed: 4,
+} as const;
 
-/** 営業中 → オープン予定（日付順） → 確認中 → 今季休業 の順に並べる */
+/** 営業中 → 一時休業 → オープン予定（日付順） → 確認中 → 今季休業 の順に並べる */
 export function sortByStatus(resorts: Resort[]): Resort[] {
   return [...resorts].sort(
     (a, b) =>

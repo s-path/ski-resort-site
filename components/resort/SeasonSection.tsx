@@ -1,6 +1,6 @@
 import { StatusBadge } from "@/components/Badges";
 import { IconTile } from "@/components/Icons";
-import type { Resort } from "@/lib/resorts";
+import type { Closure, Resort } from "@/lib/resorts";
 import { openingSentence } from "@/lib/seo";
 import { formatJaDate } from "@/lib/site";
 import { adultPriceLabel, type TicketInfo } from "@/lib/tickets";
@@ -8,6 +8,7 @@ import { card, sectionHeading } from "./styles";
 
 const OPENING_LABEL: Record<Resort["status"], string> = {
   open: "営業開始",
+  paused: "営業開始",
   closed: "今季の営業",
   planned: "オープン予定",
   unknown: "オープン予定",
@@ -55,11 +56,46 @@ export function SeasonSection({
           </dd>
         </div>
       </dl>
+      {r.closure && <ClosureNotice closure={r.closure} />}
       <p className="text-sm leading-[1.8] text-[#4B5563]">
         {r.name}は{r.prefecture}・{r.areaLabel}のスキー場です。
         {openingSentence(r)}
         オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。
       </p>
     </section>
+  );
+}
+
+/** 一時休業のお知らせ（期間・理由・公式の出典） */
+function ClosureNotice({ closure: c }: { closure: Closure }) {
+  const period = c.until
+    ? `${formatJaDate(c.from).replace(/^\d+年/, "")}〜${formatJaDate(c.until).replace(/^\d+年/, "")}`
+    : `${formatJaDate(c.from).replace(/^\d+年/, "")}から（再開日は未定）`;
+  return (
+    <div
+      role="status"
+      className="flex flex-col gap-1.5 rounded-xl border border-[#FDBA74] bg-[#FFF7ED] p-5 text-sm leading-[1.8] text-[#7C2D12]"
+    >
+      <p className="font-bold">一時休業中：{period}</p>
+      <p>{c.reason}</p>
+      <p className="text-xs text-[#9A3412]">
+        出典：
+        <a
+          href={c.source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tlink"
+        >
+          {c.source.label}
+          <span className="sr-only">（新しいタブで開く）</span>
+        </a>
+        （
+        {c.checkedAt.replace(
+          /^\d+-(\d+)-(\d+)T(\d+:\d+)$/,
+          (_, m, d, t) => `${Number(m)}/${Number(d)} ${t}`,
+        )}
+        に確認）。再開は公式サイトで確認してください。
+      </p>
+    </div>
   );
 }
