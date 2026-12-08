@@ -1,7 +1,8 @@
 import { AREA_GROUPS } from "@/data/areas";
+import { CLOSURES } from "@/data/closures";
 import { RESORT_DATA } from "@/data/resorts";
 import { RESORT_DETAILS } from "./resort-details";
-import type { Resort, ResortStatus } from "./resort-types";
+import type { Closure, Resort, ResortStatus } from "./resort-types";
 import { todayInTokyo } from "./site";
 
 // スキー場データ（data/resorts/）を読み込んで、表示用に整える処理。
@@ -9,6 +10,7 @@ import { todayInTokyo } from "./site";
 
 export type {
   AreaKey,
+  Closure,
   Prefecture,
   Resort,
   ResortDetail,
@@ -24,21 +26,37 @@ function attachDetail(r: Resort): void {
   if (d && !r.detail) r.detail = d;
 }
 
+/** 今日が休業期間に入っている一時休業 */
+export function activeClosure(id: string, today: string): Closure | undefined {
+  return CLOSURES.find(
+    (c) =>
+      c.resortId === id && c.from <= today && (!c.until || today <= c.until),
+  );
+}
+
 /**
- * オープン予定日を過ぎたスキー場は「営業中」として扱う。
- * 日付は読むたびに判定する（ページは1〜6時間ごとに作り直すので、手で更新しなくても切り替わる）。
- * r.status をそのまま使えるよう、ゲッターに置き換える。
+ * 日付で変わる状態を、読むたびに判定する（ページは1〜6時間ごとに作り直すので、手で更新しなくても切り替わる）。
+ * - オープン予定日を過ぎたら「営業中」
+ * - 営業中でも、一時休業の期間中なら「一時休業」（data/closures.ts）
+ * r.status・r.closure をそのまま使えるよう、ゲッターに置き換える。
  */
-function autoOpenAfterOpeningDate(r: Resort): void {
+function dateDependentStatus(r: Resort): void {
   const planned: ResortStatus = r.status;
+  Object.defineProperty(r, "closure", {
+    enumerable: true,
+    get: (): Closure | undefined => activeClosure(r.id, todayInTokyo()),
+  });
   Object.defineProperty(r, "status", {
     enumerable: true,
     get(): ResortStatus {
+      const today = todayInTokyo();
       const opened =
-        planned === "planned" &&
-        r.openingDate !== undefined &&
-        r.openingDate <= todayInTokyo();
-      return opened ? "open" : planned;
+        planned === "open" ||
+        (planned === "planned" &&
+          r.openingDate !== undefined &&
+          r.openingDate <= today);
+      if (!opened) return planned;
+      return activeClosure(r.id, today) ? "paused" : "open";
     },
   });
 }
@@ -46,7 +64,7 @@ function autoOpenAfterOpeningDate(r: Resort): void {
 export const resorts: Resort[] = RESORT_DATA;
 for (const r of resorts) {
   attachDetail(r);
-  autoOpenAfterOpeningDate(r);
+  dateDependentStatus(r);
 }
 
 export function getResort(id: string): Resort | undefined {
@@ -87,6 +105,7 @@ export function openingSortKey(r: Resort): string {
 
 export function statusLabel(r: Resort): string {
   if (r.status === "open") return "営業中";
+  if (r.status === "paused") return "一時休業";
   if (r.status === "closed") return "今季休業";
   if (r.status === "planned" && r.openingDate)
     return `${formatShortDate(r.openingDate)} オープン予定`;
