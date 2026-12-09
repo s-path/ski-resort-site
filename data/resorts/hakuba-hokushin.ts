@@ -74,7 +74,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "斑尾",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 madarao.jp/14324 2026-12-09 のお知らせ。2026-12-09 確認）
+    updatedAt: "2026-12-09",
+    openingLabel: "オープン延期（日程未定）",
     stats: [{ label: "コース数", value: "32" }],
     tags: ["非圧雪パウダー", "ナイター", "キッズパーク"],
     url: "https://www.madarao.jp/",

@@ -17,6 +17,7 @@ function shiga(o: {
   openingLabel?: string;
   top?: string;
   tags?: string[];
+  updatedAt?: string;
 }): Resort {
   const links = [
     ...(o.nav
@@ -45,13 +46,16 @@ function shiga(o: {
     url: o.url,
     links: links.length > 0 ? links : undefined,
     group: "志賀高原",
+    updatedAt: o.updatedAt,
   };
 }
 
-// 志賀高原の中央エリア（サンバレー〜一の瀬）は 12/5・6 の志賀高原スキー場開きから営業予定
+// 志賀高原の中央エリアのうち、一の瀬ファミリー・高天ヶ原（12/5〜）以外は 12/19 から営業予定
+// （公式 shigakogen.co.jp/lift-price/ の各スキー場の営業期間。2026-12-09 確認）
 const CENTRAL_LATER = {
   status: "planned",
-  openingDate: "2026-12-05",
+  openingDate: "2026-12-19",
+  updatedAt: "2026-12-09",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -225,6 +229,7 @@ export const SHIGA_RESORTS: Resort[] = [
     id: "shiga-ichinose-yamanokami",
     name: "一の瀬山の神スキー場",
     zone: "一の瀬",
+    url: "https://shigakogen.co.jp/lift-price/",
     ...CENTRAL_LATER,
   }),
 ];

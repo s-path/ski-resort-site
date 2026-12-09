@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Chevron } from "@/components/Chevron";
 import { PREF_PAGES } from "@/lib/guides";
 import { countPrefs } from "@/lib/prefCount";
-import { formatShortDate, type Resort } from "@/lib/resorts";
+import { formatShortDate, isPostponed, type Resort } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl, DATA_UPDATED_AT, formatJaDate } from "@/lib/site";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
@@ -217,6 +217,7 @@ export function openingText(r: Resort) {
     return r.status === "open"
       ? `${formatShortDate(r.openingDate)}から営業中`
       : `${formatShortDate(r.openingDate)} オープン予定`;
+  if (isPostponed(r)) return r.openingLabel ?? "";
   if (r.openingLabel) return `${r.openingLabel} オープン予定`;
   return "確認中";
 }

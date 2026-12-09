@@ -95,7 +95,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "minakami",
     areaLabel: "尾瀬",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 oze-iwakura.co.jp 2026-12-09 のお知らせ。2026-12-09 確認）
+    updatedAt: "2026-12-09",
+    openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
       { label: "コース数", value: NO_VALUE },
@@ -145,7 +147,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "minakami",
     areaLabel: "尾瀬",
     status: "planned",
-    openingDate: "2026-12-04",
+    // 12/4予定から前倒しで12/3（木）オープン（公式 marunuma.jp/winter/14231/ 2026-11-30 のお知らせ。2026-12-09 確認）
+    updatedAt: "2026-12-09",
+    openingDate: "2026-12-03",
     stats: [
       SNOW,
       { label: "コース数", value: "12" },
@@ -428,7 +432,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "越後湯沢",
     status: "planned",
-    openingDate: "2026-12-11",
+    // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-09 確認）
+    updatedAt: "2026-12-09",
+    openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
@@ -504,7 +510,7 @@ export const INITIAL_RESORTS: Resort[] = [
       { label: "人工造雪機", value: "2基" },
     ],
     tags: ["ゴンドラ", "ナイター", "春スキー"],
-    url: "https://www.hakubagoryu.com/",
+    url: "https://www.hakubaescal.com/winter/",
   },
   {
     id: "tsugaike",
@@ -564,7 +570,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "富士見",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定からオープン延期で12/19（土）（公式 fujimipanorama.com/snow/ 2026-12-08 のお知らせ。2026-12-09 確認）
+    updatedAt: "2026-12-09",
+    openingDate: "2026-12-19",
     stats: [
       SNOW,
       { label: "コース数", value: "7" },
@@ -615,7 +623,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "小海",
     status: "planned",
-    openingDate: "2026-12-15",
+    // 12/15予定からオープン延期で12/19（土）予定（公式 koumi.chateraiseski.jp 12/7更新。2026-12-09 確認）
+    updatedAt: "2026-12-09",
+    openingDate: "2026-12-19",
     stats: [
       SNOW,
       { label: "最長滑走", value: "2,500 m" },
