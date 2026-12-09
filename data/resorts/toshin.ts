@@ -21,10 +21,12 @@ export const MORE_TOSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "sugadaira",
     areaLabel: "菅平",
-    // 12/12（土）から。土日祝と12/28〜1/5などの特定日のみ営業（スノーナビ 2026-10-21 の記事。2026-12-04 確認）
-    updatedAt: "2026-12-04",
+    // 12/12予定から雪不足で延期し、現時点の予定は12/19（土）（公式 minenoharakogen.com/news-261209/ 2026-12-09 のお知らせ。2026-12-10 確認）
+    // 土日祝と12/28〜1/5、一部の平日のみ営業（公式 minenoharakogen.com/news26110102/）
+    updatedAt: "2026-12-10",
     status: "planned",
-    openingDate: "2026-12-12",
+    openingDate: "2026-12-19",
+    url: "https://minenoharakogen.com/",
   }),
   more({
     id: "yunomaru",
@@ -33,7 +35,10 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "sugadaira",
     areaLabel: "東御",
     status: "open",
-    openingDate: "2026-11-21",
+    // 11/21予定から延期し11/27（金）オープン（公式 yunomaru.co.jp 2026-11-26 のお知らせ。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingDate: "2026-11-27",
+    url: "https://yunomaru.co.jp/",
     tags: ["キッズパーク"],
   }),
   more({
@@ -93,7 +98,10 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "白樺湖",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは雪作りができず延期、新しい日は未定（公式 whitebirch.co.jp 2026-12-08 のお知らせ。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingLabel: "オープン延期（日程未定）",
+    url: "https://whitebirch.co.jp/winter-season/kokusai/",
   }),
   more({
     id: "royal-hill",
@@ -102,7 +110,10 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "白樺湖",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定だったが「降雪状況等により延期とする方向」、新しい日は未定（公式 royalhill.co.jp。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingLabel: "オープン延期の見込み（日程未定）",
+    url: "https://royalhill.co.jp/",
   }),
   more({
     id: "blanche",
@@ -111,7 +122,10 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "長和",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定から高温・降雨で延期し、12/19（土）のオープンを目指す（公式 blanche-ski.com/winter/ 2026-12-07 のお知らせ。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingDate: "2026-12-19",
+    url: "https://blanche-ski.com/winter/",
   }),
   more({
     id: "echo-valley",
