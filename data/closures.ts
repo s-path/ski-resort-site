@@ -74,4 +74,37 @@ export const CLOSURES: Closure[] = [
     },
     checkedAt: "2026-12-08T17:01",
   },
+  {
+    resortId: "kazawa",
+    from: "2026-12-09",
+    until: "2026-12-11",
+    reason: "大会でゲレンデを貸し切るため、一般営業はお休み。",
+    source: {
+      label: "鹿沢スノーエリア 公式サイト",
+      url: "http://www.kazawa.com/snow/",
+    },
+    checkedAt: "2026-12-09T11:30",
+  },
+  {
+    resortId: "shiga-kumanoyu",
+    from: "2026-12-09",
+    reason:
+      "雨でコースが途切れたため運休。天然雪と人工降雪でコースを直せ次第、営業を再開すると発表されています。",
+    source: {
+      label: "熊の湯スキー場 公式サイト（運休のお知らせ）",
+      url: "https://www.kumanoyu.co.jp/lift/",
+    },
+    checkedAt: "2026-12-09T14:30",
+  },
+  {
+    resortId: "okutadami",
+    from: "2026-12-10",
+    reason:
+      "融雪で積雪が足りず、ゲレンデを保てないため。再開日は降雪とゲレンデの状況を見て公式サイトで発表されます。",
+    source: {
+      label: "奥只見丸山スキー場 公式サイト（一時休業のお知らせ）",
+      url: "https://www.okutadami.co.jp/ski/SKIRESORT_NEWS/2026-12-072.html",
+    },
+    checkedAt: "2026-12-09T17:40",
+  },
 ];

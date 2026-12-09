@@ -21,6 +21,9 @@ export const MORE_YUZAWA: Resort[] = [
     areaLabel: "湯沢",
     status: "planned",
     openingDate: "2026-12-19",
+    url: "https://www.yuzawa-nakazato.com/winter/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     tags: ["キッズパーク", "新幹線で行ける"],
   }),
   more({
@@ -42,6 +45,9 @@ export const MORE_YUZAWA: Resort[] = [
     areaLabel: "湯沢",
     status: "planned",
     openingDate: "2026-12-24",
+    url: "https://www.naspa.co.jp/ski/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     tags: ["初心者ゲレンデ", "ナイター"],
   }),
   more({
@@ -52,6 +58,9 @@ export const MORE_YUZAWA: Resort[] = [
     areaLabel: "南魚沼",
     status: "planned",
     openingDate: "2026-12-12",
+    url: "https://jkokusai.co.jp/ski/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     tags: ["キッズパーク", "ナイター", "駅直結"],
   }),
   more({
@@ -103,6 +112,9 @@ export const MORE_YUZAWA: Resort[] = [
     areaLabel: "奥只見",
     status: "planned",
     openingDate: "2026-11-28",
+    url: "https://www.okutadami.co.jp/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     tags: ["春スキー"],
   }),
 ];
