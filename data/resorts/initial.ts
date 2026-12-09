@@ -510,7 +510,7 @@ export const INITIAL_RESORTS: Resort[] = [
       { label: "人工造雪機", value: "2基" },
     ],
     tags: ["ゴンドラ", "ナイター", "春スキー"],
-    url: "https://www.hakubaescal.com/winter/",
+    url: "https://www.hakubagoryu.jp/",
   },
   {
     id: "tsugaike",
