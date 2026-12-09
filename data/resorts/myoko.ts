@@ -10,7 +10,10 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    openingDate: "2026-12-19",
+    // 12/12（土）オープン決定（公式 lottehotel.com/arai-resort/ja。オープニングイベントは12/19。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingDate: "2026-12-12",
+    url: "https://www.lottehotel.com/arai-resort/ja",
     tags: ["非圧雪パウダー", "ゴンドラ", "春スキー"],
   }),
   more({

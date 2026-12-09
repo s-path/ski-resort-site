@@ -10,7 +10,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "小谷",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは積雪不足で延期（12/12〜14は休場）、新しい日は未定（公式 hgp.co.jp/cortina/ski/。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingLabel: "オープン延期（日程未定）",
     // 2026-27から白馬乗鞍温泉と「HAKUBA NORTH」として連携。リフト券は共通（公式 nori-cor.com。2026-12-09 確認）
     url: "https://www.nori-cor.com/",
     group: "HAKUBA NORTH",
@@ -48,10 +50,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "小谷",
     status: "planned",
-    // 営業期間 2026/12/12〜2027/4/4 予定（公式 hakunori.com/ticket/。2026-12-09 確認）
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは延期、新しい日は確認できず（公式 hakunori.com/news/ 2026-12-09「2027スキー場OPEN延期のお知らせ」。2026-12-10 確認）
+    openingLabel: "オープン延期（日程未定）",
     url: "https://www.hakunori.com/",
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-10",
     // 2026-27から白馬コルチナと「HAKUBA NORTH」として連携。リフト券は共通
     group: "HAKUBA NORTH",
     tags: ["温泉"],
@@ -63,8 +65,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
-    // 2026-27の予定（白馬バレー各スキー場の発表のまとめより）
-    openingDate: "2026-12-12",
+    // 12/12予定から積雪不足で延期し12/19（土）予定（公式 kashimayari.net/snow/ 2026-12-08 のお知らせ。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingDate: "2026-12-19",
+    url: "https://www.kashimayari.net/snow/",
     tags: ["キッズパーク"],
   }),
   more({
@@ -74,8 +78,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
-    // 2026-27の予定
-    openingDate: "2026-12-11",
+    // 12/11予定のオープンは延期、新しい日は確認できず（公式 jiigatake.com 2026-12-08 のお知らせ。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingLabel: "オープン延期（日程未定）",
+    url: "https://jiigatake.com/",
   }),
   more({
     id: "madarao",

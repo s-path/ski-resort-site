@@ -107,4 +107,28 @@ export const CLOSURES: Closure[] = [
     },
     checkedAt: "2026-12-09T17:40",
   },
+  {
+    resortId: "yunomaru",
+    from: "2026-12-08",
+    reason:
+      "運休中（滑走できるコース・運行リフトとも0）。再開日はまだ発表されていません。",
+    source: {
+      label: "湯の丸スキー場 公式サイト（運休のお知らせ・ゲレンデ情報）",
+      url: "https://yunomaru.co.jp/gerende/",
+    },
+    checkedAt: "2026-12-10T07:00",
+  },
+  {
+    resortId: "sugadaira",
+    from: "2026-12-07",
+    until: "2026-12-10",
+    reason:
+      "営業休止中。12月11日に裏太郎ゲレンデ、12月12日に大松山Goの原、12月19日に日の出ゲレンデを再開・オープンする予定（天候やゲレンデ状況で延期の場合あり）。",
+    source: {
+      label:
+        "菅平高原スノーリゾート 公式サイト（営業休止のお知らせと今後の営業予定）",
+      url: "https://sugadaira-snowresort.com/1600/",
+    },
+    checkedAt: "2026-12-10T07:00",
+  },
 ];

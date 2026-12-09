@@ -252,7 +252,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "北軽井沢",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingDate: "2026-12-19",
     stats: [
       SNOW,
       { label: "標高", value: "1,300 m" },
@@ -349,7 +351,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kiyosato",
     areaLabel: "清里",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定から延期し12/19（土）（公式 sunmeadows.co.jp/winter/。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingDate: "2026-12-19",
     stats: [
       SNOW,
       { label: "山頂標高", value: "1,900 m" },

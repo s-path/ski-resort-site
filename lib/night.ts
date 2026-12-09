@@ -36,16 +36,17 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "okutone",
-    days: "毎日（日曜・祝日を除く）",
-    period: "12月下旬〜3月中旬",
-    hours: "16:00〜21:00（土曜は〜23:00）",
+    days: "日曜以外（祝日の扱いは公式で確認を）",
+    period: "12/26〜3/13",
+    hours: "16:00〜21:00（金・土・祝前日は〜23:00）",
     closesAt: 23,
-    price: { adult: "3,500円", child: "無料（小学生以下）" },
-    note: "土・日・祝は朝6時から営業。駐車場は24時間無料",
-    season: "unverified",
+    price: { adult: "3,500円" },
+    note: "小学6年生以下はリフト無料開放（ナイターも対象かは公式に記載なし）",
+    // 2026-27シーズンの情報（公式 okutone.jp。2026-12-10 確認）
+    season: "current",
     source: {
-      label: "ファミスキ",
-      url: "https://www.famiski.jp/gelande_guide/okutone/",
+      label: "公式サイト",
+      url: "https://okutone.jp/gelande/",
     },
   },
   {
@@ -90,13 +91,15 @@ export const NIGHT: NightInfo[] = [
     id: "joetsu-kokusai",
     days: "毎日",
     period: "12/19〜3/22",
-    hours: "〜21:00",
+    hours: "17:00〜21:00",
     closesAt: 21,
+    area: "長峰ゲレンデ・ホテル前ゲレンデ",
     note: "JR上越国際スキー場前駅の目の前。ナイター後も東京行きの最終新幹線に間に合う",
-    season: "unverified",
+    // 期間・時間は2026-27の予定（公式。2026-12-10 確認）。ナイター券の料金表は年度の記載がないため載せていない
+    season: "current",
     source: {
-      label: "watabi",
-      url: "https://watabi.org/articles/joetsu-kokusai-ski-guide",
+      label: "公式サイト",
+      url: "https://jkokusai.co.jp/ski/gelande_course/nighter/",
     },
   },
   {
@@ -158,16 +161,18 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "maiko",
-    days: "年末年始と1〜3月の土・日",
-    period: "12/29〜3月中旬",
-    hours: "15:30〜20:00（日曜は〜19:00）",
+    days: "12/29〜1/1と、1/2〜3/13の土・日",
+    period: "12/29〜3/13",
+    hours: "15:30〜20:00（日曜と12/29〜1/1は〜19:00）",
     closesAt: 20,
-    price: { adult: "2,300円", child: "1,200円" },
+    price: { adult: "2,300円", child: "1,200円（小学生）" },
     area: "舞子エリア",
-    season: "previous",
+    note: "中高生は1,800円",
+    // 2026-27シーズンの情報（公式。2026-12-10 確認）
+    season: "current",
     source: {
       label: "公式サイト",
-      url: "https://www.maiko-resort.com/",
+      url: "https://www.maiko-resort.com/winter/lift.html",
     },
   },
   {
@@ -186,13 +191,14 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "nozawa",
-    days: "年末年始と1〜3月の土曜など（特定日）",
-    period: "12月下旬〜3月下旬",
+    days: "12/26〜1/2と、1/9〜3/20の毎週土曜、1/10・3/21",
+    period: "12/26〜3/21",
     hours: "16:30〜20:00",
     closesAt: 20,
-    price: { adult: "2,700円", child: "1,600円" },
+    price: { adult: "2,850円", child: "1,700円" },
     area: "長坂ゲレンデ（長坂フォーリフト）",
-    season: "unverified",
+    // 2026-27シーズンの情報（公式の営業時間ページ・リフト料金ページ。2026-12-10 確認）
+    season: "current",
     source: {
       label: "公式サイト",
       url: "https://nozawaski.com/winter/lift_price/lift_time/",
@@ -213,16 +219,18 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "shiga-yakebitaiyama",
-    days: "特定日",
-    period: "シーズン中",
+    days: "12/26〜3/20の毎週土曜と、12/30〜1/1・1/10・3/21",
+    period: "12/26〜3/21",
     hours: "18:00〜20:00",
     closesAt: 20,
-    area: "プリンスホテル側のゲレンデ",
-    note: "営業日はスキー場のカレンダーで確認を",
-    season: "unverified",
+    price: { adult: "3,000円", child: "無料（小学生以下）" },
+    area: "D2イーストコース（D第3高速リフト）",
+    note: "中高生・シニアも3,000円（事前Web購入は2,800円）。小学生以下は焼額山エリアの無料シーズン券が必要",
+    // 2026-27シーズンの情報（公式 2026-10-26 のお知らせ。2026-12-10 確認）
+    season: "current",
     source: {
       label: "公式サイト",
-      url: "https://www.princehotels.co.jp/ski/shiga/winter/",
+      url: "https://www.princehotels.co.jp/ski/shiga/informations/night1/",
     },
   },
   {

@@ -2,7 +2,7 @@
  * スキー場の現地レンタル料金（大人・こどもの1日、スキーまたはスノーボードのセット）。
  * 公式サイトなどで確認できたスキー場だけを載せる。2025-26の料金のままのものは season で区別する。
  */
-export const RENTAL_CHECKED_AT = "2026-11-30";
+export const RENTAL_CHECKED_AT = "2026-12-10";
 
 export type RentalSeason = "current" | "previous";
 
@@ -86,18 +86,19 @@ export const RENTALS: Rental[] = [
     resortId: "yuzawa-kogen",
     adultSet: 5500,
     childSet: 3500,
-    wear: 4800,
-    season: "previous",
-    source: "https://weathernews.jp/ski/spot/35404/",
+    wear: 5200,
+    note: "ウェア付きセットは大人9,700円・こども6,000円",
+    season: "current",
+    source: "https://www.yuzawakogen.com/winter/rental/",
   },
   {
     resortId: "goryu",
-    adultSet: 6200,
-    childSet: 2500,
-    wear: 4500,
-    from: true,
-    season: "previous",
-    source: "https://weathernews.jp/ski/spot/34811/",
+    adultSet: 6800,
+    childSet: 3000,
+    wear: 4700,
+    note: "五竜レンタルの料金。こども料金は18歳以下",
+    season: "current",
+    source: "https://www.hakubagoryu.jp/ski/rental/goryu-rentals/price-list/",
   },
 ];
 
