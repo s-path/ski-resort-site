@@ -1,5 +1,10 @@
 import { OG_SIZE, renderOg } from "@/lib/og";
-import { formatShortDate, getResort, resorts } from "@/lib/resorts";
+import {
+  formatShortDate,
+  getResort,
+  isPostponed,
+  resorts,
+} from "@/lib/resorts";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
 
 export const alt = "スキー場の2026-27オープン日とリフト券料金";
@@ -33,7 +38,9 @@ export default async function Image({
         : r.openingDate
           ? `${formatShortDate(r.openingDate)} オープン予定`
           : r.openingLabel
-            ? `${r.openingLabel} オープン予定`
+            ? isPostponed(r)
+              ? r.openingLabel
+              : `${r.openingLabel} オープン予定`
             : "オープン日 確認中";
   return renderOg({
     eyebrow: `${r.prefecture}・${r.areaLabel}　2026-27シーズン`,

@@ -103,7 +103,17 @@ export function openingSortKey(r: Resort): string {
   return "9999-12-31";
 }
 
+/** オープンが延期され、新しい日がまだ出ていない（openingLabel に「延期」と書く） */
+export function isPostponed(r: Resort): boolean {
+  return (
+    r.status === "planned" &&
+    !r.openingDate &&
+    /延期/.test(r.openingLabel ?? "")
+  );
+}
+
 export function statusLabel(r: Resort): string {
+  if (isPostponed(r)) return r.openingLabel ?? "";
   if (r.status === "open") return "営業中";
   if (r.status === "paused") return "一時休業";
   if (r.status === "closed") return "今季休業";

@@ -1,4 +1,4 @@
-import { formatShortDate, type Resort } from "./resorts";
+import { formatShortDate, isPostponed, type Resort } from "./resorts";
 import { absoluteUrl, SITE_NAME, todayInTokyo } from "./site";
 import { activeDeals, adultPriceLabel, type TicketInfo } from "./tickets";
 import { resortUpdatedAt } from "./updated";
@@ -17,6 +17,8 @@ export function openingSentence(r: Resort) {
     return `${formatShortDate(r.openingDate)}から営業中です。`;
   if (r.status === "planned" && r.openingDate)
     return `今季は${formatShortDate(r.openingDate)}にオープン予定です。`;
+  if (isPostponed(r))
+    return "今季のオープンは延期され、新しいオープン日はまだ発表されていません。";
   if (r.status === "planned" && r.openingLabel)
     return `今季は${r.openingLabel}にオープン予定です。`;
   return "今季のオープン日は確認中です。";
