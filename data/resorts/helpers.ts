@@ -24,6 +24,7 @@ export function more(o: {
   tags?: string[];
   url?: string;
   updatedAt?: string;
+  group?: string;
 }): Resort {
   const stats = o.stats ?? [];
   return {

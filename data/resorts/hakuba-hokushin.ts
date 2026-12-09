@@ -11,6 +11,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "小谷",
     status: "planned",
     openingDate: "2026-12-12",
+    // 2026-27から白馬乗鞍温泉と「HAKUBA NORTH」として連携。リフト券は共通（公式 nori-cor.com。2026-12-09 確認）
+    url: "https://www.nori-cor.com/",
+    group: "HAKUBA NORTH",
     tags: ["非圧雪パウダー", "ナイター", "キッズパーク"],
   }),
   more({
@@ -45,8 +48,12 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "小谷",
     status: "planned",
-    // 2026-27の予定（白馬バレー各スキー場の発表のまとめより）
+    // 営業期間 2026/12/12〜2027/4/4 予定（公式 hakunori.com/ticket/。2026-12-09 確認）
     openingDate: "2026-12-12",
+    url: "https://www.hakunori.com/",
+    updatedAt: "2026-12-09",
+    // 2026-27から白馬コルチナと「HAKUBA NORTH」として連携。リフト券は共通
+    group: "HAKUBA NORTH",
     tags: ["温泉"],
   }),
   more({
