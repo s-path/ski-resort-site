@@ -367,6 +367,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "富士山麓",
     status: "planned",
     openingLabel: "12月中旬",
+    url: "https://www.fujiten.net/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     stats: [
       SNOW,
       { label: "標高", value: "1,285–1,485 m" },
@@ -383,6 +386,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "御坂",
     status: "planned",
     openingDate: "2026-12-19",
+    url: "https://misaka.kamuisp.com/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     stats: [
       SNOW,
       { label: "標高", value: "850–1,050 m" },

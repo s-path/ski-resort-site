@@ -96,4 +96,15 @@ export const CLOSURES: Closure[] = [
     },
     checkedAt: "2026-12-09T14:30",
   },
+  {
+    resortId: "okutadami",
+    from: "2026-12-10",
+    reason:
+      "融雪で積雪が足りず、ゲレンデを保てないため。再開日は降雪とゲレンデの状況を見て公式サイトで発表されます。",
+    source: {
+      label: "奥只見丸山スキー場 公式サイト（一時休業のお知らせ）",
+      url: "https://www.okutadami.co.jp/ski/SKIRESORT_NEWS/2026-12-072.html",
+    },
+    checkedAt: "2026-12-09T17:40",
+  },
 ];

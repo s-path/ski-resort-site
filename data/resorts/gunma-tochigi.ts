@@ -43,6 +43,9 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaLabel: "水上",
     status: "planned",
     openingDate: "2026-12-12",
+    url: "https://hodaigi.jp/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     stats: [
       { label: "コース数", value: "16" },
       { label: "リフト数", value: "7" },

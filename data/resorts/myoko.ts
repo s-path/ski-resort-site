@@ -31,6 +31,9 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     openingDate: "2026-12-19",
+    url: "https://akr-ski.com/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     tags: ["春スキー"],
   }),
   more({
@@ -65,6 +68,9 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "糸魚川",
     status: "planned",
     openingDate: "2026-12-18",
+    url: "https://charmant-hiuchi.jp/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     tags: ["非圧雪パウダー", "春スキー"],
   }),
   more({

@@ -32,6 +32,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "白馬",
     status: "planned",
     openingDate: "2026-12-18",
+    url: "https://iwatake-mountain-resort.com/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     stats: [{ label: "コース数", value: "26" }],
     tags: ["ゴンドラ", "スノーパーク"],
   }),
@@ -89,6 +92,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "斑尾",
     status: "planned",
     openingDate: "2026-12-19",
+    url: "https://www.tangram.jp/",
+    // オープン日は公式サイトで確認（2026-12-09）
+    updatedAt: "2026-12-09",
     tags: ["キッズパーク"],
   }),
   more({
