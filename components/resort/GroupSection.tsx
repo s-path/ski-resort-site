@@ -18,7 +18,7 @@ export function GroupSection({ resort: r }: { resort: Resort }) {
       </h2>
       <p className="text-sm leading-[1.8] text-[#4B5563]">
         {r.group}の{siblings.length + 1}
-        スキー場は、全山共通リフト券1枚で滑れます。
+        スキー場は、共通リフト券1枚で滑れます。
       </p>
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {siblings.map((x) => (
