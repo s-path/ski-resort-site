@@ -20,6 +20,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/new-year", label: "年末年始に滑れるスキー場", icon: "sparkle" },
   { href: "/tickets", label: "リフト券の料金比較", icon: "ticket" },
   { href: "/early-bird", label: "早割リフト券まとめ", icon: "deal" },
+  { href: "/season-pass", label: "共通シーズン券まとめ", icon: "layers" },
   { href: "/rental", label: "レンタル料金の比較", icon: "rental" },
   { href: "/shops", label: "スノーボードショップ特集", icon: "shop" },
   { href: "/gear", label: "持っていく小物リスト", icon: "gear" },

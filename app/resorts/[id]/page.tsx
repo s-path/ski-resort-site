@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { NearbyHotels } from "@/components/NearbyHotels";
 import { RentalSection } from "@/components/RentalSection";
 import { ResortMap } from "@/components/ResortMap";
+import { DriveSection } from "@/components/resort/DriveSection";
 import { GroupSection } from "@/components/resort/GroupSection";
 import { ResortHero } from "@/components/resort/ResortHero";
 import { ResortSidebar } from "@/components/resort/ResortSidebar";
@@ -11,6 +12,7 @@ import { SpecsSection } from "@/components/resort/SpecsSection";
 import { SnowNearResort } from "@/components/SnowReport";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
+import { driveEstimates } from "@/lib/drive";
 import { getRental } from "@/lib/rentals";
 import { resortSpecs } from "@/lib/resort-specs";
 import { getResort, resorts } from "@/lib/resorts";
@@ -83,6 +85,7 @@ export default async function ResortPage({ params }: Props) {
           <TicketSection tickets={tickets} officialUrl={r.url} />
           <RentalSection rental={getRental(r.id)} />
           <ResortMap resort={r} />
+          <DriveSection estimates={driveEstimates(r)} />
           <GroupSection resort={r} />
           <NearbyHotels resort={r} />
         </div>

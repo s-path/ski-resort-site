@@ -243,6 +243,12 @@ export default async function Home() {
             早割リフト券まとめ →
           </Link>
           <Link
+            href="/season-pass"
+            className="tlink text-sm font-semibold text-navy-700"
+          >
+            共通シーズン券まとめ →
+          </Link>
+          <Link
             href="/kids-free"
             className="tlink text-sm font-semibold text-navy-700"
           >

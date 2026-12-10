@@ -1,6 +1,7 @@
 import { GEAR_CHECKED_AT } from "./gear";
 import { RENTAL_CHECKED_AT } from "./rentals";
 import { type Resort, resorts } from "./resorts";
+import { SEASON_PASSES_CHECKED_AT } from "./season-passes";
 import { SHOPS_CHECKED_AT } from "./shops";
 import { todayInTokyo } from "./site";
 import { SNS_CHECKED_AT } from "./sns";
@@ -42,6 +43,7 @@ export function resortsUpdatedAt(
 /** 独自のデータを持つ特集ページ。ここにないページはスキー場一覧の更新日を使う */
 const PAGE_UPDATED: Record<string, string> = {
   "/early-bird": TICKETS_CHECKED_AT,
+  "/season-pass": SEASON_PASSES_CHECKED_AT,
   "/rental": RENTAL_CHECKED_AT,
   "/shops": SHOPS_CHECKED_AT,
   "/gear": GEAR_CHECKED_AT,
