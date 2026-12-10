@@ -54,20 +54,20 @@ export function SpecsSection({
 /** 主要駅から車（高速利用）の所要時間を小さく一覧にする。詳しくは「主要駅から車で」へ */
 function DriveSummary({ drive }: { drive: DriveEstimate[] }) {
   return (
-    <div className="flex flex-col gap-1.5 text-xs text-sub">
+    <div className={`${card} flex flex-col gap-2 px-4 py-3 text-xs text-sub`}>
       <p className="font-semibold text-[#4B5563]">
         車（高速利用）の目安
         <a href="#drive-heading" className="tlink ml-2 font-normal">
           料金・一般道の時間 →
         </a>
       </p>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 tabular-nums sm:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5 tabular-nums sm:grid-cols-3">
         {drive.map((e) => (
-          <li key={e.station.id}>
+          <li key={e.station.id} className="whitespace-nowrap">
             {e.station.name}→
             {e.highway
               ? formatMinutes(e.highway.minutes)
-              : `${formatMinutes(e.local.minutes)}（一般道）`}
+              : `${formatMinutes(e.local.minutes)}（下道）`}
           </li>
         ))}
       </ul>
