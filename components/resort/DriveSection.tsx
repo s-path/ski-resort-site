@@ -137,10 +137,19 @@ export function DriveSection({
                   href={routeFromUrl(resort, e.station.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tlink inline-flex w-fit items-center gap-1 text-xs font-semibold text-navy-700"
+                  className="btn inline-flex w-full items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-2.5 text-left sm:w-fit sm:min-w-[320px]"
                 >
-                  {e.station.name}から{resort.name}までGoogleマップで見る
-                  <ExternalIcon />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="text-[13px] font-bold text-navy-950">
+                      {e.station.name}から{resort.name}まで
+                    </span>
+                    <span className="text-xs font-semibold text-navy-700">
+                      Googleマップで道のりを見る
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-navy-700">
+                    <ExternalIcon />
+                  </span>
                   <span className="sr-only">（新しいタブで開く）</span>
                 </a>
               </div>
