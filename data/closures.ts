@@ -131,4 +131,41 @@ export const CLOSURES: Closure[] = [
     },
     checkedAt: "2026-12-10T07:00",
   },
+  {
+    resortId: "ryuo",
+    from: "2026-12-07",
+    reason:
+      "ゲレンデの回復作業のため12月7日から臨時運休していたが、積雪とコースの回復が十分に見込めないため、12月11日以降も当面の間運休（ロープウェイも運休）。再開は降雪とゲレンデの準備が整い次第、公式サイト・SNSで発表されます。",
+    source: {
+      label:
+        "竜王スキーパーク 公式サイト（営業再開の延期および臨時運休継続のお知らせ）",
+      url: "https://ryuoo.com/post-12012/",
+    },
+    checkedAt: "2026-12-10T18:10",
+  },
+  {
+    resortId: "yachiho",
+    from: "2026-12-10",
+    reason:
+      "大雨で人工降雪の条件がそろわず、営業再開を延期中。次の寒気しだいで、12月17日（木）を再開の予定日としています（さらに延期の可能性あり）。",
+    source: {
+      label:
+        "八千穂高原スキー場 公式サイト（TODAY'S YACHIHO・インフォメーション）",
+      url: "https://yachiho-kogen.com/ski/manage25-26/index5_1-2.shtml",
+    },
+    checkedAt: "2026-12-10T18:10",
+  },
+  {
+    resortId: "tambara",
+    from: "2026-12-11",
+    until: "2026-12-14",
+    reason:
+      "気温上昇と降雨による融雪で、安全なゲレンデを保てないため。12月15日（火）の再開を予定し、再開できるかは12月14日（月）に公式サイト・SNSで発表されます（天候で前後の場合あり）。",
+    source: {
+      label:
+        "たんばらスキーパーク 公式サイト（12月11日からの営業一時休止のお知らせ）",
+      url: "https://www.tambara.co.jp/winter/news/261211_close_news/",
+    },
+    checkedAt: "2026-12-10T18:10",
+  },
 ];
