@@ -32,7 +32,7 @@ export function FavoriteButton({ id }: { id: string }) {
       type="button"
       onClick={() => toggle(id)}
       aria-pressed={fav}
-      className={`btn ${fav ? "swap border-navy-950 bg-navy-950 text-white" : "border-field bg-white text-ink"} inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border px-[18px] text-sm font-semibold`}
+      className={`btn ${fav ? "animate-[swap-in_0.5s_ease_both] border-navy-950 bg-navy-950 text-white" : "border-field bg-white text-ink"} inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg border px-[18px] text-sm font-semibold`}
     >
       <StarIcon filled={fav} />
       {fav ? "お気に入り済み" : "お気に入りに追加"}

@@ -86,7 +86,7 @@ export default async function ResortPage({ params }: Props) {
           <TicketSection tickets={tickets} officialUrl={r.url} />
           <RentalSection rental={getRental(r.id)} />
           <ResortMap resort={r} />
-          <DriveSection estimates={drive} />
+          <DriveSection resort={r} estimates={drive} />
           <GroupSection resort={r} />
           <NearbyHotels resort={r} />
         </div>
