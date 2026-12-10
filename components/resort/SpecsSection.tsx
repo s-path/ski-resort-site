@@ -1,17 +1,20 @@
 import { IconTile } from "@/components/Icons";
+import { type DriveEstimate, formatMinutes } from "@/lib/drive";
 import type { Resort, ResortDetail, Stat } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
 import { card, sectionHeading } from "./styles";
 
-/** ゲレンデ情報：解説・数字・コースレベル・出典 */
+/** ゲレンデ情報：解説・数字・コースレベル・主要駅から車の目安・出典 */
 export function SpecsSection({
   resort: r,
   specs,
+  drive,
 }: {
   resort: Resort;
   specs: Stat[];
+  drive?: DriveEstimate[];
 }) {
-  if (specs.length === 0) return null;
+  if (specs.length === 0 && !drive?.length) return null;
   const d = r.detail;
   return (
     <section className="flex flex-col gap-4">
@@ -24,20 +27,51 @@ export function SpecsSection({
           {d.description}
         </p>
       )}
-      <dl className={`${card} grid grid-cols-2 overflow-hidden sm:grid-cols-3`}>
-        {specs.map((s) => (
-          <div
-            key={s.label}
-            className="-mb-px -mr-px border-b border-r border-line p-5"
-          >
-            <dt className="text-xs text-sub">{s.label}</dt>
-            <dd className="mt-1.5 text-lg font-bold tabular-nums">{s.value}</dd>
-          </div>
-        ))}
-      </dl>
+      {specs.length > 0 && (
+        <dl
+          className={`${card} grid grid-cols-2 overflow-hidden sm:grid-cols-3`}
+        >
+          {specs.map((s) => (
+            <div
+              key={s.label}
+              className="-mb-px -mr-px border-b border-r border-line p-5"
+            >
+              <dt className="text-xs text-sub">{s.label}</dt>
+              <dd className="mt-1.5 text-lg font-bold tabular-nums">
+                {s.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {d?.levels && <LevelBar levels={d.levels} />}
+      {drive && drive.length > 0 && <DriveSummary drive={drive} />}
       {d?.source && <SourceNote source={d.source} checkedAt={d.checkedAt} />}
     </section>
+  );
+}
+
+/** 主要駅から車（高速利用）の所要時間を小さく一覧にする。詳しくは「主要駅から車で」へ */
+function DriveSummary({ drive }: { drive: DriveEstimate[] }) {
+  return (
+    <div className="flex flex-col gap-1.5 text-xs text-sub">
+      <p className="font-semibold text-[#4B5563]">
+        車（高速利用）の目安
+        <a href="#drive-heading" className="tlink ml-2 font-normal">
+          料金・一般道の時間 →
+        </a>
+      </p>
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-0.5 tabular-nums sm:grid-cols-3">
+        {drive.map((e) => (
+          <li key={e.station.id}>
+            {e.station.name}→
+            {e.highway
+              ? formatMinutes(e.highway.minutes)
+              : `${formatMinutes(e.local.minutes)}（一般道）`}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
