@@ -1,3 +1,4 @@
+import { ExternalIcon } from "@/components/Badges";
 import { IconTile } from "@/components/Icons";
 import { type DriveEstimate, formatMinutes, yen } from "@/lib/drive";
 import { card, sectionHeading } from "./styles";
@@ -121,11 +122,59 @@ export function DriveSection({ estimates }: { estimates?: DriveEstimate[] }) {
         })}
       </ul>
 
+      <EtcDiscounts />
+
       <p className="text-xs leading-[1.7] text-sub">
         地図をもとにした概算です（渋滞・積雪・チェーン規制は含みません）。冬の山道は時間が大きく延びることがあります。
         高速料金はETC・普通車で、首都高などの都市高速を含みます。土日祝は休日割引（地方部3割引）の目安で、年末年始など割引のない日もあります。
         出かける前にGoogleマップやNEXCOの料金検索で確かめてください。
       </p>
     </section>
+  );
+}
+
+/** スキーに行くときに使えるETCの割引（2026-12-10 にNEXCOの発表で確認） */
+const ETC_DISCOUNTS = [
+  {
+    title: "ドラ割「ウィンターパス2027」",
+    detail:
+      "首都圏などからゲレンデ近くのICまで、往復の高速料金が定額で安くなるNEXCO東日本のプラン。2026/12/4〜2027/4/22のうち連続最大3日間（年末年始・3連休は除く）。宿泊かリフト券とセットのプランはさらにお得",
+    url: "https://www.e-nexco.co.jp/pressroom/head_office/2026/1029/00016755.html",
+  },
+  {
+    title: "深夜割引は2027/2/4から変更",
+    detail:
+      "割引の時間帯が0〜4時から22時〜翌5時に広がる一方、その時間帯に走った分だけが3割引になり、後日還元に変わります。早朝に出る人は要確認",
+    url: "https://www.c-nexco.co.jp/corporate/pressroom/news_release/6729.html",
+  },
+];
+
+function EtcDiscounts() {
+  return (
+    <div className={`${card} flex flex-col gap-2.5 px-4 py-3.5 sm:px-5`}>
+      <p className="text-[13px] font-semibold text-navy-950">
+        ETCの割引もチェック
+      </p>
+      <ul className="flex flex-col gap-2.5">
+        {ETC_DISCOUNTS.map((d) => (
+          <li key={d.title} className="flex flex-col gap-0.5 text-xs">
+            <a
+              href={d.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tlink inline-flex w-fit items-center gap-1 font-semibold text-navy-700"
+            >
+              {d.title}
+              <ExternalIcon />
+              <span className="sr-only">（新しいタブで開く）</span>
+            </a>
+            <span className="leading-[1.7] text-[#4B5563]">{d.detail}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="text-[11px] text-sub">
+        上の土日祝の料金は休日割引（地方部3割引）込みの目安です。2026年12月10日にNEXCOの発表で確認
+      </p>
+    </div>
   );
 }
