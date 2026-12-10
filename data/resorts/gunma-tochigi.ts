@@ -101,7 +101,10 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "嬬恋",
     status: "planned",
-    openingDate: "2026-12-05",
+    // 12/5予定のオープンは延期、新しい日は未定。ホテルのみ営業（公式 palcallresort.com。2026-12-10 確認）
+    updatedAt: "2026-12-10",
+    openingLabel: "オープン延期（日程未定）",
+    url: "https://palcallresort.com/",
     tags: ["ゴンドラ"],
   }),
   more({

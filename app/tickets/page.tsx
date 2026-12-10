@@ -58,6 +58,12 @@ export default function TicketsPage() {
         >
           小学生無料のスキー場
         </Link>
+        <Link
+          href="/season-pass"
+          className="chip inline-flex h-11 items-center rounded-lg border border-line px-[18px] text-sm font-semibold text-[#4B5563]"
+        >
+          共通シーズン券まとめ
+        </Link>
       </div>
 
       <div className="overflow-hidden rounded-xl border border-line">

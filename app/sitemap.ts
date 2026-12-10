@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/opening",
       "/new-year",
       "/early-bird",
+      "/season-pass",
       "/tickets",
       "/rental",
       "/shops",
