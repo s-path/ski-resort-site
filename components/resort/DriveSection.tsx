@@ -11,7 +11,7 @@ export function DriveSection({ estimates }: { estimates?: DriveEstimate[] }) {
   return (
     <section className="flex flex-col gap-4" aria-labelledby="drive-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="drive-heading" className={sectionHeading}>
+        <h2 id="drive-heading" className={`${sectionHeading} scroll-mt-24`}>
           <IconTile name="clock" />
           主要駅から車で
         </h2>
