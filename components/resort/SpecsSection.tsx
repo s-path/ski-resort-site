@@ -1,5 +1,6 @@
 import { IconTile } from "@/components/Icons";
 import { type DriveEstimate, formatMinutes } from "@/lib/drive";
+import { routeFromUrl } from "@/lib/maps";
 import type { Resort, ResortDetail, Stat } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
 import { card, sectionHeading } from "./styles";
@@ -45,35 +46,57 @@ export function SpecsSection({
         </dl>
       )}
       {d?.levels && <LevelBar levels={d.levels} />}
-      {drive && drive.length > 0 && <DriveSummary drive={drive} />}
+      {drive && drive.length > 0 && <DriveSummary resort={r} drive={drive} />}
       {d?.source && <SourceNote source={d.source} checkedAt={d.checkedAt} />}
     </section>
   );
 }
 
 /** 主要駅から車（高速利用）の所要時間を、短い順に小さく一覧にする。詳しくは「主要駅から車で」へ */
-function DriveSummary({ drive }: { drive: DriveEstimate[] }) {
+function DriveSummary({
+  resort,
+  drive,
+}: {
+  resort: Resort;
+  drive: DriveEstimate[];
+}) {
   const time = (e: DriveEstimate) => e.highway?.minutes ?? e.local.minutes;
   // 近い駅から順に（同じ時間なら data/drive.ts の駅の順）
   const sorted = [...drive].sort((a, b) => time(a) - time(b));
   return (
     <div className={`${card} flex flex-col gap-2 px-4 py-3 text-xs text-sub`}>
-      <p className="font-semibold text-[#4B5563]">
-        車（高速利用）の目安
-        <a href="#drive-heading" className="tlink ml-2 font-normal">
+      <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <span className="font-semibold text-[#4B5563]">
+          車（高速利用）の目安
+        </span>
+        <a href="#drive-heading" className="tlink">
           料金・一般道の時間 →
         </a>
       </p>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5 tabular-nums sm:grid-cols-3">
         {sorted.map((e) => (
           <li key={e.station.id} className="whitespace-nowrap">
-            {e.station.name}→
-            {e.highway
-              ? formatMinutes(e.highway.minutes)
-              : `${formatMinutes(e.local.minutes)}（下道）`}
+            <a
+              href={routeFromUrl(resort, e.station.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tlink text-navy-700"
+            >
+              {e.station.name}→
+              {e.highway
+                ? formatMinutes(e.highway.minutes)
+                : `${formatMinutes(e.local.minutes)}（下道）`}
+              <span className="sr-only">
+                （{e.station.name}から{resort.name}
+                までの道のりをGoogleマップで開く・新しいタブ）
+              </span>
+            </a>
           </li>
         ))}
       </ul>
+      <p className="text-[11px]">
+        押すとGoogleマップで駅からの道のりを開きます
+      </p>
     </div>
   );
 }
