@@ -48,9 +48,56 @@ export function DriveSection({ estimates }: { estimates?: DriveEstimate[] }) {
                           {h.km}km
                         </span>
                       </span>
-                      <span className="text-[13px] tabular-nums text-[#4B5563]">
-                        ETC 平日{yen(h.toll)}／土日祝{yen(h.tollWeekend)}
-                      </span>
+                      <table className="mt-0.5 w-fit whitespace-nowrap text-[13px] tabular-nums text-[#4B5563]">
+                        <caption className="sr-only">
+                          {e.station.name}からの高速料金（ETC・普通車）
+                        </caption>
+                        <thead>
+                          <tr className="text-[11px] text-sub">
+                            <th
+                              scope="col"
+                              className="pr-3 text-left font-normal"
+                            >
+                              ETC
+                            </th>
+                            <th
+                              scope="col"
+                              className="pr-3 text-right font-normal"
+                            >
+                              平日
+                            </th>
+                            <th scope="col" className="text-right font-normal">
+                              土日祝
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th
+                              scope="row"
+                              className="pr-3 text-left font-normal"
+                            >
+                              片道
+                            </th>
+                            <td className="pr-3 text-right">{yen(h.toll)}</td>
+                            <td className="text-right">{yen(h.tollWeekend)}</td>
+                          </tr>
+                          <tr>
+                            <th
+                              scope="row"
+                              className="pr-3 text-left font-normal"
+                            >
+                              往復
+                            </th>
+                            <td className="pr-3 text-right">
+                              {yen(h.toll * 2)}
+                            </td>
+                            <td className="text-right">
+                              {yen(h.tollWeekend * 2)}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
                       <span className="text-xs text-sub">{h.exit}で降りる</span>
                     </dd>
                   ) : (
@@ -76,7 +123,7 @@ export function DriveSection({ estimates }: { estimates?: DriveEstimate[] }) {
 
       <p className="text-xs leading-[1.7] text-sub">
         地図をもとにした概算です（渋滞・積雪・チェーン規制は含みません）。冬の山道は時間が大きく延びることがあります。
-        高速料金はETC・普通車の片道で、首都高などの都市高速を含みます。土日祝は休日割引（地方部3割引）の目安で、年末年始など割引のない日もあります。
+        高速料金はETC・普通車で、首都高などの都市高速を含みます。土日祝は休日割引（地方部3割引）の目安で、年末年始など割引のない日もあります。
         出かける前にGoogleマップやNEXCOの料金検索で確かめてください。
       </p>
     </section>
