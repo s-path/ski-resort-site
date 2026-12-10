@@ -58,6 +58,7 @@ export default async function ResortPage({ params }: Props) {
   if (!r) notFound();
   const tickets = getTickets(r.id);
   const snow = await getSnowReport();
+  const drive = driveEstimates(r);
 
   return (
     <>
@@ -81,11 +82,11 @@ export default async function ResortPage({ params }: Props) {
         >
           <SeasonSection resort={r} tickets={tickets} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
-          <SpecsSection resort={r} specs={resortSpecs(r)} />
+          <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
           <TicketSection tickets={tickets} officialUrl={r.url} />
           <RentalSection rental={getRental(r.id)} />
           <ResortMap resort={r} />
-          <DriveSection estimates={driveEstimates(r)} />
+          <DriveSection estimates={drive} />
           <GroupSection resort={r} />
           <NearbyHotels resort={r} />
         </div>
