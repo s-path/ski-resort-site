@@ -51,8 +51,11 @@ export function SpecsSection({
   );
 }
 
-/** 主要駅から車（高速利用）の所要時間を小さく一覧にする。詳しくは「主要駅から車で」へ */
+/** 主要駅から車（高速利用）の所要時間を、短い順に小さく一覧にする。詳しくは「主要駅から車で」へ */
 function DriveSummary({ drive }: { drive: DriveEstimate[] }) {
+  const time = (e: DriveEstimate) => e.highway?.minutes ?? e.local.minutes;
+  // 近い駅から順に（同じ時間なら data/drive.ts の駅の順）
+  const sorted = [...drive].sort((a, b) => time(a) - time(b));
   return (
     <div className={`${card} flex flex-col gap-2 px-4 py-3 text-xs text-sub`}>
       <p className="font-semibold text-[#4B5563]">
@@ -62,7 +65,7 @@ function DriveSummary({ drive }: { drive: DriveEstimate[] }) {
         </a>
       </p>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5 tabular-nums sm:grid-cols-3">
-        {drive.map((e) => (
+        {sorted.map((e) => (
           <li key={e.station.id} className="whitespace-nowrap">
             {e.station.name}→
             {e.highway
