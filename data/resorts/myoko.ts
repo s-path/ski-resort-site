@@ -23,7 +23,9 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 akakura-ski.com「本日の営業」2026-12-11 13:00更新。2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    openingLabel: "オープン延期（日程未定）",
     tags: ["温泉"],
   }),
   more({

@@ -601,7 +601,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "車山",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定から積雪状況により延期し12/19（土）（公式 winter.kurumayama-skypark.com。2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    openingDate: "2026-12-19",
     stats: [
       SNOW,
       { label: "標高", value: "1,560–1,925 m" },
