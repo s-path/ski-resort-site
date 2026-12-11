@@ -13,18 +13,27 @@ export function TrickMarquee() {
   );
   // 同じ並びを2つ続け、半分流れたところで最初に戻すと切れ目なくつながる
   const row = (hidden: boolean) => (
-    <ul className="flex shrink-0 gap-2 pr-2" aria-hidden={hidden || undefined}>
+    <ul className="flex shrink-0 gap-3 pr-3" aria-hidden={hidden || undefined}>
       {tricks.map((t) => (
         <li
           key={`${t.category}-${t.name}`}
-          className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-semibold text-navy-950"
+          className="flex w-[240px] shrink-0 flex-col gap-1.5 rounded-lg border border-line bg-white p-3.5"
         >
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${LEVEL_DOT[t.level]}`}
-            aria-hidden="true"
-          />
-          {t.name}
-          <span className="text-xs font-normal text-sub">{t.category}</span>
+          <div className="flex items-center gap-2">
+            <span
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${LEVEL_DOT[t.level]}`}
+              aria-hidden="true"
+            />
+            <span className="truncate text-sm font-bold text-navy-950">
+              {t.name}
+            </span>
+          </div>
+          <span className="text-xs text-sub">
+            {t.category}・{t.level}
+          </span>
+          <p className="line-clamp-2 text-xs leading-[1.6] text-[#4B5563]">
+            {t.desc}
+          </p>
         </li>
       ))}
     </ul>
