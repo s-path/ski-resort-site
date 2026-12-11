@@ -6,6 +6,7 @@ import { SHOPS_CHECKED_AT } from "./shops";
 import { todayInTokyo } from "./site";
 import { SNS_CHECKED_AT } from "./sns";
 import { TICKETS_CHECKED_AT } from "./tickets";
+import { TRICKS_CHECKED_AT } from "./tricks";
 
 /**
  * ページごとの更新日（YYYY-MM-DD）。sitemap の lastmod・ページに出す更新日・構造化データの dateModified に使う。
@@ -47,6 +48,7 @@ const PAGE_UPDATED: Record<string, string> = {
   "/rental": RENTAL_CHECKED_AT,
   "/shops": SHOPS_CHECKED_AT,
   "/gear": GEAR_CHECKED_AT,
+  "/tricks": TRICKS_CHECKED_AT,
   "/privacy": "2026-12-06",
 };
 
