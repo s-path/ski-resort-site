@@ -57,10 +57,11 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12（土）予定のオープンは少雪のため延期、新しい日は未定。13日以降は降雪を見て案内
+    // （公式 jkokusai.co.jp/ski/gelande/ のお知らせ。2026-12-11 確認）
+    openingLabel: "オープン延期（日程未定）",
     url: "https://jkokusai.co.jp/ski/",
-    // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-11",
     tags: ["キッズパーク", "ナイター", "駅直結"],
   }),
   more({

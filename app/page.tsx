@@ -204,6 +204,34 @@ export default async function Home() {
       )}
 
       <section
+        className="reveal mx-auto flex max-w-[1200px] flex-col px-4 pt-8 sm:px-6 sm:pt-12"
+        style={{ animationDelay: "0.15s" }}
+      >
+        <Link
+          href="/tricks"
+          className="lift group flex items-center justify-between gap-4 rounded-xl border border-line p-5 sm:p-6"
+        >
+          <div className="flex items-center gap-4">
+            <IconTile name="sparkle" />
+            <div className="flex flex-col gap-1">
+              <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
+                TRICKS
+              </p>
+              <h2 className="text-lg font-bold text-navy-950 sm:text-xl">
+                スノーボードの技の種類一覧
+              </h2>
+              <p className="text-[13px] text-sub">
+                グラトリ・グラブ・ジャンプ・ジブの技を、難しさの目安つきで1ページに
+              </p>
+            </div>
+          </div>
+          <span className="shrink-0 text-sm font-semibold text-navy-700">
+            見る →
+          </span>
+        </Link>
+      </section>
+
+      <section
         id="open"
         className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-6 px-4 sm:px-6 pb-6 pt-12 sm:pt-14"
         style={{ animationDelay: "0.2s" }}
