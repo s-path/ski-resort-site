@@ -117,7 +117,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "木島平",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    openingLabel: "オープン延期（日程未定）",
   }),
   more({
     id: "togari",
@@ -179,7 +181,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "戸隠",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定から積雪不足で延期し12/19（土）（公式 togakusi.com 12/11更新「オープン日延期のお知らせ」。2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    openingDate: "2026-12-19",
     stats: [{ label: "コース数", value: "19" }],
     tags: ["キッズパーク", "非圧雪パウダー"],
     url: "https://www.togakusi.com/ski/",

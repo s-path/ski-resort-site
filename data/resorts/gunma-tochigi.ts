@@ -42,10 +42,10 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "minakami",
     areaLabel: "水上",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 hodaigi.jp 2026-12-10「オープン延期」のお知らせ https://hodaigi.jp/news-event/2158/ 。2026-12-12 確認）
+    openingLabel: "オープン延期（日程未定）",
     url: "https://hodaigi.jp/",
-    // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-12",
     stats: [
       { label: "コース数", value: "16" },
       { label: "リフト数", value: "7" },

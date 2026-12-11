@@ -165,8 +165,10 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "群馬",
     areaKey: "minakami",
     areaLabel: "水上",
+    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 okutone.jp「本日の営業」2026-12-10 17:30更新。2026-12-12 確認）
     status: "planned",
-    openingDate: "2026-12-12",
+    updatedAt: "2026-12-12",
+    openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
       { label: "コース数", value: NO_VALUE },
@@ -599,7 +601,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "車山",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定から積雪状況により延期し12/19（土）（公式 winter.kurumayama-skypark.com。2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    openingDate: "2026-12-19",
     stats: [
       SNOW,
       { label: "標高", value: "1,560–1,925 m" },
