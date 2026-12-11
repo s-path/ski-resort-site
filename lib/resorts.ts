@@ -112,6 +112,23 @@ export function isPostponed(r: Resort): boolean {
   );
 }
 
+/**
+ * オープン日を含めた営業状況の文（一覧の「オープン日」欄・OG画像で使う）。
+ * 例：「12/3から営業中」「12/19 オープン予定」「一時休業中」
+ */
+export function openingSummary(r: Resort): string {
+  if (r.status === "closed") return "今季休業";
+  if (r.status === "paused") return "一時休業中";
+  if (isPostponed(r)) return r.openingLabel ?? "";
+  if (r.openingDate) {
+    const d = formatShortDate(r.openingDate);
+    return r.status === "open" ? `${d}から営業中` : `${d} オープン予定`;
+  }
+  if (r.openingLabel) return `${r.openingLabel} オープン予定`;
+  return "オープン日 確認中";
+}
+
+/** 営業状況のバッジの短い文 */
 export function statusLabel(r: Resort): string {
   if (isPostponed(r)) return r.openingLabel ?? "";
   if (r.status === "open") return "営業中";

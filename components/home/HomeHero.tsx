@@ -1,0 +1,122 @@
+import Link from "next/link";
+import { Icon, type IconName } from "@/components/Icons";
+import { RotatingPlace } from "@/components/RotatingPlace";
+import { Snowfall } from "@/components/Snowfall";
+import { resorts } from "@/lib/resorts";
+
+const QUICK: { key: string; label: string; icon: IconName }[] = [
+  { key: "open", label: "営業中", icon: "open" },
+  { key: "night", label: "ナイターあり", icon: "moon" },
+  { key: "spring", label: "春スキー", icon: "sun" },
+  { key: "shinkansen", label: "新幹線で行ける", icon: "train" },
+  { key: "kids", label: "キッズパーク", icon: "kids" },
+];
+
+/** トップの最初の画面：キャッチコピー・検索への入口・よく使う絞り込み */
+export function HomeHero() {
+  return (
+    <section className="hero-bg relative overflow-hidden border-b border-line">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(246,247,249,0.94) 0%, rgba(246,247,249,0.82) 44%, rgba(246,247,249,0.1) 62%, rgba(246,247,249,0) 100%)",
+        }}
+      />
+      <Snowfall />
+
+      <div className="reveal relative mx-auto flex max-w-[1200px] flex-col gap-4 px-4 pb-6 pt-5 sm:gap-5 sm:px-6 sm:pb-10 sm:pt-12">
+        <div className="relative flex flex-wrap items-center gap-x-14 gap-y-2 sm:gap-y-6">
+          <div className="flex max-w-[760px] flex-col gap-2 sm:gap-3">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[11px] font-semibold tracking-[0.08em] text-navy-700 sm:text-xs">
+                2026–27 SEASON
+                <span className="mx-2 text-muted">/</span>
+                <RotatingPlace />
+              </p>
+              <span aria-hidden="true" className="-my-3 shrink-0 sm:hidden">
+                <span
+                  className="write -rotate-6 whitespace-nowrap font-script text-[28px] leading-none text-navy-700"
+                  style={{
+                    padding: "0.1em 0.2em 0.15em 0.1em",
+                    animationDuration: "3s",
+                  }}
+                >
+                  snowline
+                </span>
+              </span>
+            </div>
+            <h1
+              className="font-mincho font-bold leading-[1.4] tracking-[0.04em] text-navy-900"
+              style={{ fontSize: "clamp(18px, 2.6vw, 32px)" }}
+            >
+              <span className="block whitespace-nowrap">
+                雪山を、もっと気軽に。
+              </span>
+            </h1>
+            <p className="text-xs leading-[1.7] text-sub sm:text-[13px]">
+              関東から行ける{resorts.length}
+              か所のスキー場の、オープン状況・積雪・リフト券やレンタルの料金をまとめてチェック。
+            </p>
+          </div>
+          <span
+            aria-hidden="true"
+            className="snowmark hidden font-script leading-none text-white sm:flex sm:flex-col"
+            style={{
+              fontSize: "clamp(48px, 9vw, 130px)",
+              textShadow:
+                "0 2px 18px rgba(10,31,68,0.35), 0 1px 2px rgba(10,31,68,0.25)",
+              padding: "0.1em 0.25em",
+            }}
+          >
+            <span
+              className="write block whitespace-nowrap"
+              style={{ padding: "0.08em 0.2em 0.12em 0.1em" }}
+            >
+              snow
+            </span>
+            <span
+              className="snowmark-line write block whitespace-nowrap"
+              style={{
+                padding: "0.08em 0.2em 0.16em 0.1em",
+                animationDelay: "3.6s",
+              }}
+            >
+              line
+            </span>
+          </span>
+        </div>
+
+        {/* 検索はスキー場一覧ページで行う（スマホでは絞り込みパネルを閉じた状態で表示。PCは常に表示） */}
+        <Link
+          href="/resorts"
+          className="btn inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
+        >
+          <Icon name="search" size={14} />
+          条件でスキー場を検索
+          <span aria-hidden="true" className="text-sub">
+            →
+          </span>
+        </Link>
+
+        <div className="flex flex-col gap-1.5">
+          <span className="text-[11px] text-sub">よく使う条件</span>
+          {/* 1行に並べ、はみ出す分は横スクロール（スクロールバーは出さない） */}
+          <div className="no-scrollbar -mx-4 flex max-w-[100vw] gap-1.5 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
+            {QUICK.map((q) => (
+              <Link
+                key={q.key}
+                href={`/resorts?f=${q.key}`}
+                className="chip inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-field bg-white px-3 py-1.5 text-xs text-ink"
+              >
+                <Icon name={q.icon} size={12} className="text-navy-700" />
+                {q.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

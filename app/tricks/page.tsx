@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconTile } from "@/components/Icons";
+import { ShareButton } from "@/components/ShareButton";
 import {
   TRICK_CATEGORIES,
   TRICK_TERMS,
@@ -48,12 +49,15 @@ export default function TricksPage() {
           スノーボードの技{count}
           種類を、やる場所ごとに4つに分けました。難しさは初級・中級・上級の目安です。
         </p>
-        <p className="text-xs text-sub">
-          <time dateTime={TRICKS_CHECKED_AT}>
-            {formatDate(TRICKS_CHECKED_AT)}
-          </time>
-          更新
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-sub">
+            <time dateTime={TRICKS_CHECKED_AT}>
+              {formatDate(TRICKS_CHECKED_AT)}
+            </time>
+            更新
+          </p>
+          <ShareButton title="スノーボードの技の種類一覧" />
+        </div>
         <nav aria-label="技の分類" className="flex flex-wrap gap-2 pt-1">
           {TRICK_CATEGORIES.map((c) => (
             <a

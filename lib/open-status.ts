@@ -119,7 +119,7 @@ export function splitInTwo<T>(items: T[]): T[][] {
 }
 
 /** 表の「営業開始」欄の文字 */
-export function openingText(r: Resort): string {
+export function openingDateCell(r: Resort): string {
   return r.openingDate
     ? formatShortDate(r.openingDate)
     : (r.openingLabel ?? "—");

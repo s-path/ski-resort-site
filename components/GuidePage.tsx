@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Chevron } from "@/components/Chevron";
+import { ShareButton } from "@/components/ShareButton";
 import { PREF_PAGES } from "@/lib/guides";
 import { countPrefs } from "@/lib/prefCount";
-import { formatShortDate, isPostponed, type Resort } from "@/lib/resorts";
+import { openingSummary, type Resort } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl, DATA_UPDATED_AT, formatJaDate } from "@/lib/site";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
@@ -126,16 +127,19 @@ export function GuidePage({
           </h1>
         </div>
         <p className="text-[15px] leading-[1.8] text-[#4B5563]">{lead}</p>
-        <p className="text-xs text-sub">
-          {note ?? (
-            <>
-              <time dateTime={DATA_UPDATED_AT}>
-                {formatJaDate(DATA_UPDATED_AT)}
-              </time>
-              更新。オープン日・料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
-            </>
-          )}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-sub">
+            {note ?? (
+              <>
+                <time dateTime={DATA_UPDATED_AT}>
+                  {formatJaDate(DATA_UPDATED_AT)}
+                </time>
+                更新。オープン日・料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
+              </>
+            )}
+          </p>
+          <ShareButton title={title} />
+        </div>
       </header>
 
       {prefFilter ? (
@@ -211,18 +215,6 @@ export function GuidePage({
   );
 }
 
-/** オープン日の短い表記 */
-export function openingText(r: Resort) {
-  if (r.status === "closed") return "今季休業";
-  if (r.openingDate)
-    return r.status === "open"
-      ? `${formatShortDate(r.openingDate)}から営業中`
-      : `${formatShortDate(r.openingDate)} オープン予定`;
-  if (isPostponed(r)) return r.openingLabel ?? "";
-  if (r.openingLabel) return `${r.openingLabel} オープン予定`;
-  return "確認中";
-}
-
 /** スキー場の一覧（名前・県・オープン日・大人1日券、と任意の補足） */
 export function ResortList({
   items,
@@ -273,7 +265,7 @@ export function ResortList({
                 >
                   <dt className="text-xs text-sub">オープン</dt>
                   <dd className="font-semibold tabular-nums">
-                    {openingText(r)}
+                    {openingSummary(r)}
                   </dd>
                 </div>
                 <div className="flex items-baseline gap-2 sm:block">
