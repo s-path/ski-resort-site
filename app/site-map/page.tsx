@@ -23,6 +23,7 @@ const MAIN = [
   { href: "/resorts", label: "スキー場を探す（条件で絞り込み）" },
   { href: "/open-status", label: "オープン状況" },
   { href: "/videos", label: "動画まとめ" },
+  { href: "/tricks", label: "スノーボードの技の種類一覧" },
   { href: "/favorites", label: "お気に入り" },
   { href: "/privacy", label: "プライバシーポリシー" },
 ];
