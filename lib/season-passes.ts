@@ -1,7 +1,7 @@
 // 複数のスキー場で使える共通シーズン券・回数券（2026-27シーズン）。
 // 2026-12-10 に販売ページ・公式サイト・プレスリリースで確認した値だけを入れる。
 
-export const SEASON_PASSES_CHECKED_AT = "2026-12-10";
+export const SEASON_PASSES_CHECKED_AT = "2026-12-11";
 
 export type PassTarget = {
   name: string;
@@ -144,6 +144,47 @@ export const SEASON_PASSES: SeasonPass[] = [
     },
   },
   {
+    id: "nagano7",
+    name: "NAGANO7 Powder Dream Pass（長野県北部7スキー場共通シーズン券）",
+    summary:
+      "志賀高原・野沢温泉など長野県北部の7つのスキー場で使えるシーズン券。昨季のNAGANO6に「ロマンスの神様」が加わりました。7か所はつながっていないので、1日1か所が目安です。",
+    status: "on-sale",
+    statusLabel: "1/31まで販売",
+    prices: [
+      { label: "大人", price: "160,000円" },
+      { label: "高校生以下", price: "120,000円" },
+    ],
+    points: [
+      "いまは通常価格（12/1〜1/31）。超早割（10月・大人140,000円）と早割（11月・大人150,000円）は終了",
+      "志賀高原は窓口販売がなくWEBのみで、発送で受け取り（発送料1枚1,000円）",
+      "ほかのスキー場は12/1から窓口でも買える（本人の顔写真付き身分証明書が必要）",
+      "本人のみ利用可。購入後の取消・払い戻しはできず、天候などによる営業変更の補償もなし",
+    ],
+    targets: [
+      {
+        name: "志賀高原（18スキー場）",
+        resortId: "shiga-ichinose-family",
+        pref: "長野",
+      },
+      { name: "野沢温泉スキー場", resortId: "nozawa", pref: "長野" },
+      { name: "斑尾高原スキー場", resortId: "madarao", pref: "長野" },
+      { name: "竜王スキーパーク", resortId: "ryuo", pref: "長野" },
+      { name: "タングラムスキーサーカス", resortId: "tangram", pref: "長野" },
+      { name: "戸隠スキー場", resortId: "togakushi", pref: "長野" },
+      {
+        name: "スノーリゾートロマンスの神様",
+        resortId: "romance",
+        pref: "長野",
+      },
+    ],
+    unlimitedYen: 160000,
+    source: {
+      label: "NAGANO7 Powder Dream Pass 公式サイト",
+      url: "https://powderdreampass.com/",
+    },
+    buy: { label: "公式サイトで見る", url: "https://powderdreampass.com/" },
+  },
+  {
     id: "4pref",
     name: "長野・新潟・富山・石川スキー場共通リフトシーズンパス",
     summary:
@@ -172,12 +213,16 @@ export const SEASON_PASSES: SeasonPass[] = [
     status: "closed",
     statusLabel: "受付終了",
     prices: [
-      { label: "大人券の販売枚数", price: "150枚" },
-      { label: "小人券の販売枚数", price: "50枚" },
-      { label: "親子セット券の販売枚数", price: "50枚" },
+      { label: "大人券（150枚）", price: "30,000円" },
+      { label: "小人券（50枚）", price: "15,000円" },
+      {
+        label: "親子セット券（大人1枚＋小人1枚・50セット）",
+        price: "45,000円",
+      },
     ],
     points: [
       "春（2026年は5月）にGo NAGANOスマートパスでエントリーする抽選販売",
+      "使えるのは2026/10/31〜2027/5/5のうち、県内各スキー場の営業終了日まで",
       "応募には Go NAGANOスマートパスの会員登録が必要",
     ],
     targets: [],
