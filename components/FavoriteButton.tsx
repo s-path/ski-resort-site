@@ -5,7 +5,13 @@ import { useFavorites } from "@/lib/favorites";
 const STAR =
   "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z";
 
-function StarIcon({ filled, size = 16 }: { filled: boolean; size?: number }) {
+export function StarIcon({
+  filled,
+  size = 16,
+}: {
+  filled: boolean;
+  size?: number;
+}) {
   return (
     <svg
       width={size}

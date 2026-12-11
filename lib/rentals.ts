@@ -109,6 +109,14 @@ export function getRental(resortId: string) {
 export const rentalYen = (n: number, from?: boolean) =>
   `${n.toLocaleString("ja-JP")}円${from ? "〜" : ""}`;
 
+/** 料金がわからないときは「—」にする */
+export const rentalYenOrDash = (n: number | undefined, from?: boolean) =>
+  n === undefined ? "—" : rentalYen(n, from);
+
+/** 表の「ウェア」欄：セットに込みなら「込み」 */
+export const wearPriceText = (r: Rental) =>
+  r.wearIncluded ? "込み" : rentalYenOrDash(r.wear, r.from);
+
 /** 「セット＋ウェア」を両方借りたときの大人1日の合計 */
 export function fullSetPrice(r: Rental) {
   if (r.wearIncluded) return r.adultSet;

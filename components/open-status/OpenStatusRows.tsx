@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
 import { FavoriteStar } from "@/components/FavoriteButton";
-import { openingText } from "@/lib/open-status";
+import { openingDateCell } from "@/lib/open-status";
 import type { Resort } from "@/lib/resorts";
 import { OpenBadge } from "./OpenBadge";
 
@@ -41,7 +41,7 @@ export function OpenStatusList({ rows }: { rows: Resort[] }) {
               <span className="flex flex-col items-end gap-1">
                 <OpenBadge status={r.status} />
                 <span className="text-xs tabular-nums text-sub">
-                  {openingText(r)}
+                  {openingDateCell(r)}
                   {r.status === "planned" && " 予定"}
                   {r.status === "open" && " から"}
                 </span>
@@ -114,7 +114,7 @@ export function OpenStatusTable({ rows }: { rows: Resort[] }) {
               <OpenBadge status={r.status} />
             </td>
             <td className="px-5 py-4 text-sub">
-              {openingText(r)}
+              {openingDateCell(r)}
               {r.status === "planned" && " 予定"}
             </td>
             <td className="px-5 py-4 text-right tabular-nums text-sub">
