@@ -22,6 +22,7 @@ import {
   Mountain,
   Play,
   Search,
+  Share2,
   Shirt,
   SlidersHorizontal,
   Snowflake,
@@ -67,6 +68,7 @@ export const ICONS = {
   list: List,
   copy: Copy,
   link: Link2,
+  share: Share2,
   check: Check,
 } satisfies Record<string, LucideIcon>;
 

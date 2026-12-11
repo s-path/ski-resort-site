@@ -1,40 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { copyText } from "@/lib/clipboard";
+import { useFlash } from "@/lib/use-flash";
 import { Icon } from "./Icons";
+
+type State = "idle" | "done" | "error";
+
+const LABEL: Record<State, string> = {
+  idle: "URLをコピー",
+  done: "コピーしました",
+  error: "コピーできませんでした",
+};
 
 /** 公式サイトのURLをクリップボードにコピーするボタン */
 export function CopyUrlButton({ url }: { url: string }) {
-  const [state, setState] = useState<"idle" | "done" | "error">("idle");
-
-  useEffect(() => {
-    if (state === "idle") return;
-    const t = setTimeout(() => setState("idle"), 2000);
-    return () => clearTimeout(t);
-  }, [state]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setState("done");
-    } catch {
-      // クリップボードが使えない環境（古いブラウザや権限なし）では、選択してコピーする方法に切り替える
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = url;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand("copy");
-        ta.remove();
-        setState(ok ? "done" : "error");
-      } catch {
-        setState("error");
-      }
-    }
-  };
+  const [state, setState] = useFlash<State>("idle");
+  const copy = async () => setState((await copyText(url)) ? "done" : "error");
 
   return (
     <button
@@ -47,13 +28,7 @@ export function CopyUrlButton({ url }: { url: string }) {
         size={16}
         className="text-[#6B7280]"
       />
-      <span aria-live="polite">
-        {state === "done"
-          ? "コピーしました"
-          : state === "error"
-            ? "コピーできませんでした"
-            : "URLをコピー"}
-      </span>
+      <span aria-live="polite">{LABEL[state]}</span>
     </button>
   );
 }

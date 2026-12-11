@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Chevron } from "@/components/Chevron";
+import { ShareButton } from "@/components/ShareButton";
 import { PREF_PAGES } from "@/lib/guides";
 import { countPrefs } from "@/lib/prefCount";
 import { formatShortDate, isPostponed, type Resort } from "@/lib/resorts";
@@ -126,16 +127,19 @@ export function GuidePage({
           </h1>
         </div>
         <p className="text-[15px] leading-[1.8] text-[#4B5563]">{lead}</p>
-        <p className="text-xs text-sub">
-          {note ?? (
-            <>
-              <time dateTime={DATA_UPDATED_AT}>
-                {formatJaDate(DATA_UPDATED_AT)}
-              </time>
-              更新。オープン日・料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
-            </>
-          )}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-sub">
+            {note ?? (
+              <>
+                <time dateTime={DATA_UPDATED_AT}>
+                  {formatJaDate(DATA_UPDATED_AT)}
+                </time>
+                更新。オープン日・料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
+              </>
+            )}
+          </p>
+          <ShareButton title={title} />
+        </div>
       </header>
 
       {prefFilter ? (

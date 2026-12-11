@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExternalIcon, PrefChip, StatusBadge } from "@/components/Badges";
 import { CopyUrlButton } from "@/components/CopyUrlButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { ShareButton } from "@/components/ShareButton";
 import { SnsLinks } from "@/components/SnsLinks";
 import type { Resort } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
@@ -44,6 +45,7 @@ export function ResortHero({ resort: r, description, updatedAt }: Props) {
           </div>
           <div className="flex flex-wrap gap-3">
             <FavoriteButton id={r.id} />
+            <ShareButton title={`${r.name}｜オープン日・営業状況`} />
             {r.url && (
               <a
                 href={r.url}
