@@ -9,6 +9,8 @@ import {
   RENTAL_CHECKED_AT,
   RENTALS,
   rentalYen,
+  rentalYenOrDash,
+  wearPriceText,
 } from "@/lib/rentals";
 import { formatShortDate, getResort } from "@/lib/resorts";
 
@@ -132,24 +134,17 @@ export default function RentalPage() {
                       </span>
                     )}
                     <span className="mt-0.5 block text-xs font-normal text-sub sm:hidden">
-                      ＋ウェア{" "}
-                      {full === undefined ? "—" : rentalYen(full, x.from)}
+                      ＋ウェア {rentalYenOrDash(full, x.from)}
                     </span>
                   </td>
                   <td className="hidden whitespace-nowrap px-4 py-3 tabular-nums sm:table-cell">
-                    {x.wearIncluded
-                      ? "込み"
-                      : x.wear === undefined
-                        ? "—"
-                        : rentalYen(x.wear, x.from)}
+                    {wearPriceText(x)}
                   </td>
                   <td className="hidden whitespace-nowrap px-4 py-3 font-bold tabular-nums text-navy-700 sm:table-cell">
-                    {full === undefined ? "—" : rentalYen(full, x.from)}
+                    {rentalYenOrDash(full, x.from)}
                   </td>
                   <td className="hidden whitespace-nowrap px-4 py-3 tabular-nums md:table-cell">
-                    {x.childSet === undefined
-                      ? "—"
-                      : rentalYen(x.childSet, x.from)}
+                    {rentalYenOrDash(x.childSet, x.from)}
                   </td>
                 </tr>
               );
