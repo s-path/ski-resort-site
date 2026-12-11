@@ -18,7 +18,7 @@ export function ResortCard({
   compact,
 }: {
   resort: Resort;
-  /** 2列表示のときは数字を2×2で並べる */
+  /** 2列表示のときは数字を2×2で並べる（1列表示でもスマホの幅では2×2） */
   compact: boolean;
 }) {
   const c = prefColor(r.prefecture);
@@ -56,7 +56,9 @@ export function ResortCard({
 
       <dl
         className={`grid border-t border-line pt-4 ${
-          compact ? "grid-cols-2 gap-x-4 gap-y-3" : "grid-cols-4 gap-4"
+          compact
+            ? "grid-cols-2 gap-x-4 gap-y-3"
+            : "grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 sm:gap-4"
         }`}
       >
         {r.stats
@@ -65,7 +67,7 @@ export function ResortCard({
             <div key={s.label} className="flex flex-col gap-1">
               <dt className="text-xs text-sub">{s.label}</dt>
               <dd
-                className={`font-bold tabular-nums ${compact ? "text-base" : "text-lg"}`}
+                className={`font-bold tabular-nums ${compact ? "text-base" : "text-base sm:text-lg"}`}
               >
                 {s.value}
               </dd>
