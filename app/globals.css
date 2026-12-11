@@ -271,6 +271,32 @@ tbody tr:hover {
   }
 }
 
+/* トップの技の一覧：技の名前を横へ流し続ける。触れている間は止める */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 120s linear infinite;
+}
+.marquee-mask:hover .marquee-track,
+.marquee-mask:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -285,6 +311,9 @@ tbody tr:hover {
   }
   .flake {
     display: none;
+  }
+  .marquee-mask {
+    overflow-x: auto;
   }
 }
 

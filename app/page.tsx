@@ -9,6 +9,7 @@ import { RotatingPlace } from "@/components/RotatingPlace";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { Snowfall } from "@/components/Snowfall";
 import { SnowAreas } from "@/components/SnowReport";
+import { TrickMarquee } from "@/components/TrickMarquee";
 import { getSnowReport } from "@/lib/amedas";
 import { nightsByClosing } from "@/lib/night";
 import { getResort, resorts } from "@/lib/resorts";
@@ -209,25 +210,28 @@ export default async function Home() {
       >
         <Link
           href="/tricks"
-          className="lift group flex items-center justify-between gap-4 rounded-xl border border-line p-5 sm:p-6"
+          className="lift group flex flex-col gap-4 overflow-hidden rounded-xl border border-line py-5 sm:py-6"
         >
-          <div className="flex items-center gap-4">
-            <IconTile name="sparkle" />
-            <div className="flex flex-col gap-1">
-              <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
-                TRICKS
-              </p>
-              <h2 className="text-lg font-bold text-navy-950 sm:text-xl">
-                スノーボードの技の種類一覧
-              </h2>
-              <p className="text-[13px] text-sub">
-                グラトリ・グラブ・ジャンプ・ジブの技を、難しさの目安つきで1ページに
-              </p>
+          <div className="flex items-center justify-between gap-4 px-5 sm:px-6">
+            <div className="flex items-center gap-4">
+              <IconTile name="sparkle" />
+              <div className="flex flex-col gap-1">
+                <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
+                  TRICKS
+                </p>
+                <h2 className="text-lg font-bold text-navy-950 sm:text-xl">
+                  スノーボードの技の種類一覧
+                </h2>
+                <p className="text-[13px] text-sub">
+                  グラトリ・グラブ・ジャンプ・ジブの技を、難しさの目安つきで1ページに
+                </p>
+              </div>
             </div>
+            <span className="shrink-0 text-sm font-semibold text-navy-700">
+              見る →
+            </span>
           </div>
-          <span className="shrink-0 text-sm font-semibold text-navy-700">
-            見る →
-          </span>
+          <TrickMarquee />
         </Link>
       </section>
 
