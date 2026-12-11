@@ -13,6 +13,7 @@ const NAV: NavLink[] = [
   { href: "/#area", label: "エリア", icon: "map" },
   { href: "/#snow", label: "積雪・天気", icon: "snow" },
   { href: "/videos", label: "動画まとめ", icon: "play" },
+  { href: "/tricks", label: "技の一覧", icon: "sparkle" },
 ];
 
 type NavLink = { href: string; label: string; icon?: IconName };
@@ -51,7 +52,7 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
         buttonRef.current?.focus();
       }
     };
-    const mq = window.matchMedia("(min-width: 768px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const onMq = () => mq.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     mq.addEventListener("change", onMq);
@@ -87,14 +88,14 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
 
         {/* 特集を5秒ごとに切り替えて見せる。SPは中央、PCは広い画面（xl）だけロゴの横に */}
         {features.length > 0 && (
-          <div className="flex min-w-0 flex-1 justify-center md:hidden xl:flex xl:justify-start">
+          <div className="flex min-w-0 flex-1 justify-center lg:hidden xl:flex xl:justify-start">
             <FeatureTicker items={features} />
           </div>
         )}
 
         <nav
           aria-label="メイン"
-          className="hidden shrink-0 gap-7 py-2 text-sm font-medium md:flex"
+          className="hidden shrink-0 gap-7 py-2 text-sm font-medium lg:flex"
         >
           {NAV.map((n) => (
             <Link
@@ -120,7 +121,7 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
           </Link>
         </nav>
 
-        <div className="-mr-2 flex items-center md:hidden">
+        <div className="-mr-2 flex items-center lg:hidden">
           <Link
             href="/favorites"
             aria-label="お気に入り"
@@ -168,7 +169,7 @@ export function SiteHeader({ guides = [] }: { guides?: NavLink[] }) {
 
       <div
         id={menuId}
-        className={`fixed inset-x-0 bottom-0 top-14 overflow-y-auto bg-white transition-[opacity,visibility] duration-200 motion-reduce:transition-none md:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed inset-x-0 bottom-0 top-14 overflow-y-auto md:top-[68px] bg-white transition-[opacity,visibility] duration-200 motion-reduce:transition-none lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
         inert={!open}
       >
         <nav
