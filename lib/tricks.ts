@@ -19,6 +19,11 @@ export type TrickCategory = {
   tricks: Trick[];
 };
 
+/** 一覧ページ（/tricks）で、その技のカードに付けるid（トップの帯からこの位置へ飛ぶ） */
+export function trickAnchor(categoryId: string, index: number): string {
+  return `${categoryId}-${index + 1}`;
+}
+
 /** 最後に内容を見直した日 */
 export const TRICKS_CHECKED_AT = "2026-12-11";
 
