@@ -10,7 +10,7 @@ export const SITE_DESCRIPTION =
   "関東から行けるスキー場の2026-27シーズンのオープン状況・積雪・リフト券やレンタル・ナイターの料金をまとめてチェック。群馬・新潟・長野・栃木・山梨・静岡・埼玉の100か所以上を掲載。";
 
 /** オープン日・料金のデータを最後に確認した日 */
-export const DATA_UPDATED_AT = "2026-12-10";
+export const DATA_UPDATED_AT = "2026-12-12";
 
 export function absoluteUrl(path: string) {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;

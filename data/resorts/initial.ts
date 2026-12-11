@@ -271,8 +271,10 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "新潟",
     areaKey: "yuzawa",
     areaLabel: "越後湯沢",
+    // 12/18はロープウェイの冬季観光営業のみ開始。スキー営業の開始は降雪・ゲレンデの状況を見て告知（公式 https://www.yuzawakogen.com/topics/winter-info-topics/ 2026-12-11 17:00更新。2026-12-12 確認）
     status: "planned",
-    openingDate: "2026-12-18",
+    updatedAt: "2026-12-12",
+    openingLabel: "スキー営業開始は未定（12/18から観光営業のみ）",
     stats: [
       SNOW,
       { label: "標高", value: "370–1,170 m" },
@@ -462,8 +464,10 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "新潟",
     areaKey: "yuzawa",
     areaLabel: "石打",
+    // 12/18予定のオープンは降雪の見込みが立たず見合わせ、準備が整い次第オープン（観光ゴンドラは12/18から営業）（公式 https://ishiuchi.or.jp/winter/event-all/ 2026-12-11 08:00更新。2026-12-12 確認）
     status: "planned",
-    openingDate: "2026-12-18",
+    updatedAt: "2026-12-12",
+    openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
       { label: "コース数", value: "23" },
