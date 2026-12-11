@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { PrefChip } from "@/components/Badges";
+import { Chevron } from "@/components/Chevron";
+import { nightsByClosing } from "@/lib/night";
+import { getResort } from "@/lib/resorts";
+import { SectionHeading } from "./SectionHeading";
+
+/** トップのナイター（夜遅くまで滑れる順） */
+export function NightSection() {
+  const nights = nightsByClosing().flatMap((n) => {
+    const r = getResort(n.id);
+    return r ? [{ n, r }] : [];
+  });
+  if (nights.length === 0) return null;
+  return (
+    <section
+      id="night"
+      className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-4 px-4 pb-6 pt-12 sm:gap-5 sm:px-6 sm:pt-14"
+      style={{ animationDelay: "0.25s" }}
+    >
+      <div className="flex items-end justify-between gap-4">
+        <SectionHeading
+          eyebrow="NIGHT SKI"
+          icon="moon"
+          title="ナイター"
+          lead="夜遅くまで滑れる順。営業日はスキー場ごとに違うので要確認"
+        />
+        <Link
+          href="/night"
+          className="tlink shrink-0 text-sm font-semibold text-navy-700"
+        >
+          すべて見る →
+        </Link>
+      </div>
+      {/* PC・スマホとも横スクロール（スクロールバーは出さない） */}
+      <ul className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:max-w-none sm:gap-4 sm:px-0">
+        {nights.map(({ n, r }) => (
+          <li
+            key={r.id}
+            className="w-[64vw] max-w-[260px] shrink-0 snap-start sm:w-[260px]"
+          >
+            <Link
+              href={`/resorts/${r.id}`}
+              className="group flex h-full flex-col gap-3 rounded-2xl bg-[#1e293b] p-4 text-white transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
+            >
+              <span className="flex items-center gap-2 text-xs text-white/70">
+                <PrefChip prefecture={r.prefecture} />
+                {r.areaLabel}
+              </span>
+              <span className="flex min-h-[2.6em] items-start justify-between gap-1">
+                <span className="line-clamp-2 text-[15px] font-bold leading-snug group-hover:underline">
+                  {r.name}
+                </span>
+                <Chevron className="mt-px text-white/60" />
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <span className="text-[11px] font-semibold text-sun-400">
+                  営業時間
+                </span>
+                <span className="text-lg font-black leading-tight tabular-nums">
+                  {n.hours.split("（")[0]}
+                </span>
+                {/* 「（土曜は〜23:00）」などの補足は小さく別の行に */}
+                {n.hours.includes("（") && (
+                  <span className="text-xs font-semibold text-sun-400">
+                    {n.hours
+                      .slice(n.hours.indexOf("（") + 1)
+                      .replace(/）$/, "")}
+                  </span>
+                )}
+              </span>
+              <span className="mt-auto flex flex-col gap-1 border-t border-white/15 pt-3 text-xs text-white/80">
+                <span className="line-clamp-1">{n.days}</span>
+                <span>
+                  ナイター券{" "}
+                  <span className="font-bold text-white">
+                    {n.price?.adult ?? "—"}
+                  </span>
+                  {n.season !== "current" && (
+                    <span className="ml-1 text-white/60">
+                      （{n.season === "previous" ? "昨季" : "未確認"}）
+                    </span>
+                  )}
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
