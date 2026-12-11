@@ -111,7 +111,9 @@ export const SHIGA_RESORTS: Resort[] = [
     lift: "okushigakogen",
     url: "https://okushigakogenresort.com/winter/ski/",
     status: "planned",
-    openingDate: "2026-12-12",
+    // 12/12予定のオープンは延期、新しい日は未定（公式 okushigakogenresort.com 2026-12-08 のお知らせ。2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    openingLabel: "オープン延期（日程未定）",
   }),
   shiga({
     id: "shiga-ichinose-family",
