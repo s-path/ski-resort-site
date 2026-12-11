@@ -7,6 +7,7 @@ import {
   TRICK_TERMS,
   TRICKS_CHECKED_AT,
   type TrickLevel,
+  trickAnchor,
 } from "@/lib/tricks";
 
 const count = TRICK_CATEGORIES.reduce((n, c) => n + c.tricks.length, 0);
@@ -110,10 +111,11 @@ export default function TricksPage() {
             <p className="text-sm text-sub">{c.where}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {c.tricks.map((t) => (
+            {c.tricks.map((t, i) => (
               <li
                 key={t.name}
-                className="flex flex-col gap-2 rounded-xl border border-line p-4"
+                id={trickAnchor(c.id, i)}
+                className="flex scroll-mt-24 flex-col gap-2 rounded-xl border border-line p-4 target:border-navy-700 target:ring-2 target:ring-navy-700/30"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex flex-col">
