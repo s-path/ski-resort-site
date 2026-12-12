@@ -17,6 +17,7 @@
   --color-line: #e5e7eb;
   --color-field: #d1d5db;
   --color-mist: #e7f5fb; /* skyblue（#87ceeb）を白の上で20%にした色 */
+  --color-mist-strong: #d5eef8; /* 同じく35%。mist の背景の上に置いたボタンのホバー */
 
   --font-sans:
     "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
@@ -215,7 +216,7 @@ tbody tr {
   transition: background-color 0.2s ease;
 }
 tbody tr:hover {
-  background: #f3f9ff;
+  background: var(--color-mist);
 }
 
 /* 切り替わる文字 */
