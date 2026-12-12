@@ -430,6 +430,52 @@ const SNS: Record<string, ResortSns> = {
   "shiga-takamagahara": SHIGA_KOGEN,
   "shiga-tanne": SHIGA_KOGEN,
   "shiga-terakoya": SHIGA_KOGEN,
+  // ---- 福島（公式サイトに載っているリンク。2026-12-13 確認） ----
+  nekoma: {
+    instagram: "https://www.instagram.com/nekoma.mountain/",
+    x: "https://x.com/nekoma_mountain",
+    youtube: "https://www.youtube.com/@nekoma.mountain",
+    facebook: "https://www.facebook.com/nekoma.mountain/",
+  },
+  grandeco: {
+    instagram: "https://www.instagram.com/enresort.grandeco/",
+    x: "https://x.com/grandeco",
+    facebook: "https://www.facebook.com/En-Resort-Grandeco-125932050405440",
+  },
+  inawashiro: {
+    instagram: "https://www.instagram.com/inawashiro_ski/",
+    x: "https://x.com/inawashiro_ski",
+    youtube: "https://www.youtube.com/channel/UC8AHDeJk9r2ko0f2LWp8h1A",
+    facebook: "https://www.facebook.com/snowparadise.iNAWASHiRO",
+  },
+  numajiri: {
+    instagram: "https://www.instagram.com/sns.numajiri/",
+    x: "https://x.com/numajiri_office",
+    youtube: "https://www.youtube.com/channel/UCB99UYrvqQzuY1h4E32oRBw",
+  },
+  listel: {
+    instagram: "https://www.instagram.com/listelskifantasia/",
+  },
+  adatara: {
+    instagram: "https://www.instagram.com/adatara_resort/",
+    x: "https://x.com/adatara_resort",
+    facebook: "https://www.facebook.com/adatarakougen/",
+  },
+  takatsue: {
+    instagram: "https://www.instagram.com/takatsueski/",
+    x: "https://x.com/TakatsueStaff",
+    youtube: "https://www.youtube.com/channel/UC0-sWcNQujWeLjtuJ8xbNPw",
+    facebook: "https://www.facebook.com/takatsue/",
+  },
+  nango: {
+    instagram: "https://www.instagram.com/nango_ski/",
+    x: "https://x.com/nango_ski",
+    tiktok: "https://www.tiktok.com/@nango_ski",
+    facebook: "https://www.facebook.com/nango.ski/",
+  },
+  sannokura: {
+    x: "https://x.com/aquagerende",
+  },
 };
 
 const ALLOWED_HOSTS: Record<SnsKind, string[]> = {

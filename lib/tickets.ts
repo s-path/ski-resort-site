@@ -1092,6 +1092,309 @@ export const tickets: Record<string, TicketInfo> = {
       url: "https://koumi.chateraiseski.jp/fee/lift/",
     },
   },
+  // ---- 福島（2026-12-12 に各公式サイトで確認） ----
+  nekoma: {
+    season: "current",
+    adultMin: 6500,
+    adultMax: 6500,
+    ageNote: "中高生・小学生は別料金",
+    rows: [
+      {
+        label: "窓口 1日券",
+        adult: "6,500円",
+        child: "中高生 4,500円・小学生 3,000円",
+      },
+      {
+        label: "WEB割 1日券（12/14〜）",
+        adult: "5,900円",
+        child: "中高生 4,200円・小学生 2,700円",
+      },
+      {
+        label: "午後券",
+        adult: "4,900円",
+        child: "中高生 3,700円・小学生 2,200円",
+      },
+    ],
+    notes: [
+      "シニア（60歳以上）の窓口1日券は6,000円。未就学児は無料",
+      "ICカード保証金500円（返却で返金）",
+      "初心者リフト限定1日券は大人2,500円",
+    ],
+    deals: [
+      {
+        title: "早割1日券・3日分券・5日分券",
+        detail: "大人1日券4,400円、5日分券なら1日あたり4,000円",
+        until: "2026-12-13",
+        url: "https://www.nekoma.co.jp/price/",
+      },
+    ],
+    source: { label: "公式サイト", url: "https://www.nekoma.co.jp/price/" },
+  },
+  grandeco: {
+    season: "current",
+    adultMin: 4300,
+    adultMax: 5500,
+    ageNote: "大人＝13〜49歳、小人＝6〜12歳",
+    rows: [
+      { label: "平日", adult: "4,300円", child: "3,000円" },
+      {
+        label: "土日祝（12/26〜1/3を含む）",
+        adult: "5,500円",
+        child: "3,800円",
+      },
+    ],
+    notes: [
+      "オンシーズン（12/12〜3/22）の料金。シニア（50歳以上）は平日3,800円・土日祝4,800円",
+      "WEBで事前に買うと500円引き",
+      "土日祝・年末年始は駐車場が普通車1,000円",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://grandecoresort.co.jp/snow/ticket/",
+    },
+  },
+  inawashiro: {
+    season: "current",
+    adultMin: 6600,
+    adultMax: 6600,
+    ageNote: "こども＝小学生",
+    rows: [
+      { label: "1日券（平日・土日祝）", adult: "6,600円", child: "3,200円" },
+      { label: "4時間券", adult: "5,600円", child: "2,700円" },
+      { label: "ナイター付ロング", adult: "10,200円", child: "5,000円" },
+    ],
+    notes: ["ビジター料金。未就学児は無料（リフト券は必要）", "駐車場は無料"],
+    deals: [
+      {
+        title: "いなスキ！クラブ会員",
+        detail:
+          "会員登録すると1日券が平日無料、土日祝は大人3,300円（12/26〜1/3は土日祝扱い）",
+        url: "https://www.inawashiro-ski.com/lift/",
+      },
+    ],
+    source: {
+      label: "公式サイト",
+      url: "https://www.inawashiro-ski.com/lift/",
+    },
+  },
+  urabandai: {
+    season: "previous",
+    adultMin: 4500,
+    adultMax: 4500,
+    ageNote: "大人＝中学生以上、こども＝小学生",
+    rows: [
+      { label: "1日券", adult: "4,500円", child: "4,000円" },
+      { label: "4時間券", adult: "4,000円", child: "3,500円" },
+    ],
+    notes: ["料金表に「2025-26シーズン」とあり、昨季の料金", "未就学児は無料"],
+    deals: [],
+    source: { label: "公式サイト", url: "https://www.urabandai-ski.jp/lift/" },
+  },
+  numajiri: {
+    season: "current",
+    adultMin: 2500,
+    adultMax: 4500,
+    ageNote: "小学生以上は同じ料金",
+    rows: [
+      { label: "平日", adult: "2,500円", child: "2,500円" },
+      {
+        label: "土日祝・年末年始（12/26〜1/3）",
+        adult: "4,500円",
+        child: "4,500円",
+      },
+    ],
+    notes: [
+      "4時間券は平日2,300円・土日祝4,300円。未就学児は無料（チケットは必要）",
+      "月曜定休。駐車場は無料",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.numajiri-ski.jp/price.html",
+    },
+  },
+  listel: {
+    season: "current",
+    adultMin: 4800,
+    adultMax: 4800,
+    ageNote: "大人＝中学生以上、こども＝3歳〜小学生",
+    rows: [
+      { label: "1日券", adult: "4,800円", child: "3,800円" },
+      { label: "4時間券", adult: "3,000円", child: "2,400円" },
+    ],
+    notes: [
+      "シニア（60歳以上）はこどもと同じ料金",
+      "ホテルリステル猪苗代の宿泊者は1日券が500円引き",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.listel-inawashiro.jp/snow_season/price.php",
+    },
+  },
+  minowa: {
+    season: "current",
+    adultMin: 5400,
+    adultMax: 5400,
+    ageNote: "大人＝中学生以上、こども＝小学生",
+    rows: [
+      { label: "1日券", adult: "5,400円", child: "3,000円" },
+      { label: "4時間券", adult: "4,000円", child: "2,400円" },
+    ],
+    notes: ["未就学児は無料（リフト乗車券は必要）。キッズパークは無料"],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.inawashiro-minowa.com/lift/price/",
+    },
+  },
+  adatara: {
+    season: "current",
+    adultMin: 3600,
+    adultMax: 4500,
+    ageNote: "大人＝中学生以上、こども＝小学生以下",
+    rows: [
+      { label: "平日", adult: "3,600円", child: "2,300円" },
+      { label: "土日祝・12/30〜1/5", adult: "4,500円", child: "2,800円" },
+    ],
+    notes: [
+      "シニア（60歳以上）は平日3,200円・土日祝4,000円",
+      "リフトに乗る未就学児もこども料金",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.adatara-resort.com/ski/fee/index.html",
+    },
+  },
+  "nihonmatsu-shiozawa": {
+    season: "unverified",
+    adultMin: 3500,
+    adultMax: 3500,
+    ageNote: "大人＝中学生以上、こども＝小学生",
+    rows: [
+      { label: "1日券", adult: "3,500円", child: "2,200円" },
+      { label: "4時間券", adult: "2,800円", child: "1,800円" },
+    ],
+    notes: [
+      "公式の料金ページに年度の記載なし",
+      "今シーズンは第1ペアリフトのみ運行。未就学児は無料",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "http://tohoku-safaripark.co.jp/ski/time/",
+    },
+  },
+  takatsue: {
+    season: "unverified",
+    adultMin: 6000,
+    adultMax: 6000,
+    ageNote: "大人＝中学生以上、こども＝5歳〜小学生",
+    rows: [
+      { label: "1日券", adult: "6,000円", child: "4,300円" },
+      { label: "4時間券", adult: "5,500円", child: "4,000円" },
+    ],
+    notes: [
+      "公式の料金ページに年度の記載なし",
+      "シニア（60歳以上）の1日券は5,000円。親子券（大人1名＋こども1名）7,000円",
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://takatsue.jp/lift-ticket/" },
+  },
+  takahata: {
+    season: "current",
+    adultMin: 5300,
+    adultMax: 5300,
+    ageNote: "こども＝小学生",
+    rows: [
+      { label: "1日券", adult: "5,300円", child: "3,000円" },
+      { label: "4時間券", adult: "4,800円", child: "2,600円" },
+    ],
+    notes: [
+      "中高校生は1日券3,500円、シニア（60歳以上）は4,800円。未就学児は無料",
+      "水・木定休（12/23・24と1/13以降の水・木が休み。2/11は営業）",
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://www.takahata-ski.net/lift/" },
+  },
+  daikura: {
+    season: "unverified",
+    adultMin: 5500,
+    adultMax: 5500,
+    rows: [
+      { label: "1日券", adult: "5,500円", child: "3,500円" },
+      { label: "4時間券", adult: "5,000円", child: "3,000円" },
+    ],
+    notes: [
+      "公式の料金ページに今季の料金かどうかの記載なし",
+      "シニアの1日券は4,500円。ファミリー1日券（大人1名＋小人1名）7,000円",
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://daikura.net/price/" },
+  },
+  nango: {
+    season: "current",
+    adultMin: 4500,
+    adultMax: 5500,
+    ageNote: "大人は年齢で3区分、こども＝小学生",
+    rows: [
+      { label: "1日券（30〜49歳）", adult: "5,500円", child: "2,500円" },
+      { label: "1日券（50歳以上）", adult: "5,000円" },
+      { label: "1日券（19〜29歳）", adult: "4,500円" },
+      { label: "4時間券（30〜49歳）", adult: "4,500円", child: "2,000円" },
+    ],
+    notes: [
+      "中学生・高校生の1日券は3,000円。19〜29歳・50歳以上は年齢の証明が必要",
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://www.nango-ski.com/lift/" },
+  },
+  hinoemata: {
+    season: "current",
+    adultMin: 3000,
+    adultMax: 3000,
+    ageNote: "こども＝中学生以下",
+    rows: [{ label: "1日券", adult: "3,000円", child: "2,500円" }],
+    notes: ["高校生は大人料金。回数券は大人1回400円", "土日祝・冬休みのみ営業"],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.oze-info.jp/ozh_shop/ski/",
+    },
+  },
+  tadami: {
+    season: "current",
+    adultMin: 1550,
+    adultMax: 2850,
+    ageNote: "こども＝幼児〜中学生",
+    rows: [
+      { label: "平日", adult: "1,550円", child: "750円" },
+      { label: "休日", adult: "2,850円", child: "1,550円" },
+    ],
+    notes: ["1回券210円"],
+    deals: [],
+    source: {
+      label: "只見町観光公社",
+      url: "https://tadamikousya.sakura.ne.jp/ski/",
+    },
+  },
+  sannokura: {
+    season: "current",
+    adultMin: 2500,
+    adultMax: 2500,
+    rows: [
+      { label: "1日券（8時間券）", adult: "2,500円", child: "1,800円" },
+      { label: "4時間券", adult: "1,500円", child: "1,000円" },
+    ],
+    notes: ["障がい者手帳をお持ちの方は免除制度あり。駐車場は無料"],
+    deals: [],
+    source: {
+      label: "喜多方市",
+      url: "https://www.city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html",
+    },
+  },
 };
 
 export function getTickets(id: string): TicketInfo | undefined {
