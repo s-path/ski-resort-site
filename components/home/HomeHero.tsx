@@ -21,7 +21,7 @@ export function HomeHero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(235,246,253,0.94) 0%, rgba(235,246,253,0.82) 44%, rgba(235,246,253,0.1) 62%, rgba(235,246,253,0) 100%)",
+            "linear-gradient(90deg, rgba(195,231,245,0.94) 0%, rgba(195,231,245,0.82) 44%, rgba(195,231,245,0.1) 62%, rgba(195,231,245,0) 100%)",
         }}
       />
       <Snowfall />
