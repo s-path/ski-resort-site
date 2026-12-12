@@ -31,10 +31,10 @@ export function StatusBadge({ resort }: { resort: Resort }) {
   const b = BADGE[resort.status];
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold ${b.cls}`}
+      className={`inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${b.cls}`}
     >
-      <span className={`h-1.5 w-1.5 rounded-full ${b.dot}`} />
-      {statusLabel(resort)}
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${b.dot}`} />
+      <span className="min-w-0">{statusLabel(resort)}</span>
     </span>
   );
 }
