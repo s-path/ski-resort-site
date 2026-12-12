@@ -16,7 +16,7 @@
   --color-muted: #8b929d;
   --color-line: #e5e7eb;
   --color-field: #d1d5db;
-  --color-mist: #f5f6f7;
+  --color-mist: #ebf6fd;
 
   --font-sans:
     "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
@@ -236,7 +236,7 @@ tbody tr:hover {
 
 /* ヒーロー背景（雪山のイラスト） */
 .hero-bg {
-  background-color: #f6f7f9;
+  background-color: var(--color-mist);
   background-image: url(/snow-mountains.svg);
   background-size: cover;
   background-position: center bottom;
@@ -382,7 +382,7 @@ tbody tr:hover {
   content: "この県のスキー場はありません";
   display: block;
   border-radius: 12px;
-  background: #f5f6f7;
+  background: var(--color-mist);
   padding: 16px;
   font-size: 13px;
   color: #6b7280;
@@ -397,7 +397,7 @@ tbody tr:hover {
   content: "この県のスキー場はありません";
   display: block;
   border-radius: 12px;
-  background: #f5f6f7;
+  background: var(--color-mist);
   padding: 16px;
   font-size: 13px;
   color: #6b7280;
@@ -412,7 +412,7 @@ tbody tr:hover {
   content: "この県のスキー場はありません";
   display: block;
   border-radius: 12px;
-  background: #f5f6f7;
+  background: var(--color-mist);
   padding: 16px;
   font-size: 13px;
   color: #6b7280;
@@ -427,7 +427,7 @@ tbody tr:hover {
   content: "この県のスキー場はありません";
   display: block;
   border-radius: 12px;
-  background: #f5f6f7;
+  background: var(--color-mist);
   padding: 16px;
   font-size: 13px;
   color: #6b7280;
@@ -442,7 +442,7 @@ tbody tr:hover {
   content: "この県のスキー場はありません";
   display: block;
   border-radius: 12px;
-  background: #f5f6f7;
+  background: var(--color-mist);
   padding: 16px;
   font-size: 13px;
   color: #6b7280;
@@ -457,7 +457,7 @@ tbody tr:hover {
   content: "この県のスキー場はありません";
   display: block;
   border-radius: 12px;
-  background: #f5f6f7;
+  background: var(--color-mist);
   padding: 16px;
   font-size: 13px;
   color: #6b7280;
@@ -472,7 +472,7 @@ tbody tr:hover {
   content: "この県のスキー場はありません";
   display: block;
   border-radius: 12px;
-  background: #f5f6f7;
+  background: var(--color-mist);
   padding: 16px;
   font-size: 13px;
   color: #6b7280;

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice"><title>雪山のイラスト</title>
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EFF8"/><stop offset="0.7" stop-color="#F3F6FA"/><stop offset="1" stop-color="#F6F7F9"/></linearGradient>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDE8FB"/><stop offset="0.7" stop-color="#E2F2FD"/><stop offset="1" stop-color="#EBF6FD"/></linearGradient>
 <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3DCEA"/><stop offset="1" stop-color="#E6ECF4"/></linearGradient>
 <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7B7D0"/><stop offset="1" stop-color="#C9D4E4"/></linearGradient></defs>
 <rect width="1600" height="700" fill="url(#sky)"/>
@@ -57,5 +57,5 @@
 <g fill="#2B4369" opacity="0.4"><path d="M250 573 L243.056 590.05 L246.528 590.05 L240.08 604 L259.92 604 L253.472 590.05 L256.944 590.05 Z"/><rect x="248.5" y="604" width="3" height="3.7"/></g>
 <g fill="#2B4369" opacity="0.4"><path d="M280 582 L274.176 596.3 L277.088 596.3 L271.68 608 L288.32 608 L282.912 596.3 L285.824 596.3 Z"/><rect x="278.5" y="608" width="3" height="3.1"/></g>
 <path d="M0 626 C220 596 420 610 640 634 C860 656 1040 612 1240 620 C1400 626 1500 608 1600 614 L1600 700 L0 700 Z" fill="#FFFFFF"/>
-<path d="M0 668 C300 650 600 660 900 674 C1200 686 1400 666 1600 670 L1600 700 L0 700 Z" fill="#F6F7F9"/>
+<path d="M0 668 C300 650 600 660 900 674 C1200 686 1400 666 1600 670 L1600 700 L0 700 Z" fill="#EBF6FD"/>
 </svg>
