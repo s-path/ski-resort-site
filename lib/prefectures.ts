@@ -14,6 +14,7 @@ export const PREF_COLORS: Record<Prefecture, Palette> = {
   山梨: { bg: "#FFE500", fg: "#3D2E00", dot: "#FFE500" },
   静岡: { bg: "#F0479B", fg: "#FFFFFF", dot: "#F0479B" },
   埼玉: { bg: "#64748B", fg: "#FFFFFF", dot: "#64748B" },
+  福島: { bg: "#E5484D", fg: "#FFFFFF", dot: "#E5484D" },
 };
 
 export function prefColor(p: string): Palette {

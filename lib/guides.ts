@@ -17,6 +17,7 @@ export const PREF_PAGES: {
   { slug: "niigata", prefecture: "新潟", label: "新潟" },
   { slug: "nagano", prefecture: "長野", label: "長野" },
   { slug: "yamanashi", prefecture: "山梨", label: "山梨" },
+  { slug: "fukushima", prefecture: "福島", label: "福島" },
 ];
 
 export function prefPage(slug: string) {

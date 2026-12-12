@@ -16,6 +16,7 @@ export const TABS: Tab[] = [
   { key: "niigata", label: "新潟", prefs: ["新潟"] },
   { key: "nagano", label: "長野", prefs: ["長野"] },
   { key: "yamanashi", label: "山梨", prefs: ["山梨"] },
+  { key: "fukushima", label: "福島", prefs: ["福島"] },
   { key: "other", label: "埼玉・静岡", prefs: ["埼玉", "静岡"] },
 ];
 
@@ -40,6 +41,10 @@ const CHIP: Record<string, { group: string; label: string }> = {
   shiga: { group: "shiga", label: "志賀高原・野沢" },
   madarao: { group: "madarao", label: "斑尾・飯山" },
   togakushi: { group: "togakushi", label: "戸隠・黒姫" },
+  bandai: { group: "bandai", label: "猪苗代・磐梯" },
+  nakadori: { group: "nakadori", label: "安達太良" },
+  minamiaizu: { group: "minamiaizu", label: "南会津" },
+  okuaizu: { group: "okuaizu", label: "只見・喜多方" },
 };
 
 /** AREA_GROUPS の並び順 */

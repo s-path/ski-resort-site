@@ -21,6 +21,7 @@ const PREF_CODE: Record<Prefecture, string> = {
   山梨: "yamanashi",
   静岡: "shizuoka",
   埼玉: "saitama",
+  福島: "fukushima",
 };
 
 /** スキー場ごとの宿の探し方（宿の名前や紹介文に入っていそうな地名）。null は宿を出さない */
@@ -60,6 +61,15 @@ const HOTEL_KEYWORD: Record<string, string | null> = {
   kurumayama: "車山",
   "chateraise-nobeyama": "野辺山",
   "chateraise-koumi": "小海",
+  // 福島
+  inawashiro: "猪苗代",
+  listel: "猪苗代",
+  minowa: "猪苗代",
+  urabandai: "裏磐梯",
+  grandeco: "裏磐梯",
+  adatara: "岳温泉",
+  takatsue: "高杖",
+  hinoemata: "檜枝岐",
 };
 
 export type Hotel = {
