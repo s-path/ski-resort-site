@@ -21,7 +21,7 @@ export function CopyUrlButton({ url }: { url: string }) {
     <button
       type="button"
       onClick={copy}
-      className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D5D9DF] bg-[#F1F3F5] px-[18px] text-sm font-semibold text-[#4B5563] transition-colors hover:bg-[#E4E7EB] focus-visible:bg-[#E4E7EB]"
+      className="inline-flex h-11 items-center gap-2 rounded-lg border border-field bg-white px-[18px] text-sm font-semibold text-[#4B5563] transition-colors hover:bg-mist-strong focus-visible:bg-mist-strong"
     >
       <Icon
         name={state === "done" ? "check" : "link"}
