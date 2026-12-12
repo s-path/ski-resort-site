@@ -3,9 +3,11 @@ import Link from "next/link";
 import { PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
-import { IconTile } from "@/components/Icons";
+import { BulletList, Panel } from "@/components/Panel";
 import { childMin, earlyBirdDeals, resortsByAdultPrice } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
+import { SEASON_LABEL } from "@/lib/season";
+import { pageMetadata } from "@/lib/seo";
 import { todayInTokyo } from "@/lib/site";
 import { activeDeals, adultPriceLabel } from "@/lib/tickets";
 
@@ -13,23 +15,13 @@ const title = "リフト券の料金比較【2026-27】関東から行けるス�
 const description =
   "関東から行けるスキー場のリフト1日券の料金を安い順に比較。大人・こどもの料金、早割やWeb割の有無もまとめています。安く滑りたいときのリフト券の選び方も紹介。";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/tickets" },
-  openGraph: { url: "/tickets", title, description },
-};
+export const metadata: Metadata = pageMetadata("/tickets", title, description);
 
 // 早割の締め切りを過ぎたら表示が変わるよう、1日1回作り直す
 export const revalidate = 21600;
 
 const groupSize = (g: string) => resorts.filter((r) => r.group === g).length;
 
-const SEASON_NOTE = {
-  current: null,
-  previous: "昨季",
-  unverified: "未確認",
-} as const;
 const yen = (n: number) =>
   n === 0 ? "無料" : `${n.toLocaleString("ja-JP")}円〜`;
 
@@ -97,7 +89,7 @@ export default function TicketsPage() {
             {rows.map(({ resort: r, tickets: t }) => {
               const c = childMin(t);
               const d = activeDeals(t, today);
-              const note = SEASON_NOTE[t.season];
+              const note = SEASON_LABEL[t.season].short;
               return (
                 <tr key={r.id} className="border-t border-line align-top">
                   <th scope="row" className="px-4 py-3 text-left font-normal">
@@ -141,12 +133,8 @@ export default function TicketsPage() {
         </table>
       </div>
 
-      <section className="flex flex-col gap-3 rounded-xl bg-mist p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="sparkle" />
-          リフト券を安く買うコツ
-        </h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#4B5563]">
+      <Panel icon="sparkle" title="リフト券を安く買うコツ" tone="mist">
+        <BulletList>
           <li>
             早割は秋〜12月に販売されることが多く、窓口より2〜4割安くなることもあります。
           </li>
@@ -159,8 +147,8 @@ export default function TicketsPage() {
           <li>
             平日限定の割引や、19〜22歳向けの無料・割引キャンペーンもチェックを。
           </li>
-        </ul>
-      </section>
+        </BulletList>
+      </Panel>
     </GuidePage>
   );
 }

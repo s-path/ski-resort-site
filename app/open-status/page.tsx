@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuidePage, ResortPager } from "@/components/GuidePage";
-import { Icon, type IconName, IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
+import { Icon, type IconName } from "@/components/Icons";
 import { OpenStatus } from "@/components/OpenStatus";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { byOpening } from "@/lib/guides";
 import { type Resort, resorts } from "@/lib/resorts";
+import { pageMetadata } from "@/lib/seo";
 import { todayInTokyo } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
 
@@ -16,12 +18,11 @@ const SEO_TITLE =
 const description =
   "関東から行けるスキー場の、いま営業中のスキー場と今週・今後オープン予定のスキー場をまとめています。県・エリアごとのオープン状況も確認できます。";
 
-export const metadata: Metadata = {
-  title: SEO_TITLE,
+export const metadata: Metadata = pageMetadata(
+  "/open-status",
+  SEO_TITLE,
   description,
-  alternates: { canonical: "/open-status" },
-  openGraph: { url: "/open-status", title: SEO_TITLE, description },
-};
+);
 
 // オープン予定日を過ぎたら「営業中」に切り替わるよう、6時間ごとに作り直す
 export const revalidate = 21600;
@@ -81,13 +82,9 @@ function Section({
   return (
     <section id={id} className="flex scroll-mt-4 flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950 sm:text-2xl">
-          <IconTile name={icon} />
+        <IconHeading icon={icon} size="2xl" count={`${items.length}か所`}>
           {title}
-          <span className="text-base font-semibold text-navy-700">
-            {items.length}か所
-          </span>
-        </h2>
+        </IconHeading>
         <p className="text-[13px] text-sub">{note}</p>
       </div>
       {items.length > 0 ? (
@@ -205,10 +202,9 @@ export default function OpenStatusPage() {
 
       <section id="by-area" className="flex scroll-mt-4 flex-col gap-3">
         <div className="flex flex-col gap-1">
-          <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950 sm:text-2xl">
-            <IconTile name="map" />
+          <IconHeading icon="map" size="2xl">
             県・エリアごとのオープン状況
-          </h2>
+          </IconHeading>
           <p className="text-[13px] text-sub">
             「確認中」は今季のオープン日の発表を確認できていないスキー場です
           </p>

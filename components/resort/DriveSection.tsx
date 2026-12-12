@@ -1,9 +1,9 @@
 import { ExternalIcon } from "@/components/Badges";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
 import { type DriveEstimate, formatMinutes, yen } from "@/lib/drive";
 import { routeFromUrl } from "@/lib/maps";
 import type { Resort } from "@/lib/resorts";
-import { card, sectionHeading } from "./styles";
+import { card } from "./styles";
 
 /** スキー場詳細：主要駅から車で行くときの目安（高速・一般道） */
 export function DriveSection({
@@ -20,10 +20,9 @@ export function DriveSection({
   return (
     <section className="flex flex-col gap-4" aria-labelledby="drive-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="drive-heading" className={`${sectionHeading} scroll-mt-24`}>
-          <IconTile name="clock" />
+        <IconHeading icon="clock" id="drive-heading" className="scroll-mt-24">
           主要駅から車で
-        </h2>
+        </IconHeading>
         <span className="text-xs text-sub">所要時間・高速料金の目安</span>
       </div>
 

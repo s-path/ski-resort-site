@@ -1,4 +1,5 @@
 import { resorts } from "./resorts";
+import type { DataSeason } from "./season";
 // リフト券の料金・お得な買い方・購入ページ。
 // 2026-11-22 に公式サイト・プレスリリース・チケット販売サイトで確認した値。
 // 今季の料金が見つからなかったスキー場は、昨季の料金や公式掲載の料金を載せ、そのことを seasonNote に書く。
@@ -20,7 +21,7 @@ export type Deal = {
 
 export type TicketInfo = {
   /** current: 2026-27の料金を確認済み / previous: 昨季の料金 / unverified: 公式掲載だが今季分か未確認 */
-  season: "current" | "previous" | "unverified";
+  season: DataSeason;
   /** 大人1日券の最安・最高（カードの表示用） */
   adultMin: number;
   adultMax: number;

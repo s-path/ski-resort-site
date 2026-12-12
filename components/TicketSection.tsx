@@ -1,3 +1,4 @@
+import { IconHeading } from "@/components/IconHeading";
 import { formatShortDate } from "@/lib/resorts";
 import {
   activeDeals,
@@ -6,7 +7,7 @@ import {
   type TicketInfo,
 } from "@/lib/tickets";
 import { ExternalIcon } from "./Badges";
-import { Icon, IconTile } from "./Icons";
+import { Icon } from "./Icons";
 
 const card = "rounded-xl border border-line";
 
@@ -28,10 +29,7 @@ export function TicketSection({
   if (!t) {
     return (
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="ticket" />
-          リフト券料金
-        </h2>
+        <IconHeading icon="ticket">リフト券料金</IconHeading>
         <p className={`${card} p-5 text-sm text-sub`}>
           今季の料金を確認中です。最新の料金は
           {officialUrl ? (
@@ -59,10 +57,7 @@ export function TicketSection({
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="ticket" />
-          リフト券料金
-        </h2>
+        <IconHeading icon="ticket">リフト券料金</IconHeading>
         <span className="text-xs text-sub">
           {seasonNote ?? "2026-27シーズン"}
         </span>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconHeading } from "@/components/IconHeading";
 import {
   fullSetPrice,
   RENTAL_CHECKED_AT,
@@ -7,7 +8,6 @@ import {
 } from "@/lib/rentals";
 import { formatShortDate } from "@/lib/resorts";
 import { ExternalIcon } from "./Badges";
-import { IconTile } from "./Icons";
 
 /** 詳細ページのレンタル料金。データがあるスキー場だけ表示する */
 export function RentalSection({ rental: r }: { rental?: Rental }) {
@@ -27,15 +27,14 @@ export function RentalSection({ rental: r }: { rental?: Rental }) {
     rows.push(["セット＋ウェアの合計", rentalYen(full, r.from)]);
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-        <IconTile name="rental" />
+      <IconHeading icon="rental">
         レンタル料金
         {r.season === "previous" && (
           <span className="rounded-full bg-sun-100 px-2.5 py-0.5 text-xs font-semibold text-sun-700">
             2025-26の料金
           </span>
         )}
-      </h2>
+      </IconHeading>
       <div className="overflow-hidden rounded-xl border border-line">
         <table className="w-full text-sm">
           <caption className="sr-only">レンタル料金（大人1日）</caption>

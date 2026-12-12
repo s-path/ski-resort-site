@@ -1,9 +1,9 @@
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
 import { type DriveEstimate, formatMinutes } from "@/lib/drive";
 import { routeFromUrl } from "@/lib/maps";
 import type { Resort, ResortDetail, Stat } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
-import { card, sectionHeading } from "./styles";
+import { card } from "./styles";
 
 /** ゲレンデ情報：解説・数字・コースレベル・主要駅から車の目安・出典 */
 export function SpecsSection({
@@ -19,10 +19,7 @@ export function SpecsSection({
   const d = r.detail;
   return (
     <section className="flex flex-col gap-4">
-      <h2 className={sectionHeading}>
-        <IconTile name="mountain" />
-        ゲレンデ情報
-      </h2>
+      <IconHeading icon="mountain">ゲレンデ情報</IconHeading>
       {d?.description && (
         <p className="text-[15px] leading-[1.8] text-[#4B5563]">
           {d.description}

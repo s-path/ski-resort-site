@@ -3,27 +3,19 @@ import Link from "next/link";
 import { ExternalIcon, PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
-import { Icon, IconTile } from "@/components/Icons";
+import { Icon } from "@/components/Icons";
+import { BulletList, Panel } from "@/components/Panel";
 import { nightsByClosing } from "@/lib/night";
 import { getResort, type Resort } from "@/lib/resorts";
+import { SEASON_LABEL } from "@/lib/season";
+import { pageMetadata } from "@/lib/seo";
 
 const title =
   "ナイター営業のスキー場【2026-27】関東から行ける・深夜まで滑れる順";
 const description =
   "関東から行けるスキー場のナイター営業を、遅くまで滑れる順にまとめました。神立の翌2時まで、奥利根の23時までなど、営業日・時間・ナイター券の料金を一覧で比べられます。";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/night" },
-  openGraph: { url: "/night", title, description },
-};
-
-const SEASON_NOTE = {
-  current: null,
-  previous: "昨季の情報",
-  unverified: "今季分か未確認",
-} as const;
+export const metadata: Metadata = pageMetadata("/night", title, description);
 
 // オープン予定日を過ぎたら「営業中」に切り替わるよう、6時間ごとに作り直す
 export const revalidate = 21600;
@@ -48,12 +40,8 @@ export default function NightPage() {
         ))}
       </ol>
 
-      <section className="flex flex-col gap-3 rounded-xl bg-mist p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="sparkle" />
-          ナイターを楽しむコツ
-        </h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#4B5563]">
+      <Panel icon="sparkle" title="ナイターを楽しむコツ" tone="mist">
+        <BulletList>
           <li>
             夜は昼より5度ほど冷えます。ネックウォーマーやインナーを1枚多めに。
           </li>
@@ -66,8 +54,8 @@ export default function NightPage() {
           <li>
             帰りの道は凍りやすいので、スタッドレスタイヤと時間に余裕をもって。
           </li>
-        </ul>
-      </section>
+        </BulletList>
+      </Panel>
     </GuidePage>
   );
 }
@@ -79,7 +67,7 @@ function NightCard({
   resort: Resort;
   info: ReturnType<typeof nightsByClosing>[number];
 }) {
-  const seasonNote = SEASON_NOTE[n.season];
+  const seasonNote = SEASON_LABEL[n.season].info;
   return (
     <li
       data-pref={r.prefecture}
