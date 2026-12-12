@@ -49,6 +49,13 @@ const IC_NAMES: Record<string, string> = {
   nishinasuno: "東北道 西那須野塩原IC",
   imaichi: "日光宇都宮道路 今市IC",
   kiyotaki: "日光宇都宮道路 清滝IC",
+  shirakawa: "東北道 白河IC",
+  nihonmatsu: "東北道 二本松IC",
+  "koriyama-jct": "郡山JCT",
+  "inawashiro-bandai": "磐越道 猪苗代磐梯高原IC",
+  "bandai-kawahigashi": "磐越道 磐梯河東IC",
+  "aizu-wakamatsu": "磐越道 会津若松IC",
+  aizubange: "磐越道 会津坂下IC",
 };
 
 /** 日光宇都宮道路など、距離×単価で見積もる一般有料道路の単価（円/km、普通車の概算） */

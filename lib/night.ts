@@ -248,6 +248,50 @@ export const NIGHT: NightInfo[] = [
       url: "https://weathernews.jp/ski/spot/34840/",
     },
   },
+  // ---- 福島 ----
+  {
+    id: "inawashiro",
+    days: "土曜と指定日（12/30・31、1/1・10）。計17回",
+    period: "12/19〜3/13",
+    hours: "16:00〜22:00",
+    closesAt: 22,
+    price: { adult: "7,200円", child: "3,600円" },
+    area: "ベースエリア 第1クワッド",
+    note: "毎回ゲレンデ花火「雪花火」を打ち上げ。いなスキ！クラブ会員は半額。13:45〜19:00の雪花火ナイター券（大人3,600円）もあり",
+    // 2026-27シーズンの情報（公式 inawashiro-ski.com/lift/。2026-12-13 確認）
+    season: "current",
+    source: {
+      label: "公式サイト",
+      url: "https://www.inawashiro-ski.com/lift/",
+    },
+  },
+  {
+    id: "nekoma",
+    days: "指定日（1/9・10・16・23・30、2/6・13・20・27、3/6）",
+    period: "1/9〜3/6",
+    hours: "16:30〜20:00",
+    closesAt: 20,
+    price: { adult: "2,500円" },
+    area: "南エリア アルツエクスプレス",
+    note: "当日の1日券・午後券があれば＋1,000円でナイターも滑れる",
+    // 2026-27シーズンの情報（公式 nekoma.co.jp/price/。2026-12-13 確認）
+    season: "current",
+    source: { label: "公式サイト", url: "https://www.nekoma.co.jp/price/" },
+  },
+  {
+    id: "sannokura",
+    days: "ナイター営業日（日程は公式パンフレット）",
+    period: "公式パンフレットを確認",
+    hours: "〜21:00",
+    closesAt: 21,
+    note: "1/15から毎週金曜（6回）は照明のない林間コースをヘッドライトで滑るツアーあり（要予約）",
+    // 喜多方市・公式ホームページ（2026-12-13 確認）
+    season: "current",
+    source: {
+      label: "公式サイト",
+      url: "https://sites.google.com/view/sannokura-area/",
+    },
+  },
 ];
 
 export function nightOf(id: string) {

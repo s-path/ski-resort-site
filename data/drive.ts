@@ -161,6 +161,21 @@ export const HIGHWAYS: HighwayLine[] = [
       ["tochigi-tsuga-jct", 69],
       ["utsunomiya", 94],
       ["nishinasuno", 129],
+      ["shirakawa", 174],
+      ["koriyama-jct", 217],
+      ["nihonmatsu", 237],
+    ],
+  },
+  {
+    name: "磐越道",
+    toll: "nexco",
+    speed: 80,
+    stops: [
+      ["koriyama-jct", 0],
+      ["inawashiro-bandai", 36],
+      ["bandai-kawahigashi", 46],
+      ["aizu-wakamatsu", 53],
+      ["aizubange", 66],
     ],
   },
   {
@@ -699,4 +714,62 @@ export const DESTINATIONS: Record<string, Destination> = {
     true,
   ),
   sayama: d(35.77, 139.42, [["tokorozawa", 20, 10]]),
+  // 福島（猪苗代・磐梯・安達太良）。グランデコの時間は公式のアクセス案内（猪苗代磐梯高原ICから約30分）
+  nekoma: d(37.6, 140.04, [["bandai-kawahigashi", 20, 12]], true),
+  grandeco: d(37.68, 140.06, [["inawashiro-bandai", 30, 24]], true),
+  inawashiro: d(37.58, 140.08, [["inawashiro-bandai", 10, 6]]),
+  urabandai: d(37.68, 140.1, [["inawashiro-bandai", 30, 23]], true),
+  numajiri: d(37.62, 140.21, [["inawashiro-bandai", 30, 20]], true),
+  listel: d(37.57, 140.13, [["inawashiro-bandai", 15, 9]]),
+  minowa: d(37.62, 140.15, [["inawashiro-bandai", 25, 16]], true),
+  adatara: d(37.62, 140.32, [["nihonmatsu", 25, 17]], true),
+  "nihonmatsu-shiozawa": d(37.57, 140.36, [["nihonmatsu", 20, 12]]),
+  // 福島（南会津・只見・喜多方）。国道121号（今市IC）・国道400号（西那須野塩原IC）経由の目安
+  takatsue: d(
+    37.13,
+    139.55,
+    [
+      ["imaichi", 115, 92],
+      ["nishinasuno", 120, 90],
+    ],
+    true,
+  ),
+  takahata: d(
+    37.18,
+    139.58,
+    [
+      ["imaichi", 115, 92],
+      ["nishinasuno", 120, 92],
+    ],
+    true,
+  ),
+  daikura: d(
+    37.2,
+    139.73,
+    [
+      ["imaichi", 90, 74],
+      ["nishinasuno", 95, 72],
+    ],
+    true,
+  ),
+  nango: d(
+    37.27,
+    139.6,
+    [
+      ["imaichi", 120, 100],
+      ["nishinasuno", 125, 98],
+    ],
+    true,
+  ),
+  hinoemata: d(
+    37.02,
+    139.39,
+    [
+      ["imaichi", 140, 117],
+      ["nishinasuno", 145, 115],
+    ],
+    true,
+  ),
+  tadami: d(37.35, 139.32, [["aizubange", 100, 75]], true),
+  sannokura: d(37.72, 139.86, [["aizu-wakamatsu", 45, 30]], true),
 };
