@@ -9,7 +9,7 @@ import { ResortHero } from "@/components/resort/ResortHero";
 import { ResortSidebar } from "@/components/resort/ResortSidebar";
 import { SeasonSection } from "@/components/resort/SeasonSection";
 import { SpecsSection } from "@/components/resort/SpecsSection";
-import { SnowNearResort } from "@/components/SnowReport";
+import { GelandeSnowSection, SnowNearResort } from "@/components/SnowReport";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
 import { driveEstimates } from "@/lib/drive";
@@ -81,6 +81,7 @@ export default async function ResortPage({ params }: Props) {
           style={{ animationDelay: "0.15s" }}
         >
           <SeasonSection resort={r} tickets={tickets} />
+          <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
           <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
           <TicketSection tickets={tickets} officialUrl={r.url} />

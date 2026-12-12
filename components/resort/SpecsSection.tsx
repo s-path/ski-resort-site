@@ -1,4 +1,5 @@
 import { IconHeading } from "@/components/IconHeading";
+import { LevelBar, type Levels } from "@/components/LevelBar";
 import { type DriveEstimate, formatMinutes } from "@/lib/drive";
 import { routeFromUrl } from "@/lib/maps";
 import type { Resort, ResortDetail, Stat } from "@/lib/resorts";
@@ -42,7 +43,7 @@ export function SpecsSection({
           ))}
         </dl>
       )}
-      {d?.levels && <LevelBar levels={d.levels} />}
+      {d?.levels && <LevelSection levels={d.levels} />}
       {drive && drive.length > 0 && <DriveSummary resort={r} drive={drive} />}
       {d?.source && <SourceNote source={d.source} checkedAt={d.checkedAt} />}
     </section>
@@ -98,40 +99,11 @@ function DriveSummary({
   );
 }
 
-type Levels = NonNullable<ResortDetail["levels"]>;
-
-function LevelBar({ levels }: { levels: Levels }) {
-  const items = [
-    { label: "初級", value: levels.beginner, color: "#9DB4DB" },
-    { label: "中級", value: levels.intermediate, color: "#3F68B0" },
-    { label: "上級", value: levels.advanced, color: "#0A74DA" },
-  ];
+function LevelSection({ levels }: { levels: Levels }) {
   return (
     <div className={`${card} flex flex-col gap-3 p-5`}>
       <span className="text-[13px] font-semibold">コースレベル</span>
-      <div
-        role="img"
-        aria-label={items.map((i) => `${i.label}${i.value}%`).join("、")}
-        className="growx flex h-3 overflow-hidden rounded-md"
-      >
-        {items.map((i) => (
-          <div
-            key={i.label}
-            style={{ width: `${i.value}%`, background: i.color }}
-          />
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-5 text-[13px] text-[#4B5563]">
-        {items.map((i) => (
-          <span key={i.label} className="flex items-center gap-1.5">
-            <span
-              className="h-2.5 w-2.5 rounded-sm"
-              style={{ background: i.color }}
-            />
-            {i.label} {i.value}%
-          </span>
-        ))}
-      </div>
+      <LevelBar levels={levels} />
     </div>
   );
 }

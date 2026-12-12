@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { Chevron } from "@/components/Chevron";
+import { LevelBar } from "@/components/LevelBar";
 import { Tag } from "@/components/Tag";
 import { routeUrl } from "@/lib/maps";
 import { prefColor } from "@/lib/prefectures";
-import { NO_VALUE, type Resort } from "@/lib/resorts";
+import { cardStats, NO_VALUE, type Resort } from "@/lib/resorts";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
 import { ExternalIcon, PrefChip, StatusBadge } from "./Badges";
 import { FavoriteStar } from "./FavoriteButton";
@@ -48,7 +49,7 @@ export function ResortCard({
             </Link>
           </h3>
         </div>
-        <span className="relative z-10 -mr-2 -mt-1.5 flex items-center gap-1">
+        <span className="relative z-10 -mr-2 -mt-1.5 flex max-w-full items-center gap-1">
           <StatusBadge resort={r} />
           <FavoriteStar id={r.id} name={r.name} />
         </span>
@@ -61,7 +62,7 @@ export function ResortCard({
             : "grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 sm:gap-4"
         }`}
       >
-        {r.stats
+        {cardStats(r)
           .filter((s) => !s.value.startsWith(NO_VALUE))
           .map((s) => (
             <div key={s.label} className="flex flex-col gap-1">
@@ -90,6 +91,13 @@ export function ResortCard({
           <span className="text-xs text-muted">確認中</span>
         )}
       </p>
+
+      {r.detail?.levels && (
+        <div className="flex flex-col gap-1.5">
+          <span className="text-xs text-sub">コースレベル</span>
+          <LevelBar levels={r.detail.levels} compact />
+        </div>
+      )}
 
       {r.tags.length > 0 && (
         <div className="flex flex-wrap gap-2">
