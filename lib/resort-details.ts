@@ -255,4 +255,154 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
     },
     checkedAt: "2026-12-06",
   },
+  // ---- 福島（各公式サイトで 2026-12-13 確認） ----
+  nekoma: {
+    description:
+      "磐梯山の北側に広がる、南北2つのエリアからなるスキー場。33コース・ゲレンデ面積189haと、福島でも指折りの広さです。ツリーランやスノーパークもあります。",
+    specs: [
+      { label: "標高", value: "700–1,338 m" },
+      { label: "標高差", value: "638 m" },
+      { label: "コース数", value: "33" },
+      { label: "ゲレンデ面積", value: "189 ha" },
+    ],
+    lifts: [
+      { label: "クワッドリフト", count: 3 },
+      { label: "ペアリフト", count: 10 },
+    ],
+    source: {
+      label: "星野リゾート ネコマ マウンテン 公式サイト",
+      url: "https://www.nekoma.co.jp/liftguide/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  grandeco: {
+    description:
+      "山頂1,590mと標高が高く、雪質のよさで知られる裏磐梯のスキー場。6人乗りゴンドラとフード付きクワッドで、最長4,500mのコースを滑れます。初級・中級コースが多めです。",
+    specs: [
+      { label: "標高", value: "1,010–1,590 m" },
+      { label: "標高差", value: "580 m" },
+      { label: "最長滑走距離", value: "4,500 m" },
+      { label: "ゲレンデ面積", value: "58 ha" },
+    ],
+    levels: { beginner: 40, intermediate: 45, advanced: 15 },
+    lifts: [
+      { label: "ゴンドラ", count: 1 },
+      { label: "クワッドリフト", count: 3 },
+    ],
+    access: [
+      { label: "車", value: "磐越道 猪苗代磐梯高原ICから約30分" },
+      { label: "電車", value: "JR猪苗代駅から無料シャトルバス" },
+    ],
+    source: {
+      label: "グランデコ 公式サイト",
+      url: "https://grandecoresort.co.jp/snow/course/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  inawashiro: {
+    description:
+      "磐梯山の南斜面にあり、猪苗代湖を見下ろしながら滑れるスキー場。中央とミネロの2エリアに18コース。土曜のナイターでは毎回ゲレンデ花火が上がります。",
+    specs: [
+      { label: "コース数", value: "18" },
+      { label: "最大斜度", value: "42°" },
+    ],
+    source: {
+      label: "絶景・猪苗代スキー場 公式サイト",
+      url: "https://www.inawashiro-ski.com/gelande/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  urabandai: {
+    specs: [
+      { label: "山頂標高", value: "1,200 m" },
+      { label: "コース数", value: "3" },
+      { label: "最長滑走距離", value: "1,400 m" },
+    ],
+    levels: { beginner: 50, intermediate: 30, advanced: 20 },
+    lifts: [{ label: "リフト", count: 3 }],
+    source: {
+      label: "裏磐梯スキー場 公式サイト",
+      url: "https://www.urabandai-ski.jp/business/",
+    },
+    checkedAt: "2026-12-12",
+  },
+  numajiri: {
+    description:
+      "安達太良山の西側、沼尻温泉の近くにあるスキー場。7コースはどれも最大斜度22°までと穏やかで、キッズパークやドッグランもあります。駐車場は無料で1,000台。",
+    specs: [
+      { label: "コース数", value: "7" },
+      { label: "最長滑走距離", value: "1,300 m" },
+      { label: "最大斜度", value: "22°" },
+    ],
+    source: {
+      label: "沼尻スキー場 公式サイト",
+      url: "https://www.numajiri-ski.jp/gelande.html",
+    },
+    checkedAt: "2026-12-13",
+  },
+  minowa: {
+    description:
+      "ベース1,050m・山頂1,500mと、猪苗代エリアで標高の高いスキー場。ゲレンデの8割に人工降雪機があり、初級コースが75%を占めます。",
+    specs: [
+      { label: "標高", value: "1,050–1,500 m" },
+      { label: "標高差", value: "450 m" },
+      { label: "コース数", value: "8" },
+      { label: "最長滑走距離", value: "3,120 m" },
+      { label: "最大斜度", value: "25°" },
+    ],
+    levels: { beginner: 75, intermediate: 25, advanced: 0 },
+    lifts: [{ label: "クワッドリフト", count: 2 }],
+    source: {
+      label: "イナワシロ箕輪スキー場 公式サイト",
+      url: "https://www.inawashiro-minowa.com/gelande/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  adatara: {
+    description:
+      "安達太良山の中腹にある、コンパクトで滑りやすいスキー場。5コースを目的に合わせて選べます。ゲレンデの隣に日帰り温泉「奥岳の湯」があります。",
+    specs: [
+      { label: "コース数", value: "5" },
+      { label: "最長滑走距離", value: "1,150 m" },
+      { label: "最大斜度", value: "28°" },
+    ],
+    lifts: [{ label: "リフト", count: 3 }],
+    source: {
+      label: "あだたら高原リゾート 公式サイト",
+      url: "https://www.adatara-resort.com/ski/guide/index.html",
+    },
+    checkedAt: "2026-12-13",
+  },
+  takahata: {
+    description:
+      "南会津の内陸にあり、軽いパウダースノーと3.5kmのダウンヒルが楽しめるスキー場。全10コースで、緩斜面から最大34°の急斜面までそろいます。",
+    specs: [
+      { label: "コース数", value: "10" },
+      { label: "最長滑走距離", value: "3,500 m" },
+      { label: "最大斜度", value: "34°" },
+    ],
+    source: {
+      label: "北日光高畑スキー場 公式サイト",
+      url: "https://www.takahata-ski.net/gelande/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  nango: {
+    description:
+      "パークとハーフパイプで知られる南会津のスキー場。来場者の7割がスノーボーダーです。最長3,000mのコースもあり、駐車場は無料。",
+    specs: [
+      { label: "標高", value: "510–1,000 m" },
+      { label: "標高差", value: "490 m" },
+      { label: "コース数", value: "12" },
+      { label: "最長滑走距離", value: "3,000 m" },
+      { label: "最大斜度", value: "37°" },
+    ],
+    levels: { beginner: 40, intermediate: 40, advanced: 20 },
+    lifts: [{ label: "ペアリフト", count: 3 }],
+    source: {
+      label: "会津高原南郷スキー場 公式サイト",
+      url: "https://www.nango-ski.com/management/",
+    },
+    checkedAt: "2026-12-12",
+  },
 };

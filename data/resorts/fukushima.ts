@@ -10,7 +10,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
   // ---- 猪苗代・磐梯・裏磐梯 ----
   more({
     id: "nekoma",
-    name: "ネコママウンテン",
+    name: "星野リゾート ネコマ マウンテン",
     prefecture: "福島",
     areaKey: "bandai",
     areaLabel: "磐梯・猪苗代",
@@ -22,6 +22,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
       { label: "リフト数", value: "13" },
       { label: "滑走面積", value: "189 ha" },
     ],
+    tags: ["ナイター（指定日）"],
     url: "https://www.nekoma.co.jp/",
   }),
   more({
@@ -34,6 +35,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 12/7 からゴンドラ・第2クワッド沿いのコースで一部営業中（公式 grandecoresort.co.jp/snow/。2026-12-12 確認）
     openingDate: "2026-12-07",
     updatedAt: "2026-12-12",
+    stats: [
+      { label: "最長滑走", value: "4.5 km" },
+      { label: "標高差", value: "580 m" },
+      { label: "リフト数", value: "4" },
+    ],
     tags: ["ゴンドラ"],
     url: "https://www.grandecoresort.co.jp/",
   }),
@@ -47,8 +53,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 営業予定 2026/12/18〜2027/3/22。ナイトゲレンデは 12/19〜3/13 の土曜と指定日（公式 inawashiro-ski.com/information/113/。2026-12-12 確認）
     openingDate: "2026-12-18",
     updatedAt: "2026-12-12",
-    stats: [{ label: "コース数", value: "18" }],
-    tags: ["ナイター", "キッズパーク"],
+    stats: [
+      { label: "コース数", value: "18" },
+      { label: "最大斜度", value: "42°" },
+    ],
+    tags: ["ナイター", "キッズパーク", "駐車場無料"],
     url: "https://www.inawashiro-ski.com/",
   }),
   more({
@@ -78,6 +87,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 営業期間 12/19〜3/22、月曜定休（公式 numajiri-ski.jp/price.html。2026-12-12 確認）
     openingDate: "2026-12-19",
     updatedAt: "2026-12-12",
+    stats: [
+      { label: "コース数", value: "7" },
+      { label: "最長滑走", value: "1.3 km" },
+    ],
+    tags: ["キッズパーク", "スノーパーク", "駐車場無料"],
     url: "https://www.numajiri-ski.jp/",
   }),
   more({
@@ -104,9 +118,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     updatedAt: "2026-12-12",
     stats: [
       { label: "コース数", value: "8" },
-      { label: "標高", value: "1,050–1,500 m" },
-      { label: "滑走距離合計", value: "7.65 km" },
+      { label: "リフト数", value: "2" },
+      { label: "最長滑走", value: "3.12 km" },
     ],
+    tags: ["人工降雪機", "キッズパーク"],
     url: "https://www.inawashiro-minowa.com/",
   }),
 
@@ -124,7 +139,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     stats: [
       { label: "コース数", value: "5" },
       { label: "リフト数", value: "3" },
+      { label: "最長滑走", value: "1.15 km" },
     ],
+    tags: ["温泉"],
     url: "https://www.adatara-resort.com/ski/",
   }),
   more({
@@ -137,7 +154,8 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 12/26（土）オープン予定。リフト2基・ゲレンデ3つ（公式 tohoku-safaripark.co.jp/ski/ 2026-12-01 のお知らせ。2026-12-12 確認）
     openingDate: "2026-12-26",
     updatedAt: "2026-12-12",
-    stats: [{ label: "リフト数", value: "2" }],
+    // 今シーズンは第1ペアリフトのみ運行（公式 tohoku-safaripark.co.jp/ski/time/。2026-12-13 確認）
+    stats: [{ label: "リフト数", value: "1（今季）" }],
     url: "http://tohoku-safaripark.co.jp/ski/",
   }),
 
@@ -152,6 +170,8 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 営業予定 12/18〜3/22（公式 takatsue.jp/information/6/。2026-12-12 確認）。旧称「会津高原たかつえスキー場」
     openingDate: "2026-12-18",
     updatedAt: "2026-12-12",
+    // リフトはトップページの稼働状況に8基（2026-12-13 確認）
+    stats: [{ label: "リフト数", value: "8" }],
     tags: ["ハーフパイプ", "パウダー"],
     url: "https://takatsue.jp/",
   }),
@@ -201,7 +221,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
       { label: "リフト数", value: "3" },
       { label: "最長滑走", value: "3 km" },
     ],
-    tags: ["ハーフパイプ", "スノーパーク"],
+    tags: ["ハーフパイプ", "スノーパーク", "駐車場無料"],
     url: "https://www.nango-ski.com/",
   }),
   more({
