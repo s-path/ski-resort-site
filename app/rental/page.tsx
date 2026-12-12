@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ExternalIcon, PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
+import { BulletList, Panel } from "@/components/Panel";
 import {
   fullSetPrice,
   RENTAL_CHECKED_AT,
@@ -13,18 +14,14 @@ import {
   wearPriceText,
 } from "@/lib/rentals";
 import { formatShortDate, getResort } from "@/lib/resorts";
+import { pageMetadata } from "@/lib/seo";
 
 const title =
   "スキー・スノボのレンタル料金比較【2026-27】関東から行けるスキー場";
 const description =
   "関東から行けるスキー場の現地レンタル料金（大人1日のセット・ウェア）を比較。セットとウェアを両方借りたときの合計、現地レンタル・宅配レンタル・購入の違い、レンタルを安く済ませるコツをまとめました。";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/rental" },
-  openGraph: { url: "/rental", title, description },
-};
+export const metadata: Metadata = pageMetadata("/rental", title, description);
 
 export const revalidate = 21600;
 
@@ -173,10 +170,7 @@ export default function RentalPage() {
       </p>
 
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="rental" />
-          借り方は4通り。どれが合う？
-        </h2>
+        <IconHeading icon="rental">借り方は4通り。どれが合う？</IconHeading>
         <ul className="grid gap-3 sm:grid-cols-2">
           {ways.map((w) => (
             <li
@@ -209,12 +203,8 @@ export default function RentalPage() {
         </ul>
       </section>
 
-      <section className="flex flex-col gap-3 rounded-xl bg-mist p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="sparkle" />
-          レンタルで損しないコツ
-        </h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#4B5563]">
+      <Panel icon="sparkle" title="レンタルで損しないコツ" tone="mist">
+        <BulletList>
           <li>
             事前のWeb申込・Web決済で数百円安くなったり、受付が早く済んだりするスキー場があります。
           </li>
@@ -232,14 +222,10 @@ export default function RentalPage() {
           <li>
             何度も行くなら、ブーツだけ自分のものにすると足が痛くなりにくく、上達も早くなります。
           </li>
-        </ul>
-      </section>
+        </BulletList>
+      </Panel>
 
-      <section className="flex flex-col gap-3 rounded-xl border border-line p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="shop" />
-          そろそろ自分の道具がほしくなったら
-        </h2>
+      <Panel icon="shop" title="そろそろ自分の道具がほしくなったら">
         <p className="text-sm leading-[1.8] text-[#4B5563]">
           お店選びと買い時のコツは、
           <Link href="/shops" className="tlink font-semibold">
@@ -247,7 +233,7 @@ export default function RentalPage() {
           </Link>
           にまとめています。
         </p>
-      </section>
+      </Panel>
     </GuidePage>
   );
 }

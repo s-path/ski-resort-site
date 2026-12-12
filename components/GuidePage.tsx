@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Chevron } from "@/components/Chevron";
+import { Panel } from "@/components/Panel";
 import { ShareButton } from "@/components/ShareButton";
 import { PREF_PAGES } from "@/lib/guides";
 import { countPrefs } from "@/lib/prefCount";
@@ -151,11 +152,7 @@ export function GuidePage({
       )}
 
       {video && (
-        <section className="flex flex-col gap-3 rounded-xl border border-line p-5 sm:p-6">
-          <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-            <IconTile name="play" />
-            この特集を動画で
-          </h2>
+        <Panel icon="play" title="この特集を動画で">
           <div className="flex items-start gap-4">
             <ShortVideoCard
               video={video}
@@ -177,7 +174,7 @@ export function GuidePage({
               </p>
             </div>
           </div>
-        </section>
+        </Panel>
       )}
 
       <nav

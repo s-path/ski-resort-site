@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { GuidePage, ResortList } from "@/components/GuidePage";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
 import { kidsFreeResorts } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
 
 const title = "小学生のリフト券が無料のスキー場【2026-27】関東から行ける";
 const description =
   "関東から行けるスキー場のうち、小学生のリフト券がいつでも無料のスキー場と、平日やスキーこどもの日だけ無料になるスキー場をまとめました。家族スキーの行き先選びに。";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata(
+  "/kids-free",
   title,
   description,
-  alternates: { canonical: "/kids-free" },
-  openGraph: { url: "/kids-free", title, description },
-};
+);
 
 // オープン予定日を過ぎたら「営業中」に切り替わるよう、6時間ごとに作り直す
 export const revalidate = 21600;
@@ -29,17 +29,11 @@ export default function KidsFreePage() {
       prefFilter
     >
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="gift" />
-          いつでも無料
-        </h2>
+        <IconHeading icon="gift">いつでも無料</IconHeading>
         <ResortList items={always} />
       </section>
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="calendar" />
-          条件つきで無料
-        </h2>
+        <IconHeading icon="calendar">条件つきで無料</IconHeading>
         <ResortList
           items={partial.map((p) => p.resort)}
           note={(r) => notes.get(r.id)}

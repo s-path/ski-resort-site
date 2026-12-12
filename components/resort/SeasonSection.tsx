@@ -1,10 +1,10 @@
 import { StatusBadge } from "@/components/Badges";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
 import type { Closure, Resort } from "@/lib/resorts";
 import { openingSentence } from "@/lib/seo";
 import { formatJaDate } from "@/lib/site";
 import { adultPriceLabel, type TicketInfo } from "@/lib/tickets";
-import { card, sectionHeading } from "./styles";
+import { card } from "./styles";
 
 const OPENING_LABEL: Record<Resort["status"], string> = {
   open: "営業開始",
@@ -32,10 +32,7 @@ export function SeasonSection({
 }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className={sectionHeading}>
-        <IconTile name="calendar" />
-        2026-27シーズンの営業
-      </h2>
+      <IconHeading icon="calendar">2026-27シーズンの営業</IconHeading>
       <dl className={`${card} grid grid-cols-1 overflow-hidden sm:grid-cols-3`}>
         <div className={cell}>
           <dt className="text-xs text-sub">営業状況</dt>

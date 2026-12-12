@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconTile } from "@/components/Icons";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
-import { jsonLdString } from "@/lib/seo";
+import { jsonLdString, pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
 
@@ -11,12 +11,7 @@ const title =
 const description =
   "関東から行けるスキー場のオープン情報、リフト券やレンタルの料金、ナイターなどを、30秒以内の動画でまとめています。";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/videos" },
-  openGraph: { url: "/videos", title, description },
-};
+export const metadata: Metadata = pageMetadata("/videos", title, description);
 
 // 公開日を迎えた動画を出すため、1時間ごとに作り直す
 export const revalidate = 3600;

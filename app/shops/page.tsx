@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalIcon } from "@/components/Badges";
 import { GuidePage } from "@/components/GuidePage";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
+import { Panel } from "@/components/Panel";
 import { ShopExplorer } from "@/components/ShopExplorer";
+import { pageMetadata } from "@/lib/seo";
 import { SHOPS, SHOPS_CHECKED_AT } from "@/lib/shops";
 import { formatJaDate } from "@/lib/site";
 
@@ -12,12 +14,7 @@ const title =
 const description =
   "スノーボード用品を買うならどこ？はじめての一式・ブーツの悩み・チューンナップ・品ぞろえの4つの目的から、神田小川町スポーツ店街と関東各地の専門店を選べます。道具選びと買い時のコツも。";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/shops" },
-  openGraph: { url: "/shops", title, description },
-};
+export const metadata: Metadata = pageMetadata("/shops", title, description);
 
 const TIPS = [
   {
@@ -55,10 +52,7 @@ export default function ShopsPage() {
       }
     >
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="shop" />
-          目的と地域から選ぶ
-        </h2>
+        <IconHeading icon="shop">目的と地域から選ぶ</IconHeading>
         <p className="text-[15px] leading-[1.8] text-[#4B5563]">
           はじめて一式そろえるのか、ブーツで足が痛いのか、板の手入れを頼みたいのかで、向いているお店は変わります。下のチップで目的を選ぶと、そのお店だけが地域ごとに並びます。
         </p>
@@ -66,10 +60,9 @@ export default function ShopsPage() {
       </section>
 
       <section className="flex flex-col gap-3 rounded-xl bg-sun-100 p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="calendar" />
+        <IconHeading icon="calendar" size="lg">
           毎年10月下旬は「神田スポーツ祭り」
-        </h2>
+        </IconHeading>
         <p className="text-sm leading-[1.8] text-[#4B5563]">
           神田スポーツ店街の年に一度のお祭り。小川広場にスキー場や観光地のブースが並び、リフト券の販売や抽選会もあります。加盟店での買い物で景品が当たる感謝セールも。2026年は10月24日（土）・25日（日）に開かれました。
         </p>
@@ -85,10 +78,9 @@ export default function ShopsPage() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="sparkle" />
+        <IconHeading icon="sparkle">
           はじめての道具選び・買い時のコツ
-        </h2>
+        </IconHeading>
         <ol className="grid gap-3 sm:grid-cols-2">
           {TIPS.map((t, i) => (
             <li
@@ -109,11 +101,7 @@ export default function ShopsPage() {
         </ol>
       </section>
 
-      <section className="flex flex-col gap-3 rounded-xl border border-line p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="rental" />
-          まだ買うか迷っているなら
-        </h2>
+      <Panel icon="rental" title="まだ買うか迷っているなら">
         <p className="text-sm leading-[1.8] text-[#4B5563]">
           スキー場ごとのレンタル料金と、宅配・シーズンレンタルとの比べ方は
           <Link href="/rental" className="tlink font-semibold">
@@ -121,7 +109,7 @@ export default function ShopsPage() {
           </Link>
           にまとめています。
         </p>
-      </section>
+      </Panel>
     </GuidePage>
   );
 }

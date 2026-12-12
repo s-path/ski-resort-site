@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
+import { Panel } from "@/components/Panel";
 import { ShareButton } from "@/components/ShareButton";
+import { pageMetadata } from "@/lib/seo";
 import {
   TRICK_CATEGORIES,
   TRICK_TERMS,
@@ -15,12 +17,7 @@ const count = TRICK_CATEGORIES.reduce((n, c) => n + c.tricks.length, 0);
 const title = "スノーボードの技の種類一覧｜グラトリ・グラブ・ジャンプ・ジブ";
 const description = `スノーボードの技${count}種類を、グラトリ・グラブ・ジャンプ（キッカー）・ジブに分けて1ページにまとめました。オーリーやインディ、50-50など、それぞれの技の内容と難しさ（初級・中級・上級）がひと目でわかります。`;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/tricks" },
-  openGraph: { url: "/tricks", title, description },
-};
+export const metadata: Metadata = pageMetadata("/tricks", title, description);
 
 const LEVEL_STYLE: Record<TrickLevel, string> = {
   初級: "bg-[#DCFCE7] text-[#166534]",
@@ -75,11 +72,7 @@ export default function TricksPage() {
         </nav>
       </div>
 
-      <section className="flex flex-col gap-3 rounded-xl border border-line p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="list" />
-          技の名前によく出てくる言葉
-        </h2>
+      <Panel icon="list" title="技の名前によく出てくる言葉">
         <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
           {TRICK_TERMS.map((t) => (
             <div key={t.term} className="flex flex-col gap-0.5">
@@ -88,7 +81,7 @@ export default function TricksPage() {
             </div>
           ))}
         </dl>
-      </section>
+      </Panel>
 
       {TRICK_CATEGORIES.map((c) => (
         <section
@@ -98,16 +91,13 @@ export default function TricksPage() {
           aria-labelledby={`${c.id}-heading`}
         >
           <div className="flex flex-col gap-1">
-            <h2
+            <IconHeading
+              icon="sparkle"
               id={`${c.id}-heading`}
-              className="flex items-center gap-2.5 text-xl font-bold text-navy-950"
+              count={`${c.tricks.length}種類`}
             >
-              <IconTile name="sparkle" />
               {c.name}
-              <span className="text-base font-semibold text-navy-700">
-                {c.tricks.length}種類
-              </span>
-            </h2>
+            </IconHeading>
             <p className="text-sm text-sub">{c.where}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

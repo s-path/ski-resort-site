@@ -2,30 +2,33 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalIcon } from "@/components/Badges";
 import { GuidePage } from "@/components/GuidePage";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
+import { Panel } from "@/components/Panel";
 import { amazonSearchUrl, amazonTag, GEAR, type GearItem } from "@/lib/gear";
+import { pageMetadata } from "@/lib/seo";
 
 const title = "スキー・スノボに持っていく小物リスト｜借りられないものと選び方";
 const description =
   "スキー場で借りられないことが多いゴーグル・グローブ・帽子と、あると快適なネックウォーマーやプロテクターなど、ゲレンデに持っていく小物を選び方のポイントつきでまとめました。";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/gear" },
-  openGraph: { url: "/gear", title, description },
-};
+export const metadata: Metadata = pageMetadata("/gear", title, description);
 
 export const revalidate = 21600;
+
+/** 「必ず用意」「あると快適」のラベル */
+const PRIORITY: Record<GearItem["priority"], { label: string; cls: string }> = {
+  must: { label: "必ず用意", cls: "bg-sun-400 text-[#3D2E00]" },
+  nice: { label: "あると快適", cls: "bg-navy-100 text-navy-700" },
+};
 
 function GearCard({ g, tag }: { g: GearItem; tag?: string }) {
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line p-5">
       <div className="flex items-center gap-2">
         <span
-          className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${g.priority === "must" ? "bg-sun-400 text-[#3D2E00]" : "bg-navy-100 text-navy-700"}`}
+          className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold ${PRIORITY[g.priority].cls}`}
         >
-          {g.priority === "must" ? "必ず用意" : "あると快適"}
+          {PRIORITY[g.priority].label}
         </span>
         <h3 className="text-base font-bold text-navy-950">{g.name}</h3>
       </div>
@@ -70,13 +73,9 @@ export default function GearPage() {
         </p>
       )}
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="gear" />
+        <IconHeading icon="gear" count={`${must.length}つ`}>
           必ず用意したいもの
-          <span className="text-base font-semibold text-navy-700">
-            {must.length}つ
-          </span>
-        </h2>
+        </IconHeading>
         <ul className="grid gap-3 sm:grid-cols-3">
           {must.map((g) => (
             <GearCard key={g.id} g={g} tag={tag} />
@@ -85,13 +84,9 @@ export default function GearPage() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="sparkle" />
+        <IconHeading icon="sparkle" count={`${nice.length}つ`}>
           あると快適なもの
-          <span className="text-base font-semibold text-navy-700">
-            {nice.length}つ
-          </span>
-        </h2>
+        </IconHeading>
         <ul className="grid gap-3 sm:grid-cols-2">
           {nice.map((g) => (
             <GearCard key={g.id} g={g} tag={tag} />
@@ -99,11 +94,7 @@ export default function GearPage() {
         </ul>
       </section>
 
-      <section className="flex flex-col gap-3 rounded-xl border border-line p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="rental" />
-          あわせて読みたい
-        </h2>
+      <Panel icon="rental" title="あわせて読みたい">
         <ul className="flex flex-col gap-1.5 text-sm">
           <li>
             <Link href="/rental" className="tlink font-semibold">
@@ -116,7 +107,7 @@ export default function GearPage() {
             </Link>
           </li>
         </ul>
-      </section>
+      </Panel>
     </GuidePage>
   );
 }
