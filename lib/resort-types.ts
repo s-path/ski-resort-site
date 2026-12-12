@@ -7,7 +7,8 @@ export type Prefecture =
   | "長野"
   | "山梨"
   | "静岡"
-  | "埼玉";
+  | "埼玉"
+  | "福島";
 
 export type AreaKey =
   | "minakami"
@@ -25,7 +26,11 @@ export type AreaKey =
   | "togakushi"
   | "kiyosato"
   | "fuji"
-  | "sayama";
+  | "sayama"
+  | "bandai"
+  | "nakadori"
+  | "minamiaizu"
+  | "okuaizu";
 
 /**
  * open: 営業中 / paused: 雨・雪不足などで一時休業中（公式に発表済み） /

@@ -1,0 +1,248 @@
+import type { Resort } from "@/lib/resort-types";
+import { more } from "./helpers";
+
+// 福島（2026-12 追加）。オープン日・コース数などは各スキー場の公式サイトで 2026-12-12 に確かめた値だけを入れる。
+// 公式サイトで今季の営業が確かめられなかったスキー場は載せていない：
+//   ・ばんだいスキー場群（公式サイトで「営業を休止しております」）
+//   ・グランディ羽鳥湖スキーリゾート（運営会社の「営業休止のお知らせ」）
+//   ・フェアリーランドかねやまスキー場（公式サイトの移転先にスキー場の情報がない）
+export const MORE_FUKUSHIMA: Resort[] = [
+  // ---- 猪苗代・磐梯・裏磐梯 ----
+  more({
+    id: "nekoma",
+    name: "ネコママウンテン",
+    prefecture: "福島",
+    areaKey: "bandai",
+    areaLabel: "磐梯・猪苗代",
+    status: "open",
+    // 北エリアは営業中（12/9 営業再開）。南エリアは 12/12 予定のオープンが延期で、日程未定（公式 nekoma.co.jp。2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    stats: [
+      { label: "コース数", value: "33" },
+      { label: "リフト数", value: "13" },
+      { label: "滑走面積", value: "189 ha" },
+    ],
+    url: "https://www.nekoma.co.jp/",
+  }),
+  more({
+    id: "grandeco",
+    name: "グランデコスノーリゾート",
+    prefecture: "福島",
+    areaKey: "bandai",
+    areaLabel: "裏磐梯",
+    status: "open",
+    // 12/7 からゴンドラ・第2クワッド沿いのコースで一部営業中（公式 grandecoresort.co.jp/snow/。2026-12-12 確認）
+    openingDate: "2026-12-07",
+    updatedAt: "2026-12-12",
+    tags: ["ゴンドラ"],
+    url: "https://www.grandecoresort.co.jp/",
+  }),
+  more({
+    id: "inawashiro",
+    name: "絶景・猪苗代スキー場",
+    prefecture: "福島",
+    areaKey: "bandai",
+    areaLabel: "猪苗代",
+    status: "planned",
+    // 営業予定 2026/12/18〜2027/3/22。ナイトゲレンデは 12/19〜3/13 の土曜と指定日（公式 inawashiro-ski.com/information/113/。2026-12-12 確認）
+    openingDate: "2026-12-18",
+    updatedAt: "2026-12-12",
+    stats: [{ label: "コース数", value: "18" }],
+    tags: ["ナイター", "キッズパーク"],
+    url: "https://www.inawashiro-ski.com/",
+  }),
+  more({
+    id: "urabandai",
+    name: "裏磐梯スキー場",
+    prefecture: "福島",
+    areaKey: "bandai",
+    areaLabel: "裏磐梯",
+    status: "planned",
+    // 営業期間 12/18〜3/22。3コース・リフト3基・最長1,400m（公式 urabandai-ski.jp/business/。2026-12-12 確認）
+    openingDate: "2026-12-18",
+    updatedAt: "2026-12-12",
+    stats: [
+      { label: "コース数", value: "3" },
+      { label: "リフト数", value: "3" },
+      { label: "最長滑走", value: "1.4 km" },
+    ],
+    url: "https://www.urabandai-ski.jp/",
+  }),
+  more({
+    id: "numajiri",
+    name: "沼尻スキー場",
+    prefecture: "福島",
+    areaKey: "bandai",
+    areaLabel: "猪苗代",
+    status: "planned",
+    // 営業期間 12/19〜3/22、月曜定休（公式 numajiri-ski.jp/price.html。2026-12-12 確認）
+    openingDate: "2026-12-19",
+    updatedAt: "2026-12-12",
+    url: "https://www.numajiri-ski.jp/",
+  }),
+  more({
+    id: "listel",
+    name: "リステルスキーファンタジア",
+    prefecture: "福島",
+    areaKey: "bandai",
+    areaLabel: "猪苗代",
+    status: "planned",
+    // 12/19 オープン予定（公式 listel-inawashiro.jp/snow_season/。2026-12-12 確認）
+    openingDate: "2026-12-19",
+    updatedAt: "2026-12-12",
+    url: "https://www.listel-inawashiro.jp/",
+  }),
+  more({
+    id: "minowa",
+    name: "イナワシロ箕輪スキー場",
+    prefecture: "福島",
+    areaKey: "bandai",
+    areaLabel: "猪苗代",
+    status: "planned",
+    // 12/10 予定のオープンは延期、新しい日は未定（公式 inawashiro-minowa.com/information/10/ 2026-12-08 のお知らせ。2026-12-12 確認）
+    openingLabel: "オープン延期（日程未定）",
+    updatedAt: "2026-12-12",
+    stats: [
+      { label: "コース数", value: "8" },
+      { label: "標高", value: "1,050–1,500 m" },
+      { label: "滑走距離合計", value: "7.65 km" },
+    ],
+    url: "https://www.inawashiro-minowa.com/",
+  }),
+
+  // ---- 二本松・安達太良 ----
+  more({
+    id: "adatara",
+    name: "あだたら高原スキー場",
+    prefecture: "福島",
+    areaKey: "nakadori",
+    areaLabel: "安達太良",
+    status: "planned",
+    // 営業期間 12/19〜3/7。5コース・リフト3基（公式 adatara-resort.com/ski/。2026-12-12 確認）
+    openingDate: "2026-12-19",
+    updatedAt: "2026-12-12",
+    stats: [
+      { label: "コース数", value: "5" },
+      { label: "リフト数", value: "3" },
+    ],
+    url: "https://www.adatara-resort.com/ski/",
+  }),
+  more({
+    id: "nihonmatsu-shiozawa",
+    name: "二本松塩沢スキー場",
+    prefecture: "福島",
+    areaKey: "nakadori",
+    areaLabel: "二本松",
+    status: "planned",
+    // 12/26（土）オープン予定。リフト2基・ゲレンデ3つ（公式 tohoku-safaripark.co.jp/ski/ 2026-12-01 のお知らせ。2026-12-12 確認）
+    openingDate: "2026-12-26",
+    updatedAt: "2026-12-12",
+    stats: [{ label: "リフト数", value: "2" }],
+    url: "http://tohoku-safaripark.co.jp/ski/",
+  }),
+
+  // ---- 南会津・檜枝岐 ----
+  more({
+    id: "takatsue",
+    name: "北日光たかつえスキー場",
+    prefecture: "福島",
+    areaKey: "minamiaizu",
+    areaLabel: "南会津",
+    status: "planned",
+    // 営業予定 12/18〜3/22（公式 takatsue.jp/information/6/。2026-12-12 確認）。旧称「会津高原たかつえスキー場」
+    openingDate: "2026-12-18",
+    updatedAt: "2026-12-12",
+    tags: ["ハーフパイプ", "パウダー"],
+    url: "https://takatsue.jp/",
+  }),
+  more({
+    id: "takahata",
+    name: "北日光高畑スキー場",
+    prefecture: "福島",
+    areaKey: "minamiaizu",
+    areaLabel: "南会津",
+    status: "planned",
+    // 今シーズンの営業 12/19〜3/22、水・木定休（祝日と 1/1〜1/12 は営業）。全10コース（公式 takahata-ski.net。2026-12-12 確認）
+    openingDate: "2026-12-19",
+    updatedAt: "2026-12-12",
+    stats: [
+      { label: "コース数", value: "10" },
+      { label: "最長滑走", value: "3.5 km" },
+    ],
+    url: "https://www.takahata-ski.net/",
+  }),
+  more({
+    id: "daikura",
+    name: "会津高原だいくらスキー場",
+    prefecture: "福島",
+    areaKey: "minamiaizu",
+    areaLabel: "南会津",
+    status: "unknown",
+    // 12コース・リフト6基（公式 daikura.net）。今季のオープン日は公式サイトに見当たらない（2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    stats: [
+      { label: "コース数", value: "12" },
+      { label: "リフト数", value: "6" },
+    ],
+    url: "https://daikura.net/",
+  }),
+  more({
+    id: "nango",
+    name: "会津高原南郷スキー場",
+    prefecture: "福島",
+    areaKey: "minamiaizu",
+    areaLabel: "南会津",
+    status: "unknown",
+    // 12コース・ペアリフト3基・最長3,000m（公式 nango-ski.com/management/）。
+    // 同じページの開場期間「12月20日〜3月22日」は年の記載がなく今季の値か分からないため入れていない（2026-12-12 確認）
+    updatedAt: "2026-12-12",
+    stats: [
+      { label: "コース数", value: "12" },
+      { label: "リフト数", value: "3" },
+      { label: "最長滑走", value: "3 km" },
+    ],
+    tags: ["ハーフパイプ", "スノーパーク"],
+    url: "https://www.nango-ski.com/",
+  }),
+  more({
+    id: "hinoemata",
+    name: "尾瀬檜枝岐温泉スキー場",
+    prefecture: "福島",
+    areaKey: "minamiaizu",
+    areaLabel: "檜枝岐",
+    status: "planned",
+    // 2026/12/19〜2027/3/22（予定）、土日祝・冬休みのみ営業。2コースの上級者向け（公式 oze-info.jp/ozh_shop/ski/。2026-12-12 確認）
+    openingDate: "2026-12-19",
+    updatedAt: "2026-12-12",
+    stats: [{ label: "コース数", value: "2" }],
+    url: "https://www.oze-info.jp/ozh_shop/ski/",
+  }),
+
+  // ---- 只見・喜多方 ----
+  more({
+    id: "tadami",
+    name: "只見スキー場",
+    prefecture: "福島",
+    areaKey: "okuaizu",
+    areaLabel: "只見",
+    status: "planned",
+    // ゲレンデオープンは 12/19（土）予定（公式 tadamikousya.sakura.ne.jp/ski/。2026-12-12 確認）
+    openingDate: "2026-12-19",
+    updatedAt: "2026-12-12",
+    url: "https://tadamikousya.sakura.ne.jp/ski/",
+  }),
+  more({
+    id: "sannokura",
+    name: "三ノ倉スキー場",
+    prefecture: "福島",
+    areaKey: "okuaizu",
+    areaLabel: "喜多方",
+    status: "planned",
+    // 12/19（土）オープン予定（公式 sites.google.com/view/sannokura-area/）。ナイター営業あり（喜多方市 city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html。2026-12-12 確認）
+    openingDate: "2026-12-19",
+    updatedAt: "2026-12-12",
+    tags: ["ナイター"],
+    url: "https://sites.google.com/view/sannokura-area/",
+    mapQuery: "三ノ倉スキー場 喜多方",
+  }),
+];

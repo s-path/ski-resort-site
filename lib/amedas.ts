@@ -15,6 +15,7 @@ const PREF = {
   長野: "48",
   山梨: "49",
   新潟: "54",
+  福島: "36",
 } as const;
 
 type Candidate = { name: string; pref: keyof typeof PREF };
@@ -64,6 +65,20 @@ const AREA_STATIONS: Partial<Record<AreaKey, Candidate[]>> = {
   fuji: [
     { name: "河口湖", pref: "山梨" },
     { name: "山中", pref: "山梨" },
+  ],
+  bandai: [
+    { name: "桧原", pref: "福島" },
+    { name: "猪苗代", pref: "福島" },
+  ],
+  nakadori: [{ name: "二本松", pref: "福島" }],
+  minamiaizu: [
+    { name: "南郷", pref: "福島" },
+    { name: "桧枝岐", pref: "福島" },
+    { name: "田島", pref: "福島" },
+  ],
+  okuaizu: [
+    { name: "只見", pref: "福島" },
+    { name: "喜多方", pref: "福島" },
   ],
 };
 
