@@ -34,6 +34,25 @@ export type AreaKey =
  */
 export type ResortStatus = "open" | "paused" | "planned" | "unknown" | "closed";
 
+/**
+ * ゲレンデの積雪（公式サイト・公式SNS・索道協会などの公式発表）。
+ * 山頂・山麓が分かれていれば top / base、分かれていなければ depth に入れる。推測した値は入れない
+ */
+export type GelandeSnow = {
+  resortId: string;
+  /** 山頂（上部）の積雪（cm） */
+  top?: number;
+  /** 山麓（下部）の積雪（cm） */
+  base?: number;
+  /** 山頂・山麓の区別がない積雪（cm） */
+  depth?: number;
+  /** 公式が示している観測・更新の時刻（YYYY-MM-DDTHH:mm）。書かれていなければ入れない */
+  observedAt?: string;
+  source: { label: string; url: string };
+  /** 公式サイトで確かめた日時（YYYY-MM-DDTHH:mm、日本時間） */
+  checkedAt: string;
+};
+
 /** 一時休業（雨・雪不足など）。公式サイトで確かめたものだけ入れる */
 export type Closure = {
   resortId: string;
@@ -73,6 +92,8 @@ export type Resort = {
   status: ResortStatus;
   /** 一時休業中なら、その内容（lib/resorts.ts で data/closures.ts から付ける） */
   closure?: Closure;
+  /** 公式発表のゲレンデ積雪（lib/resorts.ts で data/snow.ts から付ける。古いものは付けない） */
+  snow?: GelandeSnow;
   /** 今シーズンの営業開始（予定）日 */
   openingDate?: string;
   /** 日付が出ていないときの目安（例：「12月中旬」） */

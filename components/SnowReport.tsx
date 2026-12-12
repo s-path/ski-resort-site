@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { PrefChip } from "@/components/Badges";
 import { AMEDAS_SOURCE, type SnowObs, type SnowReport } from "@/lib/amedas";
-import { AREA_GROUPS, type AreaKey } from "@/lib/resorts";
+import {
+  AREA_GROUPS,
+  type AreaKey,
+  type GelandeSnow,
+  SNOW_MAX_AGE_DAYS,
+} from "@/lib/resorts";
+import { ExternalIcon } from "./Badges";
 import { Icon } from "./Icons";
 
 /** "2026-11-25T08:00:00+09:00" → "11/25 8時" */
@@ -17,7 +23,7 @@ function SourceNote({ time }: { time: string | null }) {
   return (
     <p className="text-xs leading-[1.7] text-sub">
       {label ? `${label}の観測値。` : ""}
-      ゲレンデではなく近くのアメダス観測点（多くはふもと）の値なので、実際のゲレンデより少なめに出ます。出典：
+      ゲレンデではなく、ふもとのアメダス観測点の値です。積雪はゲレンデより少なく出ることが多いので、降り始めたかどうかの目安にしてください。出典：
       <a
         href={AMEDAS_SOURCE.url}
         target="_blank"
@@ -93,19 +99,23 @@ export function SnowAreas({ report }: { report: SnowReport }) {
   );
 }
 
+/** ふもとの24時間降雪（大きく）と積雪（小さく）。ゲレンデの積雪とは違うので、降雪を主に見せる */
 function SnowNumbers({ obs }: { obs: SnowObs }) {
   return (
     <>
-      <span className="flex items-baseline gap-1.5">
-        <span className="text-[36px] font-bold leading-none tabular-nums text-navy-950">
-          {cm(obs.depth)}
+      <span className="flex flex-col gap-1">
+        <span className="text-xs text-sub">24時間の降雪</span>
+        <span className="flex items-baseline gap-1.5">
+          <span className="text-[36px] font-bold leading-none tabular-nums text-navy-950">
+            {obs.fall24h === null ? "—" : `+${obs.fall24h}`}
+          </span>
+          <span className="text-sm text-sub">cm</span>
         </span>
-        <span className="text-sm text-sub">cm</span>
       </span>
-      <span className="flex items-center justify-between border-t border-line pt-3 text-[13px] text-sub">
+      <span className="flex items-center justify-between gap-2 border-t border-line pt-3 text-[13px] text-sub">
         <span className="inline-flex items-center gap-1">
           <Icon name="snow" size={13} className="text-navy-700" />
-          24時間 {obs.fall24h === null ? "—" : `+${obs.fall24h}`} cm
+          ふもとの積雪 {cm(obs.depth)} cm
         </span>
         <span className="truncate">
           {obs.station.name}
@@ -116,7 +126,7 @@ function SnowNumbers({ obs }: { obs: SnowObs }) {
   );
 }
 
-/** スキー場詳細ページの「近くの積雪」 */
+/** スキー場詳細ページの「ふもとの降雪・積雪」（アメダス） */
 export function SnowNearResort({
   report,
   areaKey,
@@ -136,12 +146,79 @@ export function SnowNearResort({
         className="flex items-center gap-2 text-base font-bold text-navy-950"
       >
         <Icon name="snow" size={18} className="text-navy-700" />
-        近くの積雪（アメダス {obs.station.name}）
+        ふもとの降雪・積雪（アメダス {obs.station.name}）
       </h2>
       <div className="flex max-w-[360px] flex-col gap-3">
         <SnowNumbers obs={obs} />
       </div>
       <SourceNote time={report.time} />
+    </section>
+  );
+}
+
+/** "2026-12-12T07:30" → "12/12 7:30" */
+function shortDateTime(iso: string): string {
+  const m = iso.match(/^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  return m ? `${Number(m[1])}/${Number(m[2])} ${Number(m[3])}:${m[4]}` : iso;
+}
+
+/** 山頂・山麓・（区別なし）の並び。値のあるものだけ出す */
+const SNOW_PARTS = [
+  { key: "top", label: "山頂" },
+  { key: "base", label: "山麓" },
+  { key: "depth", label: "ゲレンデ" },
+] as const;
+
+/** スキー場詳細ページの「ゲレンデの積雪（公式発表）」 */
+export function GelandeSnowSection({ snow }: { snow?: GelandeSnow }) {
+  if (!snow) return null;
+  const parts = SNOW_PARTS.flatMap((p) => {
+    const v = snow[p.key];
+    return v === undefined ? [] : [{ label: p.label, value: v }];
+  });
+  return (
+    <section
+      className="flex flex-col gap-3 rounded-xl border border-line p-5 sm:p-6"
+      aria-labelledby="gelande-snow-heading"
+    >
+      <h2
+        id="gelande-snow-heading"
+        className="flex items-center gap-2 text-base font-bold text-navy-950"
+      >
+        <Icon name="snow" size={18} className="text-navy-700" />
+        ゲレンデの積雪（公式発表）
+      </h2>
+      <dl className="flex flex-wrap gap-x-10 gap-y-3">
+        {parts.map((p) => (
+          <div key={p.label} className="flex flex-col gap-1">
+            <dt className="text-xs text-sub">{p.label}</dt>
+            <dd className="flex items-baseline gap-1.5">
+              <span className="text-[36px] font-bold leading-none tabular-nums text-navy-950">
+                {p.value}
+              </span>
+              <span className="text-sm text-sub">cm</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="text-xs leading-[1.7] text-sub">
+        {snow.observedAt
+          ? `公式の発表：${shortDateTime(snow.observedAt)}。`
+          : ""}
+        {shortDateTime(snow.checkedAt)}
+        に公式の発表を確認した値です（毎朝更新。{SNOW_MAX_AGE_DAYS}
+        日たっても更新がなければ表示しません）。出かける前に公式サイトで最新の情報を確認してください。出典：
+        <a
+          href={snow.source.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="tlink inline-flex items-center gap-0.5 text-sub"
+        >
+          {snow.source.label}
+          <ExternalIcon />
+          <span className="sr-only">（新しいタブで開く）</span>
+        </a>
+      </p>
     </section>
   );
 }

@@ -1,8 +1,16 @@
 import { AREA_GROUPS } from "@/data/areas";
 import { CLOSURES } from "@/data/closures";
 import { RESORT_DATA } from "@/data/resorts";
+import { GELANDE_SNOW } from "@/data/snow";
 import { RESORT_DETAILS } from "./resort-details";
-import type { Closure, Resort, ResortStatus } from "./resort-types";
+import {
+  type Closure,
+  type GelandeSnow,
+  NO_VALUE,
+  type Resort,
+  type ResortStatus,
+  type Stat,
+} from "./resort-types";
 import { todayInTokyo } from "./site";
 
 // スキー場データ（data/resorts/）を読み込んで、表示用に整える処理。
@@ -11,6 +19,7 @@ import { todayInTokyo } from "./site";
 export type {
   AreaKey,
   Closure,
+  GelandeSnow,
   Prefecture,
   Resort,
   ResortDetail,
@@ -34,17 +43,63 @@ export function activeClosure(id: string, today: string): Closure | undefined {
   );
 }
 
+/** 公式のゲレンデ積雪を表示する期間（確認した日から数えて何日まで出すか） */
+export const SNOW_MAX_AGE_DAYS = 3;
+
+/** "2026-12-12" の n 日前の日付 */
+function daysBefore(iso: string, n: number): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+/** 表示してよい（古すぎない）公式のゲレンデ積雪 */
+export function currentSnow(
+  id: string,
+  today: string,
+): GelandeSnow | undefined {
+  const oldest = daysBefore(today, SNOW_MAX_AGE_DAYS);
+  return GELANDE_SNOW.find(
+    (s) => s.resortId === id && s.checkedAt.slice(0, 10) >= oldest,
+  );
+}
+
+/** 積雪の数字の短い表示。山頂・山麓があれば「30〜55 cm」、1つなら「30 cm」 */
+export function snowValue(s: GelandeSnow): string {
+  const values = [s.base, s.top, s.depth].filter(
+    (v): v is number => v !== undefined,
+  );
+  if (values.length === 0) return `${NO_VALUE} cm`;
+  const lo = Math.min(...values);
+  const hi = Math.max(...values);
+  return lo === hi ? `${lo} cm` : `${lo}〜${hi} cm`;
+}
+
+/** カードに出す数字。公式のゲレンデ積雪があれば「積雪」の欄をその値にする */
+export function cardStats(r: Resort): Stat[] {
+  const snow = r.snow;
+  if (!snow) return r.stats;
+  return r.stats.map((s) =>
+    s.label === "積雪" ? { label: "ゲレンデ積雪", value: snowValue(snow) } : s,
+  );
+}
+
 /**
  * 日付で変わる状態を、読むたびに判定する（ページは1〜6時間ごとに作り直すので、手で更新しなくても切り替わる）。
  * - オープン予定日を過ぎたら「営業中」
  * - 営業中でも、一時休業の期間中なら「一時休業」（data/closures.ts）
- * r.status・r.closure をそのまま使えるよう、ゲッターに置き換える。
+ * - 公式のゲレンデ積雪は、確認から SNOW_MAX_AGE_DAYS 日以内のものだけ（data/snow.ts）
+ * r.status・r.closure・r.snow をそのまま使えるよう、ゲッターに置き換える。
  */
 function dateDependentStatus(r: Resort): void {
   const planned: ResortStatus = r.status;
   Object.defineProperty(r, "closure", {
     enumerable: true,
     get: (): Closure | undefined => activeClosure(r.id, todayInTokyo()),
+  });
+  Object.defineProperty(r, "snow", {
+    enumerable: true,
+    get: (): GelandeSnow | undefined => currentSnow(r.id, todayInTokyo()),
   });
   Object.defineProperty(r, "status", {
     enumerable: true,

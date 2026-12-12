@@ -3,7 +3,7 @@ import { PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
 import { FavoriteStar } from "@/components/FavoriteButton";
 import { openingDateCell } from "@/lib/open-status";
-import type { Resort } from "@/lib/resorts";
+import { type Resort, snowValue } from "@/lib/resorts";
 import { OpenBadge } from "./OpenBadge";
 
 /** スマホの一覧で、日付の後ろに付ける言葉（「12/19 予定」「12/3 から」） */
@@ -123,7 +123,7 @@ export function OpenStatusTable({ rows }: { rows: Resort[] }) {
               {r.status === "planned" && " 予定"}
             </td>
             <td className="px-5 py-4 text-right tabular-nums text-sub">
-              {r.stats[0]?.value}
+              {r.snow ? snowValue(r.snow) : r.stats[0]?.value}
             </td>
           </tr>
         ))}
