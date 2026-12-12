@@ -1,4 +1,5 @@
 import type { Resort } from "@/lib/resort-types";
+import { MORE_FUKUSHIMA } from "./fukushima";
 import { MORE_GUNMA_TOCHIGI } from "./gunma-tochigi";
 import { MORE_HAKUBA_HOKUSHIN } from "./hakuba-hokushin";
 import { INITIAL_RESORTS } from "./initial";
@@ -19,4 +20,5 @@ export const RESORT_DATA: Resort[] = [
   ...MORE_MYOKO,
   ...MORE_HAKUBA_HOKUSHIN,
   ...MORE_TOSHIN,
+  ...MORE_FUKUSHIMA,
 ];

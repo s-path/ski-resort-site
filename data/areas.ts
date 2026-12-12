@@ -44,5 +44,14 @@ export const AREA_GROUPS: {
       { key: "fuji", label: "富士山・河口湖", short: "富士山" },
     ],
   },
+  {
+    label: "福島",
+    areas: [
+      { key: "bandai", label: "猪苗代・磐梯・裏磐梯", short: "猪苗代・磐梯" },
+      { key: "nakadori", label: "安達太良・二本松", short: "安達太良" },
+      { key: "minamiaizu", label: "南会津・檜枝岐", short: "南会津" },
+      { key: "okuaizu", label: "只見・喜多方" },
+    ],
+  },
   { label: "埼玉", areas: [{ key: "sayama", label: "屋内" }] },
 ];
