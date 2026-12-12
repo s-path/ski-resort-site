@@ -11,6 +11,7 @@ import {
   type ResortStatus,
   type Stat,
 } from "./resort-types";
+import { hasPublicShuttle } from "./shuttles";
 import { todayInTokyo } from "./site";
 
 // スキー場データ（data/resorts/）を読み込んで、表示用に整える処理。
@@ -28,6 +29,13 @@ export type {
 } from "./resort-types";
 export { NO_VALUE } from "./resort-types";
 export { AREA_GROUPS };
+
+/** 日帰り客も乗れるシャトルバスがあれば、タグ「シャトルバスあり」を付ける（バス・シャトルのタグがすでにあれば付けない） */
+function attachShuttleTag(r: Resort): void {
+  if (!hasPublicShuttle(r.id)) return;
+  if (r.tags.some((t) => /バス|シャトル/.test(t))) return;
+  r.tags = [...r.tags, "シャトルバスあり"];
+}
 
 /** 詳しい情報（lib/resort-details.ts）を、まだ detail のないスキー場に付ける */
 function attachDetail(r: Resort): void {
@@ -119,6 +127,7 @@ function dateDependentStatus(r: Resort): void {
 export const resorts: Resort[] = RESORT_DATA;
 for (const r of resorts) {
   attachDetail(r);
+  attachShuttleTag(r);
   dateDependentStatus(r);
 }
 

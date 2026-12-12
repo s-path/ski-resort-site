@@ -110,9 +110,9 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "白樺湖",
     status: "planned",
-    // 12/12予定だったが「降雪状況等により延期とする方向」、新しい日は未定（公式 royalhill.co.jp。2026-12-10 確認）
-    updatedAt: "2026-12-10",
-    openingLabel: "オープン延期の見込み（日程未定）",
+    // 12/12のオープンを雪不足で延期、安全に滑れる積雪がそろい次第オープン（新しい日は未定）（公式 https://royalhill.co.jp/ 。2026-12-13 確認）
+    updatedAt: "2026-12-13",
+    openingLabel: "オープン延期（日程未定）",
     url: "https://royalhill.co.jp/",
   }),
   more({

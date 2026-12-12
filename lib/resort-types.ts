@@ -58,6 +58,36 @@ export type GelandeSnow = {
   checkedAt: string;
 };
 
+/** シャトルバスの種類（駅から／温泉街・宿・駐車場から／東京などから直行） */
+export type ShuttleKind = "station" | "town" | "parking" | "direct";
+
+/**
+ * スキー場のシャトルバス（公式サイト・公式SNSで確かめたものだけ）。
+ * 運行会社の通常の路線バスや、旅行会社のツアーは入れない
+ */
+export type Shuttle = {
+  resortId: string;
+  kind: ShuttleKind;
+  /** 乗り場（例：「JR越後湯沢駅 東口」） */
+  from: string;
+  /** 運賃（公式の書き方どおり。例：「無料」「片道500円」）。書かれていない・食い違うときは入れない */
+  fare?: string;
+  /** 運行期間・運行日（例：「2026/12/19〜2027/3/22 毎日」） */
+  schedule?: string;
+  /** 所要時間（例：「約15分」） */
+  duration?: string;
+  reservation?: "要予約" | "予約不要";
+  /** 宿泊者だけが乗れる送迎 */
+  guestsOnly?: boolean;
+  /** 補足（乗り継ぎ・対象者など） */
+  note?: string;
+  /** 今季（2026-27）の情報か。年の書かれていないものは unverified */
+  season: "current" | "unverified";
+  source: { label: string; url: string };
+  /** 公式サイトで確かめた日（YYYY-MM-DD） */
+  checkedAt: string;
+};
+
 /** 一時休業（雨・雪不足など）。公式サイトで確かめたものだけ入れる */
 export type Closure = {
   resortId: string;

@@ -14,7 +14,17 @@ export const GELANDE_SNOW: GelandeSnow[] = [
         "エイブル白馬五竜 公式サイト（マウンテンレポート：アルプス平・とおみ）",
       url: "https://www.hakubagoryu.jp/mountain-report-and-forecast/",
     },
-    checkedAt: "2026-12-12T09:57",
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "tsugaike",
+    top: 78,
+    base: 0,
+    source: {
+      label: "つがいけマウンテンリゾート 公式サイト（スノー：山頂駅・山麓駅）",
+      url: "https://www.tsugaike.gr.jp/snow",
+    },
+    checkedAt: "2026-12-13T07:02",
   },
   {
     resortId: "karuizawa-prince",
@@ -24,7 +34,7 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       label: "軽井沢プリンスホテルスキー場 公式サイト（コースマップ・積雪量）",
       url: "https://www.princehotels.co.jp/ski/karuizawa/winter/coursemap/",
     },
-    checkedAt: "2026-12-12T09:57",
+    checkedAt: "2026-12-13T07:02",
   },
   {
     resortId: "shiga-yakebitaiyama",
@@ -34,7 +44,7 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       label: "焼額山スキー場 公式サイト（コースマップ・積雪量）",
       url: "https://www.princehotels.co.jp/ski/shiga/winter/coursemap/",
     },
-    checkedAt: "2026-12-12T09:57",
+    checkedAt: "2026-12-13T07:02",
   },
   {
     resortId: "sugadaira",
@@ -43,7 +53,7 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       label: "菅平高原スノーリゾート 公式サイト",
       url: "https://sugadaira-snowresort.com/",
     },
-    checkedAt: "2026-12-12T09:57",
+    checkedAt: "2026-12-13T07:02",
   },
   {
     resortId: "shiga-yokoteyama",
@@ -52,7 +62,7 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       label: "志賀高原索道協会 リフト運行情報（横手山・2026/12/12更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-12T09:57",
+    checkedAt: "2026-12-13T07:02",
   },
   {
     resortId: "shiga-takamagahara",
@@ -62,6 +72,91 @@ export const GELANDE_SNOW: GelandeSnow[] = [
         "志賀高原索道協会 リフト運行情報（高天ヶ原マンモス・2026/12/12更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-12T09:57",
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "shiga-ichinose-family",
+    depth: 17,
+    source: {
+      label:
+        "志賀高原索道協会 リフト運行情報（一の瀬ファミリー・2026/12/12更新）",
+      url: "https://shigakogen-ski.or.jp/lift/index.php",
+    },
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "shiga-kumanoyu",
+    depth: 0,
+    source: {
+      label: "志賀高原索道協会 リフト運行情報（熊の湯・2026/12/12更新）",
+      url: "https://shigakogen-ski.or.jp/lift/index.php",
+    },
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "nekoma",
+    base: 25,
+    observedAt: "2026-12-12T16:39",
+    source: {
+      label: "星野リゾート ネコマ マウンテン 公式サイト（山麓の積雪）",
+      url: "https://www.nekoma.co.jp/",
+    },
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "grandeco",
+    depth: 30,
+    observedAt: "2026-12-12T07:59",
+    source: {
+      label: "グランデコスノーリゾート 公式サイト（ゲレンデ情報）",
+      url: "https://grandecoresort.co.jp/snow/",
+    },
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "fujiten",
+    depth: 0,
+    observedAt: "2026-12-13T06:14",
+    source: {
+      label: "ふじてんスノーリゾート 公式サイト（本日のゲレンデ情報）",
+      url: "https://www.fujiten.net/slopeguide/condition/",
+    },
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "togakushi",
+    depth: 5,
+    source: {
+      label: "戸隠スキー場 公式サイト（トップの積雪・2026/12/13表示）",
+      url: "https://www.togakusi.com/ski/",
+    },
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "gala",
+    depth: 0,
+    source: {
+      label: "GALA湯沢スキー場 公式サイト（トップの現況）",
+      url: "https://gala.co.jp/winter/",
+    },
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "urabandai",
+    depth: 0,
+    source: {
+      label: "裏磐梯スキー場 公式サイト（12/13の積雪）",
+      url: "https://www.urabandai-ski.jp/",
+    },
+    checkedAt: "2026-12-13T07:02",
+  },
+  {
+    resortId: "takahata",
+    depth: 0,
+    source: {
+      label: "北日光高畑スキー場 公式サイト（12/13の積雪）",
+      url: "https://www.takahata-ski.net/",
+    },
+    checkedAt: "2026-12-13T07:02",
   },
 ];
