@@ -85,7 +85,10 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    openingDate: "2026-12-19",
+    // 12/19予定だったが、暖冬による雪不足の見込みで12/26(土)に変更。営業期間は12/26〜2027/3/22（公式 https://www.qkamura.or.jp/myoukou/ski/index.asp 2026-12-12 告知。2026-12-13 確認）
+    updatedAt: "2026-12-13",
+    openingDate: "2026-12-26",
     tags: ["初心者ゲレンデ"],
+    url: "https://www.qkamura.or.jp/myoukou/ski/index.asp",
   }),
 ];
