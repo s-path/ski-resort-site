@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalIcon } from "@/components/Badges";
 import { GuidePage } from "@/components/GuidePage";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
 import { type PassCalcRow, SeasonPassCalc } from "@/components/SeasonPassCalc";
 import { STATIONS } from "@/data/drive";
 import { driveEstimates, formatMinutes } from "@/lib/drive";
@@ -14,20 +14,27 @@ import {
   NATIONAL_TICKETS_YEN,
   SEASON_PASSES,
   SEASON_PASSES_CHECKED_AT,
+  type SeasonPass,
 } from "@/lib/season-passes";
+import { pageMetadata } from "@/lib/seo";
 import { formatJaDate } from "@/lib/site";
 import { getTickets } from "@/lib/tickets";
+
+/** 販売中は黄色、販売終了はスカイブルーのラベル */
+const PASS_STATUS: Record<SeasonPass["status"], string> = {
+  "on-sale": "bg-[#FFFBD1] text-[#7A5600]",
+  closed: "bg-mist text-sub",
+};
 
 const title = "共通シーズン券まとめ【2026-27】複数のスキー場で使えるシーズン券";
 const description =
   "16スキー場共通シーズン券（75,000円）やNAGANO7、Mt.3パスなど、複数のスキー場で使える2026-27シーズンの共通シーズン券・回数券をまとめました。関東の主要駅からの車の時間・高速代と、元が取れる回数も比べられます。";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata(
+  "/season-pass",
   title,
   description,
-  alternates: { canonical: "/season-pass" },
-  openGraph: { url: "/season-pass", title, description },
-};
+);
 
 // 動画の公開日を過ぎたら「この特集を動画で」が出るよう、作り直す
 export const revalidate = 21600;
@@ -84,13 +91,9 @@ export default function SeasonPassPage() {
       }
     >
       <section className="flex flex-col gap-4" aria-labelledby="calc-heading">
-        <h2
-          id="calc-heading"
-          className="flex items-center gap-2.5 text-xl font-bold text-navy-950"
-        >
-          <IconTile name="train" />
+        <IconHeading icon="train" id="calc-heading">
           16スキー場共通シーズン券：駅から近い順
-        </h2>
+        </IconHeading>
         <p className="text-sm leading-[1.8] text-[#4B5563]">
           対象のうち、このサイトに載っている{rows.length}
           か所を、選んだ駅から車で近い順に並べました。土日に通うときの高速代と、1日券何回分で元が取れるかもわかります。
@@ -105,13 +108,9 @@ export default function SeasonPassPage() {
       </section>
 
       <section className="flex flex-col gap-4" aria-labelledby="list-heading">
-        <h2
-          id="list-heading"
-          className="flex items-center gap-2.5 text-xl font-bold text-navy-950"
-        >
-          <IconTile name="ticket" />
+        <IconHeading icon="ticket" id="list-heading">
           共通シーズン券の一覧
-        </h2>
+        </IconHeading>
         <div className="flex flex-col gap-4">
           {SEASON_PASSES.map((p) => (
             <article
@@ -120,11 +119,7 @@ export default function SeasonPassPage() {
             >
               <header className="flex flex-col gap-2">
                 <span
-                  className={`w-fit rounded-md px-2 py-0.5 text-xs font-semibold ${
-                    p.status === "on-sale"
-                      ? "bg-[#FFFBD1] text-[#7A5600]"
-                      : "bg-mist text-sub"
-                  }`}
+                  className={`w-fit rounded-md px-2 py-0.5 text-xs font-semibold ${PASS_STATUS[p.status]}`}
                 >
                   {p.statusLabel}
                 </span>
@@ -210,13 +205,9 @@ export default function SeasonPassPage() {
       </section>
 
       <section className="flex flex-col gap-3" aria-labelledby="tips-heading">
-        <h2
-          id="tips-heading"
-          className="flex items-center gap-2.5 text-xl font-bold text-navy-950"
-        >
-          <IconTile name="sparkle" />
+        <IconHeading icon="sparkle" id="tips-heading">
           どれを選ぶ？
-        </h2>
+        </IconHeading>
         <ul className="list-disc pl-5 text-[15px] leading-[1.9] text-[#4B5563]">
           <li>
             週1回くらい、いろいろなスキー場に行きたい →

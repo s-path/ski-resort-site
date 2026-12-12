@@ -1,6 +1,7 @@
+import { IconHeading } from "@/components/IconHeading";
 import { mapQuery, routeUrl } from "@/lib/maps";
 import type { Resort } from "@/lib/resorts";
-import { Icon, IconTile } from "./Icons";
+import { Icon } from "./Icons";
 
 /**
  * スキー場詳細の地図。Maps Embed API（無料）で埋め込む。
@@ -13,13 +14,9 @@ export function ResortMap({ resort: r }: { resort: Resort }) {
   const route = routeUrl(r);
   return (
     <section className="flex flex-col gap-4" aria-labelledby="map-heading">
-      <h2
-        id="map-heading"
-        className="flex items-center gap-2.5 text-xl font-bold text-navy-950"
-      >
-        <IconTile name="pin" />
+      <IconHeading icon="pin" id="map-heading">
         地図・アクセス
-      </h2>
+      </IconHeading>
       {key && (
         <div className="overflow-hidden rounded-xl border border-line bg-mist">
           <iframe

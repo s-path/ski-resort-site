@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { StatusBadge } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
 import { type Resort, resorts } from "@/lib/resorts";
-import { sectionHeading } from "./styles";
 
 /** 共通リフト券でつながるスキー場の一覧（志賀高原など） */
 export function GroupSection({ resort: r }: { resort: Resort }) {
@@ -12,10 +11,9 @@ export function GroupSection({ resort: r }: { resort: Resort }) {
   if (siblings.length === 0) return null;
   return (
     <section className="flex flex-col gap-4" aria-labelledby="group-heading">
-      <h2 id="group-heading" className={sectionHeading}>
-        <IconTile name="layers" />
+      <IconHeading icon="layers" id="group-heading">
         {r.group}のほかのスキー場
-      </h2>
+      </IconHeading>
       <p className="text-sm leading-[1.8] text-[#4B5563]">
         {r.group}の{siblings.length + 1}
         スキー場は、共通リフト券1枚で滑れます。

@@ -1,3 +1,4 @@
+import type { DataSeason } from "./season";
 // ナイター営業の情報（2026-11-24 に確認）。
 // 今季の発表が見つからなかったものは、昨季の情報や情報サイトの値を載せ、season で区別する。
 
@@ -17,7 +18,7 @@ export type NightInfo = {
   area?: string;
   note?: string;
   /** current: 今季の情報を確認 / previous: 昨季の情報 / unverified: 今季分か未確認 */
-  season: "current" | "previous" | "unverified";
+  season: DataSeason;
   source: { label: string; url: string };
 };
 

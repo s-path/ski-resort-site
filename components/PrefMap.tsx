@@ -1,5 +1,6 @@
+import { IconHeading } from "@/components/IconHeading";
 import { prefMapQuery, prefMapUrl } from "@/lib/maps";
-import { Icon, IconTile } from "./Icons";
+import { Icon } from "./Icons";
 
 /**
  * 県別ページの地図。Googleマップで「〇〇県 スキー場」を検索した結果を Maps Embed API（無料）で埋め込む。
@@ -17,13 +18,9 @@ export function PrefMap({
   const q = prefMapQuery(prefecture);
   return (
     <section className="flex flex-col gap-4" aria-labelledby="pref-map-heading">
-      <h2
-        id="pref-map-heading"
-        className="flex items-center gap-2.5 text-xl font-bold text-navy-950"
-      >
-        <IconTile name="pin" />
+      <IconHeading icon="pin" id="pref-map-heading">
         {label}県のスキー場を地図で見る
-      </h2>
+      </IconHeading>
       {key && (
         <div className="overflow-hidden rounded-xl border border-line bg-mist">
           <iframe

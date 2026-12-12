@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { formatShortDate, isPostponed, type Resort } from "./resorts";
 import { absoluteUrl, SITE_NAME, todayInTokyo } from "./site";
 import { activeDeals, adultPriceLabel, type TicketInfo } from "./tickets";
@@ -119,4 +120,18 @@ export function resortJsonLd(r: Resort, t?: TicketInfo) {
 /** JSON-LD を script タグに入れる文字列。</script> で閉じられないようにエスケープ */
 export function jsonLdString(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+/** 特集などのページの metadata（タイトル・説明・正規URL・OGP）。どのページも同じ形なのでここで作る */
+export function pageMetadata(
+  path: string,
+  title: string,
+  description: string,
+): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { url: path, title, description },
+  };
 }

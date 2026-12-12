@@ -5,18 +5,18 @@ import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
 import { earlyBirdDeals } from "@/lib/guides";
 import { formatShortDate } from "@/lib/resorts";
+import { pageMetadata } from "@/lib/seo";
 import { todayInTokyo } from "@/lib/site";
 
 const title = "早割リフト券まとめ【2026-27】締め切りが近い順";
 const description =
   "関東から行けるスキー場の2026-27シーズンの早割リフト券・Web割を、締め切りが近い順にまとめました。価格と購入ページへのリンクつき。締め切りを過ぎたものは自動で消えます。";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata(
+  "/early-bird",
   title,
   description,
-  alternates: { canonical: "/early-bird" },
-  openGraph: { url: "/early-bird", title, description },
-};
+);
 
 // 締め切りを過ぎた早割が消えるよう、1日1回作り直す
 export const revalidate = 21600;

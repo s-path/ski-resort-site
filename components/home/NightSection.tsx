@@ -3,6 +3,7 @@ import { PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
 import { nightsByClosing } from "@/lib/night";
 import { getResort } from "@/lib/resorts";
+import { SEASON_LABEL } from "@/lib/season";
 import { SectionHeading } from "./SectionHeading";
 
 /** トップのナイター（夜遅くまで滑れる順） */
@@ -76,9 +77,9 @@ export function NightSection() {
                   <span className="font-bold text-white">
                     {n.price?.adult ?? "—"}
                   </span>
-                  {n.season !== "current" && (
+                  {SEASON_LABEL[n.season].short && (
                     <span className="ml-1 text-white/60">
-                      （{n.season === "previous" ? "昨季" : "未確認"}）
+                      （{SEASON_LABEL[n.season].short}）
                     </span>
                   )}
                 </span>

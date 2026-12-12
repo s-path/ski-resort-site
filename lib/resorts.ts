@@ -117,26 +117,36 @@ export function isPostponed(r: Resort): boolean {
  * 例：「12/3から営業中」「12/19 オープン予定」「一時休業中」
  */
 export function openingSummary(r: Resort): string {
-  if (r.status === "closed") return "今季休業";
-  if (r.status === "paused") return "一時休業中";
+  const fixed = SUMMARY_TEXT[r.status];
+  if (fixed) return fixed;
   if (isPostponed(r)) return r.openingLabel ?? "";
-  if (r.openingDate) {
-    const d = formatShortDate(r.openingDate);
-    return r.status === "open" ? `${d}から営業中` : `${d} オープン予定`;
-  }
-  if (r.openingLabel) return `${r.openingLabel} オープン予定`;
-  return "オープン日 確認中";
+  if (r.status === "open" && r.openingDate)
+    return `${formatShortDate(r.openingDate)}から営業中`;
+  return plannedText(r) ?? "オープン日 確認中";
 }
 
 /** 営業状況のバッジの短い文 */
 export function statusLabel(r: Resort): string {
   if (isPostponed(r)) return r.openingLabel ?? "";
-  if (r.status === "open") return "営業中";
-  if (r.status === "paused") return "一時休業";
-  if (r.status === "closed") return "今季休業";
-  if (r.status === "planned" && r.openingDate)
-    return `${formatShortDate(r.openingDate)} オープン予定`;
-  if (r.status === "planned" && r.openingLabel)
-    return `${r.openingLabel} オープン予定`;
-  return "営業状況 確認中";
+  const planned = r.status === "planned" ? plannedText(r) : undefined;
+  return STATUS_TEXT[r.status] ?? planned ?? "営業状況 確認中";
+}
+
+/** オープン日に関係なく決まる文（openingSummary 用） */
+const SUMMARY_TEXT: Partial<Record<ResortStatus, string>> = {
+  closed: "今季休業",
+  paused: "一時休業中",
+};
+
+/** 状態だけで決まるバッジの文（statusLabel 用） */
+const STATUS_TEXT: Partial<Record<ResortStatus, string>> = {
+  open: "営業中",
+  paused: "一時休業",
+  closed: "今季休業",
+};
+
+/** 「12/19 オープン予定」「12月中旬 オープン予定」。日付も目安もなければ undefined */
+function plannedText(r: Resort): string | undefined {
+  const when = r.openingDate ? formatShortDate(r.openingDate) : r.openingLabel;
+  return when ? `${when} オープン予定` : undefined;
 }

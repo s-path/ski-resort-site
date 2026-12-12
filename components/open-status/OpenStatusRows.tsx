@@ -6,6 +6,12 @@ import { openingDateCell } from "@/lib/open-status";
 import type { Resort } from "@/lib/resorts";
 import { OpenBadge } from "./OpenBadge";
 
+/** スマホの一覧で、日付の後ろに付ける言葉（「12/19 予定」「12/3 から」） */
+const DATE_SUFFIX: Partial<Record<Resort["status"], string>> = {
+  planned: " 予定",
+  open: " から",
+};
+
 const EMPTY = "この県のスキー場はまだ登録されていません。";
 
 /** 行ごとに少しずつ遅らせて表示する */
@@ -42,8 +48,7 @@ export function OpenStatusList({ rows }: { rows: Resort[] }) {
                 <OpenBadge status={r.status} />
                 <span className="text-xs tabular-nums text-sub">
                   {openingDateCell(r)}
-                  {r.status === "planned" && " 予定"}
-                  {r.status === "open" && " から"}
+                  {DATE_SUFFIX[r.status]}
                 </span>
               </span>
               <Chevron />

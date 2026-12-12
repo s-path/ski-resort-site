@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuidePage, ResortList } from "@/components/GuidePage";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
+import { BulletList, Panel } from "@/components/Panel";
 import { childMin, kidsFreeResorts, kidsParkResorts } from "@/lib/guides";
+import { pageMetadata } from "@/lib/seo";
 import { getTickets } from "@/lib/tickets";
 
 const title = "子連れ・ファミリーにおすすめのスキー場【2026-27】関東から行ける";
 const description =
   "関東から行けるスキー場から、小学生のリフト券が無料のスキー場、キッズパークや雪遊びエリアがあるスキー場をまとめました。こどもの1日券の料金や、家族で行くときのコツも紹介。";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/kids" },
-  openGraph: { url: "/kids", title, description },
-};
+export const metadata: Metadata = pageMetadata("/kids", title, description);
 
 const yen = (n: number) =>
   n === 0 ? "無料" : `${n.toLocaleString("ja-JP")}円`;
@@ -50,10 +47,7 @@ export default function KidsPage() {
     >
       <section className="flex flex-col gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-            <IconTile name="gift" />
-            小学生のリフト券がいつでも無料
-          </h2>
+          <IconHeading icon="gift">小学生のリフト券がいつでも無料</IconHeading>
           <Link
             href="/kids-free"
             className="tlink text-sm font-semibold text-navy-700"
@@ -65,22 +59,17 @@ export default function KidsPage() {
       </section>
 
       <section className="flex flex-col gap-4">
-        <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950">
-          <IconTile name="kids" />
+        <IconHeading icon="kids">
           キッズパーク・雪遊びエリアがあるスキー場
-        </h2>
+        </IconHeading>
         <p className="text-sm leading-[1.8] text-[#4B5563]">
           そり遊びや雪あそびができるエリアがあるスキー場です。まだ滑れない小さなこどもも一緒に楽しめます。
         </p>
         <ResortList items={parks} note={(r) => childNote(r.id)} />
       </section>
 
-      <section className="flex flex-col gap-3 rounded-xl bg-mist p-5 sm:p-6">
-        <h2 className="flex items-center gap-2.5 text-lg font-bold text-navy-950">
-          <IconTile name="sparkle" />
-          家族で行くときのコツ
-        </h2>
-        <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm leading-[1.8] text-[#4B5563]">
+      <Panel icon="sparkle" title="家族で行くときのコツ" tone="mist">
+        <BulletList>
           <li>
             未就学児はほとんどのスキー場でリフト無料ですが、保護者1人につき人数の上限があることがあります。
           </li>
@@ -93,8 +82,8 @@ export default function KidsPage() {
           <li>
             キッズスクールは週末に満員になりやすいので、事前予約できるスキー場では予約を。
           </li>
-        </ul>
-      </section>
+        </BulletList>
+      </Panel>
     </GuidePage>
   );
 }

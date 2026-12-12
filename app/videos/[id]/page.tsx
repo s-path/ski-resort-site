@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResortList } from "@/components/GuidePage";
-import { IconTile } from "@/components/Icons";
+import { IconHeading } from "@/components/IconHeading";
 import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 import {
@@ -131,10 +131,9 @@ export default async function VideoPage({
           return (
             <section key={s.heading} className="flex flex-col gap-3">
               <div className="flex flex-col gap-1">
-                <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950 sm:text-2xl">
-                  <IconTile name="sparkle" />
+                <IconHeading icon="sparkle" size="2xl">
                   {s.heading}
-                </h2>
+                </IconHeading>
                 {s.note && <p className="text-[13px] text-sub">{s.note}</p>}
               </div>
               <ol className="flex flex-col divide-y divide-line rounded-xl border border-line">
@@ -169,13 +168,13 @@ export default async function VideoPage({
         return (
           <section key={s.heading} className="flex flex-col gap-3">
             <div className="flex flex-col gap-1">
-              <h2 className="flex items-center gap-2.5 text-xl font-bold text-navy-950 sm:text-2xl">
-                <IconTile name="calendar" />
+              <IconHeading
+                icon="calendar"
+                size="2xl"
+                count={`${rows.length}か所`}
+              >
                 {s.heading}
-                <span className="text-base font-semibold text-navy-700">
-                  {rows.length}か所
-                </span>
-              </h2>
+              </IconHeading>
               {s.note && <p className="text-[13px] text-sub">{s.note}</p>}
             </div>
             <ResortList
