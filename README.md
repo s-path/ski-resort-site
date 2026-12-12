@@ -36,6 +36,7 @@ pnpm build
 | `data/resorts/`                                       | スキー場の基本データ（地域ごとのファイル。`index.ts` の並びが一覧の既定の順）                      |
 | `data/areas.ts`                                       | 県・エリアの区分                                                                                   |
 | `data/closures.ts`                                    | 雨・雪不足などの一時休業（公式サイトで確かめたものだけ。期間・理由・出典URL・確認日時を入れる）    |
+| `data/snow.ts` `data/shuttles.ts`                     | 公式発表のゲレンデ積雪、シャトルバス（どちらも出典・確認日つき）                                   |
 | `lib/resort-details.ts`                               | 出典付きの詳しい情報（ゲレンデ・アクセスなど）                                                     |
 | `lib/resorts.ts`                                      | データを読み込んで整える処理（オープン日を過ぎたら営業中にする、休業中の判定、並び順、日付の表示） |
 | `lib/tickets.ts` `lib/rentals.ts` `lib/night.ts` ほか | 特集ページ用のデータ（料金・営業時間など。出典と確認日つき）                                       |

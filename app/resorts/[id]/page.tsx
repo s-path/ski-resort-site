@@ -8,6 +8,7 @@ import { GroupSection } from "@/components/resort/GroupSection";
 import { ResortHero } from "@/components/resort/ResortHero";
 import { ResortSidebar } from "@/components/resort/ResortSidebar";
 import { SeasonSection } from "@/components/resort/SeasonSection";
+import { ShuttleSection } from "@/components/resort/ShuttleSection";
 import { SpecsSection } from "@/components/resort/SpecsSection";
 import { GelandeSnowSection, SnowNearResort } from "@/components/SnowReport";
 import { TicketSection } from "@/components/TicketSection";
@@ -22,6 +23,7 @@ import {
   resortJsonLd,
   resortTitle,
 } from "@/lib/seo";
+import { shuttlesFor } from "@/lib/shuttles";
 import { todayInTokyo } from "@/lib/site";
 import { getTickets } from "@/lib/tickets";
 import { resortUpdatedAt } from "@/lib/updated";
@@ -87,6 +89,7 @@ export default async function ResortPage({ params }: Props) {
           <TicketSection tickets={tickets} officialUrl={r.url} />
           <RentalSection rental={getRental(r.id)} />
           <ResortMap resort={r} />
+          <ShuttleSection shuttles={shuttlesFor(r.id)} />
           <DriveSection resort={r} estimates={drive} />
           <GroupSection resort={r} />
           <NearbyHotels resort={r} />
