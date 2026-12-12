@@ -3,7 +3,7 @@ import { Chevron } from "@/components/Chevron";
 import { Tag } from "@/components/Tag";
 import { routeUrl } from "@/lib/maps";
 import { prefColor } from "@/lib/prefectures";
-import { NO_VALUE, type Resort } from "@/lib/resorts";
+import { cardStats, NO_VALUE, type Resort } from "@/lib/resorts";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
 import { ExternalIcon, PrefChip, StatusBadge } from "./Badges";
 import { FavoriteStar } from "./FavoriteButton";
@@ -61,7 +61,7 @@ export function ResortCard({
             : "grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 sm:gap-4"
         }`}
       >
-        {r.stats
+        {cardStats(r)
           .filter((s) => !s.value.startsWith(NO_VALUE))
           .map((s) => (
             <div key={s.label} className="flex flex-col gap-1">

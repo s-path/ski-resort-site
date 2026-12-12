@@ -2,7 +2,7 @@ import { SnowAreas } from "@/components/SnowReport";
 import { getSnowReport } from "@/lib/amedas";
 import { SectionHeading } from "./SectionHeading";
 
-/** トップのエリアの積雪（アメダス） */
+/** トップのエリアごとの、ふもとの降雪・積雪（アメダス） */
 export async function SnowSection() {
   const snow = await getSnowReport();
   return (
@@ -12,7 +12,12 @@ export async function SnowSection() {
       style={{ animationDelay: "0.4s" }}
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading eyebrow="SNOW" icon="snow" title="エリアの積雪" />
+        <SectionHeading
+          eyebrow="SNOW"
+          icon="snow"
+          title="ふもとの降雪・積雪"
+          lead="アメダス観測点の値です。公式発表のゲレンデ積雪は、スキー場のカードと各ページに出しています"
+        />
       </div>
       <SnowAreas report={snow} />
     </section>
