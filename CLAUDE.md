@@ -9,6 +9,7 @@
 - コミットの作成者は s-path（solid.path115@gmail.com）にする。Claude を作成者・共同作成者にしない（Co-Authored-By も付けない）
   - 理由：リポジトリを private にしたとき、Vercel Hobby は Vercel アカウントの持ち主以外が作成したコミットのデプロイを止めるため
 - 確認：`pnpm exec biome check --write .` → `pnpm exec tsc --noEmit` → `pnpm build`
+- Vercel がビルドするのは `main` と `develop` だけ（`vercel.json` の `ignoreCommand`）。PR ブランチにはプレビューがないので、見た目の確認は手元の `pnpm start` とスクリーンショットで行う
 
 ## データの置き場所
 

@@ -25,6 +25,7 @@ pnpm build
 
 - ブランチは `develop` から切り、PR は `develop` 向けに出す
 - リリースは `develop` → `main` の PR（`main` にマージすると Vercel で本番に出る）
+- Vercel がビルドするのは `main`（本番）と `develop` だけ。ほかのブランチ（PR）はプレビューを作らない（`vercel.json` の `ignoreCommand`。デプロイの保存容量を節約するため）。PR の確認は手元の `pnpm build` で行う
 - マージするときは、PR本文かコメントにコードレビューとセキュリティレビューを書く
 - コミットの作成者は s-path にする（Vercel Hobby は、Vercel アカウントの持ち主以外が作ったコミットをデプロイしないため）
 
