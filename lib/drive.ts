@@ -294,3 +294,13 @@ export const yen = (n: number) => `${n.toLocaleString("ja-JP")}円`;
 
 /** 計算に使った前提（ページの注記用） */
 export const DRIVE_MADE_AT = "2026-12-10";
+
+/** ある駅からの目安（高速を使うならその時間、使わないなら一般道の時間）。位置のデータがなければ undefined */
+export function driveFrom(r: Resort, stationId: string) {
+  const e = driveEstimates(r)?.find((x) => x.station.id === stationId);
+  if (!e) return undefined;
+  return {
+    estimate: e,
+    minutes: e.highway?.minutes ?? e.local.minutes,
+  };
+}
