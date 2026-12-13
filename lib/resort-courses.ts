@@ -2539,6 +2539,142 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-13",
   },
+  norn: {
+    courses: [
+      { name: "Aコース", level: "advanced", length: 840, maxSlope: 30 },
+      {
+        name: "Bコース",
+        level: ["intermediate", "advanced"],
+        length: 920,
+        maxSlope: 26,
+      },
+      {
+        name: "Cコース",
+        level: ["beginner", "intermediate"],
+        length: 870,
+        maxSlope: 21,
+      },
+      { name: "Dコース", level: "beginner", length: 1080, maxSlope: 19 },
+      {
+        name: "Eコース",
+        level: ["beginner", "intermediate", "advanced"],
+        length: 1030,
+        maxSlope: 23,
+      },
+      { name: "ベースエリア", level: "beginner" },
+    ],
+    source: {
+      label: "ノルン水上スキー場 公式サイト",
+      url: "https://norn.co.jp/winter/gerande/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "oze-tokura": {
+    courses: [
+      { name: "十二平ゲレンデ", level: "intermediate", length: 240 },
+      { name: "ロマンスコース", level: "intermediate", length: 2200 },
+      { name: "Aコース", level: "advanced", length: 520 },
+      { name: "パノラマ・かもしかコース", level: "intermediate", length: 1150 },
+      { name: "レッスンゲレンデ", level: "beginner", length: 325 },
+      { name: "富士見コース", level: "intermediate", length: 468 },
+      { name: "ダイナミックコース", level: "advanced", length: 1041 },
+      { name: "荒山コース", level: "advanced", length: 925 },
+      { name: "ハイクアップエリア", level: "intermediate", length: 461 },
+    ],
+    source: {
+      label: "スノーパーク尾瀬戸倉 公式サイト",
+      url: "https://ozetokura.co.jp/pages/cource",
+    },
+    checkedAt: "2026-12-13",
+  },
+  grandeco: {
+    courses: [
+      { name: "The Rock", level: "advanced", length: 1400, maxSlope: 28 },
+      { name: "View", level: "intermediate", length: 450, maxSlope: 25 },
+      { name: "Powder", length: 700, maxSlope: 26 },
+      { name: "Tree", length: 1300, maxSlope: 22 },
+      { name: "Main Street", length: 2500, maxSlope: 23 },
+      { name: "Freeride", level: "advanced", length: 450, maxSlope: 28 },
+      {
+        name: "Alpen",
+        level: ["intermediate", "advanced"],
+        length: 400,
+        maxSlope: 23,
+      },
+      { name: "Forest", level: "beginner", length: 1500, maxSlope: 10 },
+      {
+        name: "Fall Line",
+        level: ["intermediate", "advanced"],
+        length: 200,
+        maxSlope: 33,
+      },
+    ],
+    source: {
+      label: "グランデコスノーリゾート 公式サイト",
+      url: "https://grandecoresort.co.jp/snow/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  houdaigi: {
+    courses: [
+      {
+        name: "白樺ゲレンデ",
+        level: "intermediate",
+        length: 580,
+        maxSlope: 32,
+      },
+      { name: "第2連絡コース", level: "beginner", length: 600, maxSlope: 5 },
+      { name: "第1連絡コース", level: "beginner", length: 340, maxSlope: 12 },
+      { name: "第2東コース", level: "intermediate", length: 650, maxSlope: 20 },
+      { name: "第2西連絡コース", level: "beginner", length: 250 },
+      {
+        name: "スラロームコース",
+        level: "intermediate",
+        length: 1020,
+        maxSlope: 27,
+      },
+      {
+        name: "ファミリーゲレンデ",
+        level: "beginner",
+        length: 1100,
+        maxSlope: 10,
+      },
+      { name: "たんぽぽコース", level: "beginner", length: 1050, maxSlope: 11 },
+      { name: "第9コース", level: "advanced", length: 680, maxSlope: 26 },
+      { name: "成平コース", level: "advanced", length: 1400, maxSlope: 25 },
+      { name: "第10コース", level: "intermediate", length: 1060, maxSlope: 21 },
+      { name: "イーグルコース", level: "advanced", length: 500, maxSlope: 40 },
+      {
+        name: "ダウンヒルコース",
+        level: "advanced",
+        length: 750,
+        maxSlope: 32,
+      },
+      {
+        name: "パラダイスコース",
+        level: "advanced",
+        length: 680,
+        maxSlope: 35,
+      },
+      {
+        name: "第5西コース",
+        level: "intermediate",
+        length: 1050,
+        maxSlope: 28,
+      },
+      {
+        name: "パノラマコース",
+        level: "intermediate",
+        length: 500,
+        maxSlope: 13,
+      },
+    ],
+    source: {
+      label: "ほうだいぎスキー場 公式サイト",
+      url: "https://hodaigi.jp/gelande-guide/",
+    },
+    checkedAt: "2026-12-13",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
