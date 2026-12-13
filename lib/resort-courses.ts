@@ -2269,6 +2269,276 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-13",
   },
+  "shiga-giant": {
+    courses: [
+      {
+        name: "ジャイアントゲレンデ",
+        level: "advanced",
+        length: 1000,
+        maxSlope: 34,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/giant-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-higashitateyama": {
+    courses: [
+      { name: "東館林間コース", level: "beginner", length: 4000, maxSlope: 12 },
+      {
+        name: "東館山オリンピックコース",
+        level: "intermediate",
+        length: 1600,
+        maxSlope: 36,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/higashitateyama-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-hoppo-bunadaira": {
+    courses: [
+      { name: "ブナ平ゲレンデ", level: "beginner", length: 1500, maxSlope: 25 },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/happo-bunadaira-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-ichinose-diamond": {
+    courses: [
+      { name: "ラビットコース", level: "beginner", length: 600, maxSlope: 14 },
+      {
+        name: "ダイヤモンドゲレンデ",
+        level: "intermediate",
+        length: 500,
+        maxSlope: 21,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/ichinose-diamond-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-ichinose-family": {
+    courses: [
+      {
+        name: "一の瀬ファミリー正面ゲレンデ",
+        level: "beginner",
+        length: 1000,
+        maxSlope: 26,
+      },
+      { name: "天狗コース", level: "beginner", length: 3200, maxSlope: 13 },
+      {
+        name: "パノラマコース",
+        level: "intermediate",
+        length: 2300,
+        maxSlope: 18,
+      },
+      {
+        name: "パーフェクターコース",
+        level: "advanced",
+        length: 1500,
+        maxSlope: 30,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/ichinose-family-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-ichinose-yamanokami": {
+    courses: [
+      { name: "モンキーコース", level: "beginner", length: 750, maxSlope: 15 },
+      {
+        name: "かもしかコース",
+        level: "intermediate",
+        length: 800,
+        maxSlope: 15,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/ichinose-yamanokami-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-maruike": {
+    courses: [
+      { name: "丸池Cコース", level: "beginner", length: 800, maxSlope: 18 },
+      { name: "丸池第2ゲレンデ", level: "beginner", length: 200, maxSlope: 25 },
+      { name: "丸池Bコース", level: "intermediate", length: 450, maxSlope: 28 },
+      { name: "丸池Aコース", level: "advanced", length: 260, maxSlope: 32 },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/maruike-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-nishitateyama": {
+    courses: [
+      {
+        name: "西館山初級コース",
+        level: "beginner",
+        length: 1730,
+        maxSlope: 18,
+      },
+      {
+        name: "西館山高天ヶ原ゲレンデ",
+        level: "beginner",
+        length: 280,
+        maxSlope: 13,
+      },
+      {
+        name: "ワールドカップコース",
+        level: "intermediate",
+        length: 1450,
+        maxSlope: 28,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/nishitateyama-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-sunvalley": {
+    courses: [
+      {
+        name: "サンバレー初級コース",
+        level: "beginner",
+        length: 162,
+        maxSlope: 15,
+      },
+      {
+        name: "サンバレーB＋メインコース",
+        level: "intermediate",
+        length: 800,
+        maxSlope: 25,
+      },
+      {
+        name: "サンバレーA＋白熊コース",
+        level: "advanced",
+        length: 650,
+        maxSlope: 30,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/sunvalley-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-takamagahara": {
+    courses: [
+      {
+        name: "高天ヶ原マンモスゲレンデ",
+        level: "intermediate",
+        length: 1000,
+        maxSlope: 25,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/takamahara-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-tanne": {
+    courses: [
+      {
+        name: "タンネの森オコジョゲレンデ",
+        level: "beginner",
+        length: 500,
+        maxSlope: 12,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/tanne-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-terakoya": {
+    courses: [
+      { name: "LIPSコース", level: "beginner", length: 420, maxSlope: 30 },
+      { name: "連絡コース", level: "beginner", length: 500, maxSlope: 6 },
+      {
+        name: "Philosophyコース",
+        level: "intermediate",
+        length: 940,
+        maxSlope: 23,
+      },
+      {
+        name: "Eternalコース",
+        level: "intermediate",
+        length: 820,
+        maxSlope: 20,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/terakoya-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  adatara: {
+    courses: [
+      {
+        name: "アンドロメダ",
+        level: "intermediate",
+        length: 700,
+        maxSlope: 23,
+      },
+      { name: "ベガ", level: "advanced", length: 700, maxSlope: 28 },
+      {
+        name: "アルタイル",
+        level: ["beginner", "intermediate", "advanced"],
+        length: 600,
+        maxSlope: 28,
+      },
+      {
+        name: "ジェミニ",
+        level: ["beginner", "intermediate"],
+        length: 800,
+        maxSlope: 20,
+      },
+      { name: "ペガサス", level: "beginner", length: 450, maxSlope: 18 },
+    ],
+    source: {
+      label: "あだたら高原スキー場 公式サイト",
+      url: "https://www.adatara-resort.com/ski/gelande.html",
+    },
+    checkedAt: "2026-12-13",
+  },
+  nango: {
+    courses: [
+      { name: "横手コース", maxSlope: 30 },
+      { name: "伝上コース", level: ["intermediate", "advanced"], maxSlope: 37 },
+      {
+        name: "白樺コース",
+        level: ["beginner", "intermediate", "advanced"],
+        maxSlope: 25,
+      },
+      { name: "高山コース", maxSlope: 37 },
+      { name: "笠松コース（ファミリーコース）", maxSlope: 18 },
+      { name: "さゆり・さゆり回路コース", maxSlope: 25 },
+      { name: "日向コース" },
+    ],
+    source: {
+      label: "会津高原南郷スキー場 公式サイト",
+      url: "https://www.nango-ski.com/gelande/",
+    },
+    checkedAt: "2026-12-13",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
