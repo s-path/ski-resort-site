@@ -169,7 +169,7 @@ export function DriveSection({
 }
 
 /** スキーに行くときに使えるETCの割引（2026-12-10 にNEXCOの発表で確認） */
-const ETC_DISCOUNTS = [
+export const ETC_DISCOUNTS = [
   {
     title: "ドラ割「ウィンターパス2027」",
     detail:
