@@ -2805,6 +2805,117 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-13",
   },
+  togakushi: {
+    courses: [
+      { name: "お仙水コース", level: "beginner", length: 1500, maxSlope: 17 },
+      {
+        name: "メノウコース",
+        level: "intermediate",
+        length: 1500,
+        maxSlope: 18,
+      },
+      { name: "ドリームコース", level: "beginner", length: 900, maxSlope: 15 },
+      {
+        name: "しゃくなげコース",
+        level: "intermediate",
+        length: 700,
+        maxSlope: 26,
+      },
+      {
+        name: "とがっきーA",
+        level: "intermediate",
+        length: 1500,
+        maxSlope: 26,
+      },
+      { name: "とがっきーB", level: "intermediate", length: 950, maxSlope: 28 },
+      { name: "とがっきーC", level: "beginner", length: 800, maxSlope: 8 },
+      { name: "岩戸コース（ポール専用）", length: 800, maxSlope: 26 },
+      { name: "高妻コース", level: "intermediate", length: 600, maxSlope: 27 },
+      { name: "越水中央バーン" },
+      { name: "林間コース", level: "beginner", length: 800, maxSlope: 10 },
+      {
+        name: "しらかばコース",
+        level: "intermediate",
+        length: 900,
+        maxSlope: 26,
+      },
+      {
+        name: "パノラマコース",
+        level: "intermediate",
+        length: 340,
+        maxSlope: 18,
+      },
+      {
+        name: "アドベンチャーコース",
+        level: "advanced",
+        length: 650,
+        maxSlope: 24,
+      },
+      {
+        name: "チャレンジコース",
+        level: "advanced",
+        length: 400,
+        maxSlope: 26,
+      },
+      {
+        name: "チャンピオンコース",
+        level: "advanced",
+        length: 400,
+        maxSlope: 31,
+      },
+      { name: "シルバーコース", level: "advanced", length: 600, maxSlope: 28 },
+      {
+        name: "スイートコース",
+        level: "intermediate",
+        length: 1500,
+        maxSlope: 10,
+      },
+      {
+        name: "パラダイスコース",
+        level: "advanced",
+        length: 900,
+        maxSlope: 22,
+      },
+      {
+        name: "フレッシュコース",
+        level: "advanced",
+        length: 1100,
+        maxSlope: 29,
+      },
+      { name: "グランドコース", level: "advanced", length: 950, maxSlope: 28 },
+      { name: "中社中央バーン" },
+    ],
+    source: {
+      label: "戸隠スキー場 公式サイト",
+      url: "https://www.togakusi.com/ski/course/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  iizuna: {
+    courses: [
+      { name: "サミットコース", level: "advanced", length: 500 },
+      { name: "アドベンチャーコース", level: "advanced", length: 850 },
+      {
+        name: "サンシャインゲレンデコース",
+        level: "intermediate",
+        length: 600,
+      },
+      { name: "スラロームコース" },
+      { name: "パノラマコース", level: "intermediate", length: 1700 },
+      {
+        name: "フォレストコース",
+        level: ["beginner", "intermediate"],
+        length: 850,
+      },
+      { name: "初心者コース" },
+      { name: "ファミリーゲレンデ" },
+    ],
+    source: {
+      label: "いいづなリゾートスキー場 公式サイト",
+      url: "https://iizunaresort.com/gerende/",
+    },
+    checkedAt: "2026-12-13",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
