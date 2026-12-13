@@ -2675,6 +2675,136 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-13",
   },
+  yachiho: {
+    courses: [
+      {
+        name: "ファミリーコース",
+        level: "beginner",
+        length: 200,
+        maxSlope: 10,
+      },
+      {
+        name: "アゼリアコース",
+        level: "intermediate",
+        length: 1300,
+        maxSlope: 18,
+      },
+      {
+        name: "第1コース（バンプス8）",
+        level: "advanced",
+        length: 300,
+        maxSlope: 27,
+      },
+      { name: "第2コース", level: "intermediate", length: 850, maxSlope: 30 },
+      {
+        name: "アニカコース（8パーク）",
+        level: "beginner",
+        length: 450,
+        maxSlope: 18,
+      },
+      {
+        name: "トライアルコース",
+        level: "advanced",
+        length: 150,
+        maxSlope: 28,
+      },
+      { name: "第3コース", level: "intermediate", length: 650, maxSlope: 25 },
+      { name: "第4コース", level: "beginner", length: 500, maxSlope: 17 },
+    ],
+    source: {
+      label: "八千穂高原スキー場 公式サイト",
+      url: "https://yachiho-kogen.com/ski/course.html",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shirakaba-2in1": {
+    courses: [
+      { name: "ラッツ・ラッツ", level: "advanced", length: 700, maxSlope: 32 },
+      {
+        name: "ファンファン",
+        level: "intermediate",
+        length: 950,
+        maxSlope: 27,
+      },
+      {
+        name: "ラン＆ラーン",
+        level: "intermediate",
+        length: 900,
+        maxSlope: 28,
+      },
+      { name: "ヒルトップ", level: "intermediate", length: 1300, maxSlope: 29 },
+      {
+        name: "パッション",
+        level: ["intermediate", "advanced"],
+        length: 1100,
+        maxSlope: 30,
+      },
+      {
+        name: "キャニオン",
+        level: ["beginner", "advanced"],
+        length: 610,
+        maxSlope: 30,
+      },
+      {
+        name: "スノートレイル",
+        level: ["beginner", "advanced"],
+        length: 650,
+        maxSlope: 30,
+      },
+      { name: "パラダイス", level: "intermediate", length: 800, maxSlope: 28 },
+      { name: "ピクニック", level: "beginner", length: 1800, maxSlope: 25 },
+      { name: "タイムチャレンジバーン", length: 400 },
+    ],
+    source: {
+      label: "しらかば2in1スキー場 公式サイト",
+      url: "http://www.2in1.jp/gerende",
+    },
+    checkedAt: "2026-12-13",
+  },
+  kazawa: {
+    courses: [
+      {
+        name: "センターゲレンデ",
+        level: ["intermediate", "advanced"],
+        length: 800,
+        maxSlope: 34,
+      },
+      { name: "ライトAゲレンデ", length: 650, maxSlope: 25 },
+      {
+        name: "ライトBゲレンデ",
+        level: ["intermediate", "advanced"],
+        length: 200,
+        maxSlope: 25,
+      },
+      { name: "ショートゲレンデ", length: 250, maxSlope: 24 },
+      {
+        name: "エースゲレンデ",
+        level: "intermediate",
+        length: 500,
+        maxSlope: 23,
+      },
+      { name: "ホームゲレンデ", length: 400, maxSlope: 20 },
+      { name: "ファーストゲレンデ", length: 350, maxSlope: 20 },
+      { name: "セカンドゲレンデ", length: 400, maxSlope: 18 },
+      {
+        name: "リリーフAゲレンデ",
+        level: "beginner",
+        length: 1000,
+        maxSlope: 11,
+      },
+      {
+        name: "リリーフBゲレンデ",
+        level: "beginner",
+        length: 1000,
+        maxSlope: 11,
+      },
+    ],
+    source: {
+      label: "鹿沢スノーエリア 公式サイト",
+      url: "http://www.kazawa.com/snow/eigyou.html",
+    },
+    checkedAt: "2026-12-13",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
