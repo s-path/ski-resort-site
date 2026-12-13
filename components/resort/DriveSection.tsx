@@ -14,9 +14,10 @@ export function DriveSection({
   estimates?: DriveEstimate[];
 }) {
   if (!estimates || estimates.length === 0) return null;
-  const fastest = Math.min(
-    ...estimates.map((e) => e.highway?.minutes ?? e.local.minutes),
-  );
+  const minutesOf = (e: DriveEstimate) => e.highway?.minutes ?? e.local.minutes;
+  // 近い駅（所要時間が短い順）に並べる。同じ時間なら data/drive.ts の順のまま
+  const sorted = [...estimates].sort((a, b) => minutesOf(a) - minutesOf(b));
+  const fastest = minutesOf(sorted[0]);
   return (
     <section className="flex flex-col gap-4" aria-labelledby="drive-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -27,9 +28,9 @@ export function DriveSection({
       </div>
 
       <ul className={`${card} divide-y divide-line overflow-hidden`}>
-        {estimates.map((e) => {
+        {sorted.map((e) => {
           const h = e.highway;
-          const near = (h?.minutes ?? e.local.minutes) === fastest;
+          const near = minutesOf(e) === fastest;
           return (
             <li
               key={e.station.id}
