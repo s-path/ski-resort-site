@@ -2,7 +2,7 @@ import type { ResortDetail } from "@/lib/resorts";
 
 export type Levels = NonNullable<ResortDetail["levels"]>;
 
-const LEVELS: { key: keyof Levels; label: string; color: string }[] = [
+export const LEVELS: { key: keyof Levels; label: string; color: string }[] = [
   { key: "beginner", label: "初級", color: "#9DB4DB" },
   { key: "intermediate", label: "中級", color: "#3F68B0" },
   { key: "advanced", label: "上級", color: "#0A74DA" },
