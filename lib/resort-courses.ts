@@ -2916,6 +2916,223 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-13",
   },
+  takahata: {
+    courses: [
+      { name: "ブルーインコース", length: 1000, maxSlope: 20 },
+      { name: "ブルーセンターコース", length: 500, maxSlope: 32 },
+      { name: "ブルーアウトコース", length: 1300, maxSlope: 20 },
+      {
+        name: "ブルーハイウェイコース",
+        level: "beginner",
+        length: 1400,
+        maxSlope: 16,
+      },
+      { name: "オレンジアウトコース", length: 1500, maxSlope: 16 },
+      { name: "オレンジインコース", length: 1400, maxSlope: 21 },
+      {
+        name: "レッドコース",
+        level: ["intermediate", "advanced"],
+        length: 360,
+        maxSlope: 21,
+      },
+      { name: "スーパーブラックコース", length: 450, maxSlope: 34 },
+      { name: "ブラックコース", length: 1300, maxSlope: 20 },
+      { name: "セーフティウェイコース", length: 700, maxSlope: 16 },
+      { name: "イガヤゲレンデ" },
+    ],
+    source: {
+      label: "北日光高畑スキー場 公式サイト",
+      url: "https://takahata-ski.net/gelande/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  "shiga-hasuike": {
+    courses: [
+      { name: "蓮池Aコース", level: "beginner", length: 600, maxSlope: 15 },
+      {
+        name: "蓮池ジュニアコース",
+        level: "beginner",
+        length: 500,
+        maxSlope: 18,
+      },
+      { name: "蓮池Bコース", level: "intermediate", length: 700, maxSlope: 16 },
+      {
+        name: "ジャイアント連絡コース",
+        level: "intermediate",
+        length: 240,
+        maxSlope: 10,
+      },
+    ],
+    source: {
+      label: "志賀高原 中央エリア 公式サイト",
+      url: "https://shigakogen.co.jp/snow-slope/hasuike-ski/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  minowa: {
+    courses: [
+      {
+        name: "メイプルストリート（上部）",
+        level: "beginner",
+        length: 900,
+        maxSlope: 22,
+      },
+      { name: "林間コース", level: "beginner", length: 150, maxSlope: 15 },
+      { name: "マイウェイ", level: "beginner", length: 500, maxSlope: 15 },
+      {
+        name: "ファミリーゲレンデ",
+        level: "beginner",
+        length: 600,
+        maxSlope: 20,
+      },
+      { name: "ＥＴ", level: "beginner", length: 640, maxSlope: 11 },
+      { name: "アンダーカット", level: "beginner", length: 260, maxSlope: 10 },
+      { name: "P.P", level: "intermediate", length: 600, maxSlope: 25 },
+      {
+        name: "メイプルストリート（下部）",
+        level: "intermediate",
+        length: 700,
+        maxSlope: 25,
+      },
+    ],
+    source: {
+      label: "イナワシロ箕輪スキー場 公式サイト",
+      url: "https://www.inawashiro-minowa.com/gelande/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  kusatsu: {
+    courses: [
+      {
+        name: "しゃくなげコース",
+        level: "beginner",
+        length: 3200,
+        maxSlope: 12,
+      },
+      { name: "かもしかコース", level: "beginner", length: 1600, maxSlope: 8 },
+      { name: "R292コース", level: "beginner", length: 2000, maxSlope: 8 },
+      { name: "夏道コース", level: "intermediate", length: 600, maxSlope: 15 },
+      {
+        name: "夏道チャレンジ",
+        level: ["intermediate", "advanced"],
+        length: 300,
+        maxSlope: 23,
+      },
+      {
+        name: "青葉山第1ゲレンデ",
+        level: ["intermediate", "advanced"],
+        length: 250,
+        maxSlope: 28,
+      },
+      {
+        name: "青葉山第2ゲレンデ",
+        level: ["intermediate", "advanced"],
+        length: 360,
+        maxSlope: 23,
+      },
+      {
+        name: "おなり山ゲレンデ",
+        level: ["beginner", "intermediate"],
+        length: 250,
+        maxSlope: 18,
+      },
+      {
+        name: "天狗山ゲレンデ",
+        level: ["beginner", "intermediate", "advanced"],
+        length: 450,
+        maxSlope: 30,
+      },
+      {
+        name: "ファミリーゲレンデ",
+        level: "beginner",
+        length: 450,
+        maxSlope: 8,
+      },
+    ],
+    source: {
+      label: "草津温泉スキー場 公式サイト",
+      url: "https://www.932-onsen.com/winter/course/",
+    },
+    checkedAt: "2026-12-13",
+  },
+  manza: {
+    courses: [
+      {
+        name: "プリンスゲレンデL",
+        level: "beginner",
+        length: 325,
+        maxSlope: 19,
+      },
+      {
+        name: "プリンスゲレンデR",
+        level: "beginner",
+        length: 334,
+        maxSlope: 20,
+      },
+      {
+        name: "どうぶつの森コース",
+        level: "beginner",
+        length: 1687,
+        maxSlope: 19,
+      },
+      { name: "ハイクアップA", level: "beginner", length: 728, maxSlope: 11 },
+      {
+        name: "パノラマゲレンデR",
+        level: "beginner",
+        length: 535,
+        maxSlope: 16,
+      },
+      {
+        name: "パノラマゲレンデL",
+        level: "beginner",
+        length: 433,
+        maxSlope: 15,
+      },
+      { name: "ウェーブコース", level: "beginner", length: 663, maxSlope: 17 },
+      {
+        name: "しゃくなげコース",
+        level: "intermediate",
+        length: 261,
+        maxSlope: 30,
+      },
+      {
+        name: "ハイクアップB",
+        level: "intermediate",
+        length: 453,
+        maxSlope: 19,
+      },
+      {
+        name: "万座山ゲレンデ",
+        level: "intermediate",
+        length: 748,
+        maxSlope: 29,
+      },
+      {
+        name: "万座山林間コース",
+        level: "intermediate",
+        length: 663,
+        maxSlope: 24,
+      },
+      {
+        name: "エキスパートコース",
+        level: "advanced",
+        length: 266,
+        maxSlope: 28,
+      },
+      {
+        name: "チャレンジコース",
+        level: "advanced",
+        length: 237,
+        maxSlope: 26,
+      },
+      { name: "黒湯上級コース", level: "advanced", length: 646, maxSlope: 26 },
+    ],
+    source: {
+      label: "万座温泉スキー場 公式サイト",
+      url: "https://www.princehotels.co.jp/ski/manza/winter/coursemap/",
+    },
+    checkedAt: "2026-12-13",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
