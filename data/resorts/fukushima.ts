@@ -15,8 +15,8 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "磐梯・猪苗代",
     status: "open",
-    // 北エリアは営業中（12/9 営業再開）。南エリアは 12/12 予定のオープンが延期で、日程未定（公式 nekoma.co.jp。2026-12-12 確認）
-    updatedAt: "2026-12-12",
+    // 北エリアは営業中（12/9 営業再開）。南エリアは 12/12 予定のオープンが延期で 12/18 まではクローズ、12/19 以降は未定（公式 nekoma.co.jp。2026-12-14 確認）
+    updatedAt: "2026-12-14",
     stats: [
       { label: "コース数", value: "33" },
       { label: "リフト数", value: "13" },
@@ -113,9 +113,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "猪苗代",
     status: "planned",
-    // 12/10 予定のオープンは延期、新しい日は未定（公式 inawashiro-minowa.com/information/10/ 2026-12-08 のお知らせ。2026-12-12 確認）
+    // 12/10 予定のオープンは延期、新しい日は未定（公式 inawashiro-minowa.com/information/10/ 2026-12-08 のお知らせ。2026-12-14 確認）
     openingLabel: "オープン延期（日程未定）",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-14",
     stats: [
       { label: "コース数", value: "8" },
       { label: "リフト数", value: "2" },

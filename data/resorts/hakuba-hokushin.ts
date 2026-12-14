@@ -10,8 +10,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "小谷",
     status: "planned",
-    // 12/12予定のオープンは積雪不足で延期（12/12〜14は休場）、新しい日は未定（公式 hgp.co.jp/cortina/ski/。2026-12-10 確認）
-    updatedAt: "2026-12-10",
+    // 12/12予定のオープンは積雪不足で延期（休場は12/12〜18に延長）、新しい日は未定（公式 hgp.co.jp/cortina/ski/。2026-12-14 確認）
+    updatedAt: "2026-12-14",
     openingLabel: "オープン延期（日程未定）",
     // 2026-27から白馬乗鞍温泉と「HAKUBA NORTH」として連携。リフト券は共通（公式 nori-cor.com。2026-12-09 確認）
     url: "https://www.nori-cor.com/",
@@ -50,10 +50,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "小谷",
     status: "planned",
-    // 12/12予定のオープンは延期、新しい日は確認できず（公式 hakunori.com/news/ 2026-12-09「2027スキー場OPEN延期のお知らせ」。2026-12-10 確認）
+    // 12/12予定のオープンは延期、新しい日は確認できず（公式 hakunori.com/news/ 2026-12-09「2027スキー場OPEN延期のお知らせ」。2026-12-14 確認）
     openingLabel: "オープン延期（日程未定）",
     url: "https://www.hakunori.com/",
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-14",
     // 2026-27から白馬コルチナと「HAKUBA NORTH」として連携。リフト券は共通
     group: "HAKUBA NORTH",
     tags: ["温泉"],
@@ -78,8 +78,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
-    // 12/11予定のオープンは延期、新しい日は確認できず（公式 jiigatake.com 2026-12-08 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-10",
+    // 12/11予定のオープンは延期、新しい日は確認できず（公式 jiigatake.com 2026-12-08 のお知らせ。2026-12-14 確認）
+    updatedAt: "2026-12-14",
     openingLabel: "オープン延期（日程未定）",
     url: "https://jiigatake.com/",
   }),
@@ -90,8 +90,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "斑尾",
     status: "planned",
-    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 madarao.jp/14324 2026-12-09 のお知らせ。2026-12-09 確認）
-    updatedAt: "2026-12-09",
+    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 madarao.jp/14324 2026-12-09 のお知らせ。2026-12-14 確認）
+    updatedAt: "2026-12-14",
     openingLabel: "オープン延期（日程未定）",
     stats: [{ label: "コース数", value: "32" }],
     tags: ["非圧雪パウダー", "ナイター", "キッズパーク"],
@@ -117,8 +117,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "木島平",
     status: "planned",
-    // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-12 確認）
-    updatedAt: "2026-12-12",
+    // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-14 確認）
+    updatedAt: "2026-12-14",
     openingLabel: "オープン延期（日程未定）",
   }),
   more({
