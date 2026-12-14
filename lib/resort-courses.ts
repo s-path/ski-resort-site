@@ -3368,6 +3368,49 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-13",
   },
+  takamine: {
+    courses: [
+      { name: "ビギナーズ", level: "beginner", length: 400 },
+      { name: "サンシャイン", level: "beginner", length: 600 },
+      { name: "セントラル", level: "intermediate", length: 900 },
+      { name: "アンテロープ", level: "intermediate", length: 300 },
+      { name: "パノラマ", level: ["intermediate", "advanced"], length: 1000 },
+      { name: "ダイビング", level: "advanced", length: 500 },
+    ],
+    source: {
+      label: "高峰マウンテンパーク 公式サイト",
+      url: "https://asama2000.com/slope.html",
+    },
+    checkedAt: "2026-12-14",
+  },
+  "myoko-runrun": {
+    courses: [
+      {
+        name: "ファミリー向けゲレンデ（初級者コース）",
+        level: "beginner",
+        length: 900,
+      },
+    ],
+    source: {
+      label: "休暇村妙高 公式サイト（ルンルンスキー場）",
+      url: "https://www.qkamura.or.jp/myoukou/ski/index.asp",
+    },
+    checkedAt: "2026-12-14",
+  },
+  "chateau-shiozawa": {
+    courses: [
+      { name: "カモシカコース" },
+      { name: "チャンピオンコース" },
+      { name: "吉里ゲレンデ 大峰コース" },
+      { name: "パラレルコース" },
+      { name: "一本杉ゲレンデ" },
+    ],
+    source: {
+      label: "シャトーテル塩沢 公式サイト（ゲレンデマップ）",
+      url: "https://chateau-shiozawa.jp/gelande-map/",
+    },
+    checkedAt: "2026-12-14",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
