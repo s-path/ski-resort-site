@@ -95,8 +95,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "minakami",
     areaLabel: "尾瀬",
     status: "planned",
-    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 oze-iwakura.co.jp 2026-12-09 のお知らせ。2026-12-09 確認）
-    updatedAt: "2026-12-09",
+    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 oze-iwakura.co.jp 2026-12-09 のお知らせ。2026-12-14 確認）
+    updatedAt: "2026-12-14",
     openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
@@ -165,9 +165,9 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "群馬",
     areaKey: "minakami",
     areaLabel: "水上",
-    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 okutone.jp「本日の営業」2026-12-10 17:30更新。2026-12-12 確認）
+    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 okutone.jp「本日の営業」2026-12-10 17:30更新。2026-12-14 確認）
     status: "planned",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-14",
     openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
@@ -446,8 +446,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "越後湯沢",
     status: "planned",
-    // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-09 確認）
-    updatedAt: "2026-12-09",
+    // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-14 確認）
+    updatedAt: "2026-12-14",
     openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
@@ -464,9 +464,9 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "新潟",
     areaKey: "yuzawa",
     areaLabel: "石打",
-    // 12/18予定のオープンは降雪の見込みが立たず見合わせ、準備が整い次第オープン（観光ゴンドラは12/18から営業）（公式 https://ishiuchi.or.jp/winter/event-all/ 2026-12-11 08:00更新。2026-12-12 確認）
+    // 12/18予定のオープンは降雪の見込みが立たず見合わせ、準備が整い次第オープン（観光ゴンドラは12/18から営業）（公式 https://ishiuchi.or.jp/winter/event-all/ 2026-12-11 08:00更新。2026-12-14 確認）
     status: "planned",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-14",
     openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
