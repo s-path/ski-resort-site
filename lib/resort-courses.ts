@@ -3540,6 +3540,37 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-14",
   },
+  "shiga-shibutoge": {
+    courses: [
+      {
+        name: "渋峠エリア（ウェバーコース・ゲミュート）",
+        level: ["intermediate", "advanced"],
+        length: 1000,
+        maxSlope: 24,
+      },
+    ],
+    source: {
+      label: "志賀高原横手山・渋峠スキー場 公式サイト（コースガイド）",
+      url: "https://yokoteyama2307.com/course/",
+    },
+    checkedAt: "2026-12-14",
+  },
+  "fujimi-panorama": {
+    courses: [
+      { name: "コナシゲレンデ" },
+      { name: "アルパインゲレンデ", length: 550 },
+      { name: "ラーチゲレンデ" },
+      { name: "リンデンゲレンデ" },
+      { name: "シーダーゲレンデ" },
+      { name: "センターゲレンデ" },
+      { name: "ファミリーゲレンデ", level: "beginner" },
+    ],
+    source: {
+      label: "富士見パノラマリゾート 公式サイト（コースガイド）",
+      url: "https://www.fujimipanorama.com/snow/course/",
+    },
+    checkedAt: "2026-12-14",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
