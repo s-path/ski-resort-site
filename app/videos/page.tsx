@@ -70,7 +70,7 @@ export default function VideosPage() {
           </Link>{" "}
           / 動画まとめ
         </p>
-        <h1 className="flex items-center gap-2.5 text-[28px] font-bold text-navy-950 sm:text-[32px]">
+        <h1 className="flex items-center gap-2.5 whitespace-nowrap text-[min(28px,5.8vw)] font-bold text-navy-950 sm:text-[32px]">
           <IconTile name="play" />
           動画でわかるスキー場まとめ
         </h1>

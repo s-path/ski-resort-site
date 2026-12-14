@@ -40,7 +40,7 @@ export default function TricksPage() {
           </Link>{" "}
           / スノーボードの技の種類
         </p>
-        <h1 className="text-[28px] font-bold leading-tight text-navy-950 sm:text-[32px]">
+        <h1 className="whitespace-nowrap text-[min(28px,6.6vw)] font-bold leading-tight text-navy-950 sm:text-[32px]">
           スノーボードの技の種類一覧
         </h1>
         <p className="max-w-[720px] text-[15px] leading-[1.8] text-sub">

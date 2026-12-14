@@ -19,7 +19,7 @@ export function NightSection() {
       className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-4 px-4 pb-6 pt-12 sm:gap-5 sm:px-6 sm:pt-14"
       style={{ animationDelay: "0.25s" }}
     >
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <SectionHeading
           eyebrow="NIGHT SKI"
           icon="moon"
@@ -28,7 +28,7 @@ export function NightSection() {
         />
         <Link
           href="/night"
-          className="tlink shrink-0 text-sm font-semibold text-navy-700"
+          className="tlink ml-auto shrink-0 text-sm font-semibold text-navy-700"
         >
           すべて見る →
         </Link>
