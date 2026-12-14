@@ -89,12 +89,13 @@ export const CLOSURES: Closure[] = [
     resortId: "shiga-kumanoyu",
     from: "2026-12-09",
     reason:
-      "雨でコースが途切れたため運休。天然雪と人工降雪でコースを直せ次第、営業を再開すると発表されています。",
+      "雨でコースが途切れたため運休。12/15（火）からの再営業を予定していると発表されています（滑走可能コースは現在なし）。",
     source: {
       label: "熊の湯スキー場 公式サイト（運休のお知らせ）",
       url: "https://www.kumanoyu.co.jp/lift/",
     },
-    checkedAt: "2026-12-09T14:30",
+    // 12/15の再開は「予定」のため until は入れない（公式 2026-12-14 7:30更新）
+    checkedAt: "2026-12-14T13:55",
   },
   {
     resortId: "okutadami",
