@@ -1,6 +1,12 @@
 import { IconHeading } from "@/components/IconHeading";
 import { LEVELS } from "@/components/LevelBar";
-import type { Course, CourseLevel, ResortCourses } from "@/lib/course-types";
+import type {
+  Course,
+  CourseLevel,
+  CourseStatus,
+  ResortCourseStatus,
+  ResortCourses,
+} from "@/lib/course-types";
 import { formatJaDate } from "@/lib/site";
 import { card } from "./styles";
 
@@ -8,6 +14,35 @@ const LEVEL: Record<CourseLevel, { label: string; color: string }> =
   Object.fromEntries(
     LEVELS.map((l) => [l.key, { label: l.label, color: l.color }]),
   ) as Record<CourseLevel, { label: string; color: string }>;
+
+/** 滑走状況の表示（色だけに頼らないよう、記号と文字も出す） */
+const STATUS: Record<
+  CourseStatus,
+  { mark: string; label: string; className: string }
+> = {
+  open: {
+    mark: "○",
+    label: "滑走可",
+    className: "bg-[#E7F6EC] text-[#166534]",
+  },
+  partial: {
+    mark: "△",
+    label: "一部可",
+    className: "bg-[#FEF3C7] text-[#92400E]",
+  },
+  closed: {
+    mark: "×",
+    label: "不可",
+    className: "bg-[#F1F5F9] text-[#475569]",
+  },
+};
+
+/** "2026-12-15T11:40" → "12月15日 11:40" */
+const formatJaDateTime = (iso: string) => {
+  const [date, time] = iso.split("T");
+  const [, m, d] = date.split("-").map(Number);
+  return time ? `${m}月${d}日 ${time}` : `${m}月${d}日`;
+};
 
 /** 最初に出すコースの数。これより2本以上多いときだけ、残りを折りたたむ */
 const SHOWN = 10;
@@ -20,9 +55,17 @@ const levelsOf = (c: Course): CourseLevel[] =>
   c.level === undefined ? [] : Array.isArray(c.level) ? c.level : [c.level];
 
 /** コース一覧：コース名・レベル・滑走距離・最大斜度（公式に載っている項目だけ列を出す） */
-export function CourseSection({ data }: { data?: ResortCourses }) {
+export function CourseSection({
+  data,
+  status,
+}: {
+  data?: ResortCourses;
+  /** 今日の滑走状況（今日確かめたものがあるときだけ渡す） */
+  status?: ResortCourseStatus;
+}) {
   if (!data || data.courses.length === 0) return null;
   const { courses } = data;
+  const hasStatus = status !== undefined;
   const hasLevel = courses.some((c) => c.level !== undefined);
   const hasLength = courses.some((c) => c.length !== undefined);
   const hasSlope = courses.some((c) => c.maxSlope !== undefined);
@@ -51,18 +94,27 @@ export function CourseSection({ data }: { data?: ResortCourses }) {
         <table className="w-full text-sm">
           <thead className="bg-[#F8FAFC] text-left text-xs text-sub">
             <tr>
-              <th scope="col" className="px-4 py-2.5 font-medium">
+              <th scope="col" className="py-2.5 pr-2 pl-3 font-medium sm:px-4">
                 コース名
               </th>
+              {/* スマホではコース名の下に出し、列は sm 以上だけ（列が増えてコース名が細くならないように） */}
+              {hasStatus && (
+                <th
+                  scope="col"
+                  className="hidden whitespace-nowrap px-3 py-2.5 font-medium sm:table-cell"
+                >
+                  今日
+                </th>
+              )}
               {hasLevel && (
-                <th scope="col" className="px-3 py-2.5 font-medium">
+                <th scope="col" className="px-2 py-2.5 font-medium sm:px-3">
                   レベル
                 </th>
               )}
               {hasLength && (
                 <th
                   scope="col"
-                  className="whitespace-nowrap px-3 py-2.5 text-right font-medium"
+                  className="whitespace-nowrap px-2 py-2.5 text-right font-medium sm:px-3"
                 >
                   長さ
                 </th>
@@ -70,7 +122,7 @@ export function CourseSection({ data }: { data?: ResortCourses }) {
               {hasSlope && (
                 <th
                   scope="col"
-                  className="whitespace-nowrap px-4 py-2.5 text-right font-medium"
+                  className="whitespace-nowrap py-2.5 pr-3 pl-2 text-right font-medium sm:px-4"
                 >
                   最大斜度
                 </th>
@@ -84,23 +136,36 @@ export function CourseSection({ data }: { data?: ResortCourses }) {
                 key={c.name}
                 className={`border-t border-line ${folded && i >= SHOWN ? "more" : ""}`}
               >
-                <th scope="row" className="px-4 py-2.5 text-left font-semibold">
-                  {c.name}
+                <th
+                  scope="row"
+                  className="min-w-[9.4em] py-2.5 pr-2 pl-3 text-left font-semibold sm:min-w-0 sm:px-4"
+                >
+                  <CourseName name={c.name} />
+                  {hasStatus && (
+                    <span className="mt-1 block sm:hidden">
+                      <StatusPill value={status.courses[c.name]} hideEmpty />
+                    </span>
+                  )}
                 </th>
+                {hasStatus && (
+                  <td className="hidden px-3 py-2.5 sm:table-cell">
+                    <StatusPill value={status.courses[c.name]} />
+                  </td>
+                )}
                 {hasLevel && (
-                  <td className="px-3 py-2.5">
+                  <td className="px-2 py-2.5 sm:px-3">
                     <LevelPills levels={levelsOf(c)} />
                   </td>
                 )}
                 {hasLength && (
-                  <td className="whitespace-nowrap px-3 py-2.5 text-right tabular-nums">
+                  <td className="whitespace-nowrap px-2 py-2.5 text-right tabular-nums sm:px-3">
                     {c.length !== undefined
                       ? `${c.length.toLocaleString("ja-JP")} m`
                       : "—"}
                   </td>
                 )}
                 {hasSlope && (
-                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums">
+                  <td className="whitespace-nowrap py-2.5 pr-3 pl-2 text-right tabular-nums sm:px-4">
                     {c.maxSlope !== undefined
                       ? `${formatSlope(c.maxSlope)}°`
                       : "—"}
@@ -118,6 +183,23 @@ export function CourseSection({ data }: { data?: ResortCourses }) {
         >
           残り{courses.length - SHOWN}本も見る
         </label>
+      )}
+      {status && (
+        <p className="text-xs leading-[1.7] text-sub">
+          今日の滑走状況は、
+          {formatJaDateTime(status.observedAt ?? status.checkedAt)}
+          時点の公式発表（
+          <a
+            href={status.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tlink"
+          >
+            {status.source.label}
+            <span className="sr-only">（新しいタブで開く）</span>
+          </a>
+          ）です。1日2回（朝・昼）確認しています。最新の状況は公式で確かめてください。
+        </p>
       )}
       <p className="text-xs leading-[1.7] text-sub">
         出典：
@@ -154,6 +236,67 @@ function LevelPills({ levels }: { levels: CourseLevel[] }) {
           {LEVEL[l].label}
         </span>
       ))}
+    </span>
+  );
+}
+
+/**
+ * 途中で改行しないまとまり（スマホでコース名が折り返すときのため）。
+ * 「コース」「ゲレンデ」と、その直前の「ー」で終わるカタカナ語（「ファミリー」など）。
+ * 「ー」で終わる語を分けると「ファミリ／ーコース」のように崩れるため、まとめて送る
+ */
+const NO_BREAK = /((?:[ァ-ヴ]+ー)?(?:コース|ゲレンデ))/;
+
+/** まとめて送る長さの上限（スマホのコース名の列は8文字ほどで折り返す） */
+const MAX_GROUP = 8;
+
+/**
+ * コース名。「うさぎ早い道のコ／ース」のように語の途中で折り返さないよう、
+ * 「コース」「ゲレンデ」をひとまとまりにする（「うさぎ早い道の／コース」「はくのり／ファミリーコース」になる）
+ */
+function CourseName({ name }: { name: string }) {
+  const parts = name
+    .split(NO_BREAK)
+    .filter((p) => p !== "")
+    // まとめると1行（8文字ほど）に収まらない長さなら、「コース」「ゲレンデ」だけをまとめる
+    .flatMap((p) =>
+      NO_BREAK.test(p) && p.length > MAX_GROUP
+        ? p.split(/(コース|ゲレンデ)/).filter((q) => q !== "")
+        : [p],
+    );
+  return (
+    <>
+      {parts.map((p, i) =>
+        NO_BREAK.test(p) ? (
+          // 同じ語が1つの名前に2回出ることもあるので、位置をキーに含める
+          // biome-ignore lint/suspicious/noArrayIndexKey: 名前を分けた固定の並びで、入れ替わらない
+          <span key={`${p}-${i}`} className="whitespace-nowrap">
+            {p}
+          </span>
+        ) : (
+          p
+        ),
+      )}
+    </>
+  );
+}
+
+function StatusPill({
+  value,
+  hideEmpty = false,
+}: {
+  value?: CourseStatus;
+  /** 公式に載っていないコースは何も出さない（スマホでコース名の下に出すとき） */
+  hideEmpty?: boolean;
+}) {
+  if (!value) return hideEmpty ? null : <span className="text-sub">—</span>;
+  const st = STATUS[value];
+  return (
+    <span
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 text-xs font-semibold ${st.className}`}
+    >
+      <span aria-hidden="true">{st.mark}</span>
+      {st.label}
     </span>
   );
 }
