@@ -16,7 +16,7 @@ import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
 import { driveEstimates } from "@/lib/drive";
 import { getRental } from "@/lib/rentals";
-import { coursesFor } from "@/lib/resort-courses";
+import { courseStatusFor, coursesFor } from "@/lib/resort-courses";
 import { resortSpecs } from "@/lib/resort-specs";
 import { getResort, resorts } from "@/lib/resorts";
 import {
@@ -88,7 +88,10 @@ export default async function ResortPage({ params }: Props) {
           <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
           <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
-          <CourseSection data={coursesFor(r.id)} />
+          <CourseSection
+            data={coursesFor(r.id)}
+            status={courseStatusFor(r.id, todayInTokyo())}
+          />
           <TicketSection tickets={tickets} officialUrl={r.url} />
           <RentalSection rental={getRental(r.id)} />
           <ResortMap resort={r} />
