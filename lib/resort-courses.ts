@@ -3411,6 +3411,46 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-14",
   },
+  komaruyama: {
+    courses: [
+      { name: "第一ゲレンデ", level: "beginner", length: 500, maxSlope: 11 },
+      {
+        name: "第二ゲレンデ",
+        level: ["beginner", "intermediate"],
+        length: 500,
+        maxSlope: 14,
+      },
+      {
+        name: "第三ゲレンデ",
+        level: ["intermediate", "advanced"],
+        length: 300,
+        maxSlope: 38,
+      },
+      {
+        name: "パノラマコース",
+        level: ["beginner", "intermediate"],
+        length: 1000,
+      },
+    ],
+    source: {
+      label: "北志賀小丸山スキー場 公式サイト",
+      url: "https://www.komaruyama.jp/komaruyama/",
+    },
+    checkedAt: "2026-12-14",
+  },
+  "nikko-yumoto": {
+    courses: [
+      { name: "Aコース", level: "beginner" },
+      { name: "Bコース" },
+      { name: "Cコース" },
+      { name: "Dコース", level: "intermediate" },
+    ],
+    source: {
+      label: "日光湯元温泉スキー場 公式サイト",
+      url: "https://nikkoyumoto-ski.com/guide.html",
+    },
+    checkedAt: "2026-12-14",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
