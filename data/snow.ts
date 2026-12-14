@@ -127,10 +127,10 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "togakushi",
     depth: 5,
     source: {
-      label: "戸隠スキー場 公式サイト（トップの積雪・2026/12/14表示）",
+      label: "戸隠スキー場 公式サイト（トップの積雪・2026/12/15表示）",
       url: "https://www.togakusi.com/ski/",
     },
-    checkedAt: "2026-12-14T06:30",
+    checkedAt: "2026-12-15T06:10",
   },
   {
     resortId: "gala",
