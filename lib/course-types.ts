@@ -18,3 +18,18 @@ export type ResortCourses = {
   /** 出典で確かめた日（YYYY-MM-DD） */
   checkedAt: string;
 };
+
+/** その日のコースの滑走状況。open＝滑走可、partial＝一部滑走可（上部のみ等）、closed＝滑走不可 */
+export type CourseStatus = "open" | "partial" | "closed";
+
+/** スキー場ごとの、その日のコースの滑走状況（公式のゲレンデ情報・コースオープン状況から取る） */
+export type ResortCourseStatus = {
+  resortId: string;
+  /** コース名 → 滑走状況。コース名は lib/resort-courses.ts と同じ表記にする。公式に載っていないコースは入れない */
+  courses: Record<string, CourseStatus>;
+  source: { label: string; url: string };
+  /** 公式が示している更新時刻（YYYY-MM-DDTHH:mm）。書かれていなければ入れない */
+  observedAt?: string;
+  /** 公式サイトで確かめた日時（YYYY-MM-DDTHH:mm、日本時間） */
+  checkedAt: string;
+};

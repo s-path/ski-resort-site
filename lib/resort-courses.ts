@@ -1,4 +1,5 @@
-import type { ResortCourses } from "./course-types";
+import { COURSE_STATUS } from "@/data/course-status";
+import type { ResortCourseStatus, ResortCourses } from "./course-types";
 
 /**
  * スキー場ごとのコース一覧（公式サイトのコース紹介・ゲレンデマップで確かめたものだけ）。
@@ -3575,4 +3576,38 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
 
 export function coursesFor(id: string): ResortCourses | undefined {
   return RESORT_COURSES[id];
+}
+
+/**
+ * コースの滑走状況のデータが、コース一覧と食い違っていないか確かめる。
+ * 一覧にないスキー場・コース名があれば、build のときにエラーで止める（名前の書き間違いを本番に出さないため）
+ */
+function assertCourseStatusNames(list: ResortCourseStatus[]) {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  for (const s of list) {
+    if (seen.has(s.resortId)) problems.push(`${s.resortId}: 2回書かれている`);
+    seen.add(s.resortId);
+    const names = new Set(
+      RESORT_COURSES[s.resortId]?.courses.map((c) => c.name),
+    );
+    if (names.size === 0) problems.push(`${s.resortId}: コース一覧がない`);
+    for (const name of Object.keys(s.courses)) {
+      if (names.size > 0 && !names.has(name))
+        problems.push(`${s.resortId}: 「${name}」はコース一覧にない`);
+    }
+  }
+  if (problems.length > 0)
+    throw new Error(`data/course-status.ts の誤り\n${problems.join("\n")}`);
+}
+assertCourseStatusNames(COURSE_STATUS);
+
+/** 今日確かめたコースの滑走状況（確認した日が今日でなければ出さない） */
+export function courseStatusFor(
+  id: string,
+  today: string,
+): ResortCourseStatus | undefined {
+  return COURSE_STATUS.find(
+    (s) => s.resortId === id && s.checkedAt.slice(0, 10) === today,
+  );
 }
