@@ -8,4 +8,16 @@ import type { ResortCourseStatus } from "@/lib/course-types";
 // - 確認した日（checkedAt の日付）が今日のものだけ表示する。翌日になると自動で出なくなる
 // - 今季休業・オープン前・一時休業のスキー場は入れない（コース単位の状況ではないため）
 
-export const COURSE_STATUS: ResortCourseStatus[] = [];
+export const COURSE_STATUS: ResortCourseStatus[] = [
+  {
+    resortId: "goryu",
+    // 今日の日付で更新されていたのは いいもり だけ（アルプス平・とおみは 12/14 16:57 更新のため入れない）
+    courses: { いいもりゲレンデ: "closed" },
+    source: {
+      label: "エイブル白馬五竜 公式サイト（ゲレンデ状況）",
+      url: "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
+    },
+    observedAt: "2026-12-15T05:07",
+    checkedAt: "2026-12-15T06:00",
+  },
+];
