@@ -11,7 +11,7 @@ export function OpenSection() {
       className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-6 px-4 sm:px-6 pb-6 pt-12 sm:pt-14"
       style={{ animationDelay: "0.2s" }}
     >
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <SectionHeading
           eyebrow="OPEN STATUS"
           icon="calendar"

@@ -478,3 +478,10 @@ tbody tr:hover {
   font-size: 13px;
   color: #6b7280;
 }
+
+/* 見出しは日本語の文節の切れ目で折り返す（「スキ／ー場」のような途中での改行を防ぐ。対応ブラウザのみ） */
+h1,
+h2,
+h3 {
+  word-break: auto-phrase;
+}

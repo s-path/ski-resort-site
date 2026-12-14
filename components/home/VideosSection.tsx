@@ -13,7 +13,7 @@ export function VideosSection() {
       className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-4 px-4 pt-8 sm:gap-5 sm:px-6 sm:pt-12"
       style={{ animationDelay: "0.1s" }}
     >
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <SectionHeading
           eyebrow="VIDEOS"
           icon="play"
@@ -22,7 +22,7 @@ export function VideosSection() {
         />
         <Link
           href="/videos"
-          className="tlink shrink-0 text-sm font-semibold text-navy-700"
+          className="tlink ml-auto shrink-0 text-sm font-semibold text-navy-700"
         >
           すべて見る →
         </Link>
