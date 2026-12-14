@@ -3451,6 +3451,95 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-14",
   },
+  "karuizawa-snowpark": {
+    courses: [
+      { name: "アゼリアコース", level: "advanced", length: 290, maxSlope: 32 },
+      {
+        name: "ベリーコース",
+        level: "intermediate",
+        length: 530,
+        maxSlope: 19,
+      },
+      {
+        name: "キャベツコース",
+        level: "intermediate",
+        length: 320,
+        maxSlope: 19,
+      },
+      { name: "ディアコース", level: "beginner", length: 980, maxSlope: 16 },
+      { name: "エッグコース", level: "beginner", length: 470, maxSlope: 8 },
+      { name: "ファミリーコース", level: "beginner", length: 270, maxSlope: 8 },
+    ],
+    source: {
+      label: "軽井沢スノーパーク 公式サイト",
+      url: "https://karuizawa-snowpark.com/areaguide/",
+    },
+    checkedAt: "2026-12-14",
+  },
+  romance: {
+    courses: [
+      {
+        name: "パイオニアコース",
+        level: "advanced",
+        length: 870,
+        maxSlope: 46,
+      },
+      {
+        name: "ウッドランコース",
+        level: "advanced",
+        length: 1300,
+        maxSlope: 46,
+      },
+      {
+        name: "パッションコース",
+        level: ["intermediate", "advanced"],
+        length: 1200,
+        maxSlope: 20,
+      },
+      {
+        name: "スカイコース",
+        level: ["beginner", "intermediate"],
+        length: 1200,
+        maxSlope: 20,
+      },
+      {
+        name: "シルクコース",
+        level: ["intermediate", "advanced"],
+        length: 600,
+        maxSlope: 30,
+      },
+      {
+        name: "アモーレコース",
+        level: ["intermediate", "advanced"],
+        length: 540,
+        maxSlope: 26,
+      },
+      {
+        name: "ヤマビココース",
+        level: ["beginner", "intermediate"],
+        length: 600,
+        maxSlope: 23,
+      },
+      {
+        name: "パーフェクトコース",
+        level: "beginner",
+        length: 750,
+        maxSlope: 17,
+      },
+      { name: "ロマンスコース", level: "beginner", length: 650, maxSlope: 13 },
+      {
+        name: "ファミリーコース",
+        level: "beginner",
+        length: 800,
+        maxSlope: 12,
+      },
+    ],
+    source: {
+      label: "スノーリゾート ロマンスの神様 公式サイト",
+      url: "https://kijimadaira-ski.com/gelande/",
+    },
+    checkedAt: "2026-12-14",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {
