@@ -19,6 +19,8 @@ SPEC=json.load(open(f"/tmp/video-{ID}.json"))
 V=SPEC["video"]
 ITEMS=SPEC["sections"][0]["items"]
 STAT=SPEC.get("stat")
+_y,_m,_d=(SPEC.get("asOf") or SPEC["date"]).split("-")
+AS_OF_TEXT=f"{int(_y)}/{int(_m)}/{int(_d)}時点の情報"
 OUT_DIR=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","public","videos")
 WORK=f"/tmp/video-work-{ID}"; os.makedirs(WORK,exist_ok=True)
 def md(label):
@@ -132,6 +134,8 @@ def s1(t):
     f=fit(ld,V["subtitle"],"Bold",64,SAFE_RIGHT-90,40)
     ld.text((86,yy),V["subtitle"],font=f,fill=SUB)
     ww=int(min(ld.textlength(V["subtitle"],font=f),SAFE_RIGHT-90)*ease((t-0.7)/0.5)); ld.rectangle([86,yy+96,86+ww,yy+110],fill=LEMON)
+    # いつ時点の情報か（動画はあとから直せないので、タイトル画面に日付を入れる）
+    ld.text((86,yy+150),AS_OF_TEXT,font=font("Bold",40),fill=SUB)
     alpha_layer(img,L,k)
     return img
 
