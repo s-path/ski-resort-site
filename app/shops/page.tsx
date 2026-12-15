@@ -66,6 +66,9 @@ export default function ShopsPage() {
         <p className="text-sm leading-[1.8] text-[#4B5563]">
           神田スポーツ店街の年に一度のお祭り。小川広場にスキー場や観光地のブースが並び、リフト券の販売や抽選会もあります。加盟店での買い物で景品が当たる感謝セールも。2026年は10月24日（土）・25日（日）に開かれました。
         </p>
+        <Link href="/shops/kanda" className="tlink w-fit text-sm font-semibold">
+          神田のお店を目的別に見る（神田のスノボショップ）
+        </Link>
         <a
           href="https://sports-kanda.com/"
           target="_blank"

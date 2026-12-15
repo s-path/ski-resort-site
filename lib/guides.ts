@@ -1,4 +1,5 @@
 import {
+  isPostponed,
   openingSortKey,
   type Prefecture,
   type Resort,
@@ -148,4 +149,14 @@ export function newYearResorts() {
           r.openingDate <= NEW_YEAR_BY),
     ),
   );
+}
+
+/** 一時休業中・オープン延期中・今季休業のスキー場（/postponed） */
+export function postponedGroups() {
+  const sorted = byOpening(resorts);
+  return {
+    paused: sorted.filter((r) => r.status === "paused"),
+    postponed: sorted.filter((r) => isPostponed(r)),
+    closed: sorted.filter((r) => r.status === "closed"),
+  };
 }
