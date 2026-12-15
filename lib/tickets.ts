@@ -1395,6 +1395,91 @@ export const tickets: Record<string, TicketInfo> = {
       url: "https://www.city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html",
     },
   },
+  // 2026-12-15 に公式サイトで確認
+  "yuzawa-nakazato": {
+    season: "current",
+    adultMin: 6700,
+    adultMax: 6700,
+    ageNote: "こども＝小学生。中高生5,500円、未就学児は保護者1人につき1人無料",
+    rows: [
+      { label: "1日券", adult: "6,700円", child: "3,400円" },
+      { label: "5時間券", adult: "5,400円", child: "2,600円" },
+    ],
+    notes: ["中高生料金は年齢を証明できるもの（生徒手帳など）が必要"],
+    deals: [],
+    buy: {
+      label: "公式オンライン",
+      url: "https://www.yuzawa-nakazato.com/smile-ticket/language.html",
+    },
+    source: {
+      label: "公式サイト",
+      url: "https://www.yuzawa-nakazato.com/winter/fee/",
+    },
+  },
+  // 2026-12-15 に公式サイトで確認
+  kurohime: {
+    season: "current",
+    adultMin: 5900,
+    adultMax: 6400,
+    ageNote:
+      "一般＝中学生〜59歳、シニア＝60歳以上、こども（ジュニア）＝3歳〜小学生。わんちゃんもジュニア料金",
+    rows: [
+      {
+        label: "1日券（土日祝・年末年始）",
+        adult: "6,400円",
+        child: "3,500円",
+      },
+      { label: "1日券（平日）", adult: "5,900円", child: "3,200円" },
+      {
+        label: "3時間券（土日祝・年末年始）",
+        adult: "5,400円",
+        child: "2,900円",
+      },
+      { label: "3時間券（平日）", adult: "4,900円", child: "2,600円" },
+    ],
+    notes: [
+      "シニア1日券は土日祝5,800円・平日5,300円",
+      "年末年始は2026年12月29日〜2027年1月3日",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://kurohime-kogen.co.jp/winter/fee-guide/",
+    },
+  },
+  // 2026-12-15 に公式サイトで確認
+  parada: {
+    season: "current",
+    adultMin: 5600,
+    adultMax: 5900,
+    ageNote:
+      "大人＝高校生以上、こども＝小中学生。シニア（60歳〜）平日4,800円・土日祝5,100円、小学生未満2,200円・2,500円",
+    rows: [
+      { label: "1日券（平日）", adult: "5,600円", child: "3,200円" },
+      { label: "1日券（土日祝）", adult: "5,900円", child: "3,500円" },
+      { label: "午後券（11:30〜・平日）", adult: "5,200円", child: "3,000円" },
+      {
+        label: "午後券（11:30〜・土日祝）",
+        adult: "5,500円",
+        child: "3,300円",
+      },
+      {
+        label: "ナイター券（17:00〜22:00）",
+        adult: "2,300円",
+        child: "1,500円",
+      },
+    ],
+    deals: [
+      {
+        title: "スキーこどもの日（毎月第3日曜）",
+        detail: "小学生・未就学児の当日リフト券が半額",
+      },
+    ],
+    source: {
+      label: "公式サイト",
+      url: "https://saku-parada.jp/ski/",
+    },
+  },
 };
 
 export function getTickets(id: string): TicketInfo | undefined {

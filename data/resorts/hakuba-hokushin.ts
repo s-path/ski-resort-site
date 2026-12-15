@@ -167,6 +167,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "黒姫",
     status: "planned",
     openingDate: "2026-12-24",
+    url: "https://kurohime-kogen.co.jp/winter/",
     stats: [
       { label: "コース数", value: "13" },
       { label: "リフト数", value: "6" },
