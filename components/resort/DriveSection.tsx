@@ -36,7 +36,8 @@ export function DriveSection({
               key={e.station.id}
               className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-start sm:gap-6 sm:px-5"
             >
-              <div className="flex shrink-0 items-center gap-2 sm:w-[112px] sm:pt-0.5">
+              {/* 駅名と「最寄り」は縦に並べる（横だと幅の狭い列で窮屈になる） */}
+              <div className="flex shrink-0 flex-col items-start gap-1 sm:w-[112px] sm:pt-0.5">
                 <span className="font-bold text-navy-950">
                   {e.station.name}
                 </span>
