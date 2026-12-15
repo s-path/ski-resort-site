@@ -86,11 +86,15 @@ const SPECS: VideoSpec[] = [
   kandaShops20261216,
 ];
 
-const ALL: ShortVideo[] = SPECS.map((s) => ({
-  ...s,
-  src: `/videos/${s.id}.mp4`,
-  poster: `/videos/${s.id}.jpg`,
-})).sort((a, b) => b.date.localeCompare(a.date));
+// 新しい順。同じ公開日なら、あとから SPECS に足したものを先にする
+const ALL: ShortVideo[] = [...SPECS]
+  .reverse()
+  .map((s) => ({
+    ...s,
+    src: `/videos/${s.id}.mp4`,
+    poster: `/videos/${s.id}.jpg`,
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date));
 
 /**
  * 公開日（東京の日付）を過ぎた動画だけを新しい順に返す。

@@ -258,18 +258,13 @@ tbody tr:hover {
   clip-path: inset(-60% 100% -60% -30%);
   animation: write 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) 0.6s forwards;
 }
+/* スマホ以外は同じ作り：文章の右に重ねて置き、画面幅に合わせて縮める（タブレットで段落ちさせない） */
 .snowmark {
   position: absolute;
-  left: 760px;
+  left: min(760px, 66%);
   top: 50%;
   transform: translateY(-50%) rotate(-6deg);
   pointer-events: none;
-}
-@media (max-width: 1100px) {
-  .snowmark {
-    position: static;
-    transform: rotate(-6deg);
-  }
 }
 
 /* トップの技の一覧：技の名前を横へ流し続ける。触れている間は止める */
@@ -315,6 +310,30 @@ tbody tr:hover {
   }
   .marquee-mask {
     overflow-x: auto;
+  }
+}
+
+/* トップの動画まとめ：選ばれている動画を少し拡大し、サムネイルをゆっくりズームする */
+.video-slide {
+  transform-origin: left center;
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease;
+  opacity: 0.9;
+}
+.video-slide[data-active="true"] {
+  transform: scale(1.04);
+  opacity: 1;
+}
+.video-slide[data-active="true"] img {
+  animation: slide-zoom 5s linear forwards;
+}
+@keyframes slide-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
   }
 }
 

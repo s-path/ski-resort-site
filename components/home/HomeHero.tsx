@@ -28,7 +28,7 @@ export function HomeHero() {
 
       <div className="reveal relative mx-auto flex max-w-[1200px] flex-col gap-4 px-4 pb-6 pt-5 sm:gap-5 sm:px-6 sm:pb-10 sm:pt-12">
         <div className="relative flex flex-wrap items-center gap-x-14 gap-y-2 sm:gap-y-6">
-          <div className="flex max-w-[760px] flex-col gap-2 sm:gap-3">
+          <div className="flex max-w-[760px] flex-col gap-2 sm:max-w-[min(740px,62%)] sm:gap-3">
             <div className="flex items-center justify-between gap-3">
               <p className="text-[11px] font-semibold tracking-[0.08em] text-navy-700 sm:text-xs">
                 2026–27 SEASON
@@ -64,7 +64,7 @@ export function HomeHero() {
             aria-hidden="true"
             className="snowmark hidden font-script leading-none text-white sm:flex sm:flex-col"
             style={{
-              fontSize: "clamp(48px, 9vw, 130px)",
+              fontSize: "clamp(56px, 10vw, 130px)",
               textShadow:
                 "0 2px 18px rgba(10,31,68,0.35), 0 1px 2px rgba(10,31,68,0.25)",
               padding: "0.1em 0.25em",
