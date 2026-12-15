@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { publishedVideos } from "@/lib/videos";
 import { SectionHeading } from "./SectionHeading";
+import { VideoCarousel } from "./VideoCarousel";
 
-/** トップの動画まとめ（新しい4本） */
+/** トップの動画まとめ（新しい順に8本。5秒ごとに次へ進む） */
 export function VideosSection() {
   const videos = publishedVideos();
   if (videos.length === 0) return null;
@@ -27,17 +27,7 @@ export function VideosSection() {
           すべて見る →
         </Link>
       </div>
-      {/* スマホは横スクロール（スクロールバーは出さない）。PCは4列 */}
-      <ul className="no-scrollbar -mx-4 flex max-w-[100vw] gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:max-w-none sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0">
-        {videos.slice(0, 4).map((v) => (
-          <li
-            key={v.id}
-            className="w-[42vw] max-w-[200px] shrink-0 sm:w-auto sm:max-w-none"
-          >
-            <ShortVideoCard video={v} />
-          </li>
-        ))}
-      </ul>
+      <VideoCarousel videos={videos.slice(0, 8)} />
     </section>
   );
 }
