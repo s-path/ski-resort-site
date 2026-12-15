@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { GuidePage, ResortList } from "@/components/GuidePage";
 import { byOpening } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
 
-const title = "関東から行けるスキー場のオープン日一覧【2026-27】";
-const description = `群馬・栃木・新潟・長野・山梨など、関東から行けるスキー場${resorts.length}か所の2026-27シーズンのオープン日を早い順にまとめました。営業中のスキー場と大人1日券の料金も一覧で比べられます。`;
+const title =
+  "スキー場はいつから？関東から行けるスキー場のオープン日一覧【2026-27】";
+const description = `群馬・栃木・新潟・長野・山梨のスキー場はいつからオープン？関東から行けるスキー場${resorts.length}か所の2026-27シーズンのオープン日を早い順にまとめました。県ごとの絞り込み、営業中のスキー場、大人1日券の料金も一覧で比べられます。`;
 
 export const metadata: Metadata = pageMetadata("/opening", title, description);
 
@@ -23,6 +25,13 @@ export default function OpeningPage() {
       items={items}
       prefFilter
     >
+      <p className="text-sm leading-[1.8] text-[#4B5563]">
+        雨や雪不足でオープンを延期しているスキー場、一時休業中のスキー場は
+        <Link href="/postponed" className="tlink font-semibold">
+          オープン延期・一時休業中のスキー場
+        </Link>
+        にまとめています。
+      </p>
       <ResortList items={items} />
     </GuidePage>
   );

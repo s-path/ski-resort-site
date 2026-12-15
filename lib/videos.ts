@@ -11,6 +11,9 @@ import newYear20261209 from "@/content/videos/2026-12-09-new-year.json";
 import seasonPass20261211 from "@/content/videos/2026-12-11-season-pass.json";
 import shuttle20261213 from "@/content/videos/2026-12-13-shuttle.json";
 import nearTokyo20261215 from "@/content/videos/2026-12-15-near-tokyo.json";
+import openThisWeekend20261215 from "@/content/videos/2026-12-15-open-this-weekend.json";
+import reopen20261215 from "@/content/videos/2026-12-15-reopen.json";
+import kandaShops20261216 from "@/content/videos/2026-12-16-kanda-shops.json";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
@@ -78,6 +81,9 @@ const SPECS: VideoSpec[] = [
   seasonPass20261211,
   shuttle20261213,
   nearTokyo20261215,
+  openThisWeekend20261215,
+  reopen20261215,
+  kandaShops20261216,
 ];
 
 const ALL: ShortVideo[] = SPECS.map((s) => ({
