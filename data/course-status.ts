@@ -11,13 +11,14 @@ import type { ResortCourseStatus } from "@/lib/course-types";
 export const COURSE_STATUS: ResortCourseStatus[] = [
   {
     resortId: "goryu",
-    // 今日の日付で更新されていたのは いいもり だけ（アルプス平・とおみは 12/14 16:57 更新のため入れない）
+    // 今日の日付で更新されていたのは いいもり だけ（アルプス平・とおみは 12/15 16:44、Hakuba47 は 12/15 08:05 更新のため入れない）
+    // いいもりは公式のコース14本すべて「滑走不可」
     courses: { いいもりゲレンデ: "closed" },
     source: {
       label: "エイブル白馬五竜 公式サイト（ゲレンデ状況）",
       url: "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
     },
-    observedAt: "2026-12-15T05:07",
-    checkedAt: "2026-12-15T06:00",
+    observedAt: "2026-12-16T07:07",
+    checkedAt: "2026-12-16T07:55",
   },
 ];
