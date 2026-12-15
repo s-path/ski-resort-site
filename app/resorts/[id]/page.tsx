@@ -106,7 +106,11 @@ export default async function ResortPage({ params }: Props) {
             data={coursesFor(r.id)}
             status={courseStatusFor(r.id, todayInTokyo())}
           />
-          <TicketSection tickets={tickets} officialUrl={r.url} />
+          <TicketSection
+            tickets={tickets}
+            officialUrl={r.url}
+            resortName={r.name}
+          />
           <RentalSection rental={getRental(r.id)} />
           <SchoolSection lessons={schoolLessonsFor(r.id)} />
           <ResortMap resort={r} />

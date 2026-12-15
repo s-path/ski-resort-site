@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { IconHeading } from "@/components/IconHeading";
 import { formatShortDate } from "@/lib/resorts";
 import {
@@ -22,9 +23,12 @@ function todayInTokyo() {
 export function TicketSection({
   tickets: t,
   officialUrl,
+  resortName,
 }: {
   tickets?: TicketInfo;
   officialUrl?: string;
+  /** 見出しに入れるスキー場名（「〇〇のリフト券を安く買う方法」） */
+  resortName?: string;
 }) {
   if (!t) {
     return (
@@ -115,10 +119,26 @@ export function TicketSection({
 
       {deals.length > 0 && (
         <div className="flex flex-col gap-3">
-          <h3 className="flex items-center gap-2 text-[15px] font-bold text-navy-950">
+          <h3
+            id="deals"
+            className="flex scroll-mt-24 items-center gap-2 text-[15px] font-bold text-navy-950"
+          >
             <Icon name="deal" size={16} className="text-navy-700" />
-            お得な買い方
+            {resortName
+              ? `${resortName}のリフト券を安く買う方法`
+              : "お得な買い方"}
           </h3>
+          <p className="text-sm leading-relaxed text-[#4B5563]">
+            窓口の通常料金より安く買える方法が{deals.length}
+            つあります（公式サイトで確認したもの）。
+            {deals.some((d) => d.until) &&
+              "期限のあるものは、締め切りの日付も載せています。"}
+            ほかのスキー場の早割は
+            <Link href="/early-bird" className="tlink font-semibold">
+              早割リフト券まとめ
+            </Link>
+            で比べられます。
+          </p>
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
             {deals.map((d) => (
               <li
