@@ -13,10 +13,7 @@
   },
   "video": {
     "badge": "ロングクルージング",
-    "titleLines": [
-      "いちばん長い",
-      "コースはどこ？"
-    ],
+    "titleLines": ["いちばん長い", "コースはどこ？"],
     "subtitle": "いちばん長いコースの滑走距離",
     "listHeading": "コースが長い順",
     "listCount": "5か所",

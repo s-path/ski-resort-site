@@ -13,10 +13,7 @@
   },
   "video": {
     "badge": "はじめてでも安心",
-    "titleLines": [
-      "スクールが安い",
-      "スキー場"
-    ],
+    "titleLines": ["スクールが安い", "スキー場"],
     "subtitle": "グループレッスン1コマの料金",
     "listHeading": "1コマの料金が安い順",
     "listCount": "5か所",
