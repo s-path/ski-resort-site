@@ -296,7 +296,6 @@ export const tickets: Record<string, TicketInfo> = {
         title: "早割大人1日券",
         detail: "5,000円・ICカードでそのままリフトへ",
         until: "2026-11-30",
-        url: "https://www.snownavi.com/topics/news_26110701",
       },
       {
         title: "コンビニ前売り券",

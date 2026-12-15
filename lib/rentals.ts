@@ -1,6 +1,6 @@
 /**
  * スキー場の現地レンタル料金（大人・こどもの1日、スキーまたはスノーボードのセット）。
- * 公式サイトなどで確認できたスキー場だけを載せる。2025-26の料金のままのものは season で区別する。
+ * 公式サイトで確認できたスキー場だけを載せる。2025-26の料金のままのものは season で区別する。
  */
 export const RENTAL_CHECKED_AT = "2026-12-10";
 
@@ -68,19 +68,20 @@ export const RENTALS: Rental[] = [
   {
     resortId: "gala",
     adultSet: 6500,
-    childSet: 3500,
+    childSet: 4000,
     wear: 5500,
-    note: "駅直結のスキーセンターでレンタル。Web申込・決済で受付がスムーズ",
-    season: "previous",
-    source: "https://weathernews.jp/ski/spot/35430/",
+    note: "Web申込で受付がスムーズ。事前決済の「PICK UP BOX」なら待ち時間なし（＋1,000円）",
+    season: "current",
+    source: "https://gala.co.jp/winter/rental/",
   },
   {
     resortId: "hunter",
-    adultSet: 5500,
-    childSet: 3800,
-    wear: 5000,
-    season: "previous",
-    source: "https://weathernews.jp/ski/spot/34101/",
+    adultSet: 6500,
+    childSet: 4500,
+    wear: 6000,
+    note: "Web申込ならセット5,700円・ウェア5,200円。スノーボードはSTEP ON®のセットあり",
+    season: "current",
+    source: "https://www.hunter.co.jp/winter/rental/",
   },
   {
     resortId: "yuzawa-kogen",

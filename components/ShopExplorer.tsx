@@ -121,7 +121,7 @@ export function ShopExplorer() {
                     rel="noopener noreferrer"
                     className="tlink mt-auto inline-flex w-fit items-center gap-1 text-xs text-sub"
                   >
-                    出典：{s.source.label}
+                    {s.source.label}を見る
                     <ExternalIcon />
                     <span className="sr-only">（新しいタブで開く）</span>
                   </a>
