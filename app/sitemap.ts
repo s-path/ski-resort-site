@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
+import { AREA_PAGES, areaPath } from "@/lib/area-pages";
 import { PREF_PAGES } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
 import { absoluteUrl, todayInTokyo } from "@/lib/site";
+import { STATION_PAGES, stationPath } from "@/lib/station-pages";
 import { pageUpdatedAt, resortUpdatedAt, videosUpdatedAt } from "@/lib/updated";
 import { publishedVideos } from "@/lib/videos";
 
@@ -53,6 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/site-map",
       "/privacy",
       ...PREF_PAGES.map((p) => `/area/${p.slug}`),
+      ...AREA_PAGES.map(areaPath),
+      ...STATION_PAGES.map(stationPath),
     ].map((path) => ({
       url: absoluteUrl(path),
       lastModified:

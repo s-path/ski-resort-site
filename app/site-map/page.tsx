@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GUIDE_LINKS } from "@/components/GuidePage";
 import { Icon, IconTile } from "@/components/Icons";
+import { areaPathFor } from "@/lib/area-pages";
 import { PREF_PAGES } from "@/lib/guides";
 import { AREA_GROUPS, resorts } from "@/lib/resorts";
+import { STATION_PAGES, stationPath } from "@/lib/station-pages";
 import { publishedVideos } from "@/lib/videos";
 
 const title = "サイトマップ";
@@ -98,6 +100,19 @@ export default function SiteMapPage() {
               </li>
             ))}
           </ul>
+          <Heading>
+            <IconTile name="train" />
+            駅別
+          </Heading>
+          <ul className="flex flex-col gap-1.5 text-sm">
+            {STATION_PAGES.map((s) => (
+              <li key={s.id}>
+                <Link href={stationPath(s)} className="tlink text-navy-700">
+                  {s.name}から行けるスキー場
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
 
@@ -119,7 +134,15 @@ export default function SiteMapPage() {
                 >
                   <h3 className="flex items-center gap-1.5 text-sm font-bold text-navy-950">
                     <Icon name="pin" size={14} className="text-navy-700" />
-                    {g.label}・{a.label}
+                    {areaPathFor(a.key) ? (
+                      <Link href={areaPathFor(a.key) ?? ""} className="tlink">
+                        {g.label}・{a.label}
+                      </Link>
+                    ) : (
+                      <>
+                        {g.label}・{a.label}
+                      </>
+                    )}
                     <Link
                       href={`/resorts?area=${a.key}`}
                       className="tlink ml-1 text-xs font-normal text-sub"
