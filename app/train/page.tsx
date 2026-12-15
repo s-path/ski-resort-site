@@ -7,6 +7,7 @@ import { legLabel } from "@/components/resort/TrainSection";
 import { getResort, type Resort } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
 import { formatJaDate } from "@/lib/site";
+import { STATION_PAGES, stationPath } from "@/lib/station-pages";
 import {
   allTrainRoutes,
   formatTrainMinutes,
@@ -113,6 +114,20 @@ export default function TrainPage() {
           </section>
         );
       })}
+
+      <Panel icon="train" title="駅から探す">
+        <div className="flex flex-wrap gap-2">
+          {STATION_PAGES.map((st) => (
+            <Link
+              key={st.id}
+              href={stationPath(st)}
+              className="chip inline-flex min-h-9 items-center rounded-lg border border-line bg-white px-3 text-[13px] font-semibold text-navy-700"
+            >
+              {st.name}
+            </Link>
+          ))}
+        </div>
+      </Panel>
 
       <Panel icon="sparkle" title="電車で行くときのコツ" tone="mist">
         <BulletList>

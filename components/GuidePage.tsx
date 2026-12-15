@@ -59,6 +59,10 @@ type Props = {
   prefItems?: Resort[];
   /** リード下の注意書き（スキー場ではないページ用）。省略時は更新日とスキー場の公式確認のお願い */
   note?: ReactNode;
+  /** トップと現在のページのあいだに入れるパンくず（例：県のページ） */
+  crumbs?: { label: string; href: string }[];
+  /** 見出しの横のアイコン。省略時は GUIDE_LINKS から探す */
+  icon?: IconName;
   children: ReactNode;
 };
 
@@ -71,6 +75,8 @@ export function GuidePage({
   prefFilter = false,
   prefItems,
   note,
+  crumbs = [],
+  icon,
   children,
 }: Props) {
   const jsonLd = [
@@ -84,9 +90,15 @@ export function GuidePage({
           name: "トップ",
           item: absoluteUrl("/"),
         },
+        ...crumbs.map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 2,
+          name: c.label,
+          item: absoluteUrl(c.href),
+        })),
         {
           "@type": "ListItem",
-          position: 2,
+          position: crumbs.length + 2,
           name: title,
           item: absoluteUrl(path),
         },
@@ -120,13 +132,25 @@ export function GuidePage({
         <Link href="/" className="tlink text-sub">
           トップ
         </Link>{" "}
+        {crumbs.map((c) => (
+          <span key={c.href}>
+            /{" "}
+            <Link href={c.href} className="tlink text-sub">
+              {c.label}
+            </Link>{" "}
+          </span>
+        ))}
         / <span aria-current="page">{title}</span>
       </nav>
       <header className="reveal flex flex-col gap-3">
         <div className="flex items-start gap-3">
           <span className="mt-0.5 sm:mt-1">
             <IconTile
-              name={GUIDE_LINKS.find((g) => g.href === path)?.icon ?? "sparkle"}
+              name={
+                icon ??
+                GUIDE_LINKS.find((g) => g.href === path)?.icon ??
+                "sparkle"
+              }
               size="lg"
             />
           </span>

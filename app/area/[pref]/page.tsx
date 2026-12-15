@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuidePage, ResortList } from "@/components/GuidePage";
+import { Panel } from "@/components/Panel";
 import { PrefMap } from "@/components/PrefMap";
+import { areaPagesIn, areaPath } from "@/lib/area-pages";
 import { PREF_PAGES, prefPage, resortsIn } from "@/lib/guides";
 
 type Props = { params: Promise<{ pref: string }> };
@@ -49,6 +52,21 @@ export default async function AreaPage({ params }: Props) {
       lead={description}
       items={items}
     >
+      {areaPagesIn(p.slug).length > 0 && (
+        <Panel icon="pin" title="エリアで見る">
+          <div className="flex flex-wrap gap-2">
+            {areaPagesIn(p.slug).map((a) => (
+              <Link
+                key={a.key}
+                href={areaPath(a)}
+                className="chip inline-flex min-h-9 items-center rounded-lg border border-line bg-white px-3 text-[13px] font-semibold text-navy-700"
+              >
+                {a.label}
+              </Link>
+            ))}
+          </div>
+        </Panel>
+      )}
       <ResortList items={items} />
       <PrefMap prefecture={p.prefecture} label={p.label} />
     </GuidePage>

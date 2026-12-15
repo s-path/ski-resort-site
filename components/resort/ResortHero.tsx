@@ -4,6 +4,7 @@ import { CopyUrlButton } from "@/components/CopyUrlButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ShareButton } from "@/components/ShareButton";
 import { SnsLinks } from "@/components/SnsLinks";
+import { areaPathFor } from "@/lib/area-pages";
 import type { Resort } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
 import { getSns } from "@/lib/sns";
@@ -12,6 +13,7 @@ type Props = { resort: Resort; description: string; updatedAt: string };
 
 /** 詳細ページ上部：パンくず・名前・説明・公式サイトなどのボタン */
 export function ResortHero({ resort: r, description, updatedAt }: Props) {
+  const areaHref = areaPathFor(r.areaKey);
   return (
     <section className="border-b border-line bg-mist">
       <div className="reveal mx-auto flex max-w-[1200px] flex-col gap-5 px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-8">
@@ -29,7 +31,13 @@ export function ResortHero({ resort: r, description, updatedAt }: Props) {
           <div className="flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <PrefChip prefecture={r.prefecture} />
-              <span className="text-[13px] text-sub">{r.areaLabel}</span>
+              {areaHref ? (
+                <Link href={areaHref} className="tlink text-[13px] text-sub">
+                  {r.areaLabel}
+                </Link>
+              ) : (
+                <span className="text-[13px] text-sub">{r.areaLabel}</span>
+              )}
               <StatusBadge resort={r} />
             </div>
             <h1 className="text-[28px] font-bold leading-tight text-navy-950 sm:text-[40px]">
