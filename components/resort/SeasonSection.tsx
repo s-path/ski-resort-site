@@ -1,7 +1,7 @@
 import { StatusBadge } from "@/components/Badges";
 import { IconHeading } from "@/components/IconHeading";
 import type { Closure, Resort } from "@/lib/resorts";
-import { openingSentence } from "@/lib/seo";
+import { openingAnswer, openingQuestion } from "@/lib/seo";
 import { formatJaDate } from "@/lib/site";
 import { adultPriceLabel, type TicketInfo } from "@/lib/tickets";
 import { card } from "./styles";
@@ -54,11 +54,22 @@ export function SeasonSection({
         </div>
       </dl>
       {r.closure && <ClosureNotice closure={r.closure} />}
-      <p className="text-sm leading-[1.8] text-[#4B5563]">
-        {r.name}は{r.prefecture}・{r.areaLabel}のスキー場です。
-        {openingSentence(r)}
-        オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。
-      </p>
+      {r.status === "closed" ? (
+        <p className="text-sm leading-[1.8] text-[#4B5563]">
+          {r.name}は{r.prefecture}・{r.areaLabel}のスキー場です。
+          {openingAnswer(r)}
+        </p>
+      ) : (
+        <div className="flex flex-col gap-1">
+          <h3 className="text-[15px] font-bold text-navy-950">
+            {openingQuestion(r)}
+          </h3>
+          <p className="text-sm leading-[1.8] text-[#4B5563]">
+            {openingAnswer(r)}
+            {r.name}は{r.prefecture}・{r.areaLabel}のスキー場です。
+          </p>
+        </div>
+      )}
     </section>
   );
 }

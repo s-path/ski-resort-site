@@ -14,7 +14,7 @@ const EARLY_DEAL = /早割|前売/;
  */
 export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
   if (r.status === "closed") return `${r.name} 2026-27 今季は営業休止`;
-  const parts = ["オープン日"];
+  const parts = [openingTitlePart(r)];
   if (t) {
     parts.push("リフト券料金");
     const deals = today ? activeDeals(t, today) : t.deals;
@@ -23,6 +23,26 @@ export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
     else if (deals.length > 0) parts.push("割引");
   }
   return `${r.name} 2026-27 ${parts.join("・")}`;
+}
+
+/**
+ * title の先頭に置く営業状況。検索結果を見ただけでオープン日が分かるように日付を入れる。
+ * 例：「オープン日は12/19」「オープン日12/6・営業中」「オープン延期」「一時休業中」
+ */
+export function openingTitlePart(r: Resort): string {
+  if (r.status === "paused") return "一時休業中";
+  if (r.status === "open" && r.openingDate)
+    return `オープン日${formatShortDate(r.openingDate)}・営業中`;
+  if (r.status === "open") return "営業中";
+  if (isPostponed(r)) return "オープン延期";
+  if (r.openingDate) return `オープン日は${formatShortDate(r.openingDate)}`;
+  if (r.openingLabel) return `オープン日は${r.openingLabel}`;
+  return "オープン日";
+}
+
+/** 「〇〇はいつから？」の問い（ページの見出し・description・FAQの構造化データで同じ文を使う） */
+export function openingQuestion(r: Resort): string {
+  return `${r.name}は今季いつから？`;
 }
 
 /** 今季の営業状況を1文で */
@@ -41,10 +61,17 @@ export function openingSentence(r: Resort) {
   return "今季のオープン日は確認中です。";
 }
 
+/** 「いつから？」への答え（ページの本文と構造化データで同じ文） */
+export function openingAnswer(r: Resort): string {
+  return `${openingSentence(r)}オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。`;
+}
+
 /** 詳細ページの description。データから自動で組み立てる（120字前後） */
 export function resortDescription(r: Resort, t?: TicketInfo, today?: string) {
   const parts = [
-    `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}`,
+    r.status === "closed"
+      ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}`
+      : `${openingQuestion(r)}${openingSentence(r)}${r.prefecture}・${r.areaLabel}のスキー場です。`,
   ];
   // 今季休業のスキー場は昨季の料金を出さない
   if (r.status !== "closed") {
@@ -130,7 +157,28 @@ export function resortJsonLd(r: Resort, t?: TicketInfo) {
     about: { "@id": `${url}#resort` },
   };
 
-  return [skiResort, breadcrumb, page];
+  // ページの「今季いつから？」と同じ問いと答え（休業のスキー場は出さない）
+  const faq =
+    r.status === "closed"
+      ? []
+      : [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: [
+              {
+                "@type": "Question",
+                name: openingQuestion(r),
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: openingAnswer(r),
+                },
+              },
+            ],
+          },
+        ];
+
+  return [skiResort, breadcrumb, page, ...faq];
 }
 
 /** JSON-LD を script タグに入れる文字列。</script> で閉じられないようにエスケープ */
