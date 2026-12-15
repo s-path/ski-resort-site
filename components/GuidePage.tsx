@@ -30,6 +30,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/gear", label: "持っていく小物リスト", icon: "gear" },
   { href: "/night", label: "ナイター営業のスキー場", icon: "moon" },
   { href: "/kids", label: "子連れ・ファミリー向け", icon: "kids" },
+  { href: "/beginner", label: "初心者におすすめのスキー場", icon: "mountain" },
   { href: "/near-tokyo", label: "東京から近いスキー場", icon: "car" },
   { href: "/shuttle", label: "シャトルバスで行けるスキー場", icon: "bus" },
   {

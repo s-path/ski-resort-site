@@ -14,6 +14,7 @@ import nearTokyo20261215 from "@/content/videos/2026-12-15-near-tokyo.json";
 import openThisWeekend20261215 from "@/content/videos/2026-12-15-open-this-weekend.json";
 import reopen20261215 from "@/content/videos/2026-12-15-reopen.json";
 import kandaShops20261216 from "@/content/videos/2026-12-16-kanda-shops.json";
+import beginner20261217 from "@/content/videos/2026-12-17-beginner.json";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
@@ -84,6 +85,7 @@ const SPECS: VideoSpec[] = [
   openThisWeekend20261215,
   reopen20261215,
   kandaShops20261216,
+  beginner20261217,
 ];
 
 // 新しい順。同じ公開日なら、あとから SPECS に足したものを先にする

@@ -43,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/tricks",
       "/night",
       "/kids",
+      "/beginner",
       "/kids-free",
       "/shuttle",
       "/near-tokyo",
