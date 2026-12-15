@@ -123,8 +123,8 @@ export const tickets: Record<string, TicketInfo> = {
     notes: ["1日券は22:00まで使えます（ナイター営業日）"],
     deals: [],
     source: {
-      label: "スノーナビ（2026-27シーズン情報）",
-      url: "https://www.snownavi.com/topics/news_26103100__trashed",
+      label: "公式サイト",
+      url: "https://www.yeti-resort.com/service/",
     },
   },
   sayama: {
@@ -146,8 +146,8 @@ export const tickets: Record<string, TicketInfo> = {
     ],
     notes: ["チケットはアソビューか西武線アプリで事前購入できます"],
     source: {
-      label: "プレスリリース（リセマム）",
-      url: "https://resemom.jp/release/prtimes/20261015/220392.html",
+      label: "公式サイト",
+      url: "https://sayamaski.jp/price/",
     },
   },
   hunter: {
@@ -198,7 +198,6 @@ export const tickets: Record<string, TicketInfo> = {
         title: "早割リフト1日券",
         detail: "大人4,300円・全営業日OK",
         until: "2026-11-27",
-        url: "https://surfsnow.jp/guide/htm/r0170tk.htm",
       },
     ],
     source: {
@@ -316,6 +315,11 @@ export const tickets: Record<string, TicketInfo> = {
     adultMax: 6500,
     ageNote: "小学生以下は全日無料",
     rows: [
+      {
+        label: "1dayパスポート（〜ナイター終了）",
+        adult: "8,000円",
+        child: "無料",
+      },
       { label: "1日券（〜17時）", adult: "6,500円", child: "無料" },
       { label: "5時間券", adult: "6,000円", child: "無料" },
     ],
@@ -329,24 +333,8 @@ export const tickets: Record<string, TicketInfo> = {
       },
     ],
     source: {
-      label: "楽天チケットレジャー",
-      url: "https://leisure.tstar.jp/event/rlotnsp/",
-    },
-  },
-  whitevalley: {
-    season: "previous",
-    adultMin: 5500,
-    adultMax: 5500,
-    ageNote: "こども＝小学生",
-    rows: [
-      { label: "1日券", adult: "5,500円", child: "2,900円" },
-      { label: "中高生・55歳以上", adult: "4,800円" },
-    ],
-    notes: ["毎週土曜の午後は小学生リフト無料（昨季）"],
-    deals: [],
-    source: {
-      label: "SURF&SNOW",
-      url: "https://surfsnow.jp/guide/htm/r0116gc2.htm",
+      label: "公式サイト",
+      url: "https://okutone.jp/#ticket",
     },
   },
   kusatsu: {
@@ -424,12 +412,11 @@ export const tickets: Record<string, TicketInfo> = {
         title: "早割リフト1日券（スマリフ）",
         detail: "平日3,500円・土日祝4,500円",
         until: "2026-12-11",
-        url: "https://surfsnow.jp/guide/htm/r0166tk.htm",
       },
     ],
     source: {
-      label: "SURF&SNOW",
-      url: "https://surfsnow.jp/guide/htm/r0166gc2.htm",
+      label: "公式サイト",
+      url: "https://karuizawa-snowpark.com/ticket-rental/",
     },
   },
   "yuzawa-kogen": {
@@ -444,8 +431,8 @@ export const tickets: Record<string, TicketInfo> = {
     ],
     deals: [
       {
-        title: "オンライン料金（国内居住者）",
-        detail: "平日5,000円・土日祝5,500円・特日6,000円",
+        title: "事前WEB購入",
+        detail: "1日券が5,000〜6,800円（日によって変わる。窓口は7,500円）",
       },
       {
         title: "スキーこどもの日",
@@ -453,8 +440,8 @@ export const tickets: Record<string, TicketInfo> = {
       },
     ],
     source: {
-      label: "ハピスノ",
-      url: "https://hapisnow.jp/snowresort/yuzawa-kogen/",
+      label: "公式サイト",
+      url: "https://www.yuzawakogen.com/winter/tickets/",
     },
   },
   edelweiss: {
@@ -466,16 +453,13 @@ export const tickets: Record<string, TicketInfo> = {
       { label: "平日", adult: "3,500円", child: "3,000円" },
       { label: "休日", adult: "6,000円", child: "4,300円" },
     ],
-    deals: [
-      {
-        title: "前売り1日券",
-        detail: "全日5,500円・平日限定3,000円",
-        url: "https://www.winterplus.jp/ski/ski_detail.cfm?skiarea_code=edel",
-      },
+    notes: [
+      "休日は土日祝と年末年始（12/26〜1/3）。シニア（55歳以上）は平日3,000円・休日5,300円",
     ],
+    deals: [],
     source: {
-      label: "WINTER PLUS",
-      url: "https://www.winterplus.jp/ski/ski_detail.cfm?skiarea_code=edel",
+      label: "公式サイト",
+      url: "https://edelsnow.com/information/fee.php",
     },
   },
   happo: {
@@ -555,18 +539,19 @@ export const tickets: Record<string, TicketInfo> = {
     source: { label: "公式サイト", url: "https://www.fujiten.net/charges/" },
   },
   "kamui-misaka": {
-    season: "unverified",
+    season: "current",
     adultMin: 4500,
     adultMax: 4500,
     ageNote: "こども＝小学生以下",
     rows: [
       { label: "1日券", adult: "4,500円", child: "3,000円" },
+      { label: "ショート1日券（11:00〜）", adult: "4,000円", child: "2,700円" },
       { label: "午前券・午後券", adult: "2,500円", child: "2,500円" },
     ],
     deals: [],
     source: {
-      label: "SURF&SNOW",
-      url: "https://surfsnow.jp/guide/htm/r0325gc2.htm",
+      label: "公式サイト",
+      url: "https://misaka.kamuisp.com/price/",
     },
   },
   kagura: {
@@ -585,12 +570,12 @@ export const tickets: Record<string, TicketInfo> = {
     notes: ["初滑り期間（〜12/18）は正規1日券に場内利用券1,000円分付き"],
     deals: [],
     source: {
-      label: "にいがた観光ナビ",
-      url: "https://niigata-kankou.or.jp/ski/10682",
+      label: "公式サイト",
+      url: "https://www.princehotels.co.jp/ski/kagura/winter/lift/",
     },
   },
   naeba: {
-    season: "unverified",
+    season: "current",
     adultMin: 9800,
     adultMax: 11800,
     ageNote: "大人＝中学生以上、小学生以下は無料",
@@ -602,11 +587,11 @@ export const tickets: Record<string, TicketInfo> = {
         child: "無料",
       },
     ],
-    notes: ["苗場1日券は早割セット券の定価から算出した値です"],
+    notes: ["SEIBU PRINCE CLUB 会員は苗場エリア1日券9,000円"],
     deals: [],
     source: {
-      label: "スノーナビ",
-      url: "https://lift-ticket.jp/shopdetail/000000000217",
+      label: "公式サイト",
+      url: "https://www.princehotels.co.jp/ski/naeba/winter/lift/",
     },
   },
   kandatsu: {
@@ -641,15 +626,16 @@ export const tickets: Record<string, TicketInfo> = {
       url: "https://www.kandatsu.com/earlybird-ticket/",
     },
     source: {
-      label: "スノーナビ",
-      url: "https://www.snownavi.com/topics/news_26111903",
+      label: "公式サイト",
+      url: "https://www.kandatsu.com/price/",
     },
   },
   ishiuchi: {
     season: "current",
     adultMin: 8500,
     adultMax: 9400,
-    ageNote: "小・中学生は別料金、シニア＝60歳以上",
+    ageNote:
+      "こども＝小・中学生（6〜15歳）、シニア（65歳以上）はフレックス1日券6,800円",
     rows: [
       {
         label: "フレックス1日券（8.5時間）",
@@ -671,8 +657,8 @@ export const tickets: Record<string, TicketInfo> = {
       },
     ],
     source: {
-      label: "にいがた観光ナビ",
-      url: "https://niigata-kankou.or.jp/spot/detail_10693.html",
+      label: "公式サイト",
+      url: "https://ishiuchi.or.jp/winter/price/",
     },
   },
   gala: {
@@ -683,10 +669,10 @@ export const tickets: Record<string, TicketInfo> = {
     rows: [
       {
         label: "ゴンドラ＆リフト1日券",
-        adult: "8,000円（Web 7,500円）",
+        adult: "8,000円（Web 7,000円）",
         child: "4,000円",
       },
-      { label: "4時間券", adult: "7,500円（Web 7,000円）", child: "3,500円" },
+      { label: "4時間券", adult: "7,500円（Web 6,000円）", child: "3,500円" },
     ],
     notes: ["12/12〜18は観光営業のみで滑走不可", "今季は南エリアが休止"],
     deals: [
@@ -698,8 +684,8 @@ export const tickets: Record<string, TicketInfo> = {
       },
     ],
     source: {
-      label: "タビリス",
-      url: "https://tabiris.com/archives/gala-ticket2027/",
+      label: "公式サイト",
+      url: "https://gala.co.jp/winter/hours-pricing/",
     },
   },
   maiko: {
@@ -719,8 +705,8 @@ export const tickets: Record<string, TicketInfo> = {
       },
     ],
     source: {
-      label: "にいがた観光ナビ",
-      url: "https://niigata-kankou.or.jp/ski/10694",
+      label: "公式サイト",
+      url: "https://www.maiko-resort.com/winter/lift.html",
     },
   },
   goryu: {
@@ -757,12 +743,18 @@ export const tickets: Record<string, TicketInfo> = {
     season: "current",
     adultMin: 9800,
     adultMax: 9800,
-    rows: [{ label: "1日券", adult: "9,800円" }],
-    notes: ["初滑り（〜12/11）と春（3/23〜）は割引1日券あり"],
+    ageNote: "こども＝小学生、シニア（60歳以上）8,000円、中高生8,000円",
+    rows: [
+      { label: "1日券", adult: "9,800円", child: "7,000円" },
+      { label: "午前券・午後券", adult: "7,800円", child: "5,500円" },
+    ],
+    notes: [
+      "初滑り（〜12/11）と春（3/23〜）は割引1日券8,000円。今季はナイター営業なし",
+    ],
     deals: [],
     source: {
-      label: "DMK SNOWBOARD",
-      url: "https://dmksnowboard.com/hakuba-lift-ticket-2026-2027/",
+      label: "公式サイト",
+      url: "https://www.tsugaike.gr.jp/snow/price",
     },
   },
   ...shigaTickets(),
@@ -770,84 +762,167 @@ export const tickets: Record<string, TicketInfo> = {
     season: "current",
     adultMin: 6300,
     adultMax: 6300,
-    rows: [{ label: "1日券", adult: "6,300円", child: "4,000円" }],
-    notes: ["食事券1,500円付きのパックあり（大人7,800円）"],
+    ageNote: "こども＝小学生、シニア（55歳以上）5,300円、未就学児は無料",
+    rows: [
+      { label: "1日券（12/21〜3/22）", adult: "6,300円", child: "4,000円" },
+      { label: "4時間券", adult: "5,800円", child: "3,600円" },
+      {
+        label: "ナイター券（金土日 16:30〜22:00）",
+        adult: "3,000円",
+        child: "2,200円",
+      },
+      {
+        label: "オープニング1日券（12/18〜20）",
+        adult: "3,800円",
+        child: "2,300円",
+      },
+    ],
     deals: [],
     source: {
-      label: "タイムズクラブ（2026/10更新）",
-      url: "https://www.timesclub.jp/benefit/shop/sports/detail.jsp?shop=S000002498",
+      label: "公式サイト",
+      url: "https://norn.co.jp/winter/lift/",
     },
   },
   "minakami-kogen": {
-    season: "previous",
+    season: "current",
     adultMin: 5500,
     adultMax: 5500,
-    ageNote: "未就学児は無料",
-    rows: [{ label: "1日券", adult: "5,500円", child: "3,600円" }],
-    notes: ["オープン直後と最終週は1日券2,500円（昨季）"],
-    deals: [],
+    ageNote: "大人＝中学生以上、こども＝小学生。未就学児は無料",
+    rows: [
+      { label: "1日券（12/26〜3/28）", adult: "5,500円", child: "3,600円" },
+      { label: "半日券（12/26〜3/28）", adult: "4,500円", child: "3,100円" },
+    ],
+    notes: [
+      "オープニングウィーク（12/18〜25）とファイナルウィーク（3/29〜4/4）は、日帰りの1日券2,500円",
+    ],
+    deals: [
+      {
+        title: "ファミリーリフト1日券",
+        detail: "大人4,200円＋小学生2,800円から（2人目以降は割引）",
+      },
+    ],
     source: {
-      label: "ウォーカープラス",
-      url: "https://www.walkerplus.com/spot/ar0310s34661/price.html",
+      label: "公式サイト",
+      url: "https://www.minakami-ski.jp/price/",
     },
   },
   houdaigi: {
-    season: "previous",
-    adultMin: 6900,
-    adultMax: 6900,
-    rows: [{ label: "1日券", adult: "6,900円", child: "4,200円" }],
+    season: "unverified",
+    adultMin: 7100,
+    adultMax: 7400,
+    ageNote:
+      "こども＝小学生、中高生は平日5,400円・土日祝5,700円、シニア（55歳以上）6,500円〜",
+    rows: [
+      { label: "1日券（平日）", adult: "7,100円", child: "4,400円" },
+      {
+        label: "1日券（土日祝・年末年始）",
+        adult: "7,400円",
+        child: "4,700円",
+      },
+    ],
     deals: [],
     source: {
-      label: "ローチケ",
-      url: "https://l-tike.com/leisure/mevent/?mid=771379",
+      label: "公式サイト",
+      url: "https://hodaigi.jp/lift-price/",
     },
   },
   iwappara: {
     season: "current",
     adultMin: 5500,
     adultMax: 5500,
-    rows: [{ label: "1日入場券", adult: "5,500円" }],
-    notes: ["前シーズンから据え置き"],
+    ageNote: "こども（ジュニア）＝3歳〜小学生、マスター（60歳以上）1日4,300円",
+    rows: [
+      { label: "1日入場券（8:00〜17:00）", adult: "5,500円", child: "3,500円" },
+      {
+        label: "1日入場券＋（ナイター付き）",
+        adult: "5,800円",
+        child: "3,800円",
+      },
+      {
+        label: "午後＆ナイター入場券（13:00〜）",
+        adult: "4,500円",
+        child: "2,800円",
+      },
+      {
+        label: "ナイター入場券（17:00〜）",
+        adult: "1,500円",
+        child: "1,000円",
+      },
+    ],
+    notes: [
+      "前シーズンから据え置き。上越国際スキー場と1日単位で相互利用できます",
+    ],
     deals: [],
     source: {
-      label: "旅行総合研究所タビリス",
-      url: "https://tabiris.com/?p=66745",
+      label: "公式サイト",
+      url: "https://iwa-ppara.com/price/",
     },
   },
   "joetsu-kokusai": {
     season: "current",
     adultMin: 5500,
     adultMax: 5500,
-    rows: [{ label: "1日入場券", adult: "5,500円" }],
+    ageNote: "こども（ジュニア）＝3歳〜小学生、マスター（60歳以上）1日4,300円",
+    rows: [
+      { label: "1日入場券（8:00〜17:00）", adult: "5,500円", child: "3,500円" },
+      {
+        label: "1日入場券＋（ナイター付き）",
+        adult: "5,800円",
+        child: "3,800円",
+      },
+      {
+        label: "午後＆ナイター入場券（13:00〜）",
+        adult: "4,500円",
+        child: "2,800円",
+      },
+    ],
     notes: ["前シーズンから据え置き。オープン週（12/12〜18）は1日券2,000円"],
     deals: [],
     source: {
-      label: "旅行総合研究所タビリス",
-      url: "https://tabiris.com/?p=66745",
+      label: "公式サイト",
+      url: "https://jkokusai.co.jp/ski/lift/",
     },
   },
   naspa: {
     season: "current",
     adultMin: 7000,
     adultMax: 7000,
-    rows: [{ label: "1日券", adult: "7,000円" }],
-    notes: ["前シーズンから据え置き"],
+    ageNote: "こども＝小学生以下",
+    rows: [
+      { label: "1日券（8:30〜17:00）", adult: "7,000円", child: "4,800円" },
+      { label: "5時間券", adult: "5,800円", child: "3,800円" },
+    ],
+    notes: ["NASPAニューオータニの宿泊者はリフト券がサービス"],
     deals: [],
     source: {
-      label: "旅行総合研究所タビリス",
-      url: "https://tabiris.com/?p=66745",
+      label: "公式サイト",
+      url: "https://www.naspa.co.jp/ski/lift/",
     },
   },
   iwatake: {
-    season: "previous",
-    adultMin: 7000,
-    adultMax: 7000,
-    rows: [{ label: "岩岳1日券", adult: "7,000円", child: "4,300円" }],
-    notes: ["シニア（60歳以上）6,600円", "ICカード保証金1,000円（返却で返金）"],
-    deals: [],
+    season: "current",
+    adultMin: 7500,
+    adultMax: 7500,
+    ageNote: "こども＝小学生",
+    rows: [
+      { label: "岩岳1日券", adult: "7,500円", child: "4,300円" },
+      { label: "前売1日券（オンライン）", adult: "6,800円", child: "3,900円" },
+      {
+        label: "シーズンイン割引1日券（12/18〜25）",
+        adult: "5,500円",
+        child: "2,800円",
+      },
+    ],
+    notes: ["シニア7,100円", "ICカード保証金1,000円（返却で返金）"],
+    deals: [
+      {
+        title: "スキーこどもの日",
+        detail: "12/20・1/17・2/21・3/21は小学生の1日券が無料",
+      },
+    ],
     source: {
-      label: "ウォーカープラス",
-      url: "https://www.walkerplus.com/spot/ar0420s34761/price.html",
+      label: "公式サイト",
+      url: "https://iwatake-mountain-resort.com/winter/rates",
     },
   },
   madarao: {
@@ -865,50 +940,67 @@ export const tickets: Record<string, TicketInfo> = {
     notes: ["シニア（55歳以上）8,500円"],
     deals: [],
     source: {
-      label: "ハピスノ（2026-27）",
-      url: "https://hapisnow.jp/prefectures/nagano/?theme-first=",
+      label: "公式サイト",
+      url: "https://www.madarao.jp/ski/price",
     },
   },
   tangram: {
     season: "current",
-    adultMin: 9000,
+    adultMin: 7000,
     adultMax: 9000,
+    ageNote: "こども＝小学生、シニア（55歳以上）1日券6,500円",
     rows: [
+      { label: "タングラム1日券", adult: "7,000円", child: "4,500円" },
+      { label: "4時間券", adult: "6,000円", child: "4,200円" },
       {
         label: "マウンテンパス1日券（斑尾共通）",
         adult: "9,000円",
         child: "6,000円",
       },
     ],
+    notes: ["ICカード預り金500円が必要な券種あり（返却で返金）"],
     deals: [],
     source: {
-      label: "ハピスノ（2026-27）",
-      url: "https://hapisnow.jp/prefectures/nagano/?theme-first=",
+      label: "公式サイト",
+      url: "https://www.tangram.jp/ski/ski/ticket.php",
     },
   },
   romance: {
     season: "current",
-    adultMin: 6200,
+    adultMin: 5500,
     adultMax: 6200,
-    ageNote: "未就学児は無料",
-    rows: [{ label: "1日券（土日祝）", adult: "6,200円", child: "3,000円" }],
-    notes: ["シニア（60歳以上）5,700円"],
+    ageNote: "こども＝小学生、未就学児は無料",
+    rows: [
+      { label: "1日券（平日）", adult: "5,500円", child: "3,000円" },
+      { label: "1日券（土日祝）", adult: "6,200円", child: "3,000円" },
+      { label: "午後券（12:00〜）", adult: "5,000円", child: "3,000円" },
+    ],
+    notes: [
+      "シニアは平日5,000円・土日祝5,700円",
+      "ICカード保証料500円（返却で返金）",
+    ],
     deals: [],
     source: {
-      label: "ハピスノ（2026-27）",
-      url: "https://hapisnow.jp/prefectures/nagano/?theme-first=",
+      label: "公式サイト",
+      url: "https://kijimadaira-ski.com/charge/",
     },
   },
   yunomaru: {
     season: "current",
     adultMin: 5600,
     adultMax: 5600,
-    rows: [{ label: "1日券", adult: "5,600円", child: "3,000円" }],
-    notes: ["小学生以下リフト無料の「スキー子供の日」あり"],
+    ageNote:
+      "こども＝小学生以下（3歳以下は無料）、シニア（60歳以上）・中高生4,600円",
+    rows: [
+      { label: "1日券", adult: "5,600円", child: "3,000円" },
+      { label: "4時間券", adult: "4,600円", child: "2,400円" },
+      { label: "春スキー（3/23〜4/4）", adult: "4,500円", child: "2,000円" },
+    ],
+    notes: ["リフト1日券＋食事券1,000円のセット券あり（大人6,000円）"],
     deals: [],
     source: {
-      label: "日本旅行",
-      url: "https://www.nta.co.jp/kokunai/special/eventinfo/10653641.htm",
+      label: "公式サイト",
+      url: "https://yunomaru.co.jp/lift/",
     },
   },
   suginohara: {
@@ -931,26 +1023,44 @@ export const tickets: Record<string, TicketInfo> = {
     },
   },
   "akakura-kanko": {
-    season: "previous",
+    season: "current",
     adultMin: 7000,
     adultMax: 7000,
-    rows: [{ label: "1日券", adult: "7,000円", child: "5,200円" }],
-    notes: ["中学生・シニアは6,000円"],
-    deals: [],
+    ageNote:
+      "こども＝小学生、未就学児は無料。中学生・シニア（60歳以上）6,000円",
+    rows: [
+      { label: "リゾート1日券", adult: "7,000円", child: "5,200円" },
+      { label: "4時間券", adult: "5,400円", child: "3,800円" },
+      {
+        label: "赤倉温泉スキー場との共通1日券",
+        adult: "10,000円",
+        child: "8,000円",
+      },
+    ],
+    deals: [
+      {
+        title: "ファミリーパック",
+        detail: "大人1名＋小人1名で9,400円（リゾート1日券）",
+      },
+    ],
     source: {
-      label: "にいがた観光ナビ",
-      url: "https://niigata-kankou.or.jp/experience/10677",
+      label: "公式サイト",
+      url: "https://akr-ski.com/slope/",
     },
   },
   "nikko-yumoto": {
-    season: "previous",
+    season: "unverified",
     adultMin: 4000,
     adultMax: 4000,
-    rows: [{ label: "1日券", adult: "4,000円", child: "2,900円" }],
+    ageNote: "こども＝小学生、未就学児は無料。シニア（55〜69歳）2,900円",
+    rows: [
+      { label: "1日券", adult: "4,000円", child: "2,900円" },
+      { label: "半日券", adult: "3,200円", child: "2,300円" },
+    ],
     deals: [],
     source: {
-      label: "ウェザーニュース",
-      url: "https://weathernews.jp/ski/spot/34102/",
+      label: "公式サイト",
+      url: "https://nikkoyumoto-ski.com/info.html",
     },
   },
   ryuo: {
@@ -962,18 +1072,14 @@ export const tickets: Record<string, TicketInfo> = {
       { label: "1日券（平日）", adult: "6,000円", child: "3,000円" },
       { label: "1日券（土日祝）", adult: "6,200円", child: "3,200円" },
     ],
-    notes: ["初滑り・春スキー期間は別料金", "ICカード保証金500円"],
-    deals: [
-      {
-        title: "早割1日券",
-        detail: "大人4,500円（3枚綴り12,900円）",
-        until: "2026-12-18",
-        url: "https://surfsnow.jp/guide/htm/r0112tk.htm/",
-      },
+    notes: [
+      "初滑り（〜12/18）と春スキー（3/23〜）は平日4,700円・土日祝4,900円",
+      "ICカード保証金500円",
     ],
+    deals: [],
     source: {
-      label: "プレスリリース",
-      url: "https://prtimes.jp/main/html/rd/p/000000233.000031800.html",
+      label: "公式サイト",
+      url: "https://ryuoo.com/winter/price_w/",
     },
   },
   nozawa: {
@@ -1376,7 +1482,7 @@ export const tickets: Record<string, TicketInfo> = {
     notes: ["1回券210円"],
     deals: [],
     source: {
-      label: "只見町観光公社",
+      label: "公式サイト（只見町観光公社）",
       url: "https://tadamikousya.sakura.ne.jp/ski/",
     },
   },
@@ -1391,7 +1497,7 @@ export const tickets: Record<string, TicketInfo> = {
     notes: ["障がい者手帳をお持ちの方は免除制度あり。駐車場は無料"],
     deals: [],
     source: {
-      label: "喜多方市",
+      label: "喜多方市 公式サイト（市営スキー場）",
       url: "https://www.city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html",
     },
   },
@@ -1478,6 +1584,43 @@ export const tickets: Record<string, TicketInfo> = {
     source: {
       label: "公式サイト",
       url: "https://saku-parada.jp/ski/",
+    },
+  },
+  // 2026-12-15 に公式サイトで確認
+  sugadaira: {
+    season: "current",
+    adultMin: 6200,
+    adultMax: 6200,
+    ageNote:
+      "ダボス・太郎エリアの料金。こども＝4歳〜小学生、シニア（60歳以上）5,600円",
+    rows: [
+      { label: "1日券", adult: "6,200円", child: "3,800円" },
+      {
+        label: "半日券（12:30で切り替え）",
+        adult: "5,100円",
+        child: "3,000円",
+      },
+      { label: "初滑り1日券（〜12/11）", adult: "4,200円", child: "2,000円" },
+    ],
+    notes: [
+      "パインビークエリアとは別料金（乗り換え不可）",
+      "ICカード保証金500円",
+    ],
+    deals: [
+      {
+        title: "WEB前売り1日券",
+        detail: "大人5,800円（ダボス・太郎エリア）",
+        until: "2027-03-31",
+        url: "https://sugadaira-snowresort.com/ticket/",
+      },
+      {
+        title: "スキーこどもの日",
+        detail: "毎月第3日曜日は小学生以下のリフト料金が無料",
+      },
+    ],
+    source: {
+      label: "公式サイト",
+      url: "https://sugadaira-snowresort.com/ticket/",
     },
   },
 };

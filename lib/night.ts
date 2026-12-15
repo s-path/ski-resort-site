@@ -1,6 +1,6 @@
 import type { DataSeason } from "./season";
 // ナイター営業の情報（2026-11-24 に確認）。
-// 今季の発表が見つからなかったものは、昨季の情報や情報サイトの値を載せ、season で区別する。
+// 出典はすべて各スキー場の公式サイト。今季の発表が見つからなかったものは、公式に残っている昨季の情報を載せ、season で区別する。
 
 export type NightInfo = {
   id: string;
@@ -56,11 +56,12 @@ export const NIGHT: NightInfo[] = [
     period: "1/8〜3/21",
     hours: "〜22:00",
     closesAt: 22,
-    note: "土日は朝7時から営業。祝日は16:30まで",
+    price: { adult: "3,000円", child: "2,200円" },
+    note: "ナイター券は16:30から。土日は朝7時から営業。祝日は16:30まで",
     season: "current",
     source: {
-      label: "タイムズクラブ",
-      url: "https://www.timesclub.jp/benefit/shop/sports/detail.jsp?shop=S000002498",
+      label: "公式サイト",
+      url: "https://norn.co.jp/winter/lift/",
     },
   },
   {
@@ -76,16 +77,16 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "fujiten",
-    days: "土・日・祝と年末年始",
+    days: "土・日・祝と年末年始（12/31・1/1を除く）",
     period: "12/26〜3/7",
-    hours: "16:00〜21:30（リフトは21:00まで）",
-    closesAt: 21.5,
-    price: { adult: "3,000円" },
-    area: "スラローム・ダイナミック",
+    hours: "16:00〜21:00",
+    closesAt: 21,
+    price: { adult: "3,000円", child: "3,000円" },
+    note: "ナイター営業日は1日券にプラス1,000円でナイターも滑れる",
     season: "current",
     source: {
-      label: "SURF&SNOW",
-      url: "https://surfsnow.jp/",
+      label: "公式サイト",
+      url: "https://www.fujiten.net/charges/",
     },
   },
   {
@@ -105,30 +106,32 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "sugadaira",
-    days: "シーズン中（一部エリア）",
-    period: "シーズン中",
+    days: "主に金・土と年末年始・連休（昨季）",
+    period: "12/27〜3/21（昨季）",
     hours: "18:00〜21:00",
     closesAt: 21,
-    note: "営業日・エリアは公式サイトで確認を",
+    price: { adult: "2,000円", child: "1,500円（小学生以下）" },
+    area: "日の出ゲレンデ",
+    note: "昨季の営業日・料金です。今季の日程は公式サイトで確認を",
     season: "previous",
     source: {
-      label: "ウェザーニュース",
-      url: "https://weathernews.jp/ski/spot/34816/",
+      label: "公式サイト（2025-26シーズンのナイター案内）",
+      url: "https://sugadaira-snowresort.com/1109/",
     },
   },
   {
     id: "goryu",
     days: "毎日",
-    period: "12/19〜3/28",
+    period: "12/19〜3月下旬",
     hours: "18:00〜21:30",
     closesAt: 21.5,
-    price: { adult: "6,500円", child: "3,000円（6〜22歳）" },
-    area: "とおみゲレンデ・いいもりゲレンデの一部（約1,000m）",
-    note: "ナイター前に毎日圧雪。料金は昨季の値",
+    price: { adult: "6,500円", child: "3,000円（6〜12歳）" },
+    area: "とおみゲレンデ・いいもりゲレンデ（約1,000m）",
+    note: "ナイター前に毎日圧雪。13〜22歳はユース4,000円。3/3は貸切で利用不可",
     season: "current",
     source: {
-      label: "ハピスノ",
-      url: "https://hapisnow.jp/snowresort/able-hakubagoryu/",
+      label: "公式サイト",
+      url: "https://www.hakubagoryu.jp/ski/gelande/night-skiing/",
     },
   },
   {
@@ -207,15 +210,16 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "ryuo",
-    days: "火〜土（日・月は休み）",
-    period: "シーズン中",
+    days: "火〜土（日・月・連休最終日は休み。12/22〜1/3は毎日）",
+    period: "12/22〜3/21",
     hours: "17:00〜20:00",
     closesAt: 20,
-    note: "ナイター券の今季料金は未発表（昨季は大人2,400円）",
+    price: { adult: "2,600円", child: "1,600円" },
+    area: "Baseゲレンデ（土曜はMidゲレンデも）",
     season: "current",
     source: {
-      label: "プレスリリース",
-      url: "https://prtimes.jp/main/html/rd/p/000000233.000031800.html",
+      label: "公式サイト",
+      url: "https://ryuoo.com/winter/price_w/",
     },
   },
   {
@@ -236,16 +240,17 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "chateraise-nobeyama",
-    days: "1〜3月の土曜と12/29・12/30・1/10",
+    days: "1/2〜3/6の土曜と12/29・12/30・1/10",
     period: "12/29〜3/6",
-    hours: "〜18:30",
+    hours: "15:00〜18:30",
     closesAt: 18.5,
     price: { adult: "2,500円", child: "1,500円" },
+    area: "バレー1コース",
     note: "ナイター営業日は1日券も18:30まで使える",
     season: "current",
     source: {
-      label: "ウェザーニュース",
-      url: "https://weathernews.jp/ski/spot/34840/",
+      label: "公式サイト",
+      url: "https://nobeyama.chateraiseski.jp/fee/lift/",
     },
   },
   // ---- 福島 ----
