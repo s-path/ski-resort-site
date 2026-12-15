@@ -6,6 +6,7 @@ import { ResortMap } from "@/components/ResortMap";
 import { CourseSection } from "@/components/resort/CourseSection";
 import { DriveSection } from "@/components/resort/DriveSection";
 import { GroupSection } from "@/components/resort/GroupSection";
+import { LiveCamSection } from "@/components/resort/LiveCamSection";
 import { ResortHero } from "@/components/resort/ResortHero";
 import { ResortSidebar } from "@/components/resort/ResortSidebar";
 import { SeasonSection } from "@/components/resort/SeasonSection";
@@ -15,6 +16,7 @@ import { GelandeSnowSection, SnowNearResort } from "@/components/SnowReport";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
 import { driveEstimates } from "@/lib/drive";
+import { liveCamsFor } from "@/lib/livecams";
 import { getRental } from "@/lib/rentals";
 import { courseStatusFor, coursesFor } from "@/lib/resort-courses";
 import { resortSpecs } from "@/lib/resort-specs";
@@ -87,6 +89,7 @@ export default async function ResortPage({ params }: Props) {
           style={{ animationDelay: "0.15s" }}
         >
           <SeasonSection resort={r} tickets={tickets} />
+          <LiveCamSection cams={liveCamsFor(r.id)} />
           <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
           <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
