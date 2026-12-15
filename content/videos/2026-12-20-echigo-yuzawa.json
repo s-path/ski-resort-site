@@ -13,10 +13,7 @@
   },
   "video": {
     "badge": "新幹線で日帰り",
-    "titleLines": [
-      "越後湯沢駅から",
-      "行けるスキー場"
-    ],
+    "titleLines": ["越後湯沢駅から", "行けるスキー場"],
     "subtitle": "東京駅から新幹線で最速66分",
     "listHeading": "駅からバスで近い順",
     "listCount": "5か所",

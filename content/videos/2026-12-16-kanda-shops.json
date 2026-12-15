@@ -13,11 +13,7 @@
   },
   "video": {
     "badge": "道具を買うなら",
-    "titleLines": [
-      "神田の",
-      "スノボ",
-      "ショップ"
-    ],
+    "titleLines": ["神田の", "スノボ", "ショップ"],
     "subtitle": "目的別に5店",
     "listHeading": "神田小川町",
     "listCount": "5店"

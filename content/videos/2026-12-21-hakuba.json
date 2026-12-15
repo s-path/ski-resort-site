@@ -13,10 +13,7 @@
   },
   "video": {
     "badge": "車なしで白馬へ",
-    "titleLines": [
-      "長野駅から",
-      "白馬へバスで"
-    ],
+    "titleLines": ["長野駅から", "白馬へバスで"],
     "subtitle": "アルピコ交通の特急バス（冬ダイヤ）",
     "listHeading": "バスの時間が短い順",
     "listCount": "5か所",

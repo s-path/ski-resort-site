@@ -13,10 +13,7 @@
   },
   "video": {
     "badge": "上級者向け",
-    "titleLines": [
-      "上級コースが",
-      "多いスキー場"
-    ],
+    "titleLines": ["上級コースが", "多いスキー場"],
     "subtitle": "上級を含むコースの本数",
     "listHeading": "上級コースが多い順",
     "listCount": "5か所",

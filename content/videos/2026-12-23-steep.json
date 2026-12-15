@@ -13,10 +13,7 @@
   },
   "video": {
     "badge": "上級者向け",
-    "titleLines": [
-      "急斜面が",
-      "あるスキー場"
-    ],
+    "titleLines": ["急斜面が", "あるスキー場"],
     "subtitle": "いちばん急なコースの最大斜度",
     "listHeading": "最大斜度が大きい順",
     "listCount": "5か所",
