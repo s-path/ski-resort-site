@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuidePage, ResortList } from "@/components/GuidePage";
+import { IconHeading } from "@/components/IconHeading";
 import { Panel } from "@/components/Panel";
 import { PrefMap } from "@/components/PrefMap";
 import { areaPagesIn, areaPath } from "@/lib/area-pages";
 import { PREF_PAGES, prefPage, resortsIn } from "@/lib/guides";
+import { isPostponed, type Resort } from "@/lib/resorts";
 
 type Props = { params: Promise<{ pref: string }> };
 
@@ -15,10 +17,49 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-function texts(label: string, count: number) {
+type Group = { id: string; heading: string; items: Resort[] };
+
+/** 営業状況ごとに分ける（それぞれオープンが早い順のまま） */
+function groupsOf(items: Resort[]): Group[] {
+  const upcoming = (r: Resort) => r.status === "planned" && !isPostponed(r);
+  return [
+    {
+      id: "open",
+      heading: "営業中のスキー場",
+      items: items.filter((r) => r.status === "open"),
+    },
+    {
+      id: "paused",
+      heading: "一時休業中のスキー場",
+      items: items.filter((r) => r.status === "paused"),
+    },
+    {
+      id: "planned",
+      heading: "これからオープンするスキー場",
+      items: items.filter(upcoming),
+    },
+    {
+      id: "postponed",
+      heading: "オープン延期・日程未定のスキー場",
+      items: items.filter((r) => r.status === "planned" && isPostponed(r)),
+    },
+    {
+      id: "closed",
+      heading: "今季は営業休止のスキー場",
+      items: items.filter((r) => r.status === "closed"),
+    },
+  ].filter((g) => g.items.length > 0);
+}
+
+function texts(label: string, items: Resort[]) {
+  const open = items.filter((r) => r.status === "open").length;
+  const planned = items.filter(
+    (r) => r.status === "planned" && !isPostponed(r),
+  ).length;
+  const now = open > 0 ? `営業中${open}か所` : "オープン日";
   return {
-    title: `${label}のスキー場 オープン日・リフト券料金一覧【2026-27】`,
-    description: `${label}県で関東から行けるスキー場${count}か所の2026-27シーズンのオープン日・営業状況・大人1日券の料金を一覧にしました。オープンが早い順に並べています。`,
+    title: `${label}県のスキー場 オープン日一覧【2026-27】${now}・リフト券料金`,
+    description: `${label}県で関東から行けるスキー場${items.length}か所の2026-27シーズンのオープン日・営業状況・大人1日券の料金を一覧にしました。いま営業中は${open}か所、これからオープン予定は${planned}か所。営業中・休業中・オープン予定に分けて、オープンが早い順に並べています。`,
   };
 }
 
@@ -26,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pref } = await params;
   const p = prefPage(pref);
   if (!p) return {};
-  const { title, description } = texts(p.label, resortsIn(p.prefecture).length);
+  const { title, description } = texts(p.label, resortsIn(p.prefecture));
   const path = `/area/${p.slug}`;
   return {
     title,
@@ -44,7 +85,7 @@ export default async function AreaPage({ params }: Props) {
   const p = prefPage(pref);
   if (!p) notFound();
   const items = resortsIn(p.prefecture);
-  const { title, description } = texts(p.label, items.length);
+  const { title, description } = texts(p.label, items);
   return (
     <GuidePage
       path={`/area/${p.slug}`}
@@ -67,7 +108,14 @@ export default async function AreaPage({ params }: Props) {
           </div>
         </Panel>
       )}
-      <ResortList items={items} />
+      {groupsOf(items).map((g) => (
+        <section key={g.id} className="flex flex-col gap-4">
+          <IconHeading icon="calendar" count={`${g.items.length}か所`}>
+            {g.heading}
+          </IconHeading>
+          <ResortList items={g.items} />
+        </section>
+      ))}
       <PrefMap prefecture={p.prefecture} label={p.label} />
     </GuidePage>
   );
