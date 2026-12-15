@@ -4,6 +4,7 @@ import { PREF_PAGES } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
 import { absoluteUrl, todayInTokyo } from "@/lib/site";
 import { STATION_PAGES, stationPath } from "@/lib/station-pages";
+import { TRICK_PAGES } from "@/lib/trick-guides";
 import { pageUpdatedAt, resortUpdatedAt, videosUpdatedAt } from "@/lib/updated";
 import { publishedVideos } from "@/lib/videos";
 
@@ -63,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...PREF_PAGES.map((p) => `/area/${p.slug}`),
       ...AREA_PAGES.map(areaPath),
       ...STATION_PAGES.map(stationPath),
+      ...TRICK_PAGES.map((t) => `/tricks/${t.guide.slug}`),
     ].map((path) => ({
       url: absoluteUrl(path),
       lastModified:
