@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icons";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
@@ -117,8 +118,49 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
     if (id && id !== activeId) setActiveId(id);
   };
 
+  /** 自動で進められる状態か（止めるボタン以外の一時停止も含む） */
+  const running = !paused && order.length > 1;
+
+  /** 見出しの説明文の下：次へ進むまでの残り時間と止めるボタン */
+  const controls = (
+    // 幅は動画1本分（下のカードと同じ指定）にそろえる
+    <div className="flex w-[42vw] max-w-[200px] shrink-0 items-center gap-2 sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none">
+      <div
+        className="h-1 flex-1 overflow-hidden rounded-full bg-line"
+        role="presentation"
+      >
+        {running && (
+          <div
+            key={`${activeId}-${order[0]?.id}`}
+            className="meter h-full origin-left rounded-full bg-navy-700"
+            style={{ animationDuration: `${INTERVAL}ms` }}
+          />
+        )}
+      </div>
+      <button
+        type="button"
+        onClick={() => setStopped((s) => !s)}
+        aria-pressed={stopped}
+        aria-label={stopped ? "自動で次の動画へ進める" : "自動で進むのを止める"}
+        className="chip inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line bg-white text-navy-700"
+      >
+        <Icon name={stopped ? "playCircle" : "pause"} size={12} />
+      </button>
+    </div>
+  );
+
   return (
-    <div className="flex flex-col gap-1">
+    <div className="-mt-2 flex flex-col gap-1 sm:-mt-3">
+      {/* スマホは「すべて見る」をメーターの行の右に置き、説明文のすぐ下にメーターが来るようにする */}
+      <div className="flex items-center gap-4">
+        {!reduced && order.length > 1 && controls}
+        <Link
+          href="/videos"
+          className="tlink ml-auto shrink-0 text-sm font-semibold text-navy-700 sm:hidden"
+        >
+          すべて見る →
+        </Link>
+      </div>
       <ul
         ref={listRef}
         onScroll={onScroll}
@@ -131,31 +173,19 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
         aria-label="新しい順の動画"
         className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
       >
-        {order.map((v) => (
-          <li
-            key={v.id}
-            data-active={v.id === activeId}
-            className="video-slide w-[42vw] max-w-[200px] shrink-0 snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
-          >
-            <ShortVideoCard video={v} />
-          </li>
-        ))}
+        {order.map((v) => {
+          const active = v.id === activeId;
+          return (
+            <li
+              key={v.id}
+              data-active={active}
+              className="video-slide w-[42vw] max-w-[200px] shrink-0 snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
+            >
+              <ShortVideoCard video={v} />
+            </li>
+          );
+        })}
       </ul>
-      {order.length > 1 && !reduced && (
-        <button
-          type="button"
-          onClick={() => setStopped((s) => !s)}
-          aria-pressed={stopped}
-          className="chip ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-xs font-semibold text-[#4B5563]"
-        >
-          <Icon
-            name={stopped ? "playCircle" : "pause"}
-            size={14}
-            className="text-navy-700"
-          />
-          {stopped ? "自動で進める" : "止める"}
-        </button>
-      )}
     </div>
   );
 }
