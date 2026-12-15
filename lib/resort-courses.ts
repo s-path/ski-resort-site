@@ -3572,6 +3572,35 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     },
     checkedAt: "2026-12-14",
   },
+  kurohime: {
+    courses: [
+      { name: "Mouse", length: 1000, maxSlope: 33 },
+      { name: "Dragon", length: 1000, maxSlope: 19 },
+      { name: "Snake", length: 600, maxSlope: 25 },
+      { name: "Rabbit", length: 400, maxSlope: 25 },
+      { name: "Monkey", maxSlope: 22 },
+      {
+        name: "Leo",
+        level: ["beginner", "intermediate"],
+        length: 1000,
+        maxSlope: 22,
+      },
+      {
+        name: "Blackbird A/B",
+        level: ["beginner", "intermediate"],
+        length: 1000,
+        maxSlope: 24,
+      },
+      { name: "黒姫ファミリーパーク＆どんぐり広場", length: 800 },
+      { name: "DOG", length: 1000 },
+      { name: "Bull" },
+    ],
+    source: {
+      label: "黒姫高原スノーパーク 公式サイト（エリアガイド）",
+      url: "https://kurohime-kogen.co.jp/winter/area-guide/",
+    },
+    checkedAt: "2026-12-15",
+  },
 };
 
 export function coursesFor(id: string): ResortCourses | undefined {

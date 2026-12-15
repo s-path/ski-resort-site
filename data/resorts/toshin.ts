@@ -62,6 +62,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "佐久",
     status: "planned",
     openingDate: "2026-12-19",
+    url: "https://saku-parada.jp/ski/",
     tags: ["キッズパーク", "初心者ゲレンデ"],
   }),
   more({
