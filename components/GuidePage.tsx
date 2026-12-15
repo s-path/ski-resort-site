@@ -31,8 +31,10 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/night", label: "ナイター営業のスキー場", icon: "moon" },
   { href: "/kids", label: "子連れ・ファミリー向け", icon: "kids" },
   { href: "/beginner", label: "初心者におすすめのスキー場", icon: "mountain" },
+  { href: "/school", label: "スクールが安い・初心者歓迎", icon: "deal" },
   { href: "/near-tokyo", label: "東京から近いスキー場", icon: "car" },
   { href: "/shuttle", label: "シャトルバスで行けるスキー場", icon: "bus" },
+  { href: "/train", label: "電車で行けるスキー場", icon: "train" },
   {
     href: "/kids-free",
     label: "小学生のリフト券が無料のスキー場",

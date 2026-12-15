@@ -12,6 +12,7 @@ import { ResortSidebar } from "@/components/resort/ResortSidebar";
 import { SeasonSection } from "@/components/resort/SeasonSection";
 import { ShuttleSection } from "@/components/resort/ShuttleSection";
 import { SpecsSection } from "@/components/resort/SpecsSection";
+import { TrainSection } from "@/components/resort/TrainSection";
 import { GelandeSnowSection, SnowNearResort } from "@/components/SnowReport";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
@@ -30,6 +31,7 @@ import {
 import { shuttlesFor } from "@/lib/shuttles";
 import { todayInTokyo } from "@/lib/site";
 import { getTickets } from "@/lib/tickets";
+import { trainRoutesFor } from "@/lib/trains";
 import { resortUpdatedAt } from "@/lib/updated";
 
 type Props = { params: Promise<{ id: string }> };
@@ -100,6 +102,7 @@ export default async function ResortPage({ params }: Props) {
           <TicketSection tickets={tickets} officialUrl={r.url} />
           <RentalSection rental={getRental(r.id)} />
           <ResortMap resort={r} />
+          <TrainSection routes={trainRoutesFor(r.id)} resortName={r.name} />
           <ShuttleSection shuttles={shuttlesFor(r.id)} />
           <DriveSection resort={r} estimates={drive} />
           <GroupSection resort={r} />
