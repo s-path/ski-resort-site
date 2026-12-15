@@ -1,26 +1,35 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Icon } from "@/components/Icons";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
 import type { ShortVideo } from "@/lib/videos";
 
 /** 次の動画へ進むまでの時間（ミリ秒） */
 const INTERVAL = 5000;
+/** スムーズスクロールが終わるまでの目安（ミリ秒） */
+const SCROLL_MS = 700;
 
 /**
  * トップの動画まとめ。新しい順に横に並べ、5秒ごとに次の動画へスクロールする。
+ * 右へ進んだら、左端から外れた動画を列の最後に回して、途切れずにループする。
  * いま選ばれている動画は少し拡大し、サムネイルをゆっくりズームさせる。
- * 触っている間（ホバー・フォーカス・タッチ）、ポップアップで再生中、画面外、
- * 「視差効果を減らす」設定のときは自動で進めない
+ * 止めるボタンのほか、触っている間（ホバー・フォーカス・タッチ）、ポップアップで再生中、
+ * 画面外、「視差効果を減らす」設定のときも自動では進めない
  */
 export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
   const listRef = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [order, setOrder] = useState(videos);
+  const [activeId, setActiveId] = useState(videos[0]?.id);
+  const [stopped, setStopped] = useState(false);
+  const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
-  // 自動スクロール中は、スクロール位置から active を計算し直さない
-  const autoScrolling = useRef(false);
+  // 先頭から回した直後は、スクロール位置を左端に戻す
+  const resetScroll = useRef(false);
+  const moving = useRef(false);
+  const rotateTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(rotateTimer.current), []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,80 +50,112 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
     return () => io.disconnect();
   }, []);
 
-  const scrollToIndex = useCallback((i: number) => {
+  /** リストの左端から i 番目の動画までの距離 */
+  const offsetOf = (i: number) => {
     const list = listRef.current;
     const item = list?.children[i] as HTMLElement | undefined;
-    if (!list || !item) return;
-    autoScrolling.current = true;
-    list.scrollTo({
-      left:
-        item.offsetLeft -
-        list.offsetLeft -
-        parseFloat(getComputedStyle(list).paddingLeft),
-      behavior: "smooth",
-    });
-    window.setTimeout(() => {
-      autoScrolling.current = false;
-    }, 800);
-  }, []);
+    if (!list || !item) return 0;
+    const pad = Number.parseFloat(getComputedStyle(list).paddingLeft);
+    return item.offsetLeft - list.offsetLeft - pad;
+  };
 
-  useEffect(() => {
-    if (paused || !visible || reduced || videos.length < 2) return;
-    const id = window.setTimeout(() => {
-      // ポップアップで再生しているときは進めない
-      if (document.querySelector("dialog[open]")) return;
-      const next = (active + 1) % videos.length;
-      setActive(next);
-      scrollToIndex(next);
-    }, INTERVAL);
-    return () => window.clearTimeout(id);
-  }, [active, paused, visible, reduced, videos.length, scrollToIndex]);
-
-  // 手でスクロールしたら、左端にいちばん近い動画を選ぶ
-  const onScroll = () => {
-    if (autoScrolling.current) return;
+  /** いま左端にいちばん近い動画の位置 */
+  const nearestIndex = () => {
     const list = listRef.current;
-    if (!list) return;
-    const start = list.scrollLeft;
+    if (!list) return 0;
     let best = 0;
     let bestDist = Number.POSITIVE_INFINITY;
-    Array.from(list.children).forEach((c, i) => {
-      const d = Math.abs(
-        (c as HTMLElement).offsetLeft -
-          list.offsetLeft -
-          parseFloat(getComputedStyle(list).paddingLeft) -
-          start,
-      );
+    for (let i = 0; i < list.children.length; i++) {
+      const d = Math.abs(offsetOf(i) - list.scrollLeft);
       if (d < bestDist) {
         bestDist = d;
         best = i;
       }
-    });
-    if (best !== active) setActive(best);
+    }
+    return best;
+  };
+
+  // 回したあとの並びで、左端の動画（＝選ばれている動画）に位置を合わせる
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 並びが変わったときだけ動かす
+  useLayoutEffect(() => {
+    if (!resetScroll.current) return;
+    const list = listRef.current;
+    if (list) list.scrollLeft = 0;
+    resetScroll.current = false;
+  }, [order]);
+
+  const paused = stopped || hovering || !visible || reduced;
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 並び・選択が変わるたびにタイマーを張り直す
+  useEffect(() => {
+    if (paused || order.length < 2) return;
+    const id = window.setTimeout(() => {
+      const list = listRef.current;
+      // ポップアップで再生しているときは進めない
+      if (!list || document.querySelector("dialog[open]")) return;
+      const target = nearestIndex() + 1;
+      const next = order[target];
+      if (!next) return;
+      moving.current = true;
+      setActiveId(next.id);
+      list.scrollTo({ left: offsetOf(target), behavior: "smooth" });
+      // 選択の切り替えでこの effect が張り直されても止まらないよう、ref に持つ
+      rotateTimer.current = window.setTimeout(() => {
+        // 左端より前に出た動画を、列の最後に回す
+        resetScroll.current = true;
+        moving.current = false;
+        setOrder((o) => [...o.slice(target), ...o.slice(0, target)]);
+      }, SCROLL_MS);
+    }, INTERVAL);
+    return () => window.clearTimeout(id);
+  }, [paused, order, activeId]);
+
+  // 手でスクロールしたら、左端にいちばん近い動画を選ぶ
+  const onScroll = () => {
+    if (moving.current || resetScroll.current) return;
+    const id = order[nearestIndex()]?.id;
+    if (id && id !== activeId) setActiveId(id);
   };
 
   return (
-    <ul
-      ref={listRef}
-      onScroll={onScroll}
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      onTouchStart={() => setPaused(true)}
-      onTouchEnd={() => setPaused(false)}
-      aria-label="新しい順の動画（5秒ごとに次へ進みます）"
-      className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
-    >
-      {videos.map((v, i) => (
-        <li
-          key={v.id}
-          data-active={i === active}
-          className="video-slide w-[42vw] max-w-[200px] shrink-0 snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
+    <div className="flex flex-col gap-1">
+      <ul
+        ref={listRef}
+        onScroll={onScroll}
+        onPointerEnter={() => setHovering(true)}
+        onPointerLeave={() => setHovering(false)}
+        onFocus={() => setHovering(true)}
+        onBlur={() => setHovering(false)}
+        onTouchStart={() => setHovering(true)}
+        onTouchEnd={() => setHovering(false)}
+        aria-label="新しい順の動画"
+        className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
+      >
+        {order.map((v) => (
+          <li
+            key={v.id}
+            data-active={v.id === activeId}
+            className="video-slide w-[42vw] max-w-[200px] shrink-0 snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
+          >
+            <ShortVideoCard video={v} />
+          </li>
+        ))}
+      </ul>
+      {order.length > 1 && !reduced && (
+        <button
+          type="button"
+          onClick={() => setStopped((s) => !s)}
+          aria-pressed={stopped}
+          className="chip ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-xs font-semibold text-[#4B5563]"
         >
-          <ShortVideoCard video={v} />
-        </li>
-      ))}
-    </ul>
+          <Icon
+            name={stopped ? "playCircle" : "pause"}
+            size={14}
+            className="text-navy-700"
+          />
+          {stopped ? "自動で進める" : "止める"}
+        </button>
+      )}
+    </div>
   );
 }

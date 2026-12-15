@@ -258,18 +258,13 @@ tbody tr:hover {
   clip-path: inset(-60% 100% -60% -30%);
   animation: write 4.2s cubic-bezier(0.45, 0.05, 0.35, 1) 0.6s forwards;
 }
+/* スマホ以外は同じ作り：文章の右に重ねて置き、画面幅に合わせて縮める（タブレットで段落ちさせない） */
 .snowmark {
   position: absolute;
-  left: 760px;
+  left: min(760px, 66%);
   top: 50%;
   transform: translateY(-50%) rotate(-6deg);
   pointer-events: none;
-}
-@media (max-width: 1100px) {
-  .snowmark {
-    position: static;
-    transform: rotate(-6deg);
-  }
 }
 
 /* トップの技の一覧：技の名前を横へ流し続ける。触れている間は止める */
