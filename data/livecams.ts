@@ -164,4 +164,36 @@ export const LIVE_CAMS: LiveCam[] = [
     label: "白馬栂池ライブカメラ一覧",
     checkedAt: CHECKED,
   },
+  {
+    resortId: "manza",
+    url: "https://www.princehotels.co.jp/ski/manza/livecamera/",
+    label: "ゲレンデのライブカメラ",
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "muikamachi-hakkaisan",
+    url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/access/live_camera/",
+    label: "YouTubeライブカメラ（山頂・山麓）",
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "suginohara",
+    url: "https://www.princehotels.co.jp/ski/myoko/livecamera/",
+    label: "ゲレンデのライブカメラ",
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "sugadaira",
+    url: "https://www.youtube.com/watch?v=Pb4ITxXazSU",
+    label: "ライブカメラ（YouTube）",
+    note: "公式サイトのトップから案内されている配信",
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "iwatake",
+    url: "https://iwatake.panomax.com/",
+    label: "360°ライブカメラ（Panomax）",
+    note: "公式サイトのトップから案内されている配信",
+    checkedAt: CHECKED,
+  },
 ];
