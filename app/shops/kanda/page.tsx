@@ -68,7 +68,7 @@ function ShopCard({ shop: s }: { shop: Shop }) {
         rel="noopener noreferrer"
         className="tlink inline-flex w-fit items-center gap-1 text-xs"
       >
-        出典：{s.source.label}
+        {s.source.label}を見る
         <ExternalIcon />
       </a>
     </li>
@@ -80,7 +80,7 @@ export default function KandaShopsPage() {
     <GuidePage
       path="/shops/kanda"
       title={title}
-      lead={`神田小川町には、スノーボードの専門店が駿河台下から小川町交差点までの通り沿いに集まっていて、歩いて何軒も見比べられます。このページでは、紹介記事などで中身を確かめられた${KANDA.length}店を、何をしに行くか（はじめての一式・品ぞろえ・チューンナップ）で選べるようにまとめました。`}
+      lead={`神田小川町には、スノーボードの専門店が駿河台下から小川町交差点までの通り沿いに集まっていて、歩いて何軒も見比べられます。このページでは、公式サイトで中身を確かめた${KANDA.length}店を、何をしに行くか（はじめての一式・品ぞろえ・チューンナップ）で選べるようにまとめました。`}
       items={[]}
       note={
         <>
