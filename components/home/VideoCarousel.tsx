@@ -117,45 +117,71 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
     if (id && id !== activeId) setActiveId(id);
   };
 
-  return (
-    <div className="flex flex-col gap-1">
-      <ul
-        ref={listRef}
-        onScroll={onScroll}
-        onPointerEnter={() => setHovering(true)}
-        onPointerLeave={() => setHovering(false)}
-        onFocus={() => setHovering(true)}
-        onBlur={() => setHovering(false)}
-        onTouchStart={() => setHovering(true)}
-        onTouchEnd={() => setHovering(false)}
-        aria-label="新しい順の動画"
-        className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
+  /** 自動で進められる状態か（止めるボタン以外の一時停止も含む） */
+  const running = !paused && order.length > 1;
+
+  /** 選ばれている動画の、サムネイルとタイトルの間：次へ進むまでの残り時間と止めるボタン */
+  const controls = (
+    <div className="flex items-center gap-2">
+      <div
+        className="h-1 flex-1 overflow-hidden rounded-full bg-line"
+        role="presentation"
       >
-        {order.map((v) => (
+        {running && (
+          <div
+            key={`${activeId}-${order[0]?.id}`}
+            className="meter h-full origin-left rounded-full bg-navy-700"
+            style={{ animationDuration: `${INTERVAL}ms` }}
+          />
+        )}
+      </div>
+      <button
+        type="button"
+        onClick={() => setStopped((s) => !s)}
+        aria-pressed={stopped}
+        aria-label={stopped ? "自動で次の動画へ進める" : "自動で進むのを止める"}
+        className="chip inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line bg-white text-navy-700"
+      >
+        <Icon name={stopped ? "playCircle" : "pause"} size={12} />
+      </button>
+    </div>
+  );
+
+  return (
+    <ul
+      ref={listRef}
+      onScroll={onScroll}
+      onPointerEnter={() => setHovering(true)}
+      onPointerLeave={() => setHovering(false)}
+      onFocus={() => setHovering(true)}
+      onBlur={() => setHovering(false)}
+      onTouchStart={() => setHovering(true)}
+      onTouchEnd={() => setHovering(false)}
+      aria-label="新しい順の動画"
+      className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
+    >
+      {order.map((v) => {
+        const active = v.id === activeId;
+        return (
           <li
             key={v.id}
-            data-active={v.id === activeId}
+            data-active={active}
             className="video-slide w-[42vw] max-w-[200px] shrink-0 snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
           >
-            <ShortVideoCard video={v} />
+            <ShortVideoCard
+              video={v}
+              between={
+                reduced || order.length < 2 ? undefined : active ? (
+                  controls
+                ) : (
+                  // ほかの動画も同じ高さにして、タイトルの位置をそろえる
+                  <div aria-hidden="true" className="h-6" />
+                )
+              }
+            />
           </li>
-        ))}
-      </ul>
-      {order.length > 1 && !reduced && (
-        <button
-          type="button"
-          onClick={() => setStopped((s) => !s)}
-          aria-pressed={stopped}
-          className="chip ml-auto inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-xs font-semibold text-[#4B5563]"
-        >
-          <Icon
-            name={stopped ? "playCircle" : "pause"}
-            size={14}
-            className="text-navy-700"
-          />
-          {stopped ? "自動で進める" : "止める"}
-        </button>
-      )}
-    </div>
+        );
+      })}
+    </ul>
   );
 }
