@@ -35,6 +35,7 @@ import {
   Sun,
   Ticket,
   TrainFront,
+  Video,
   X,
 } from "lucide-react";
 
@@ -64,6 +65,7 @@ export const ICONS = {
   play: Clapperboard,
   playCircle: Play,
   pause: Pause,
+  camera: Video,
   close: X,
   home: House,
   rental: Shirt,
