@@ -19,6 +19,15 @@ export function generateStaticParams() {
   return publishedVideos().map((v) => ({ id: v.id }));
 }
 
+/** 動画の説明は短いので、ページにあるもの（動画と一覧）を1文足す */
+function videoMetaDescription(v: NonNullable<ReturnType<typeof getVideo>>) {
+  const hasResorts = v.sections.some((s) =>
+    s.items.some((i) => i.resortId !== undefined),
+  );
+  const what = hasResorts ? "紹介したスキー場" : "紹介した内容";
+  return `${v.description}約${v.duration}秒の動画と、${what}の一覧をまとめています。`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -29,8 +38,8 @@ export async function generateMetadata({
   if (!v) return {};
   const path = `/videos/${v.id}`;
   return {
-    title: `${v.title}｜動画でわかるスキー場まとめ`,
-    description: v.description,
+    title: v.title,
+    description: videoMetaDescription(v),
     alternates: { canonical: path },
     openGraph: {
       url: path,

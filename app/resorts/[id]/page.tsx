@@ -44,8 +44,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const r = getResort(id);
   if (!r) return {};
-  const title = resortTitle(r);
-  const description = resortDescription(r, getTickets(r.id), todayInTokyo());
+  const tickets = getTickets(r.id);
+  const today = todayInTokyo();
+  const title = resortTitle(r, tickets, today);
+  const description = resortDescription(r, tickets, today);
   const path = `/resorts/${r.id}`;
   return {
     title,
