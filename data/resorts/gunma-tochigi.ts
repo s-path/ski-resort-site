@@ -31,7 +31,9 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "minakami",
     areaLabel: "水上",
     status: "planned",
-    openingDate: "2026-12-18",
+    // 12/18予定のオープンは延期、新しい日は未定（公式 norn.co.jp 2026-12-15「オープン延期」のお知らせ https://norn.co.jp/winter/news/post-10168/ 。2026-12-16 確認）
+    openingLabel: "オープン延期（日程未定）",
+    updatedAt: "2026-12-16",
     tags: ["ナイター", "駅から無料バス", "キッズパーク"],
     url: "https://www.norn.co.jp/",
   }),
