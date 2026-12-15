@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icons";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
@@ -120,9 +121,9 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
   /** 自動で進められる状態か（止めるボタン以外の一時停止も含む） */
   const running = !paused && order.length > 1;
 
-  /** 選ばれている動画の、サムネイルとタイトルの間：次へ進むまでの残り時間と止めるボタン */
+  /** 見出しの説明文の下：次へ進むまでの残り時間と止めるボタン */
   const controls = (
-    <div className="flex items-center gap-2">
+    <div className="flex max-w-[320px] flex-1 items-center gap-2">
       <div
         className="h-1 flex-1 overflow-hidden rounded-full bg-line"
         role="presentation"
@@ -148,40 +149,42 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
   );
 
   return (
-    <ul
-      ref={listRef}
-      onScroll={onScroll}
-      onPointerEnter={() => setHovering(true)}
-      onPointerLeave={() => setHovering(false)}
-      onFocus={() => setHovering(true)}
-      onBlur={() => setHovering(false)}
-      onTouchStart={() => setHovering(true)}
-      onTouchEnd={() => setHovering(false)}
-      aria-label="新しい順の動画"
-      className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
-    >
-      {order.map((v) => {
-        const active = v.id === activeId;
-        return (
-          <li
-            key={v.id}
-            data-active={active}
-            className="video-slide w-[42vw] max-w-[200px] shrink-0 snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
-          >
-            <ShortVideoCard
-              video={v}
-              between={
-                reduced || order.length < 2 ? undefined : active ? (
-                  controls
-                ) : (
-                  // ほかの動画も同じ高さにして、タイトルの位置をそろえる
-                  <div aria-hidden="true" className="h-6" />
-                )
-              }
-            />
-          </li>
-        );
-      })}
-    </ul>
+    <div className="-mt-2 flex flex-col gap-1 sm:-mt-3">
+      {/* スマホは「すべて見る」をメーターの行の右に置き、説明文のすぐ下にメーターが来るようにする */}
+      <div className="flex items-center gap-4">
+        {!reduced && order.length > 1 && controls}
+        <Link
+          href="/videos"
+          className="tlink ml-auto shrink-0 text-sm font-semibold text-navy-700 sm:hidden"
+        >
+          すべて見る →
+        </Link>
+      </div>
+      <ul
+        ref={listRef}
+        onScroll={onScroll}
+        onPointerEnter={() => setHovering(true)}
+        onPointerLeave={() => setHovering(false)}
+        onFocus={() => setHovering(true)}
+        onBlur={() => setHovering(false)}
+        onTouchStart={() => setHovering(true)}
+        onTouchEnd={() => setHovering(false)}
+        aria-label="新しい順の動画"
+        className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
+      >
+        {order.map((v) => {
+          const active = v.id === activeId;
+          return (
+            <li
+              key={v.id}
+              data-active={active}
+              className="video-slide w-[42vw] max-w-[200px] shrink-0 snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
+            >
+              <ShortVideoCard video={v} />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

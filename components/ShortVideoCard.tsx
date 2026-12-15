@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icons";
 import { type ShortVideo, videoDateLabel } from "@/lib/videos";
 
@@ -13,12 +13,9 @@ export function ShortVideoCard({
   video,
   className = "",
   compact = false,
-  between,
 }: {
   video: ShortVideo;
   className?: string;
-  /** サムネイルとタイトルの間に出すもの（トップのカルーセルの残り時間メーターなど） */
-  between?: ReactNode;
   /** タイトル・公開日を出さない（横に説明を置くときなど） */
   compact?: boolean;
 }) {
@@ -69,7 +66,6 @@ export function ShortVideoCard({
         </span>
         <span className="sr-only">{video.title}を再生</span>
       </button>
-      {between}
       <figcaption className={compact ? "sr-only" : "flex flex-col gap-0.5"}>
         {/* 同じ内容を文字で読める記事ページへ */}
         <Link
