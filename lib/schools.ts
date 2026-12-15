@@ -65,3 +65,10 @@ export function beginnerSchoolResorts(): SchoolResort[] {
 
 export type { SchoolLesson };
 export { SCHOOL_LESSONS };
+
+/** そのスキー場のグループレッスン（安い順） */
+export function schoolLessonsFor(resortId: string): SchoolLesson[] {
+  return SCHOOL_LESSONS.filter((s) => s.resortId === resortId).sort(
+    (a, b) => a.price - b.price || b.minutes - a.minutes,
+  );
+}

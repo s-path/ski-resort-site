@@ -9,6 +9,7 @@ import { GroupSection } from "@/components/resort/GroupSection";
 import { LiveCamSection } from "@/components/resort/LiveCamSection";
 import { ResortHero } from "@/components/resort/ResortHero";
 import { ResortSidebar } from "@/components/resort/ResortSidebar";
+import { SchoolSection } from "@/components/resort/SchoolSection";
 import { SeasonSection } from "@/components/resort/SeasonSection";
 import { ShuttleSection } from "@/components/resort/ShuttleSection";
 import { SpecsSection } from "@/components/resort/SpecsSection";
@@ -22,6 +23,7 @@ import { getRental } from "@/lib/rentals";
 import { courseStatusFor, coursesFor } from "@/lib/resort-courses";
 import { resortSpecs } from "@/lib/resort-specs";
 import { getResort, resorts } from "@/lib/resorts";
+import { schoolLessonsFor } from "@/lib/schools";
 import {
   jsonLdString,
   resortDescription,
@@ -101,6 +103,7 @@ export default async function ResortPage({ params }: Props) {
           />
           <TicketSection tickets={tickets} officialUrl={r.url} />
           <RentalSection rental={getRental(r.id)} />
+          <SchoolSection lessons={schoolLessonsFor(r.id)} />
           <ResortMap resort={r} />
           <TrainSection routes={trainRoutesFor(r.id)} resortName={r.name} />
           <ShuttleSection shuttles={shuttlesFor(r.id)} />
