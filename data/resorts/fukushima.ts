@@ -67,9 +67,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "裏磐梯",
     status: "planned",
-    // 営業期間 12/18〜3/22。3コース・リフト3基・最長1,400m（公式 urabandai-ski.jp/business/。2026-12-12 確認）
-    openingDate: "2026-12-18",
-    updatedAt: "2026-12-12",
+    // 3コース・リフト3基・最長1,400m（公式 urabandai-ski.jp/business/。2026-12-12 確認）
+    // 12/18予定の営業開始は積雪不足で延期（公式 urabandai-ski.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）
+    openingLabel: "オープン延期（新しい日程は確認中）",
+    updatedAt: "2026-12-16",
     stats: [
       { label: "コース数", value: "3" },
       { label: "リフト数", value: "3" },
@@ -167,9 +168,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "minamiaizu",
     areaLabel: "南会津",
     status: "planned",
-    // 営業予定 12/18〜3/22（公式 takatsue.jp/information/6/。2026-12-12 確認）。旧称「会津高原たかつえスキー場」
-    openingDate: "2026-12-18",
-    updatedAt: "2026-12-12",
+    // 12/18予定の営業開始は延期（公式 takatsue.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）。旧称「会津高原たかつえスキー場」
+    openingLabel: "オープン延期（新しい日程は確認中）",
+    updatedAt: "2026-12-16",
     // リフトはトップページの稼働状況に8基（2026-12-13 確認）
     stats: [{ label: "リフト数", value: "8" }],
     tags: ["ハーフパイプ", "パウダー"],
