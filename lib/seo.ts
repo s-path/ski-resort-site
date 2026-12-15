@@ -4,9 +4,25 @@ import { absoluteUrl, SITE_NAME, todayInTokyo } from "./site";
 import { activeDeals, adultPriceLabel, type TicketInfo } from "./tickets";
 import { resortUpdatedAt } from "./updated";
 
-/** 詳細ページの title（「| SNOWLINE 関東」はレイアウトのテンプレートで付く） */
-export function resortTitle(r: Resort) {
-  return `${r.name} 2026-27 オープン日・リフト券料金・早割`;
+/** 早割・前売りとして売られているお得な買い方か */
+const EARLY_DEAL = /早割|前売/;
+
+/**
+ * 詳細ページの title（「| SNOWLINE 関東」はレイアウトのテンプレートで付く）。
+ * ページに載っている情報だけを並べる：料金はリフト券のデータがあるとき、
+ * 「早割」は今買える早割・前売り券があるとき、「割引」はそれ以外のお得な買い方があるときだけ
+ */
+export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
+  if (r.status === "closed") return `${r.name} 2026-27 今季は営業休止`;
+  const parts = ["オープン日"];
+  if (t) {
+    parts.push("リフト券料金");
+    const deals = today ? activeDeals(t, today) : t.deals;
+    if (deals.some((d) => EARLY_DEAL.test(`${d.title}${d.detail}`)))
+      parts.push("早割");
+    else if (deals.length > 0) parts.push("割引");
+  }
+  return `${r.name} 2026-27 ${parts.join("・")}`;
 }
 
 /** 今季の営業状況を1文で */
@@ -108,7 +124,7 @@ export function resortJsonLd(r: Resort, t?: TicketInfo) {
     "@context": "https://schema.org",
     "@type": "WebPage",
     url,
-    name: `${resortTitle(r)} | ${SITE_NAME}`,
+    name: `${resortTitle(r, t, todayInTokyo())} | ${SITE_NAME}`,
     dateModified: resortUpdatedAt(r),
     inLanguage: "ja",
     about: { "@id": `${url}#resort` },
