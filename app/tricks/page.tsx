@@ -4,6 +4,7 @@ import { IconHeading } from "@/components/IconHeading";
 import { Panel } from "@/components/Panel";
 import { ShareButton } from "@/components/ShareButton";
 import { pageMetadata } from "@/lib/seo";
+import { trickPageFor } from "@/lib/trick-guides";
 import {
   TRICK_CATEGORIES,
   TRICK_TERMS,
@@ -123,6 +124,14 @@ export default function TricksPage() {
                   </span>
                 </div>
                 <p className="text-sm leading-[1.7] text-[#4B5563]">{t.desc}</p>
+                {trickPageFor(c.id, i) && (
+                  <Link
+                    href={`/tricks/${trickPageFor(c.id, i)?.guide.slug}`}
+                    className="mt-auto self-start text-[13px] font-semibold text-navy-700 hover:underline"
+                  >
+                    やり方とコツを見る →
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
