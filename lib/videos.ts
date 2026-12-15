@@ -19,6 +19,10 @@ import train20261218 from "@/content/videos/2026-12-18-train.json";
 import school20261219 from "@/content/videos/2026-12-19-school.json";
 import echigoYuzawa20261220 from "@/content/videos/2026-12-20-echigo-yuzawa.json";
 import hakuba20261221 from "@/content/videos/2026-12-21-hakuba.json";
+import longRun20261222 from "@/content/videos/2026-12-22-long-run.json";
+import steep20261223 from "@/content/videos/2026-12-23-steep.json";
+import courseCount20261224 from "@/content/videos/2026-12-24-course-count.json";
+import advanced20261225 from "@/content/videos/2026-12-25-advanced.json";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
@@ -94,6 +98,10 @@ const SPECS: VideoSpec[] = [
   school20261219,
   echigoYuzawa20261220,
   hakuba20261221,
+  longRun20261222,
+  steep20261223,
+  courseCount20261224,
+  advanced20261225,
 ];
 
 // 新しい順。同じ公開日なら、あとから SPECS に足したものを先にする
