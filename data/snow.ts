@@ -7,14 +7,14 @@ import type { GelandeSnow } from "@/lib/resort-types";
 export const GELANDE_SNOW: GelandeSnow[] = [
   {
     resortId: "goryu",
-    top: 55,
+    top: 50,
     base: 30,
     source: {
       label:
         "エイブル白馬五竜 公式サイト（マウンテンレポート：アルプス平・とおみ）",
       url: "https://www.hakubagoryu.jp/mountain-report-and-forecast/",
     },
-    checkedAt: "2026-12-14T06:30",
+    checkedAt: "2026-12-16T07:55",
   },
   {
     resortId: "tsugaike",
@@ -38,13 +38,12 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "shiga-yakebitaiyama",
-    top: 30,
-    base: 30,
+    depth: 30,
     source: {
-      label: "焼額山スキー場 公式サイト（コースマップ・積雪量）",
-      url: "https://www.princehotels.co.jp/ski/shiga/winter/coursemap/",
+      label: "志賀高原索道協会 リフト運行情報（焼額山・2026/12/16更新）",
+      url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-16T07:47",
   },
   {
     resortId: "sugadaira",
@@ -59,39 +58,39 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "shiga-yokoteyama",
     depth: 15,
     source: {
-      label: "志賀高原索道協会 リフト運行情報（横手山・2026/12/13更新）",
+      label: "志賀高原索道協会 リフト運行情報（横手山・2026/12/16更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-14T06:30",
+    checkedAt: "2026-12-16T07:47",
   },
   {
     resortId: "shiga-takamagahara",
     depth: 30,
     source: {
       label:
-        "志賀高原索道協会 リフト運行情報（高天ヶ原マンモス・2026/12/12更新）",
+        "志賀高原索道協会 リフト運行情報（高天ヶ原マンモス・2026/12/16更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-16T07:47",
   },
   {
     resortId: "shiga-ichinose-family",
-    depth: 17,
+    depth: 15,
     source: {
       label:
-        "志賀高原索道協会 リフト運行情報（一の瀬ファミリー・2026/12/12更新）",
+        "志賀高原索道協会 リフト運行情報（一の瀬ファミリー・2026/12/16更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-16T07:47",
   },
   {
     resortId: "shiga-kumanoyu",
-    depth: 0,
+    depth: 10,
     source: {
-      label: "志賀高原索道協会 リフト運行情報（熊の湯・2026/12/12更新）",
+      label: "志賀高原索道協会 リフト運行情報（熊の湯・2026/12/16更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-16T07:47",
   },
   {
     resortId: "nekoma",
@@ -116,21 +115,21 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   {
     resortId: "fujiten",
     depth: 0,
-    observedAt: "2026-12-13T06:14",
+    observedAt: "2026-12-16T06:14",
     source: {
       label: "ふじてんスノーリゾート 公式サイト（本日のゲレンデ情報）",
       url: "https://www.fujiten.net/slopeguide/condition/",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-16T07:55",
   },
   {
     resortId: "togakushi",
     depth: 5,
     source: {
-      label: "戸隠スキー場 公式サイト（トップの積雪・2026/12/15表示）",
+      label: "戸隠スキー場 公式サイト（トップの積雪・2026/12/16表示）",
       url: "https://www.togakusi.com/ski/",
     },
-    checkedAt: "2026-12-15T06:10",
+    checkedAt: "2026-12-16T07:55",
   },
   {
     resortId: "gala",
