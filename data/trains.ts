@@ -2,6 +2,8 @@
 // - 駅からスキー場までの手段・時間は、各スキー場（運行元）の公式サイトで確かめたものだけ入れる
 // - 東京駅から駅までの時間は、JR東日本の公式時刻表（東京駅・土曜休日ダイヤ）でいちばん早い列車の所要時間
 // - 宿泊者だけが乗れる送迎しかないスキー場は入れない
+// - 駅から路線バス・特急バスで行くスキー場は、バス会社の公式時刻表で確かめた所要時間を入れ、kind を「特急バス」にする
+//   （バス停の名前がスキー場の名前と同じものだけ。バス停からゲレンデまでの徒歩は含まない）
 
 export type TrainStation = {
   id: string;
@@ -37,6 +39,7 @@ export const STATIONS: TrainStation[] = [
   { id: "karuizawa", name: "軽井沢駅", line: "北陸新幹線", fromTokyo: 60 },
   { id: "ueda", name: "上田駅", line: "北陸新幹線", fromTokyo: 78 },
   { id: "iiyama", name: "飯山駅", line: "北陸新幹線", fromTokyo: 98 },
+  { id: "nagano", name: "長野駅", line: "北陸新幹線", fromTokyo: 77 },
   { id: "nasushiobara", name: "那須塩原駅", line: "東北新幹線", fromTokyo: 64 },
   { id: "koriyama", name: "郡山駅", line: "東北新幹線", fromTokyo: 72 },
   { id: "minakami", name: "水上駅" },
@@ -46,7 +49,12 @@ export const STATIONS: TrainStation[] = [
 ];
 
 /** 駅からスキー場までの手段 */
-export type TrainLegKind = "直結" | "徒歩" | "無料バス" | "有料バス";
+export type TrainLegKind =
+  | "直結"
+  | "徒歩"
+  | "無料バス"
+  | "有料バス"
+  | "特急バス";
 
 export type TrainAccess = {
   resortId: string;
@@ -66,6 +74,13 @@ export type TrainAccess = {
 };
 
 const src = (label: string, url: string) => ({ label, url });
+
+const ALPICO = src(
+  "アルピコ交通 公式サイト（長野-白馬線 冬ダイヤ）",
+  "https://www.alpico.co.jp/traffic/express/nagano_hakuba/",
+);
+const ALPICO_NOTE =
+  "長野駅東口からアルピコ交通の特急バス（冬ダイヤ 2026/12/12〜2027/3/26）。予約制の便と予約なしの便がある";
 
 export const TRAIN_ACCESS: TrainAccess[] = [
   // ---- 新潟（湯沢・南魚沼） ----
@@ -360,5 +375,66 @@ export const TRAIN_ACCESS: TrainAccess[] = [
       "https://grandecoresort.co.jp/snow/access/",
     ),
     checkedAt: "2026-12-13",
+  },
+  // ---- 白馬（長野駅から特急バス） ----
+  {
+    resortId: "happo",
+    stationId: "nagano",
+    kind: "特急バス",
+    minutes: 70,
+    time: "約1時間10分〜1時間25分",
+    note: `${ALPICO_NOTE}。「白馬八方バスターミナル」バス停まで`,
+    source: ALPICO,
+    checkedAt: "2026-12-15",
+  },
+  {
+    resortId: "goryu",
+    stationId: "nagano",
+    kind: "特急バス",
+    minutes: 62,
+    time: "約1時間2分〜1時間12分",
+    note: `${ALPICO_NOTE}。「白馬五竜」バス停まで`,
+    source: ALPICO,
+    checkedAt: "2026-12-15",
+  },
+  {
+    resortId: "iwatake",
+    stationId: "nagano",
+    kind: "特急バス",
+    minutes: 75,
+    time: "約1時間15分〜1時間35分",
+    note: `${ALPICO_NOTE}。「白馬岩岳マウンテンリゾート」バス停まで`,
+    source: ALPICO,
+    checkedAt: "2026-12-15",
+  },
+  {
+    resortId: "tsugaike",
+    stationId: "nagano",
+    kind: "特急バス",
+    minutes: 85,
+    time: "約1時間25分〜1時間35分",
+    note: `${ALPICO_NOTE}。「栂池高原」バス停まで`,
+    source: ALPICO,
+    checkedAt: "2026-12-15",
+  },
+  {
+    resortId: "norikura-hakuba",
+    stationId: "nagano",
+    kind: "特急バス",
+    minutes: 90,
+    time: "約1時間30分",
+    note: `${ALPICO_NOTE}。「白馬乗鞍」バス停まで。この区間を走る便は1日1本`,
+    source: ALPICO,
+    checkedAt: "2026-12-15",
+  },
+  {
+    resortId: "cortina",
+    stationId: "nagano",
+    kind: "特急バス",
+    minutes: 110,
+    time: "約1時間50分",
+    note: `${ALPICO_NOTE}。「白馬コルチナ」バス停まで。この区間を走る便は1日1本`,
+    source: ALPICO,
+    checkedAt: "2026-12-15",
   },
 ];

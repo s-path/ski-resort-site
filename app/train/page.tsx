@@ -17,7 +17,7 @@ import {
 
 const title = "電車で行けるスキー場【2026-27】東京駅からの時間が短い順";
 const description =
-  "新幹線と駅からのバス・徒歩で行ける関東近郊のスキー場を、東京駅からの最速の所要時間が短い順にまとめました。駅直結・徒歩圏から、無料シャトルバスで行けるスキー場まで。駅からの行き方は各スキー場の公式サイト、新幹線の時間はJR東日本の時刻表で確認。";
+  "新幹線と駅からのバス・徒歩で行ける関東近郊のスキー場を、東京駅からの最速の所要時間が短い順にまとめました。駅直結・徒歩圏から、無料シャトルバスや長野駅からの特急バスで行く白馬のスキー場まで。駅からの行き方は各スキー場・バス会社の公式サイト、新幹線の時間はJR東日本の時刻表で確認。";
 
 export const metadata: Metadata = pageMetadata("/train", title, description);
 
@@ -133,7 +133,7 @@ export default function TrainPage() {
       </Panel>
 
       <p className="text-[11px] leading-relaxed text-muted">
-        駅からの行き方は各スキー場の公式サイトで確認。新幹線の時間は
+        駅からの行き方は各スキー場・バス会社（白馬の特急バスはアルピコ交通）の公式サイトで確認。新幹線の時間は
         <a
           href={JR_TIMETABLE.url}
           target="_blank"
