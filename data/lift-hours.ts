@@ -1,0 +1,155 @@
+// リフトの営業時間（今季のメインの期間）。各スキー場の公式サイト（営業時間・リフト料金のページ）で確かめたものだけ入れる。
+// - holidayStart：土日祝の営業開始。weekdayStart：平日の営業開始（同じなら同じ値）
+// - リフトや期間で違うときは、いちばん長く動くリフト・期間の時間を入れ、違いは note に書く
+
+export type LiftHours = {
+  resortId: string;
+  /** 土日祝の営業開始（例："8:00"） */
+  holidayStart: string;
+  /** 平日の営業開始 */
+  weekdayStart: string;
+  /** 営業終了（例："16:00"）。平日と違うときは note に書く */
+  end: string;
+  /** その時間が当てはまる期間（例：「トップシーズン（12/19〜3/28）」） */
+  period?: string;
+  note?: string;
+  source: { label: string; url: string };
+  /** 公式サイトで確かめた日（YYYY-MM-DD） */
+  checkedAt: string;
+};
+
+const CHECKED = "2026-12-16";
+const src = (label: string, url: string) => ({ label, url });
+
+export const LIFT_HOURS: LiftHours[] = [
+  {
+    resortId: "kandatsu",
+    holidayStart: "7:00",
+    weekdayStart: "8:00",
+    end: "16:00",
+    period: "トップシーズン（12/19〜3/28）",
+    note: "プレシーズン（〜12/18）は全日8:00〜16:00",
+    source: src(
+      "神立スノーリゾート 営業時間・料金",
+      "https://www.kandatsu.com/price/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "karuizawa-prince",
+    holidayStart: "8:00",
+    weekdayStart: "8:00",
+    end: "17:00",
+    period: "シーズン・トップシーズン（12/19〜）",
+    note: "初滑り期間（〜12/18）は8:30〜16:30",
+    source: src(
+      "軽井沢プリンスホテルスキー場 リフト料金",
+      "https://www.princehotels.co.jp/ski/karuizawa/winter/lift/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "kawaba",
+    holidayStart: "8:00",
+    weekdayStart: "8:30",
+    end: "16:00",
+    period: "レギュラーシーズン",
+    source: src(
+      "川場スキー場 リフト料金・運行時間",
+      "https://www.kawaba.co.jp/lift-prices/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "tambara",
+    holidayStart: "8:00",
+    weekdayStart: "8:30",
+    end: "16:00",
+    period: "TOPシーズン（12/12〜4/4）",
+    note: "8:00からの特定日は土日祝と12/30〜1/3",
+    source: src(
+      "たんばらスキーパーク よくある質問",
+      "https://www.tambara.co.jp/winter/faq/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "hunter",
+    holidayStart: "8:00",
+    weekdayStart: "8:30",
+    end: "16:00",
+    note: "土日祝と年末年始は8:00から",
+    source: src(
+      "ハンターマウンテン塩原 リフトチケット",
+      "https://www.hunter.co.jp/winter/ticket/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "maiko",
+    holidayStart: "8:00",
+    weekdayStart: "8:30",
+    end: "15:30",
+    note: "舞子ゴンドラの時間（平日は15:00まで）。リフトによって時間が違う",
+    source: src(
+      "舞子スノーリゾート リフト営業時間",
+      "https://www.maiko-resort.com/winter/lift.html",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "oze-iwakura",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:45",
+    period: "通常営業（12/12〜4/4）",
+    note: "最終乗車は16:30",
+    source: src(
+      "尾瀬岩鞍 営業時間",
+      "https://www.oze-iwakura.co.jp/ski/price/hours/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "marunuma",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:00",
+    note: "いちばん長いリフトの時間。リフトによって営業時間・営業日が違う",
+    source: src("丸沼高原 チケット", "https://www.marunuma.jp/winter/ticket/"),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "houdaigi",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: src(
+      "ほうだいぎスキー場 リフト料金",
+      "https://hodaigi.jp/lift-price/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "yuzawa-nakazato",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: src(
+      "湯沢中里スノーリゾート 料金",
+      "https://www.yuzawa-nakazato.com/winter/fee/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "fujiten",
+    holidayStart: "9:00",
+    weekdayStart: "9:00",
+    end: "16:30",
+    source: src(
+      "ふじてんスノーリゾート ゲレンデコンディション",
+      "https://www.fujiten.net/slopeguide/condition/",
+    ),
+    checkedAt: CHECKED,
+  },
+];

@@ -6,6 +6,7 @@ import { ResortMap } from "@/components/ResortMap";
 import { CourseSection } from "@/components/resort/CourseSection";
 import { DriveSection } from "@/components/resort/DriveSection";
 import { GroupSection } from "@/components/resort/GroupSection";
+import { LiftHoursSection } from "@/components/resort/LiftHoursSection";
 import { LiveCamSection } from "@/components/resort/LiveCamSection";
 import { ParkingSection } from "@/components/resort/ParkingSection";
 import { ResortHero } from "@/components/resort/ResortHero";
@@ -20,6 +21,7 @@ import { GelandeSnowSection, SnowNearResort } from "@/components/SnowReport";
 import { TicketSection } from "@/components/TicketSection";
 import { getSnowReport } from "@/lib/amedas";
 import { driveEstimates } from "@/lib/drive";
+import { liftHoursFor } from "@/lib/lift-hours";
 import { liveCamsFor } from "@/lib/livecams";
 import { parkingFor } from "@/lib/parking";
 import { getRental } from "@/lib/rentals";
@@ -102,6 +104,7 @@ export default async function ResortPage({ params }: Props) {
           <SnowNearResort report={snow} areaKey={r.areaKey} />
           <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
           <SeasonEndSection season={seasonEndFor(r.id)} />
+          <LiftHoursSection hours={liftHoursFor(r.id)} />
           <CourseSection
             data={coursesFor(r.id)}
             status={courseStatusFor(r.id, todayInTokyo())}

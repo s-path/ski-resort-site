@@ -44,6 +44,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/shuttle", label: "シャトルバスで行けるスキー場", icon: "bus" },
   { href: "/train", label: "電車で行けるスキー場", icon: "train" },
   { href: "/parking", label: "駐車場が無料のスキー場", icon: "car" },
+  { href: "/early-morning", label: "朝早く滑れるスキー場", icon: "clock" },
   { href: "/spring", label: "春スキー・いつまで滑れる？", icon: "sun" },
   {
     href: "/kids-free",
