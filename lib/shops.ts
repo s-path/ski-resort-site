@@ -1,9 +1,9 @@
 /**
  * ショップ特集（/shops）のお店。
- * 載せるのは、紹介記事や店の情報で中身を確かめられたお店だけ。営業時間・定休日は季節で変わるので載せない。
+ * 載せるのは、各お店の公式サイト（なければ公式SNS）で中身を確かめられたことだけ。営業時間・定休日は季節で変わるので載せない。
  * 確認した日は SHOPS_CHECKED_AT。出典は各お店の source。
  */
-export const SHOPS_CHECKED_AT = "2026-12-04";
+export const SHOPS_CHECKED_AT = "2026-12-15";
 
 /** 何をしに行くか（チップで絞り込む） */
 export type ShopPurpose = "first" | "boots" | "tune" | "big";
@@ -39,8 +39,6 @@ export type Shop = {
   source: { label: string; url: string };
 };
 
-const YAMAHACK = "YAMA HACK（2026-11-28更新）";
-
 export const SHOPS: Shop[] = [
   // ── 神田・御茶ノ水 ──
   {
@@ -48,9 +46,9 @@ export const SHOPS: Shop[] = [
     name: "FUSO SNOWBOARD",
     region: "神田・御茶ノ水",
     place: "千代田区神田小川町",
-    purposes: ["first", "big", "tune"],
-    why: "ギア館とウェア＆アクセ館に分かれた老舗。初心者向けのセットから上級者向けのアイテムまでそろい、チューンナップも頼めます。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937" },
+    purposes: ["first", "big"],
+    why: "神田エリアの老舗のスノーボード専門店。ギア館とウェア＆アクセ館の2館があり、初心者向けのセットからコアブランドやパウダーボード、子ども用品まで幅広くそろいます。",
+    source: { label: "公式サイト", url: "https://www.fuso-snowboard.com/" },
   },
   {
     id: "the-suns",
@@ -58,17 +56,20 @@ export const SHOPS: Shop[] = [
     region: "神田・御茶ノ水",
     place: "千代田区神田小川町",
     purposes: ["first", "big"],
-    why: "ムラサキスポーツが手がける、サーフィンとスノーボードの3フロアの大型店。新作のウェアや小物をまとめて見比べたいときに。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/2" },
+    why: "ムラサキスポーツの店舗。スノーボードに加えてサーフィン・スケートボード用品やアパレルもそろい、スノーボードのメンテナンスも受け付けています。",
+    source: {
+      label: "公式サイト（ムラサキスポーツ）",
+      url: "https://shop.murasaki.jp/detail/336/",
+    },
   },
   {
     id: "f-janck",
     name: "F-JANCK",
     region: "神田・御茶ノ水",
     place: "千代田区神田小川町",
-    purposes: ["big", "tune"],
-    why: "1995年創業。ウェアの品ぞろえが多く、正規品だけを扱っています。チューンナップにも対応。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/2" },
+    purposes: ["big"],
+    why: "都営新宿線 小川町駅のB5出口から徒歩0分のスノーボードショップ。スキー用品も扱っています。",
+    source: { label: "公式サイト", url: "https://www.f-janck.com/" },
   },
   {
     id: "juice",
@@ -76,8 +77,11 @@ export const SHOPS: Shop[] = [
     region: "神田・御茶ノ水",
     place: "千代田区神田小川町（小川町駅の近く）",
     purposes: ["tune"],
-    why: "チューンナップに力を入れていて、ワックスの浸透機（Vサーモ）を置いています。板の手入れを相談したいときに。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/2" },
+    why: "チューンナップとワックスに力を入れているお店。ワックスを染み込ませる装置（Vサーモ）を使った仕上げを売りにしています。",
+    source: {
+      label: "公式Instagram",
+      url: "https://www.instagram.com/juicetokyo/",
+    },
   },
   {
     id: "onemake",
@@ -85,20 +89,20 @@ export const SHOPS: Shop[] = [
     region: "神田・御茶ノ水",
     place: "千代田区神田小川町",
     purposes: ["tune"],
-    why: "メンテナンスの専門店。赤外線で温める自動ワックスマシンを入れていて、シーズン前の仕上げを任せられます。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/2" },
+    why: "スキーとスノーボードのチューンナップ・メンテナンスの専門店。板の状態や使い方を見て、手入れの内容を提案してくれます。",
+    source: { label: "公式サイト", url: "https://onemake-tune.com/" },
   },
   // ── 東京（神田以外） ──
   {
     id: "alpen-tokyo",
-    name: "Alpen TOKYO（8階 ウィンター売り場）",
+    name: "Alpen TOKYO 新宿本店",
     region: "東京（神田以外）",
     place: "新宿区新宿（新宿駅東口）",
     purposes: ["first", "big"],
-    why: "アルペンの旗艦店。8階にスキー・スノーボード用品が集まり、板はそれぞれ500点以上。入門向けの板とビンディングのセットもあります（2022年の発表時点）。",
+    why: "アルペンの旗艦店で、新宿駅東口から徒歩1分。スキー・スノーボード用品もまとめて見比べられる大型店です。",
     source: {
-      label: "GetNavi web",
-      url: "https://getnavi.jp/entertainment/805450/",
+      label: "公式サイト（アルペングループ）",
+      url: "https://store.alpen-group.jp/Form/RealShop/ShopDetail.aspx?rsid=5200",
     },
   },
   {
@@ -107,11 +111,8 @@ export const SHOPS: Shop[] = [
     region: "東京（神田以外）",
     place: "墨田区（錦糸町・亀戸の近く）",
     purposes: ["boots", "tune"],
-    why: "オーナーはプロのブーツも手がけるシューフィッター。インソール（SIDAS）のフルカスタムも作れるので、足が痛くなりやすい人に。",
-    source: {
-      label: "タイムアウト東京",
-      url: "https://www.timeout.jp/tokyo/ja/%E3%82%B7%E3%83%A7%E3%83%83%E3%83%94%E3%83%B3%E3%82%B0/%E3%82%BF%E3%82%A6%E3%83%B3%E3%83%9D%E3%83%B3%E3%83%97",
-    },
+    why: "ブーツフィッター（Soleman仁さん）が在籍するサーフ＆スノーボードショップ。ボードとブーツのチューニング、アイロンワックスのかけ方のマンツーマン講習もあります。",
+    source: { label: "公式サイト", url: "http://www.townpump-soleman.com/" },
   },
   {
     id: "bs-east",
@@ -119,8 +120,8 @@ export const SHOPS: Shop[] = [
     region: "東京（神田以外）",
     place: "町田市（町田駅の近く）",
     purposes: ["boots", "tune"],
-    why: "足裏の形に合わせたアドバイスに定評があり、ブーツの販売数とチューンナップの実績が多いお店です。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/2" },
+    why: "DEELUXEのカスタムブーツ作りやインソール、足の骨格に合わせたフットケアに力を入れているお店。乗る人に合わせたチューンナップも受け付けています。",
+    source: { label: "公式サイト", url: "https://www.bs-jp.com/" },
   },
   {
     id: "off-1",
@@ -128,8 +129,8 @@ export const SHOPS: Shop[] = [
     region: "東京（神田以外）",
     place: "福生市",
     purposes: ["tune"],
-    why: "新作の販売に加えて、シーズン後の板のリフレッシュや低温サーモワックスも頼めます。夜まで営業していて仕事帰りに寄りやすいお店です。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/2" },
+    why: "1年中スノーボード・スキー用品を扱う専門店。サーモワックスや、買ったブーツの熱成型などのアフターサポートがあり、平日も夜20:30まで開いています。",
+    source: { label: "公式サイト", url: "https://off-one.com/" },
   },
   // ── 神奈川 ──
   {
@@ -138,17 +139,20 @@ export const SHOPS: Shop[] = [
     region: "神奈川",
     place: "川崎市高津区（溝の口）",
     purposes: ["first", "tune"],
-    why: "シーズン中は夜遅くまで営業。長く続けるための道具選びを相談できます。チューンナップにも対応。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/3" },
+    why: "シーズン中（10〜3月）は夜23時まで営業しているスノーボードストア。用品の販売に加えて、レンタルとメンテナンスも受け付けています。",
+    source: {
+      label: "公式サイト",
+      url: "https://jackinthebox-snow.com/storeinfo/",
+    },
   },
   {
     id: "spiny",
     name: "SPINY",
     region: "神奈川",
-    place: "平塚市（湘南ブラッシュ内）",
+    place: "平塚市",
     purposes: ["first", "tune"],
-    why: "併設の湘南ブラッシュで無料レッスンを開いています。買ってすぐ練習したい初心者に。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/3" },
+    why: "スノーボード用品とウェアを幅広く扱うお店。チューンナップの受付や、スノーボード・スケートボードのスクール（有料）もあります。",
+    source: { label: "公式サイト", url: "https://www.spiny.co.jp/" },
   },
   // ── 埼玉 ──
   {
@@ -157,8 +161,8 @@ export const SHOPS: Shop[] = [
     region: "埼玉",
     place: "さいたま市南区（南浦和・浦和）",
     purposes: ["big", "tune"],
-    why: "スノーボード用品とウェアの品ぞろえが多く、新作の入荷も早いお店。人気の品は売り切れることがあるので早めの相談を。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/4" },
+    why: "スノーボード＆スケートボードのショップ。スノーボードのメンテナンスは予約不要で、ボードを持って行けば受け付けてくれます。",
+    source: { label: "公式サイト", url: "https://www.suffice.jp/" },
   },
   // ── 千葉 ──
   {
@@ -167,11 +171,8 @@ export const SHOPS: Shop[] = [
     region: "千葉",
     place: "船橋市",
     purposes: ["first", "tune"],
-    why: "1995年にチューニングショップとして始まったお店。初心者の素朴な質問にも答えてくれて、板を買うとチューンとVサーモワックスの特典があります。",
-    source: {
-      label: "SHIFT（楽天市場店）",
-      url: "https://www.rakuten.co.jp/shift-snowboard/contents/welcome/",
-    },
+    why: "1995年に船橋でチューニングショップとして始まったお店。チューニングの持ち込みや相談は予約不要で、店頭で買った新品ボードはチューンしてから渡してくれます。",
+    source: { label: "公式サイト", url: "https://shiftsnowboard.com/" },
   },
   // ── 群馬・栃木 ──
   {
@@ -180,8 +181,8 @@ export const SHOPS: Shop[] = [
     region: "群馬・栃木",
     place: "群馬県太田市",
     purposes: ["first", "tune"],
-    why: "ブランドごとに選び抜いた品ぞろえで、限定ボードもあります。初心者のギア選びも相談しやすいお店です。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/4" },
+    why: "2003年にオープンしたスノーボード＆スケートボードのプロショップ。一人ひとりのレベルに合ったギア選びを手伝ってくれて、チューンナップルームもあります。",
+    source: { label: "公式サイト", url: "https://www.twoeight88.com/" },
   },
   {
     id: "module",
@@ -189,8 +190,8 @@ export const SHOPS: Shop[] = [
     region: "群馬・栃木",
     place: "栃木県大田原市",
     purposes: ["tune"],
-    why: "厳選した品ぞろえと、質の高いチューニングで根強いファンがいるお店です。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/4" },
+    why: "スノーボードのプロショップ。スノーボードの無料チューニングや、何をしたいかに合わせた買い方のアドバイスをしています。",
+    source: { label: "公式サイト", url: "http://www.module-jp.com/snow/" },
   },
   // ── 茨城 ──
   {
@@ -199,8 +200,11 @@ export const SHOPS: Shop[] = [
     region: "茨城",
     place: "水戸市",
     purposes: ["first", "big"],
-    why: "広い店内に各ブランドの板やウェア・ゴーグルがそろい、初心者から上級者まで相談にのってくれます。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/3" },
+    why: "水戸のソサイアティ02の中にある、スノーボードとスケートボードのお店です。",
+    source: {
+      label: "公式Instagram",
+      url: "https://www.instagram.com/mind.sksn/",
+    },
   },
   {
     id: "scene",
@@ -208,8 +212,8 @@ export const SHOPS: Shop[] = [
     region: "茨城",
     place: "土浦市",
     purposes: ["tune"],
-    why: "スノーボードとスケートボードの専門店。ウェアのレンタルやチューンナップもあり、中古も扱っています。",
-    source: { label: YAMAHACK, url: "https://yamahack.com/1937/3" },
+    why: "チューンナップとウェアのレンタルをしているスノーボードショップ。来店はアポイント制で、冬は18〜20時の営業です。",
+    source: { label: "公式サイト", url: "https://scene-sb.com/" },
   },
 ];
 

@@ -96,12 +96,12 @@ export const SEASON_PASSES: SeasonPass[] = [
     targets: NATIONAL_PASS_TARGETS,
     unlimitedYen: NATIONAL_PASS_YEN,
     source: {
-      label: "ローチケ「2026-2027 共通シーズン券&共通回数券」",
-      url: "https://l-tike.com/leisure/mevent/?mid=765657",
+      label: "公式サイト（スノーリゾートクラブ）",
+      url: "https://snowresortclub.com/",
     },
     buy: {
-      label: "ローチケで見る",
-      url: "https://l-tike.com/leisure/mevent/?mid=765657",
+      label: "公式サイトで見る",
+      url: "https://snowresortclub.com/",
     },
   },
   {
@@ -135,7 +135,7 @@ export const SEASON_PASSES: SeasonPass[] = [
     ],
     unlimitedYen: 95000,
     source: {
-      label: "志賀高原プリンスホテル「Mt.3パス 販売開始」",
+      label: "公式サイト（志賀高原プリンスホテル「Mt.3パス 販売開始」）",
       url: "https://www.princehotels.co.jp/ski/shiga/informations/mt3pass_251001bk",
     },
     buy: {
@@ -201,8 +201,8 @@ export const SEASON_PASSES: SeasonPass[] = [
     ],
     targets: [],
     source: {
-      label: "プレスリリース（2026-03-24）",
-      url: "https://resemom.jp/release/prtimes/20260324/175878.html",
+      label: "公式サイト（北陸信越山岳観光索道協会）",
+      url: "https://hs-sakudo.com/season_pass/",
     },
   },
   {
@@ -227,7 +227,7 @@ export const SEASON_PASSES: SeasonPass[] = [
     ],
     targets: [],
     source: {
-      label: "Go NAGANO（長野県観光機構）",
+      label: "公式サイト（Go NAGANO・長野県観光機構）",
       url: "https://www.go-nagano.net/skiresort-season-liftticket2026-27",
     },
   },

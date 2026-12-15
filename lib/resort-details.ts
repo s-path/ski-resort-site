@@ -2,40 +2,21 @@ import type { ResortDetail } from "./resort-types";
 
 /**
  * スキー場の詳しい情報（ゲレンデのデータ・アクセス・ひとこと解説）。
- * 公的な観光サイトやスキー場の公式サイトで確かめた値だけを入れ、source と checkedAt を必ず付ける。
+ * スキー場の公式サイトで確かめた値だけを入れ、source と checkedAt を必ず付ける。
  * 出典の中で数字が食い違っているもの（最大斜度・コース割合など）は載せない。
  * 解説文は出典の内容をもとに自分の言葉で書く。
  */
 
-const NIIGATA = (id: number) => ({
-  label: "にいがた観光ナビ（新潟県観光協会）",
-  url: `https://niigata-kankou.or.jp/ski/${id}`,
-});
-
-const GLTJP = (id: number) => ({
-  label: "Good Luck Trip（掲載施設が確認した情報）",
-  url: `https://www.gltjp.com/ja/directory/item/${id}/`,
-});
-
 export const RESORT_DETAILS: Record<string, ResortDetail> = {
   naeba: {
     description:
-      "ワールドカップでも使われた大斜面から、ゆるやかなロングコースまで24コース。山頂から4kmのダウンヒルも楽しめます。苗場ドラゴンドラでかぐらスキー場とつながっています。",
-    specs: [
-      { label: "標高", value: "900–1,789 m" },
-      { label: "標高差", value: "889 m" },
-      { label: "コース数", value: "24" },
-      { label: "最長滑走距離", value: "4,000 m" },
-    ],
-    access: [
-      { label: "車", value: "関越道 湯沢ICから約30分" },
-      {
-        label: "電車",
-        value: "上越新幹線 越後湯沢駅（東口）から路線バスで約45分",
-      },
-    ],
-    source: NIIGATA(10680),
-    checkedAt: "2026-12-06",
+      "総面積約134haのゲレンデに24コースと2つのスノーパーク、3つのゴンドラがあるスキー場。日本最長5,481mの苗場ドラゴンドラで、かぐらスキー場とつながっています。",
+    specs: [{ label: "コース数", value: "24" }],
+    source: {
+      label: "苗場スキー場 公式サイト（プリンスホテルズ＆リゾーツ）",
+      url: "https://www.princehotels.co.jp/ski/naeba/winter/coursemap/",
+    },
+    checkedAt: "2026-12-15",
   },
   kagura: {
     description:
@@ -74,148 +55,144 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
 
   kandatsu: {
     description:
-      "湯沢ICから車で約3分。最長3,500mのコースに、パーク・パウダー・モーグルなど4つのエリアがあり、いろいろな滑り方を楽しめます。大浴場や仮眠スペースのある施設もあります。",
+      "関越道 湯沢ICから約1km・車で3分のスキー場。越後湯沢駅の東口から無料シャトルバスで約7分と、車でも電車でも行きやすい場所にあります。",
     specs: [
-      { label: "標高", value: "460–1,000 m" },
-      { label: "標高差", value: "540 m" },
       { label: "コース数", value: "16" },
-      { label: "最長滑走距離", value: "3,500 m" },
       { label: "最大斜度", value: "45°" },
     ],
-    levels: { beginner: 30, intermediate: 40, advanced: 30 },
     access: [
-      { label: "車", value: "関越道 湯沢ICから約3分（約1km）" },
-      { label: "電車", value: "上越新幹線 越後湯沢駅からバスで約7分" },
+      { label: "車", value: "関越道 湯沢ICから約1km・約3分" },
+      {
+        label: "電車",
+        value: "上越新幹線 越後湯沢駅（東口）から無料シャトルバスで約7分",
+      },
     ],
-    source: NIIGATA(10687),
-    checkedAt: "2026-12-06",
+    source: {
+      label: "神立スノーリゾート 公式サイト",
+      url: "https://www.kandatsu.com/access/",
+    },
+    checkedAt: "2026-12-15",
   },
   ishiuchi: {
     description:
-      "1949年開業の老舗で、広い敷地と南魚沼の景色が自慢。GALA湯沢・湯沢高原とゲレンデがつながり、共通券で3つのスキー場を滑れます。場内に飲食店が多いのも特徴です。",
-    specs: [
-      { label: "標高", value: "256–920 m" },
-      { label: "標高差", value: "664 m" },
-      { label: "コース数", value: "23" },
-      { label: "最長滑走距離", value: "4,000 m" },
-    ],
-    levels: { beginner: 30, intermediate: 40, advanced: 30 },
+      "南魚沼市のスキー場。GALA湯沢・湯沢高原とあわせて3つのスキー場で使える「三山チケット」があります。越後湯沢駅からは冬の営業期間中、毎日無料シャトルバスが出ています。",
     access: [
-      { label: "車", value: "関越道 塩沢石打ICから約5分" },
-      { label: "電車", value: "上越新幹線 越後湯沢駅からバスで約10分" },
+      {
+        label: "車",
+        value: "関越道 塩沢石打ICから約5分（湯沢ICからは約12分）",
+      },
+      {
+        label: "電車",
+        value: "上越新幹線 越後湯沢駅から無料シャトルバス・タクシーで約10分",
+      },
     ],
-    source: NIIGATA(10693),
-    checkedAt: "2026-12-06",
+    source: {
+      label: "石打丸山スキー場 公式サイト",
+      url: "https://ishiuchi.or.jp/winter/access/",
+    },
+    checkedAt: "2026-12-15",
   },
   maiko: {
     description:
-      "塩沢石打ICから車で約1分。3つのエリアが連絡コースでつながる26コースのスキー場で、最長6kmのロングコースと6人乗りゴンドラがあります。ホテルや温泉、託児所も併設。",
+      "全26コース、最長滑走距離約6,000mのスキー場。未就学児は保護者同伴でリフトが無料です。",
     specs: [
-      { label: "標高", value: "260–920 m" },
-      { label: "標高差", value: "660 m" },
       { label: "コース数", value: "26" },
-      { label: "最長滑走距離", value: "6,000 m" },
+      { label: "最長滑走距離", value: "約6,000 m" },
       { label: "最大斜度", value: "32°" },
     ],
-    levels: { beginner: 40, intermediate: 40, advanced: 20 },
-    access: [
-      { label: "車", value: "関越道 塩沢石打ICから約1分" },
-      {
-        label: "電車",
-        value: "上越新幹線 越後湯沢駅（東口）から無料シャトルバスで約20分",
-      },
-    ],
-    source: NIIGATA(10694),
-    checkedAt: "2026-12-06",
+    source: {
+      label: "舞子スノーリゾート 公式サイト",
+      url: "https://www.maiko-resort.com/winter/lift.html",
+    },
+    checkedAt: "2026-12-15",
   },
   "joetsu-kokusai": {
     description:
-      "4つのゾーンからなる広いスキー場で、22コース・最長6km。JR上越線の上越国際スキー場前駅の目の前にあります。雪遊びができるキッズエリアや、ゲレンデ直結のホテルもあります。",
+      "22コース・最長6,000mの広いスキー場で、JR上越線の上越国際スキー場前駅の目の前にあります。岩原スキー場と1日単位で相互利用できます。",
     specs: [
-      { label: "標高", value: "200–1,017 m" },
-      { label: "標高差", value: "817 m" },
       { label: "コース数", value: "22" },
       { label: "最長滑走距離", value: "6,000 m" },
       { label: "最大斜度", value: "38°" },
     ],
-    levels: { beginner: 30, intermediate: 50, advanced: 20 },
-    access: [
-      { label: "車", value: "関越道 塩沢石打ICから約7分" },
-      { label: "電車", value: "JR上越線 上越国際スキー場前駅の目の前" },
-    ],
-    source: NIIGATA(10698),
-    checkedAt: "2026-12-06",
+    access: [{ label: "電車", value: "JR上越線 上越国際スキー場前駅の目の前" }],
+    source: {
+      label: "上越国際スキー場 公式サイト",
+      url: "https://jkokusai.co.jp/ski/gelande_course/",
+    },
+    checkedAt: "2026-12-15",
   },
   "muikamachi-hakkaisan": {
     description:
-      "全長約2.2kmのロープウェーで山頂へ上がり、標高差820mを一気に滑り降りられます。山頂から麓まで続く5,280mのコースは初級者でも滑れる緩斜面です。",
+      "山頂から麓まで続く全長5,280mの初級コース（山頂ゲレンデ〜ポプラ平ゲレンデ）があり、初級者でも眺めを楽しみながら長く滑れます。",
     specs: [
-      { label: "標高", value: "355–1,175 m" },
-      { label: "標高差", value: "820 m" },
       { label: "コース数", value: "11" },
       { label: "最長滑走距離", value: "5,280 m" },
-      { label: "最大斜度", value: "35°" },
+      { label: "最大斜度", value: "38°" },
     ],
-    levels: { beginner: 30, intermediate: 40, advanced: 30 },
-    access: [
-      { label: "車", value: "関越道 六日町ICから約20分" },
-      { label: "電車", value: "JR上越線 六日町駅からバスで約30分（終点下車）" },
-    ],
-    source: NIIGATA(10701),
-    checkedAt: "2026-12-06",
+    source: {
+      label: "六日町八海山スキー場 公式サイト（プリンスホテルズ＆リゾーツ）",
+      url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/",
+    },
+    checkedAt: "2026-12-15",
   },
   happo: {
     description:
-      "1998年の長野冬季オリンピックでアルペン競技の会場になった、単体では国内最大級のスキー場。山頂（1,831m）からは白馬三山などの北アルプスを一望できます。子どもや初めての人向けの「なきやまスノーランド」もあります。",
-    specs: [{ label: "山頂標高", value: "1,831 m" }],
-    source: GLTJP(14194),
-    checkedAt: "2026-12-06",
+      "1998年の長野冬季オリンピックの会場になったスキー場。山頂（1,831m）からは白馬三山などの北アルプスを一望できます。ゲレンデ入口には、子どもや初心者向けの「なきやまスノーランド」があります。",
+    specs: [
+      { label: "標高", value: "760–1,831 m" },
+      { label: "コース数", value: "16" },
+      { label: "最長滑走距離", value: "8,000 m" },
+      { label: "最大斜度", value: "37°" },
+    ],
+    source: {
+      label: "白馬八方尾根スキー場 公式サイト",
+      url: "https://www.happo-one.jp/gelande/",
+    },
+    checkedAt: "2026-12-15",
   },
   nozawa: {
     description:
-      "野沢温泉の温泉街のすぐそばにある大きなスキー場で、40以上のコースがあり、約4割は初心者向け。子ども用のコースやソリ・チュービングのコースもあり、家族で一日楽しめます。",
-    specs: [{ label: "コース数", value: "40以上" }],
-    access: [{ label: "車", value: "上信越道 豊田飯山ICから約25分" }],
-    source: GLTJP(14233),
-    checkedAt: "2026-12-06",
+      "野沢温泉村のスキー場。コースの一覧と、その日のゲレンデ・リフトの状況は公式サイトで確認できます。",
+    source: {
+      label: "野沢温泉スキー場 公式サイト",
+      url: "https://nozawaski.com/winter/course/",
+    },
+    checkedAt: "2026-12-15",
   },
   marunuma: {
     description:
-      "日光白根山ロープウェイを中心に広がる、標高2,000mのスキー場。例年11月下旬から5月初めごろまでと営業期間が長く、山頂からの4kmのロングコースを楽しめます。センターステーションには日帰り温泉（座禅温泉）があります。",
-    specs: [
-      { label: "山頂標高", value: "2,000 m" },
-      { label: "コース数", value: "12" },
-      { label: "最長滑走距離", value: "4,000 m" },
-    ],
-    access: [{ label: "車", value: "練馬ICから約2時間30分" }],
-    source: GLTJP(15202),
-    checkedAt: "2026-12-06",
+      "日光白根山ロープウェイの山頂駅が標高2,000mにあるスキー場。センターステーションには日帰り温泉があります。",
+    specs: [{ label: "ロープウェイ山頂の標高", value: "2,000 m" }],
+    access: [{ label: "車", value: "関越道 練馬ICから約2時間30分" }],
+    source: {
+      label: "丸沼高原 公式サイト",
+      url: "https://www.marunuma.jp/winter/",
+    },
+    checkedAt: "2026-12-15",
   },
   tambara: {
     description:
-      "8コースのうち約8割が初中級者向けで、子どものスキーデビューにも向いたスキー場。第1リフト降り場からのファミリーコースは約750mで、平均5度のゆるやかな斜面です。雪遊び専用エリア「たんばランド」もあります。",
-    specs: [{ label: "コース数", value: "8" }],
-    access: [
-      { label: "車", value: "東京から関越道で約2時間" },
-      { label: "電車", value: "JR沼田駅から無料シャトルバス" },
+      "8コースのスキー場。初級のファミリーコースは長さ750m・平均斜度5度のゆるやかな斜面で、子どものスキーデビューにも向いています。",
+    specs: [
+      { label: "コース数", value: "8" },
+      { label: "最長滑走距離", value: "2,000 m" },
+      { label: "最大斜度", value: "25°" },
     ],
-    source: GLTJP(15335),
-    checkedAt: "2026-12-06",
+    source: {
+      label: "たんばらスキーパーク 公式サイト",
+      url: "https://www.tambara.co.jp/winter/course/",
+    },
+    checkedAt: "2026-12-15",
   },
   fujiten: {
     description:
-      "富士山のふもと、鳴沢村にあるスキー場。初心者から上級者までの7コースがあり、振り返ると富士山が見えます。ソリや雪遊びができる「ちびっこ愛ランド」や、スノーボーダー向けのパークもあります。",
-    specs: [{ label: "コース数", value: "7" }],
-    lifts: [{ label: "リフト", count: 4 }],
-    access: [
-      { label: "車", value: "中央道 河口湖ICから約20分" },
-      { label: "電車", value: "富士急行線 河口湖駅からタクシーで約20分" },
-    ],
+      "富士山のふもとのスキー場。ファミリーコースやスラロームコースは、滑り降りて振り返ると富士山が見えます。ソリや雪遊びができる「ちびっこ愛ランド」もあります。",
+    specs: [{ label: "コース数", value: "8" }],
     source: {
-      label: "富士の国やまなし観光ネット（山梨県公式観光情報）",
-      url: "https://www.yamanashi-kankou.jp/kankou/spot/p2_3201.html",
+      label: "ふじてんスノーリゾート 公式サイト",
+      url: "https://www.fujiten.net/slopeguide/",
     },
-    checkedAt: "2026-12-06",
+    checkedAt: "2026-12-15",
   },
   "shiga-yakebitaiyama": {
     description:
