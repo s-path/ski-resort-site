@@ -33,6 +33,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/beginner", label: "初心者におすすめのスキー場", icon: "mountain" },
   { href: "/near-tokyo", label: "東京から近いスキー場", icon: "car" },
   { href: "/shuttle", label: "シャトルバスで行けるスキー場", icon: "bus" },
+  { href: "/train", label: "電車で行けるスキー場", icon: "train" },
   {
     href: "/kids-free",
     label: "小学生のリフト券が無料のスキー場",

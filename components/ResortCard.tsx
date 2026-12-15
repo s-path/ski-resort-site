@@ -6,6 +6,7 @@ import { routeUrl } from "@/lib/maps";
 import { prefColor } from "@/lib/prefectures";
 import { cardStats, NO_VALUE, type Resort } from "@/lib/resorts";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
+import { fastestTrainRoute, formatTrainMinutes } from "@/lib/trains";
 import { ExternalIcon, PrefChip, StatusBadge } from "./Badges";
 import { FavoriteStar } from "./FavoriteButton";
 import { Icon } from "./Icons";
@@ -24,6 +25,7 @@ export function ResortCard({
 }) {
   const c = prefColor(r.prefecture);
   const t = getTickets(r.id);
+  const train = fastestTrainRoute(r.id);
   return (
     <div className="lift group relative flex min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-xl border border-line bg-white px-5 pb-5 pt-10 sm:px-6 sm:pb-6">
       <span
@@ -91,6 +93,17 @@ export function ResortCard({
           <span className="text-xs text-muted">確認中</span>
         )}
       </p>
+
+      {train?.total !== undefined && (
+        <p className="-mt-2 flex flex-wrap items-center gap-x-2 text-sm">
+          <Icon name="train" size={14} className="text-navy-700" />
+          <span className="text-xs text-sub">東京駅から電車で</span>
+          <span className="font-bold tabular-nums text-navy-950">
+            最速 約{formatTrainMinutes(train.total)}
+          </span>
+          <span className="text-xs text-sub">（{train.station.name}経由）</span>
+        </p>
+      )}
 
       {r.detail?.levels && (
         <div className="flex flex-col gap-1.5">
