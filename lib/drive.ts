@@ -44,6 +44,8 @@ const IC_NAMES: Record<string, string> = {
   "suwa-minami": "中央道 諏訪南IC",
   suwa: "中央道 諏訪IC",
   kawaguchiko: "中央道 河口湖IC",
+  itoigawa: "北陸道 糸魚川IC",
+  fuji: "東名 富士IC",
   azumino: "長野道 安曇野IC",
   gotemba: "東名 御殿場IC",
   nishinasuno: "東北道 西那須野塩原IC",
@@ -186,7 +188,7 @@ function localOnly(s: Station, dest: Destination) {
 }
 
 export type DriveEstimate = {
-  station: { id: string; name: string };
+  station: { id: string; name: string; region: Station["region"] };
   /** 高速を使う場合。一般道だけのほうが早いなら undefined */
   highway?: {
     minutes: number;
@@ -250,13 +252,13 @@ function estimate(s: Station, dest: Destination): DriveEstimate {
     }
   }
   const local =
-    best && dest.detour?.includes(s.id)
+    best && (s.alongHighway || dest.detour?.includes(s.id))
       ? { km: best.km, minutes: best.alongMinutes }
       : localOnly(s, dest);
   // 高速を使っても15分以上早くならないなら、一般道だけを案内する
   const useHighway = best && best.minutes + 15 <= local.minutes;
   return {
-    station: { id: s.id, name: s.name },
+    station: { id: s.id, name: s.name, region: s.region },
     highway:
       useHighway && best
         ? {

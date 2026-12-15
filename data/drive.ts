@@ -43,6 +43,7 @@ export const HIGHWAYS: HighwayLine[] = [
       ["shiozawa-ishiuchi", 189],
       ["muikamachi", 199],
       ["koide", 214],
+      ["nagaoka-jct", 246],
     ],
   },
   {
@@ -73,9 +74,17 @@ export const HIGHWAYS: HighwayLine[] = [
     name: "北陸道",
     toll: "nexco",
     speed: 80,
+    // 米原JCTからの距離（キロポスト）。金沢〜新潟は 2026-12 に追加
     stops: [
-      ["joetsu-jct", 0],
-      ["nou", 25],
+      ["kanazawa-higashi", 180],
+      ["oyabe-tonami-jct", 203],
+      ["toyama", 234],
+      ["asahi", 282],
+      ["itoigawa", 312],
+      ["nou", 326],
+      ["joetsu-jct", 351],
+      ["nagaoka-jct", 422],
+      ["niigata-chuo-jct", 477],
     ],
   },
   {
@@ -89,6 +98,43 @@ export const HIGHWAYS: HighwayLine[] = [
     ],
   },
   {
+    name: "新東名（清水連絡路）",
+    toll: "nexco",
+    speed: 70,
+    stops: [
+      ["shimizu-jct", 0],
+      ["shin-shimizu-jct", 5],
+    ],
+  },
+  {
+    // 静岡と山梨を結ぶ区間。富沢IC〜六郷ICは無料区間（2026-12 追加）
+    name: "中部横断道（新清水JCT〜富沢IC）",
+    toll: "nexco",
+    speed: 70,
+    stops: [
+      ["shin-shimizu-jct", 0],
+      ["tomizawa", 21],
+    ],
+  },
+  {
+    name: "中部横断道（富沢IC〜六郷IC）",
+    toll: "free",
+    speed: 70,
+    stops: [
+      ["tomizawa", 21],
+      ["rokugo", 49],
+    ],
+  },
+  {
+    name: "中部横断道（六郷IC〜双葉JCT）",
+    toll: "nexco",
+    speed: 70,
+    stops: [
+      ["rokugo", 49],
+      ["futaba-jct", 75],
+    ],
+  },
+  {
     name: "中央道",
     toll: "nexco",
     speed: 85,
@@ -99,11 +145,17 @@ export const HIGHWAYS: HighwayLine[] = [
       ["ichinomiya", 91],
       ["kofu-minami", 98],
       ["kofu-showa", 104],
+      ["futaba-jct", 111],
       ["sudama", 127],
       ["nagasaka", 134],
       ["suwa-minami", 151],
       ["suwa", 161],
       ["okaya-jct", 169],
+      // 岡谷JCTから名古屋方面（2026-12 追加。区間の距離はキロポストの差）
+      ["iida", 238],
+      ["ena", 285],
+      ["toki-jct", 310],
+      ["komaki-jct", 331],
     ],
   },
   {
@@ -135,6 +187,16 @@ export const HIGHWAYS: HighwayLine[] = [
       ["yokohama-machida", 20, true],
       ["ebina-jct", 32, true],
       ["gotemba", 84],
+      // 御殿場から名古屋方面（2026-12 追加。東京ICからのキロポスト）
+      ["numazu", 103],
+      ["fuji", 122],
+      ["shimizu-jct", 146],
+      ["shizuoka", 162],
+      ["hamamatsu", 230],
+      ["mikkabi-jct", 256],
+      ["toyota-jct", 304],
+      ["nagoya", 326],
+      ["komaki-jct", 340],
     ],
   },
   {
@@ -164,6 +226,7 @@ export const HIGHWAYS: HighwayLine[] = [
       ["shirakawa", 174],
       ["koriyama-jct", 217],
       ["nihonmatsu", 237],
+      ["fukushima-nishi", 252],
     ],
   },
   {
@@ -176,6 +239,9 @@ export const HIGHWAYS: HighwayLine[] = [
       ["bandai-kawahigashi", 46],
       ["aizu-wakamatsu", 53],
       ["aizubange", 66],
+      // 新潟方面（2026-12 追加。区間の距離はキロポストの差）
+      ["niitsu", 127],
+      ["niigata-chuo-jct", 141],
     ],
   },
   {
@@ -246,6 +312,13 @@ export const HIGHWAYS: HighwayLine[] = [
 export type Station = {
   id: string;
   name: string;
+  /** 一覧での分け方：関東の駅／周辺の県の駅 */
+  region: "kanto" | "nearby";
+  /**
+   * 遠くて山を越える駅。一般道だけの目安を直線距離ではなく、
+   * 高速道路に沿った道で見積もる（直線では短く出すぎるため）
+   */
+  alongHighway?: boolean;
   at: LatLng;
   /** 市街地を抜けるのにかかる時間（分）。一般道だけで行くときに足す */
   cityMinutes: number;
@@ -256,6 +329,7 @@ export type Station = {
 export const STATIONS: Station[] = [
   {
     id: "takasaki",
+    region: "kanto",
     name: "高崎駅",
     at: [36.322, 139.013],
     cityMinutes: 5,
@@ -267,6 +341,7 @@ export const STATIONS: Station[] = [
   },
   {
     id: "utsunomiya",
+    region: "kanto",
     name: "宇都宮駅",
     at: [36.559, 139.898],
     cityMinutes: 10,
@@ -277,6 +352,7 @@ export const STATIONS: Station[] = [
   },
   {
     id: "mito",
+    region: "kanto",
     name: "水戸駅",
     at: [36.371, 140.476],
     cityMinutes: 10,
@@ -287,6 +363,7 @@ export const STATIONS: Station[] = [
   },
   {
     id: "omiya",
+    region: "kanto",
     name: "大宮駅",
     at: [35.906, 139.624],
     cityMinutes: 20,
@@ -298,6 +375,7 @@ export const STATIONS: Station[] = [
   },
   {
     id: "tokyo",
+    region: "kanto",
     name: "東京駅",
     at: [35.681, 139.767],
     cityMinutes: 35,
@@ -312,6 +390,7 @@ export const STATIONS: Station[] = [
   },
   {
     id: "kofu",
+    region: "nearby",
     name: "甲府駅",
     at: [35.666, 138.569],
     cityMinutes: 5,
@@ -322,6 +401,7 @@ export const STATIONS: Station[] = [
   },
   {
     id: "nagano",
+    region: "nearby",
     name: "長野駅",
     at: [36.643, 138.189],
     cityMinutes: 5,
@@ -332,6 +412,7 @@ export const STATIONS: Station[] = [
   },
   {
     id: "chiba",
+    region: "kanto",
     name: "千葉駅",
     at: [35.613, 140.113],
     cityMinutes: 30,
@@ -339,6 +420,7 @@ export const STATIONS: Station[] = [
   },
   {
     id: "yokohama",
+    region: "kanto",
     name: "横浜駅",
     at: [35.466, 139.622],
     cityMinutes: 30,
@@ -348,6 +430,71 @@ export const STATIONS: Station[] = [
       // 首都高・横浜北線経由
       { ic: "yokohama-aoba", minutes: 20, km: 15, toll: 700 },
     ],
+  },
+  // 周辺の県の駅（2026-12 追加）
+  {
+    id: "niigata",
+    region: "nearby",
+    name: "新潟駅",
+    at: [37.912, 139.061],
+    cityMinutes: 15,
+    entries: [{ ic: "niigata-chuo-jct", minutes: 20, km: 9 }],
+  },
+  {
+    id: "toyama",
+    region: "nearby",
+    name: "富山駅",
+    at: [36.701, 137.213],
+    cityMinutes: 5,
+    alongHighway: true,
+    entries: [{ ic: "toyama", minutes: 15, km: 7 }],
+  },
+  {
+    id: "kanazawa",
+    region: "nearby",
+    name: "金沢駅",
+    at: [36.578, 136.648],
+    cityMinutes: 10,
+    alongHighway: true,
+    entries: [{ ic: "kanazawa-higashi", minutes: 15, km: 5 }],
+  },
+  {
+    id: "shizuoka",
+    region: "nearby",
+    name: "静岡駅",
+    at: [34.972, 138.389],
+    cityMinutes: 10,
+    alongHighway: true,
+    entries: [{ ic: "shizuoka", minutes: 15, km: 6 }],
+  },
+  {
+    id: "nagoya",
+    region: "nearby",
+    name: "名古屋駅",
+    at: [35.171, 136.882],
+    cityMinutes: 25,
+    alongHighway: true,
+    entries: [
+      // 名古屋高速経由（ETC・普通車の距離制。概算）
+      { ic: "komaki-jct", minutes: 25, km: 20, toll: 1000 },
+      { ic: "nagoya", minutes: 30, km: 12 },
+    ],
+  },
+  {
+    id: "koriyama",
+    region: "nearby",
+    name: "郡山駅",
+    at: [37.398, 140.388],
+    cityMinutes: 10,
+    entries: [{ ic: "koriyama-jct", minutes: 20, km: 8 }],
+  },
+  {
+    id: "fukushima",
+    region: "nearby",
+    name: "福島駅",
+    at: [37.754, 140.459],
+    cityMinutes: 10,
+    entries: [{ ic: "fukushima-nishi", minutes: 15, km: 7 }],
   },
 ];
 
@@ -498,6 +645,7 @@ export const DESTINATIONS: Record<string, Destination> = {
     [
       ["nagano", 85, 68],
       ["azumino", 95, 75],
+      ["itoigawa", 50, 40],
     ],
     true,
   ),
@@ -507,6 +655,7 @@ export const DESTINATIONS: Record<string, Destination> = {
     [
       ["nagano", 80, 65],
       ["azumino", 90, 72],
+      ["itoigawa", 55, 43],
     ],
     true,
   ),
@@ -516,6 +665,7 @@ export const DESTINATIONS: Record<string, Destination> = {
     [
       ["nagano", 70, 56],
       ["azumino", 80, 62],
+      ["itoigawa", 60, 48],
     ],
     true,
   ),
@@ -525,6 +675,7 @@ export const DESTINATIONS: Record<string, Destination> = {
     [
       ["nagano", 60, 50],
       ["azumino", 75, 58],
+      ["itoigawa", 65, 53],
     ],
     true,
   ),
@@ -534,6 +685,7 @@ export const DESTINATIONS: Record<string, Destination> = {
     [
       ["nagano", 60, 50],
       ["azumino", 70, 55],
+      ["itoigawa", 70, 57],
     ],
     true,
   ),
@@ -543,6 +695,7 @@ export const DESTINATIONS: Record<string, Destination> = {
     [
       ["nagano", 65, 53],
       ["azumino", 65, 50],
+      ["itoigawa", 75, 62],
     ],
     true,
   ),
@@ -702,7 +855,15 @@ export const DESTINATIONS: Record<string, Destination> = {
     ],
     true,
   ),
-  fujiten: d(35.43, 138.66, [["kawaguchiko", 20, 14]], true),
+  fujiten: d(
+    35.43,
+    138.66,
+    [
+      ["kawaguchiko", 20, 14],
+      ["fuji", 55, 42],
+    ],
+    true,
+  ),
   "kamui-misaka": d(35.57, 138.66, [["ichinomiya", 25, 16]], true),
   yeti: d(
     35.33,

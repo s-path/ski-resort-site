@@ -99,7 +99,10 @@ export default function SeasonPassPage() {
           か所を、選んだ駅から車で近い順に並べました。土日に通うときの高速代と、1日券何回分で元が取れるかもわかります。
         </p>
         <SeasonPassCalc
-          stations={STATIONS.map((s) => ({ id: s.id, name: s.name }))}
+          stations={STATIONS.filter(
+            // 共通シーズン券の比較は関東と甲府・長野の駅（周辺の県の駅は詳細ページだけ）
+            (s) => s.region === "kanto" || s.id === "kofu" || s.id === "nagano",
+          ).map((s) => ({ id: s.id, name: s.name }))}
           rows={rows}
           passYen={NATIONAL_PASS_YEN}
           ticketsYen={NATIONAL_TICKETS_YEN}

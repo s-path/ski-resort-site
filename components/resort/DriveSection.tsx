@@ -14,10 +14,11 @@ export function DriveSection({
   estimates?: DriveEstimate[];
 }) {
   if (!estimates || estimates.length === 0) return null;
-  const minutesOf = (e: DriveEstimate) => e.highway?.minutes ?? e.local.minutes;
-  // 近い駅（所要時間が短い順）に並べる。同じ時間なら data/drive.ts の順のまま
-  const sorted = [...estimates].sort((a, b) => minutesOf(a) - minutesOf(b));
-  const fastest = minutesOf(sorted[0]);
+  // 関東の駅と周辺の県の駅に分け、それぞれ近い順（所要時間が短い順）に並べる
+  const groups = [
+    { region: "kanto", title: "関東の駅から" },
+    { region: "nearby", title: "周辺の県の駅から" },
+  ] as const;
   return (
     <section className="flex flex-col gap-4" aria-labelledby="drive-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -27,6 +28,44 @@ export function DriveSection({
         <span className="text-xs text-sub">所要時間・高速料金の目安</span>
       </div>
 
+      {groups.map((g) => (
+        <DriveGroup
+          key={g.region}
+          title={g.title}
+          resort={resort}
+          estimates={estimates.filter((e) => e.station.region === g.region)}
+        />
+      ))}
+
+      <EtcDiscounts />
+
+      <p className="text-xs leading-[1.7] text-sub">
+        地図をもとにした概算です（渋滞・積雪・チェーン規制は含みません）。冬の山道は時間が大きく延びることがあります。
+        高速料金はETC・普通車で、首都高などの都市高速を含みます。土日祝は休日割引（地方部3割引）の目安で、年末年始など割引のない日もあります。
+        出かける前にGoogleマップやNEXCOの料金検索で確かめてください。
+      </p>
+    </section>
+  );
+}
+
+/** 駅のまとまり（関東／周辺の県）ごとの一覧。近い順に並べ、いちばん近い駅に「最寄り」を付ける */
+function DriveGroup({
+  title,
+  resort,
+  estimates,
+}: {
+  title: string;
+  resort: Resort;
+  estimates: DriveEstimate[];
+}) {
+  if (estimates.length === 0) return null;
+  const minutesOf = (e: DriveEstimate) => e.highway?.minutes ?? e.local.minutes;
+  // 同じ時間なら data/drive.ts の順のまま
+  const sorted = [...estimates].sort((a, b) => minutesOf(a) - minutesOf(b));
+  const fastest = minutesOf(sorted[0]);
+  return (
+    <div className="flex flex-col gap-2">
+      <h3 className="text-[15px] font-bold text-navy-950">{title}</h3>
       <ul className={`${card} divide-y divide-line overflow-hidden`}>
         {sorted.map((e) => {
           const h = e.highway;
@@ -157,15 +196,7 @@ export function DriveSection({
           );
         })}
       </ul>
-
-      <EtcDiscounts />
-
-      <p className="text-xs leading-[1.7] text-sub">
-        地図をもとにした概算です（渋滞・積雪・チェーン規制は含みません）。冬の山道は時間が大きく延びることがあります。
-        高速料金はETC・普通車で、首都高などの都市高速を含みます。土日祝は休日割引（地方部3割引）の目安で、年末年始など割引のない日もあります。
-        出かける前にGoogleマップやNEXCOの料金検索で確かめてください。
-      </p>
-    </section>
+    </div>
   );
 }
 
