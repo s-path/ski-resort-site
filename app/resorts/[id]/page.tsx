@@ -11,6 +11,7 @@ import { ParkingSection } from "@/components/resort/ParkingSection";
 import { ResortHero } from "@/components/resort/ResortHero";
 import { ResortSidebar } from "@/components/resort/ResortSidebar";
 import { SchoolSection } from "@/components/resort/SchoolSection";
+import { SeasonEndSection } from "@/components/resort/SeasonEndSection";
 import { SeasonSection } from "@/components/resort/SeasonSection";
 import { ShuttleSection } from "@/components/resort/ShuttleSection";
 import { SpecsSection } from "@/components/resort/SpecsSection";
@@ -26,6 +27,7 @@ import { courseStatusFor, coursesFor } from "@/lib/resort-courses";
 import { resortSpecs } from "@/lib/resort-specs";
 import { getResort, resorts } from "@/lib/resorts";
 import { schoolLessonsFor } from "@/lib/schools";
+import { seasonEndFor } from "@/lib/season-end";
 import {
   jsonLdString,
   resortDescription,
@@ -99,6 +101,7 @@ export default async function ResortPage({ params }: Props) {
           <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
           <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
+          <SeasonEndSection season={seasonEndFor(r.id)} />
           <CourseSection
             data={coursesFor(r.id)}
             status={courseStatusFor(r.id, todayInTokyo())}
