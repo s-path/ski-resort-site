@@ -3,14 +3,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
+import { isPostponed, type Resort, statusLabel } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 import {
   getVideo,
   publishedVideos,
   sectionResorts,
+  videoAsOf,
   videoDateLabel,
 } from "@/lib/videos";
+
+/** いまオープン延期・一時休業・今季休業のスキー場（動画の公開後に変わることがある） */
+const isHeld = (r: Resort) =>
+  isPostponed(r) || r.status === "paused" || r.status === "closed";
 
 // 公開日前の動画は 404。公開日を迎えたら、最初のアクセスで作られる（以後は1時間ごとに作り直す）
 export const revalidate = 3600;
@@ -59,6 +65,14 @@ export default async function VideoPage({
   const v = getVideo(id);
   if (!v) notFound();
 
+  const held = [
+    ...new Map(
+      v.sections
+        .flatMap((s) => sectionResorts(s).map((x) => x.resort))
+        .filter(isHeld)
+        .map((r) => [r.id, r]),
+    ).values(),
+  ];
   const videos = publishedVideos();
   const index = videos.findIndex((x) => x.id === v.id);
   const newer = videos[index - 1];
@@ -110,6 +124,9 @@ export default async function VideoPage({
         <div className="flex flex-col gap-3">
           <p className="text-xs font-semibold tracking-[0.08em] text-navy-700">
             VIDEO・{videoDateLabel(v.date)}公開
+            <span className="ml-2 font-normal tracking-normal text-sub">
+              （文章・動画は{videoDateLabel(videoAsOf(v))}時点の内容）
+            </span>
           </p>
           <h1 className="text-[24px] font-bold leading-tight text-navy-950 sm:text-[32px]">
             {v.title}
@@ -133,6 +150,25 @@ export default async function VideoPage({
           )}
         </div>
       </header>
+
+      {held.length > 0 && (
+        <div
+          role="note"
+          className="flex flex-col gap-1.5 rounded-xl border border-[#F5C26B] bg-[#FFF8E6] px-4 py-3 text-[13px] leading-[1.8] text-[#5C3D00]"
+        >
+          <p className="font-bold">
+            このページのスキー場のうち、いまオープン延期・休業中のところがあります
+          </p>
+          <p>
+            {held.map((r) => `${r.name}（${statusLabel(r)}）`).join("、")}
+            。一覧の各行のバッジは、いまの状況です。
+            <Link href="/postponed" className="tlink font-semibold">
+              オープン延期・一時休業中のスキー場
+            </Link>
+            もご覧ください。
+          </p>
+        </div>
+      )}
 
       {v.sections.map((s) => {
         // スキー場ではない行（小物など）だけのセクションは、名前と説明の一覧で出す
@@ -196,7 +232,8 @@ export default async function VideoPage({
       })}
 
       <p className="rounded-xl border border-line bg-mist px-4 py-3 text-[13px] leading-[1.8] text-sub">
-        内容は公開日時点の情報です。オープン日や料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
+        文章と動画は{videoDateLabel(videoAsOf(v))}
+        時点の情報です（一覧のバッジとオープン日は、いまの状況に合わせて変わります）。オープン日や料金は変わることがあるので、出かける前に各スキー場の公式サイトで確認してください。
         {v.related ? "くわしくは" : "最新の状況は"}
         <Link
           href={v.related?.href ?? "/open-status"}

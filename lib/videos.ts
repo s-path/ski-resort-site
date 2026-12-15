@@ -55,6 +55,8 @@ export type VideoSpec = {
   title: string;
   /** 公開日（YYYY-MM-DD） */
   date: string;
+  /** 内容を確かめた日（YYYY-MM-DD）。公開日より前に作る動画で入れる。省略時は公開日 */
+  asOf?: string;
   /** 再生時間（秒） */
   duration: number;
   /** 一覧・検索結果に出す説明 */
@@ -144,4 +146,9 @@ export function videoDateLabel(date: string) {
 /** 特集ページに紐付いた、公開済みの最新の動画 */
 export function videoForPath(path: string) {
   return publishedVideos().find((v) => v.related?.href === path);
+}
+
+/** 動画の内容がいつ時点のものか（asOf がなければ公開日） */
+export function videoAsOf(v: { date: string; asOf?: string }) {
+  return v.asOf ?? v.date;
 }
