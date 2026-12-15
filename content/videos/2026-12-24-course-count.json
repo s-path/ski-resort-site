@@ -13,10 +13,7 @@
   },
   "video": {
     "badge": "1日では滑りきれない",
-    "titleLines": [
-      "コースが多い",
-      "スキー場"
-    ],
+    "titleLines": ["コースが多い", "スキー場"],
     "subtitle": "公式のコース紹介の本数",
     "listHeading": "コースが多い順",
     "listCount": "5か所",

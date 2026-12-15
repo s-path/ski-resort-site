@@ -23,6 +23,7 @@ import longRun20261222 from "@/content/videos/2026-12-22-long-run.json";
 import steep20261223 from "@/content/videos/2026-12-23-steep.json";
 import courseCount20261224 from "@/content/videos/2026-12-24-course-count.json";
 import advanced20261225 from "@/content/videos/2026-12-25-advanced.json";
+import parking20261226 from "@/content/videos/2026-12-26-parking.json";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
@@ -104,6 +105,7 @@ const SPECS: VideoSpec[] = [
   steep20261223,
   courseCount20261224,
   advanced20261225,
+  parking20261226,
 ];
 
 // 新しい順。同じ公開日なら、あとから SPECS に足したものを先にする

@@ -13,10 +13,7 @@
   },
   "video": {
     "badge": "車なしでOK",
-    "titleLines": [
-      "電車で行ける",
-      "スキー場"
-    ],
+    "titleLines": ["電車で行ける", "スキー場"],
     "subtitle": "東京駅から最速1時間30分以内",
     "listHeading": "東京駅から早い順",
     "listCount": "5か所",
