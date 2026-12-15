@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { formatShortDate, isPostponed, type Resort } from "./resorts";
+import {
+  formatShortDate,
+  isPostponed,
+  type Resort,
+  snowValue,
+} from "./resorts";
+import { seasonEndFor } from "./season-end";
 import { absoluteUrl, SITE_NAME, todayInTokyo } from "./site";
 import { activeDeals, adultPriceLabel, type TicketInfo } from "./tickets";
 import { resortUpdatedAt } from "./updated";
@@ -15,6 +21,8 @@ const EARLY_DEAL = /早割|前売/;
 export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
   if (r.status === "closed") return `${r.name} 2026-27 今季は営業休止`;
   const parts = [openingTitlePart(r)];
+  // 営業中は「今日滑れるか」を探す人向けに、公式のゲレンデ積雪があれば入れる
+  if (r.status === "open" && r.snow) parts.push("積雪");
   if (t) {
     parts.push("リフト券料金");
     const deals = today ? activeDeals(t, today) : t.deals;
@@ -25,19 +33,52 @@ export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
   return `${r.name} 2026-27 ${parts.join("・")}`;
 }
 
+/** 「5/5まで」：公式で営業終了（予定）日を確かめたときだけ */
+function untilPart(r: Resort): string {
+  const s = seasonEndFor(r.id);
+  if (!s?.endDate) return "";
+  return `${formatShortDate(s.endDate)}まで`;
+}
+
 /**
- * title の先頭に置く営業状況。検索結果を見ただけでオープン日が分かるように日付を入れる。
- * 例：「オープン日は12/19」「オープン日12/6・営業中」「オープン延期」「一時休業中」
+ * title の先頭に置く営業状況。検索結果を見ただけで状況が分かるように日付を入れる。
+ * 例：「オープン日は12/19」「営業中（5/5まで）」「一時休業中（12/18再開予定）」「オープン延期・最新情報」
+ * オープン後は「いつから」より「今滑れるか・いつまでか」を探す人が多いので、オープン日は入れない
  */
 export function openingTitlePart(r: Resort): string {
-  if (r.status === "paused") return "一時休業中";
-  if (r.status === "open" && r.openingDate)
-    return `オープン日${formatShortDate(r.openingDate)}・営業中`;
-  if (r.status === "open") return "営業中";
-  if (isPostponed(r)) return "オープン延期";
+  if (r.status === "paused") {
+    const until = r.closure?.until;
+    return until
+      ? `一時休業中（${formatShortDate(nextDay(until))}再開予定）`
+      : "一時休業中・再開情報";
+  }
+  if (r.status === "open") {
+    const u = untilPart(r);
+    return u ? `営業中（${u}）` : "営業中";
+  }
+  if (isPostponed(r)) return "オープン延期・最新情報";
   if (r.openingDate) return `オープン日は${formatShortDate(r.openingDate)}`;
   if (r.openingLabel) return `オープン日は${r.openingLabel}`;
   return "オープン日";
+}
+
+/** "2026-12-17" → "2026-12-18"（休業の最終日の翌日が再開日） */
+function nextDay(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** 「今季は5/5まで営業予定です。」 */
+function seasonEndSentence(r: Resort): string {
+  const u = untilPart(r);
+  return u ? `今季は${u}営業予定です。` : "";
+}
+
+/** 「公式発表のゲレンデ積雪は60〜120 cm。」 */
+function snowSentence(r: Resort): string {
+  if (r.status !== "open" || !r.snow) return "";
+  return `公式発表のゲレンデ積雪は${snowValue(r.snow).replace(" cm", "cm")}。`;
 }
 
 /** 「〇〇はいつから？」の問い（ページの見出し・description・FAQの構造化データで同じ文を使う） */
@@ -71,7 +112,9 @@ export function resortDescription(r: Resort, t?: TicketInfo, today?: string) {
   const parts = [
     r.status === "closed"
       ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}`
-      : `${openingQuestion(r)}${openingSentence(r)}${r.prefecture}・${r.areaLabel}のスキー場です。`,
+      : r.status === "open" || r.status === "paused"
+        ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}${seasonEndSentence(r)}${snowSentence(r)}`
+        : `${openingQuestion(r)}${openingSentence(r)}${r.prefecture}・${r.areaLabel}のスキー場です。`,
   ];
   // 今季休業のスキー場は昨季の料金を出さない
   if (r.status !== "closed") {
