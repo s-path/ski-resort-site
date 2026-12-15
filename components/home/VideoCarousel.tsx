@@ -123,7 +123,8 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
 
   /** 見出しの説明文の下：次へ進むまでの残り時間と止めるボタン */
   const controls = (
-    <div className="flex max-w-[320px] flex-1 items-center gap-2">
+    // 幅は動画1本分（下のカードと同じ指定）にそろえる
+    <div className="flex w-[42vw] max-w-[200px] shrink-0 items-center gap-2 sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none">
       <div
         className="h-1 flex-1 overflow-hidden rounded-full bg-line"
         role="presentation"
