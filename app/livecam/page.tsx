@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PrefChip, StatusBadge } from "@/components/Badges";
 import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
-import { LiveStreamCard } from "@/components/LiveStreamCard";
+import { LiveStreamGrid } from "@/components/LiveStreamGrid";
 import { BulletList, Panel } from "@/components/Panel";
 import { LIVE_CAMS, type LiveCam, STREAM_COUNT } from "@/lib/livecams";
 import { type Resort, resorts } from "@/lib/resorts";
@@ -44,13 +44,14 @@ export default function LiveCamPage() {
       lead={`関東から行けるスキー場のうち、${withStreams.length}か所（${STREAM_COUNT}台）はYouTubeでライブ配信しているカメラを、このページでそのまま再生できます。ほかの${others.length}か所は、公式サイトのライブカメラのページへのリンクです。雪の降り方や積もり具合、ゲレンデ・駐車場の混み具合を出かける前に見ておけます。`}
       items={[...withStreams, ...others].map((e) => e.resort)}
       prefFilter
+      prefInitialFirst
     >
       <section className="flex flex-col gap-4">
         <IconHeading icon="camera" count={`${withStreams.length}か所`}>
           YouTubeで見られるライブカメラ
         </IconHeading>
         <p className="text-xs text-sub">
-          画像を押すと再生します（音は出ません）。配信は天候や機器の都合で止まっていることがあります。
+          県を選ぶと切り替わります。画像を押すと再生します（音は出ません）。配信は天候や機器の都合で止まっていることがあります。
         </p>
         <ul className="flex flex-col gap-4">
           {withStreams.map(({ resort: r, cams }) => (
@@ -72,17 +73,10 @@ export default function LiveCamPage() {
                   <StatusBadge resort={r} />
                 </span>
               </div>
-              <div className="grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-3">
-                {cams.flatMap((c) =>
-                  (c.streams ?? []).map((s) => (
-                    <LiveStreamCard
-                      key={s.videoId ?? s.playlistId ?? s.channelId}
-                      stream={s}
-                      resortName={r.name}
-                    />
-                  )),
-                )}
-              </div>
+              <LiveStreamGrid
+                streams={cams.flatMap((c) => c.streams ?? [])}
+                resortName={r.name}
+              />
               {cams.map((c) => (
                 <a
                   key={c.url}

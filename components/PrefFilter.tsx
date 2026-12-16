@@ -7,16 +7,21 @@ import type { PrefCount } from "@/lib/prefCount";
 /**
  * 特集ページのカードを県で切り替える。
  * カード（li など）に data-pref="群馬" を付けておくと、選んだ県以外を CSS で隠す（globals.css の [data-pref-sel]）。
- * チップは件数の多い順、「すべて」は最後。初期選択は「すべて」。
+ * チップは件数の多い順、「すべて」は最後。初期選択は「すべて」（initialFirst なら件数のいちばん多い県）。
  */
 export function PrefFilter({
   prefs,
+  initialFirst = false,
   children,
 }: {
   prefs: PrefCount[];
+  /** 初期表示をいちばん件数の多い県にする（「すべて」だと長くなりすぎるページ用） */
+  initialFirst?: boolean;
   children: ReactNode;
 }) {
-  const [sel, setSel] = useState<string>("");
+  const [sel, setSel] = useState<string>(
+    initialFirst ? (prefs[0]?.pref ?? "") : "",
+  );
   // 1県だけなら切り替える意味がないので、チップを出さずにそのまま表示
   if (prefs.length < 2) return <>{children}</>;
   // 初期表示は「すべて」（ランキングの上位が隠れないように）
