@@ -29,7 +29,7 @@ export function VideosSection() {
         </Link>
       </div>
       {/* 技の一覧と同じく、カードが画面の端から端まで横に流れる帯 */}
-      <div className="border-y border-line bg-mist py-3 sm:py-4">
+      <div>
         <Marquee
           label="動画でわかるスキー場まとめ"
           itemClassName="w-[150px] shrink-0 sm:w-[200px]"

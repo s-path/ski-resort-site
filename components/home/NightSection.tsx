@@ -35,7 +35,7 @@ export function NightSection() {
         </Link>
       </div>
       {/* 技の一覧と同じく、カードが画面の端から端まで横に流れる帯 */}
-      <div className="border-y border-line bg-mist py-3 sm:py-4">
+      <div>
         <Marquee
           label="夜遅くまで滑れるナイター"
           itemClassName="w-[240px] shrink-0 sm:w-[260px]"
