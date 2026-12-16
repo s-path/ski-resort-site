@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ExternalIcon } from "@/components/Badges";
 import { Icon } from "@/components/Icons";
 import type { LiveCam } from "@/lib/livecams";
@@ -40,7 +41,11 @@ export function LiveCamSection({ cams }: { cams: LiveCam[] }) {
         <time dateTime={cams[0].checkedAt}>
           {formatJaDate(cams[0].checkedAt)}
         </time>
-        に公式サイトで確認。カメラは天候や機器の都合で止まっていることがあります。
+        に公式サイトで確認。カメラは天候や機器の都合で止まっていることがあります。ほかのスキー場のカメラは
+        <Link href="/livecam" className="underline underline-offset-2">
+          ライブカメラ一覧
+        </Link>
+        で見られます。
       </p>
     </section>
   );
