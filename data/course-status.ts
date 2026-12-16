@@ -11,14 +11,38 @@ import type { ResortCourseStatus } from "@/lib/course-types";
 export const COURSE_STATUS: ResortCourseStatus[] = [
   {
     resortId: "goryu",
-    // 今日の日付で更新されていたのは いいもり だけ（アルプス平・とおみは 12/15 16:44、Hakuba47 は 12/15 08:05 更新のため入れない）
+    // 今日の日付で更新されていたのは いいもり（12/16 12:07）だけ。アルプス平・とおみは 12/15 16:44 更新のため入れない
     // いいもりは公式のコース14本すべて「滑走不可」
     courses: { いいもりゲレンデ: "closed" },
     source: {
       label: "エイブル白馬五竜 公式サイト（ゲレンデ状況）",
       url: "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
     },
-    observedAt: "2026-12-16T07:07",
-    checkedAt: "2026-12-16T07:55",
+    observedAt: "2026-12-16T12:07",
+    checkedAt: "2026-12-16T12:20",
+  },
+  {
+    resortId: "nekoma",
+    // 公式のリフト・コース情報（最終更新 12/16 07:33）。北エリアのみ営業。
+    // 南エリアは積雪不足でクローズだが、コースごとの表示がないため入れない
+    courses: {
+      デビル1: "open",
+      デビル2: "open",
+      デビル3: "open",
+      フォレスト1: "closed",
+      フォレスト2: "closed",
+      フォレスト3: "open",
+      フレンドリーゲレンデ: "open",
+      エキサイト1: "closed",
+      エキサイト2: "closed",
+      ディープ1: "open",
+      ディープ2: "open",
+    },
+    source: {
+      label: "星野リゾート ネコマ マウンテン 公式サイト（リフト・コース情報）",
+      url: "https://www.nekoma.co.jp/liftguide/",
+    },
+    observedAt: "2026-12-16T07:33",
+    checkedAt: "2026-12-16T12:20",
   },
 ];
