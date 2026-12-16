@@ -4,6 +4,7 @@ import { Chevron } from "@/components/Chevron";
 import { nightsByClosing } from "@/lib/night";
 import { getResort } from "@/lib/resorts";
 import { SEASON_LABEL } from "@/lib/season";
+import { LoopCarousel } from "./LoopCarousel";
 import { SectionHeading } from "./SectionHeading";
 
 /** トップのナイター（夜遅くまで滑れる順） */
@@ -33,13 +34,15 @@ export function NightSection() {
           すべて見る →
         </Link>
       </div>
-      {/* PC・スマホとも横スクロール（スクロールバーは出さない） */}
-      <ul className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:max-w-none sm:gap-4 sm:px-0">
-        {nights.map(({ n, r }) => (
-          <li
-            key={r.id}
-            className="w-[64vw] max-w-[260px] shrink-0 snap-start sm:w-[260px]"
-          >
+      {/* PC・スマホとも横スクロール（スクロールバーは出さない）。5秒ごとに1枚進み、ループする。
+          スマホは左右に余白を取り、スナップしてもカードが画面の端にくっつかないようにする（scroll-px-4） */}
+      <LoopCarousel
+        label="夜遅くまで滑れるナイター"
+        className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-4 sm:px-0"
+        itemClassName="w-[64vw] max-w-[260px] shrink-0 snap-start sm:w-[260px]"
+        items={nights.map(({ n, r }) => ({
+          key: r.id,
+          node: (
             <Link
               href={`/resorts/${r.id}`}
               className="group flex h-full flex-col gap-3 rounded-2xl bg-[#1e293b] p-4 text-white transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
@@ -85,9 +88,9 @@ export function NightSection() {
                 </span>
               </span>
             </Link>
-          </li>
-        ))}
-      </ul>
+          ),
+        }))}
+      />
     </section>
   );
 }
