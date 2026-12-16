@@ -9,7 +9,8 @@ import { streamEmbedUrl, streamWatchUrl } from "@/lib/livecams";
 const PLAY_EVENT = "livecam:play";
 
 /**
- * YouTube のライブ配信カード。最初はサムネイルだけ出し、押したときに埋め込みを読み込む
+ * YouTube のライブ配信カード。最初はサムネイルだけ出し、押したときに埋め込みを読み込む。
+ * スマホは画面いっぱいのモーダル（dialog）、PCはカードの中で再生する
  * （一覧に何十本も並ぶので、最初から全部読み込むと重くなるため）
  */
 export function LiveStreamCard({
@@ -20,6 +21,9 @@ export function LiveStreamCard({
   resortName: string;
 }) {
   const [playing, setPlaying] = useState(false);
+  // スマホは押したら画面いっぱいのモーダルで再生する（カードの中だと小さすぎるため）
+  const [modal, setModal] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const id = stream.videoId ?? stream.playlistId ?? stream.channelId ?? "";
   // 同時に再生するのは1台だけ。ほかのカードが再生を始めたら、こちらは止めてサムネイルに戻す
   useEffect(() => {
@@ -31,7 +35,15 @@ export function LiveStreamCard({
   }, [id]);
   const play = () => {
     window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: id }));
-    setPlaying(true);
+    if (window.matchMedia("(max-width: 639px)").matches) {
+      setModal(true);
+      dialogRef.current?.showModal();
+    } else {
+      setPlaying(true);
+    }
+  };
+  const closeModal = () => {
+    dialogRef.current?.close();
   };
   const imgRef = useRef<HTMLImageElement>(null);
   // 読み込みに失敗したサムネイルは隠す（表示前に失敗していると onError が呼ばれないため、ここでも確かめる）
@@ -56,6 +68,7 @@ export function LiveStreamCard({
           <button
             type="button"
             onClick={play}
+            aria-haspopup="dialog"
             className="group absolute inset-0 block text-left"
           >
             {stream.videoId ? (
@@ -102,6 +115,57 @@ export function LiveStreamCard({
           <span className="sr-only">（新しいタブで開く）</span>
         </a>
       </figcaption>
+      <dialog
+        ref={dialogRef}
+        aria-label={`${title}のライブカメラ`}
+        onClose={() => setModal(false)}
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-black p-0 text-white backdrop:bg-black"
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex items-center gap-3 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm font-bold">
+                {resortName}
+              </span>
+              <span className="block truncate text-xs text-white/70">
+                {stream.label}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={closeModal}
+              aria-label="閉じる"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white"
+            >
+              <Icon name="close" size={20} />
+            </button>
+          </div>
+          <div className="flex flex-1 items-center">
+            <div className="relative aspect-video w-full bg-black">
+              {modal && (
+                <iframe
+                  src={streamEmbedUrl(stream)}
+                  title={`${title}のライブカメラ`}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  className="absolute inset-0 h-full w-full"
+                />
+              )}
+            </div>
+          </div>
+          <div className="flex justify-center px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3">
+            <a
+              href={streamWatchUrl(stream)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-white/70 underline underline-offset-2"
+            >
+              YouTubeで開く
+              <span className="sr-only">（新しいタブで開く）</span>
+            </a>
+          </div>
+        </div>
+      </dialog>
     </figure>
   );
 }
