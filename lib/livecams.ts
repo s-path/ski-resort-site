@@ -17,13 +17,18 @@ function assertLiveCamIds(list: LiveCam[]) {
 }
 assertLiveCamIds(LIVE_CAMS);
 
-/** YouTube の配信は「動画ID（11文字）か再生リストIDのどちらか1つ」を入れる */
+/** YouTube の配信は「動画ID（11文字）・再生リストID・チャンネルIDのどれか1つ」を入れる */
 function assertStreams(list: LiveCam[]) {
   for (const c of list) {
     for (const s of c.streams ?? []) {
-      const ok = s.videoId
-        ? /^[\w-]{11}$/.test(s.videoId) && !s.playlistId
-        : !!s.playlistId && /^[\w-]+$/.test(s.playlistId);
+      const given = [s.videoId, s.playlistId, s.channelId].filter(Boolean);
+      const ok =
+        given.length === 1 &&
+        (s.videoId
+          ? /^[\w-]{11}$/.test(s.videoId)
+          : s.channelId
+            ? /^UC[\w-]{22}$/.test(s.channelId)
+            : /^[\w-]+$/.test(s.playlistId ?? ""));
       if (!ok) {
         throw new Error(
           `data/livecams.ts の誤り：${c.resortId} の「${s.label}」の動画ID・再生リストID`,
@@ -48,16 +53,18 @@ export const STREAM_COUNT = STREAM_CAMS.reduce(
 /** 埋め込みのURL（プライバシー強化モード。押したときだけ読み込む） */
 export function streamEmbedUrl(s: LiveStream): string {
   const q = "autoplay=1&mute=1&playsinline=1&rel=0";
-  return s.videoId
-    ? `https://www.youtube-nocookie.com/embed/${s.videoId}?${q}`
-    : `https://www.youtube-nocookie.com/embed/videoseries?list=${s.playlistId}&${q}`;
+  if (s.videoId)
+    return `https://www.youtube-nocookie.com/embed/${s.videoId}?${q}`;
+  if (s.channelId)
+    return `https://www.youtube-nocookie.com/embed/live_stream?channel=${s.channelId}&${q}`;
+  return `https://www.youtube-nocookie.com/embed/videoseries?list=${s.playlistId}&${q}`;
 }
 
 /** YouTube で開くURL */
 export function streamWatchUrl(s: LiveStream): string {
-  return s.videoId
-    ? `https://www.youtube.com/watch?v=${s.videoId}`
-    : `https://www.youtube.com/playlist?list=${s.playlistId}`;
+  if (s.videoId) return `https://www.youtube.com/watch?v=${s.videoId}`;
+  if (s.channelId) return `https://www.youtube.com/channel/${s.channelId}/live`;
+  return `https://www.youtube.com/playlist?list=${s.playlistId}`;
 }
 
 /** そのスキー場のライブカメラ（公式） */

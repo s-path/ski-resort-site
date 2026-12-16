@@ -14,6 +14,8 @@ export type LiveStream = {
   videoId?: string;
   /** 公式ページが再生リストで埋め込んでいるときの再生リストID */
   playlistId?: string;
+  /** 公式ページが「チャンネルの配信中のライブ」で埋め込んでいるときのチャンネルID（UC から始まる） */
+  channelId?: string;
 };
 
 export type LiveCam = {
@@ -268,5 +270,101 @@ export const LIVE_CAMS: LiveCam[] = [
     label: "360°ライブカメラ（Panomax）",
     note: "公式サイトのトップから案内されている配信",
     checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-kumanoyu",
+    url: "https://www.kumanoyu.co.jp/lift/",
+    label: "ゲレンデのライブカメラ",
+    streams: [{ label: "ゲレンデ", videoId: "n4G4iQTme1g" }],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "ryuo",
+    url: "https://ryuoo.com/",
+    label: "山頂ソラテラスのライブカメラ",
+    note: "公式サイトのトップにあります",
+    streams: [{ label: "山頂ソラテラス", videoId: "prhO6TI0MIc" }],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "houdaigi",
+    url: "https://hodaigi.jp/live-camera/",
+    label: "ゲレンデのライブカメラ",
+    streams: [{ label: "ゲレンデ", videoId: "FNrVE0yzEpA" }],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "mt-t",
+    url: "https://tanigawadake-joch.com/mt-t/conditions/",
+    label: "ライブカメラ（コンディションのページ）",
+    streams: [{ label: "ゲレンデ", videoId: "mtmG4otKIBw" }],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "charmant-hiuchi",
+    url: "https://charmant-hiuchi.jp/",
+    label: "センターハウス前のライブカメラ",
+    note: "公式サイトのトップにあります",
+    streams: [{ label: "センターハウス前", videoId: "DqfAm-bWy7g" }],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "arai",
+    url: "https://www.lottehotel.com/arai-resort/ja/snow/slopes-guide?focus=livecam",
+    label: "ゲレンデ内4か所のライブカメラ",
+    streams: [
+      { label: "大毛無山山頂", videoId: "ZVyRpGjjjqc" },
+      { label: "ビーフリー＆アンコール上部", videoId: "6ivJGHPaIm4" },
+      { label: "膳棚ステーション周辺", videoId: "MmdN7hRxa08" },
+      { label: "六本木ステーション周辺", videoId: "kQskivhwAwE" },
+    ],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "kashimayari",
+    url: "https://www.kashimayari.net/snow/fields/",
+    label: "ゲレンデのライブカメラ",
+    streams: [{ label: "中央ゲレンデ", videoId: "4F0Y_9SO3-0" }],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "jigatake",
+    url: "https://jiigatake.com/gelande/",
+    label: "ゲレンデのライブカメラ（ゲレンデ情報のページ）",
+    streams: [{ label: "ゲレンデ", channelId: "UCku4SwzWL8LLDFm4f8twlsQ" }],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "yunomaru",
+    url: "https://yunomaru.co.jp/live-camera/",
+    label: "ライブカメラ（第2ゲレンデなど）",
+    streams: [
+      { label: "第2ゲレンデ", videoId: "i_iFJXlh3x0" },
+      { label: "湯の丸高原（上田ケーブルビジョン）", videoId: "xmDBEMbt-jg" },
+    ],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "takamine",
+    url: "https://asama2000.com/",
+    label: "ライブカメラ（ダイビングコース・高峰高原）",
+    note: "公式サイトのトップから案内されている配信",
+    streams: [
+      { label: "ダイビングコース", videoId: "7HQgSsTnkOE" },
+      { label: "高峰高原（小諸市）", videoId: "XUoHFbS0-qc" },
+    ],
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "shirakaba-kokusai",
+    url: "https://whitebirch.co.jp/winter-season/live-camera/",
+    label: "ゲレンデのライブカメラ",
+    checkedAt: STREAMS_CHECKED,
+  },
+  {
+    resortId: "inawashiro",
+    url: "https://www.inawashiro-ski.com/livecamera/",
+    label: "ゲレンデのライブカメラ",
+    checkedAt: STREAMS_CHECKED,
   },
 ];

@@ -76,7 +76,7 @@ export default function LiveCamPage() {
                 {cams.flatMap((c) =>
                   (c.streams ?? []).map((s) => (
                     <LiveStreamCard
-                      key={s.videoId ?? s.playlistId}
+                      key={s.videoId ?? s.playlistId ?? s.channelId}
                       stream={s}
                       resortName={r.name}
                     />
