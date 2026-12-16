@@ -35,11 +35,11 @@ export function NightSection() {
         </Link>
       </div>
       {/* PC・スマホとも横スクロール（スクロールバーは出さない）。5秒ごとに1枚進み、ループする。
-          スマホは左右に余白を取り、スナップしてもカードが画面の端にくっつかないようにする（scroll-px-4） */}
+          スマホは指で一気に流せるようにスナップしない（PCは1枚ずつ止まる）。自動で進むときはカードの左端を余白の位置にそろえる */}
       <LoopCarousel
         label="夜遅くまで滑れるナイター"
-        className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-4 sm:px-0"
-        itemClassName="w-[64vw] max-w-[260px] shrink-0 snap-start sm:w-[260px]"
+        className="no-scrollbar -mx-4 flex max-w-[100vw] sm:snap-x sm:snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-4 sm:px-0"
+        itemClassName="w-[64vw] max-w-[260px] shrink-0 sm:snap-start sm:w-[260px]"
         items={nights.map(({ n, r }) => ({
           key: r.id,
           node: (

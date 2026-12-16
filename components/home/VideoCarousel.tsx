@@ -171,7 +171,7 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
         onTouchStart={() => setHovering(true)}
         onTouchEnd={() => setHovering(false)}
         aria-label="新しい順の動画"
-        className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
+        className="no-scrollbar -mx-4 flex max-w-[100vw] sm:snap-x sm:snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
       >
         {order.map((v) => {
           const active = v.id === activeId;
@@ -179,7 +179,7 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
             <li
               key={v.id}
               data-active={active}
-              className="video-slide w-[42vw] max-w-[200px] shrink-0 snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
+              className="video-slide w-[42vw] max-w-[200px] shrink-0 sm:snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
             >
               <ShortVideoCard video={v} />
             </li>
