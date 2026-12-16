@@ -267,4 +267,75 @@ export const SEASON_END: SeasonEnd[] = [
     ),
     checkedAt: "2026-12-16",
   },
+  {
+    resortId: "nekoma",
+    startDate: "2026-11-28",
+    endDate: "2027-05-09",
+    area: "北エリア",
+    note: "南エリアは積雪しだいで営業を始め、4月4日まで",
+    source: src(
+      "ネコマ マウンテン リフトガイド",
+      "https://www.nekoma.co.jp/liftguide/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "sunmeadows",
+    startDate: "2026-12-19",
+    endDate: "2027-04-04",
+    source: src(
+      "サンメドウズ清里 公式サイト",
+      "https://www.sunmeadows.co.jp/winter/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "kurumayama",
+    startDate: "2026-12-12",
+    endDate: "2027-03-31",
+    source: src(
+      "車山高原SKYPARKスキー場 チケット",
+      "https://winter.kurumayama-skypark.com/ticket",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "numajiri",
+    startDate: "2026-12-19",
+    endDate: "2027-03-22",
+    note: "定休日は月曜（日程は公式の営業カレンダーで）",
+    source: src("沼尻スキー場 料金", "https://www.numajiri-ski.jp/price.html"),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "urabandai",
+    startDate: "2026-12-18",
+    endDate: "2027-03-22",
+    source: src(
+      "裏磐梯スキー場 営業案内",
+      "https://www.urabandai-ski.jp/business/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "kashimayari",
+    startDate: "2026-12-12",
+    endDate: "2027-03-22",
+    source: src(
+      "鹿島槍スキー場 リフト券",
+      "https://www.kashimayari.net/snow/tickets/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "chateraise-nobeyama",
+    startDate: "2026-12-19",
+    endDate: "2027-03-28",
+    note: "3月23日からは春スキー期間",
+    source: src(
+      "シャトレーゼスキーバレー野辺山 料金",
+      "https://nobeyama.chateraiseski.jp/fee/",
+    ),
+    checkedAt: "2026-12-16",
+  },
 ];
