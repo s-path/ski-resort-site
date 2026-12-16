@@ -12,6 +12,11 @@ const DATE_SUFFIX: Partial<Record<Resort["status"], string>> = {
   open: " から",
 };
 
+/** 日付のときだけ「予定」「から」を付ける（「オープン延期（日程未定）」などの文には付けない） */
+function dateSuffix(r: Resort): string {
+  return r.openingDate ? (DATE_SUFFIX[r.status] ?? "") : "";
+}
+
 const EMPTY = "この県のスキー場はまだ登録されていません。";
 
 /** 行ごとに少しずつ遅らせて表示する */
@@ -34,24 +39,25 @@ export function OpenStatusList({ rows }: { rows: Resort[] }) {
             href={`/resorts/${r.id}`}
             className="flex min-w-0 flex-1 items-center justify-between gap-3 py-3.5 pl-4 pr-1 active:bg-mist"
           >
-            <span className="flex min-w-0 flex-col gap-1">
+            {/* 名前の列は最低でも半分の幅を取り、日付の代わりに長い文が入っても縦に潰れないようにする */}
+            <span className="flex min-w-[50%] flex-1 flex-col gap-1">
               <span className="text-[15px] font-semibold text-ink">
                 {r.name}
               </span>
-              <span className="inline-flex items-center gap-2 text-xs">
+              <span className="inline-flex min-w-0 items-center gap-2 text-xs">
                 <PrefChip prefecture={r.prefecture} />
-                <span className="text-sub">{r.areaLabel}</span>
+                <span className="truncate text-sub">{r.areaLabel}</span>
               </span>
             </span>
-            <span className="flex shrink-0 items-center gap-2">
-              <span className="flex flex-col items-end gap-1">
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="flex min-w-0 flex-col items-end gap-1">
                 <OpenBadge status={r.status} />
-                <span className="text-xs tabular-nums text-sub">
+                <span className="text-right text-xs leading-snug tabular-nums text-sub">
                   {openingDateCell(r)}
-                  {DATE_SUFFIX[r.status]}
+                  {dateSuffix(r)}
                 </span>
               </span>
-              <Chevron />
+              <Chevron className="shrink-0 text-muted" />
             </span>
           </Link>
           <FavoriteStar id={r.id} name={r.name} />
@@ -120,7 +126,7 @@ export function OpenStatusTable({ rows }: { rows: Resort[] }) {
             </td>
             <td className="px-5 py-4 text-sub">
               {openingDateCell(r)}
-              {r.status === "planned" && " 予定"}
+              {r.status === "planned" && dateSuffix(r)}
             </td>
             <td className="px-5 py-4 text-right tabular-nums text-sub">
               {r.snow ? snowValue(r.snow) : r.stats[0]?.value}
