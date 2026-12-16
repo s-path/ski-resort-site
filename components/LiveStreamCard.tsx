@@ -5,6 +5,9 @@ import { Icon } from "@/components/Icons";
 import type { LiveStream } from "@/lib/livecams";
 import { streamEmbedUrl, streamWatchUrl } from "@/lib/livecams";
 
+/** 再生を始めたことをほかのカードに知らせるイベント名 */
+const PLAY_EVENT = "livecam:play";
+
 /**
  * YouTube のライブ配信カード。最初はサムネイルだけ出し、押したときに埋め込みを読み込む
  * （一覧に何十本も並ぶので、最初から全部読み込むと重くなるため）
@@ -17,6 +20,19 @@ export function LiveStreamCard({
   resortName: string;
 }) {
   const [playing, setPlaying] = useState(false);
+  const id = stream.videoId ?? stream.playlistId ?? stream.channelId ?? "";
+  // 同時に再生するのは1台だけ。ほかのカードが再生を始めたら、こちらは止めてサムネイルに戻す
+  useEffect(() => {
+    const onPlay = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== id) setPlaying(false);
+    };
+    window.addEventListener(PLAY_EVENT, onPlay);
+    return () => window.removeEventListener(PLAY_EVENT, onPlay);
+  }, [id]);
+  const play = () => {
+    window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: id }));
+    setPlaying(true);
+  };
   const imgRef = useRef<HTMLImageElement>(null);
   // 読み込みに失敗したサムネイルは隠す（表示前に失敗していると onError が呼ばれないため、ここでも確かめる）
   useEffect(() => {
@@ -39,7 +55,7 @@ export function LiveStreamCard({
         ) : (
           <button
             type="button"
-            onClick={() => setPlaying(true)}
+            onClick={play}
             className="group absolute inset-0 block text-left"
           >
             {stream.videoId ? (

@@ -69,6 +69,8 @@ type Props = {
   prefFilter?: boolean;
   /** チップの件数を数える対象（ページに並ぶカードと同じもの）。省略時は items */
   prefItems?: Resort[];
+  /** 県の切り替えの初期表示を、いちばん件数の多い県にする */
+  prefInitialFirst?: boolean;
   /** リード下の注意書き（スキー場ではないページ用）。省略時は更新日とスキー場の公式確認のお願い */
   note?: ReactNode;
   /** トップと現在のページのあいだに入れるパンくず（例：県のページ） */
@@ -86,6 +88,7 @@ export function GuidePage({
   items,
   prefFilter = false,
   prefItems,
+  prefInitialFirst = false,
   note,
   crumbs = [],
   icon,
@@ -187,7 +190,10 @@ export function GuidePage({
       </header>
 
       {prefFilter ? (
-        <PrefFilter prefs={countPrefs(prefItems ?? items)}>
+        <PrefFilter
+          prefs={countPrefs(prefItems ?? items)}
+          initialFirst={prefInitialFirst}
+        >
           {children}
         </PrefFilter>
       ) : (
