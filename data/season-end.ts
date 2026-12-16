@@ -338,4 +338,40 @@ export const SEASON_END: SeasonEnd[] = [
     ),
     checkedAt: "2026-12-16",
   },
+  {
+    resortId: "joetsu-kokusai",
+    startDate: "2026-12-12",
+    endDate: "2027-04-04",
+    note: "12月12日のオープンは延期",
+    source: src("上越国際スキー場 リフト", "https://jkokusai.co.jp/ski/lift/"),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "royal-hill",
+    startDate: "2026-12-12",
+    endDate: "2027-03-31",
+    source: src("白樺湖ロイヤルヒル 公式サイト", "https://royalhill.co.jp/"),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "minowa",
+    startDate: "2026-12-10",
+    endDate: "2027-03-22",
+    source: src(
+      "イナワシロ箕輪スキー場 営業案内",
+      "https://www.inawashiro-minowa.com/business/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "adatara",
+    startDate: "2026-12-19",
+    endDate: "2027-03-07",
+    note: "休業日あり（公式の営業カレンダーで）",
+    source: src(
+      "あだたら高原スキー場 公式サイト",
+      "https://www.adatara-resort.com/ski/",
+    ),
+    checkedAt: "2026-12-16",
+  },
 ];
