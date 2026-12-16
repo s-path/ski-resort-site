@@ -7,7 +7,7 @@ export function PrefChip({ prefecture }: { prefecture: string }) {
   const c = prefColor(prefecture);
   return (
     <span
-      className="inline-flex h-[22px] items-center rounded-full px-2.5 text-xs font-bold tracking-[0.02em]"
+      className="inline-flex h-[22px] shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-xs font-bold tracking-[0.02em]"
       style={{ background: c.bg, color: c.fg }}
     >
       {prefecture}
