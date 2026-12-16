@@ -483,4 +483,60 @@ export const PARKING: Parking[] = [
     ),
     checkedAt: "2026-12-16",
   },
+  {
+    resortId: "goryu",
+    kind: "free",
+    summary: "無料",
+    capacity: "1,500台",
+    source: src(
+      "エイブル白馬五竜 よくある質問",
+      "https://www.hakubagoryu.jp/faq/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "iwatake",
+    kind: "free",
+    summary: "無料",
+    note: "無料駐車場が4か所",
+    source: src(
+      "白馬岩岳 アクセス",
+      "https://iwatake-mountain-resort.com/access",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "happo",
+    kind: "free",
+    summary: "無料",
+    capacity: "約1,100台（6か所）",
+    note: "ゴンドラリフト近くには1日1,000円の有料駐車場もある",
+    source: src(
+      "白馬八方尾根 駐車場案内",
+      "https://www.happo-one.jp/access/parking/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-yokoteyama",
+    kind: "free",
+    summary: "無料",
+    note: "志賀高原の駐車場は原則無料。横手山スキー場周辺（陽坂・硯川）に無料駐車場",
+    source: src(
+      "志賀高原横手山・渋峠スキー場 アクセス",
+      "https://yokoteyama2307.com/access/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-shibutoge",
+    kind: "free",
+    summary: "無料",
+    note: "志賀高原の駐車場は原則無料。渋峠の駐車場は春・夏・秋だけで、横手山スキー場周辺（陽坂・硯川）に無料駐車場",
+    source: src(
+      "志賀高原横手山・渋峠スキー場 アクセス",
+      "https://yokoteyama2307.com/access/",
+    ),
+    checkedAt: "2026-12-16",
+  },
 ];

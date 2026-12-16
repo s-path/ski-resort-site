@@ -21,6 +21,11 @@ export type LiftHours = {
 const CHECKED = "2026-12-16";
 const src = (label: string, url: string) => ({ label, url });
 
+const SHIGA_CENTRAL = src(
+  "志賀高原 中央エリア リフト料金・営業時間",
+  "https://shigakogen.co.jp/lift-price/",
+);
+
 export const LIFT_HOURS: LiftHours[] = [
   {
     resortId: "kandatsu",
@@ -327,6 +332,110 @@ export const LIFT_HOURS: LiftHours[] = [
       "会津高原南郷スキー場 リフト",
       "https://www.nango-ski.com/lift/",
     ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-sunvalley",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-hasuike",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:20",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-higashitateyama",
+    holidayStart: "9:00",
+    weekdayStart: "9:00",
+    end: "16:10",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-terakoya",
+    holidayStart: "9:10",
+    weekdayStart: "9:10",
+    end: "15:50",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-takamagahara",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-ichinose-yamanokami",
+    holidayStart: "9:00",
+    weekdayStart: "9:00",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-ichinose-family",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-ichinose-diamond",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-tanne",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-giant",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-nishitateyama",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-hoppo-bunadaira",
+    holidayStart: "8:45",
+    weekdayStart: "8:45",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "shiga-maruike",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: SHIGA_CENTRAL,
     checkedAt: CHECKED,
   },
 ];

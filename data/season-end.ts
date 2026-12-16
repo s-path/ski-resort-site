@@ -27,6 +27,11 @@ const PRINCE_20 = src(
   "https://www.princehotels.co.jp/ski/20lift/",
 );
 
+const SHIGA_CENTRAL = src(
+  "志賀高原 中央エリア リフト料金・営業時間",
+  "https://shigakogen.co.jp/lift-price/",
+);
+
 export const SEASON_END: SeasonEnd[] = [
   {
     resortId: "kagura",
@@ -372,6 +377,99 @@ export const SEASON_END: SeasonEnd[] = [
       "あだたら高原スキー場 公式サイト",
       "https://www.adatara-resort.com/ski/",
     ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-sunvalley",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-hasuike",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-higashitateyama",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-terakoya",
+    startDate: "2026-12-19",
+    endDate: "2027-05-05",
+    note: "4月以降は土日と4/29〜5/5だけ営業",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-takamagahara",
+    startDate: "2026-12-05",
+    endDate: "2027-05-05",
+    note: "4月以降は土日と4/29〜5/5だけ営業",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-ichinose-yamanokami",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-ichinose-family",
+    startDate: "2026-12-05",
+    endDate: "2027-05-05",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-ichinose-diamond",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-tanne",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-giant",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-nishitateyama",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-hoppo-bunadaira",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "shiga-maruike",
+    startDate: "2026-12-19",
+    endDate: "2027-03-31",
+    source: SHIGA_CENTRAL,
     checkedAt: "2026-12-16",
   },
 ];
