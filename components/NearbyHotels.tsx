@@ -1,6 +1,12 @@
 import { IconHeading } from "@/components/IconHeading";
 import { type Hotel, nearbyHotels } from "@/lib/hotels";
 import type { Resort } from "@/lib/resorts";
+import {
+  STAY_IMPRESSION_PIXEL,
+  type StayArea,
+  stayAreaFor,
+  stayLink,
+} from "@/lib/stay-links";
 import { ExternalIcon } from "./Badges";
 
 const yen = (n: number) => n.toLocaleString("ja-JP");
@@ -8,7 +14,8 @@ const yen = (n: number) => n.toLocaleString("ja-JP");
 /** 詳細ページの「近くの宿」。楽天トラベルのアフィリエイトリンク。取れなければ何も出さない */
 export async function NearbyHotels({ resort }: { resort: Resort }) {
   const hotels = await nearbyHotels(resort);
-  if (hotels.length === 0) return null;
+  const area = stayAreaFor(resort);
+  if (hotels.length === 0 && !area) return null;
 
   return (
     <section className="flex flex-col gap-4" aria-labelledby="hotels-heading">
@@ -20,15 +27,49 @@ export async function NearbyHotels({ resort }: { resort: Resort }) {
           PR
         </span>
       </div>
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {hotels.map((h) => (
-          <HotelCard key={h.id} hotel={h} />
-        ))}
-      </ul>
+      {hotels.length > 0 && (
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {hotels.map((h) => (
+            <HotelCard key={h.id} hotel={h} />
+          ))}
+        </ul>
+      )}
+      {area && <AreaLink area={area} />}
       <p className="text-xs text-sub">
-        楽天トラベルの情報です。料金は1泊あたりの目安の最安値（税込）で、日程や人数によって変わります。リンク先で予約すると、当サイトに紹介料が入ることがあります。
+        {hotels.length > 0
+          ? "楽天トラベルの情報です。料金は1泊あたりの目安の最安値（税込）で、日程や人数によって変わります。"
+          : "楽天トラベルで、このスキー場があるエリアの宿をまとめて探せます。日程と人数を入れると空室と料金が出ます。"}
+        リンク先で予約すると、当サイトに紹介料が入ることがあります。
       </p>
     </section>
+  );
+}
+
+/** 楽天トラベルのエリアの宿一覧へのボタン（A8.net経由のアフィリエイトリンク） */
+function AreaLink({ area }: { area: StayArea }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <a
+        href={stayLink(area)}
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+        className="btn inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg bg-navy-700 px-[18px] py-2 text-sm font-semibold text-white"
+      >
+        楽天トラベルで{area.label}の宿を探す
+        <ExternalIcon />
+        <span className="sr-only">（新しいタブで開く）</span>
+      </a>
+      {/* A8.net の表示回数の計測用（1px） */}
+      {/* biome-ignore lint/performance/noImgElement: 計測用の1px画像のため next/image を使わない */}
+      <img
+        src={STAY_IMPRESSION_PIXEL}
+        width={1}
+        height={1}
+        alt=""
+        loading="lazy"
+        className="h-px w-px"
+      />
+    </div>
   );
 }
 
