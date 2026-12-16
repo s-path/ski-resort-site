@@ -372,4 +372,55 @@ export const PARKING: Parking[] = [
     ),
     checkedAt: "2026-12-16",
   },
+  {
+    resortId: "numajiri",
+    kind: "free",
+    summary: "全日無料",
+    capacity: "1,000台",
+    note: "24時間利用できる",
+    source: src("沼尻スキー場 公式サイト", "https://www.numajiri-ski.jp/"),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "togakushi",
+    kind: "free",
+    summary: "無料",
+    source: src(
+      "戸隠スキー場 公式サイト（アクセス）",
+      "https://www.togakusi.com/ski/access/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "kurumayama",
+    kind: "free",
+    summary: "無料",
+    source: src(
+      "車山高原SKYPARKスキー場 駐車場案内",
+      "https://winter.kurumayama-skypark.com/parking",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "chateraise-nobeyama",
+    kind: "free",
+    summary: "全日無料",
+    source: src(
+      "シャトレーゼスキーバレー野辺山 アクセス",
+      "https://nobeyama.chateraiseski.jp/access/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "kashimayari",
+    kind: "weekday-free",
+    fee: 1000,
+    summary: "中央駐車場は土日祝・年末年始 1,000円",
+    note: "黒沢駐車場・中綱駐車場は無料。年末年始は12/29〜1/3",
+    source: src(
+      "鹿島槍スキー場 公式サイト（アクセス）",
+      "https://www.kashimayari.net/snow/access/",
+    ),
+    checkedAt: "2026-12-16",
+  },
 ];
