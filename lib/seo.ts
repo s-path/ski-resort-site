@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { resortFaqs } from "./resort-faq";
 import {
   formatShortDate,
   isPostponed,
@@ -200,24 +201,20 @@ export function resortJsonLd(r: Resort, t?: TicketInfo) {
     about: { "@id": `${url}#resort` },
   };
 
-  // ページの「今季いつから？」と同じ問いと答え（休業のスキー場は出さない）
+  // ページの「よくある質問」と同じ問いと答え（休業のスキー場は出さない）
+  const faqs = resortFaqs(r, t, todayInTokyo());
   const faq =
-    r.status === "closed"
+    faqs.length === 0
       ? []
       : [
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: openingQuestion(r),
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: openingAnswer(r),
-                },
-              },
-            ],
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
           },
         ];
 

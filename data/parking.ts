@@ -316,4 +316,60 @@ export const PARKING: Parking[] = [
     source: src("湯沢高原スキー場 公式サイト", "https://www.yuzawakogen.com/"),
     checkedAt: CHECKED,
   },
+  {
+    resortId: "inawashiro",
+    kind: "free",
+    summary: "無料",
+    note: "はやま中央・はやま西・さんすいなどの駐車場が無料",
+    source: src(
+      "猪苗代スキー場 公式サイト（駐車場）",
+      "https://www.inawashiro-ski.com/parking/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "edelweiss",
+    kind: "free",
+    summary: "全日無料",
+    capacity: "1,500台",
+    source: src(
+      "エーデルワイススキーリゾート 公式サイト（インフォメーション）",
+      "https://edelsnow.com/information/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "ryuo",
+    kind: "free",
+    summary: "無料",
+    note: "ロープウェイ山麓駅の前に無料駐車場",
+    source: src(
+      "竜王マウンテンリゾート よくある質問",
+      "https://ryuoo.com/faq/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "fujimi-panorama",
+    kind: "free",
+    summary: "無料",
+    capacity: "1,300台",
+    source: src(
+      "富士見パノラマリゾート アクセス",
+      "https://www.fujimipanorama.com/snow/access/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "maiko",
+    kind: "weekday-free",
+    fee: 1000,
+    summary: "土曜と指定日は1台1,000円（ほかの日は無料）",
+    note: "有料日は土曜・12/29〜1/3・1/10・3/21",
+    source: src(
+      "舞子リゾート アクセス",
+      "https://www.maiko-resort.com/corporate/access.html",
+    ),
+    checkedAt: "2026-12-16",
+  },
 ];
