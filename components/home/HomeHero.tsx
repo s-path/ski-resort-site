@@ -89,16 +89,32 @@ export function HomeHero() {
         </div>
 
         {/* 検索はスキー場一覧ページで行う（スマホでは絞り込みパネルを閉じた状態で表示。PCは常に表示） */}
-        <Link
-          href="/resorts"
-          className="btn inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
-        >
-          <Icon name="search" size={14} />
-          条件でスキー場を検索
-          <span aria-hidden="true" className="text-sub">
-            →
-          </span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/resorts"
+            className="btn inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
+          >
+            <Icon name="search" size={14} />
+            条件でスキー場を検索
+            <span aria-hidden="true" className="text-sub">
+              →
+            </span>
+          </Link>
+          {/* 公式ライブカメラの一覧（その日のゲレンデを見に来る人の入口） */}
+          <Link
+            href="/livecam"
+            className="btn inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
+          >
+            <span className="inline-flex items-center gap-1 rounded bg-[#E5484D] px-1 py-px text-[10px] font-bold tracking-wide text-white">
+              <span className="h-1 w-1 rounded-full bg-white" />
+              LIVE
+            </span>
+            ライブカメラを見る
+            <span aria-hidden="true" className="text-sub">
+              →
+            </span>
+          </Link>
+        </div>
 
         <div className="flex flex-col gap-1.5">
           <span className="text-[11px] text-sub">よく使う条件</span>
