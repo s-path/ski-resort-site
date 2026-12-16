@@ -504,3 +504,8 @@ h2,
 h3 {
   word-break: auto-phrase;
 }
+
+/* トップの横スクロール：右端で見切れるカードを少しぼかす（続きがあると分かるように） */
+.fade-right {
+  mask-image: linear-gradient(to right, #000 calc(100% - 64px), transparent);
+}
