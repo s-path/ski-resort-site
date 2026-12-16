@@ -152,4 +152,40 @@ export const LIFT_HOURS: LiftHours[] = [
     ),
     checkedAt: CHECKED,
   },
+  {
+    resortId: "kamui-misaka",
+    holidayStart: "9:00",
+    weekdayStart: "9:00",
+    end: "16:30",
+    note: "リフトとキッズタウン共通の営業時間",
+    source: src(
+      "カムイみさかスキー場 料金",
+      "https://misaka.kamuisp.com/price/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "karuizawa-snowpark",
+    holidayStart: "8:30",
+    weekdayStart: "9:00",
+    end: "16:30",
+    note: "平日は16:20まで。一部のリフトは営業時間が違う",
+    source: src(
+      "軽井沢スノーパーク エリアガイド",
+      "https://karuizawa-snowpark.com/areaguide/",
+    ),
+    checkedAt: CHECKED,
+  },
+  {
+    resortId: "fujimi-panorama",
+    holidayStart: "8:00",
+    weekdayStart: "8:30",
+    end: "16:30",
+    note: "土日祝は8:00から",
+    source: src(
+      "富士見パノラマリゾート リフト券",
+      "https://www.fujimipanorama.com/snow/ticket/",
+    ),
+    checkedAt: CHECKED,
+  },
 ];

@@ -210,4 +210,61 @@ export const SEASON_END: SeasonEnd[] = [
     ),
     checkedAt: CHECKED,
   },
+  {
+    resortId: "ryuo",
+    startDate: "2026-12-05",
+    endDate: "2027-04-04",
+    source: src(
+      "竜王マウンテンリゾート 料金・営業時間",
+      "https://ryuoo.com/winter/price_w/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "fujimi-panorama",
+    startDate: "2026-12-19",
+    endDate: "2027-04-04",
+    source: src(
+      "富士見パノラマリゾート リフト券",
+      "https://www.fujimipanorama.com/snow/ticket/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "kamui-misaka",
+    startDate: "2026-12-19",
+    endDate: "2027-03-28",
+    source: src(
+      "カムイみさかスキー場 料金",
+      "https://misaka.kamuisp.com/price/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "iwappara",
+    startDate: "2026-12-19",
+    endDate: "2027-03-28",
+    source: src("岩原スキー場 料金", "https://iwa-ppara.com/price/"),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "yuzawa-nakazato",
+    startDate: "2026-12-19",
+    endDate: "2027-03-28",
+    source: src(
+      "湯沢中里スノーリゾート 料金",
+      "https://www.yuzawa-nakazato.com/winter/fee/",
+    ),
+    checkedAt: "2026-12-16",
+  },
+  {
+    resortId: "kurohime",
+    startDate: "2026-12-24",
+    endDate: "2027-03-22",
+    source: src(
+      "黒姫高原スノーパーク 公式サイト",
+      "https://kurohime-kogen.co.jp/winter/",
+    ),
+    checkedAt: "2026-12-16",
+  },
 ];
