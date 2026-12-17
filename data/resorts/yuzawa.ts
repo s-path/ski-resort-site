@@ -38,6 +38,8 @@ export const MORE_YUZAWA: Resort[] = [
     openingDate: "2026-12-19",
     stats: [{ label: "コース数", value: "11" }],
     tags: ["駅から無料バス"],
+    url: "https://www.park-resort.com/ski/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "naspa",
@@ -74,6 +76,8 @@ export const MORE_YUZAWA: Resort[] = [
     areaLabel: "南魚沼",
     status: "planned",
     openingDate: "2026-12-26",
+    url: "https://chateau-shiozawa.jp/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "muika",
@@ -107,6 +111,8 @@ export const MORE_YUZAWA: Resort[] = [
     status: "planned",
     openingDate: "2026-12-25",
     tags: ["ソリ専用ゲレンデ"],
+    url: "https://hakkai36.com/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "okutadami",

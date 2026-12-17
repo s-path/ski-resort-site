@@ -122,6 +122,8 @@ export const INITIAL_RESORTS: Resort[] = [
       { label: "練馬ICから", value: "約110分" },
     ],
     tags: ["スキーヤー専用", "ファミリー向け"],
+    url: "https://www.katashinakogen.co.jp/",
+    updatedAt: "2026-12-17",
   },
   {
     id: "kawaba",
@@ -254,9 +256,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "北軽井沢",
     status: "planned",
+    openingDate: "2026-12-24",
     // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-10",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     stats: [
       SNOW,
       { label: "標高", value: "1,300 m" },
@@ -264,6 +266,7 @@ export const INITIAL_RESORTS: Resort[] = [
       { label: "碓氷軽井沢ICから", value: "約45分" },
     ],
     tags: ["キッズパーク", "雪遊びエリア"],
+    url: "https://karuizawa-snowpark.com/",
   },
   {
     id: "yuzawa-kogen",

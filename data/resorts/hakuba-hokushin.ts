@@ -118,8 +118,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "木島平",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-17",
     openingLabel: "オープン延期（日程未定）",
+    url: "https://kijimadaira-ski.com/",
   }),
   more({
     id: "togari",
@@ -128,8 +129,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "飯山",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
     tags: ["ナイター", "温泉"],
+    url: "https://togari.jp/winter/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "x-jam",
@@ -140,6 +143,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     openingDate: "2026-12-23",
     tags: ["スノーパーク", "キッズパーク"],
+    url: "https://x-jam.jp/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "yomase",
@@ -150,6 +155,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     openingDate: "2026-12-23",
     tags: ["温泉"],
+    url: "https://x-jam.jp/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "komaruyama",
@@ -196,7 +203,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "飯綱",
     status: "planned",
-    openingDate: "2026-12-24",
+    openingLabel: "12月下旬",
     stats: [{ label: "コース数", value: "12" }],
+    url: "https://iizunaresort.com/",
+    updatedAt: "2026-12-17",
   }),
 ];

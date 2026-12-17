@@ -144,7 +144,9 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "蓼科",
     status: "planned",
-    openingDate: "2026-12-18",
+    openingDate: "2026-12-25",
     tags: ["キッズパーク", "初心者ゲレンデ"],
+    url: "https://www.tateshina-tokyu.com/ski/",
+    updatedAt: "2026-12-17",
   }),
 ];
