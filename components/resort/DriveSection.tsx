@@ -138,36 +138,25 @@ export function DriveSection({
                         href={routeFromUrl(resort, e.station.name)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn inline-flex w-full items-center justify-between gap-2 rounded-lg border border-line bg-white px-2.5 py-2 text-left sm:gap-3 sm:px-4 sm:py-2.5"
+                        className="btn inline-flex w-full items-center rounded-lg border border-line bg-white px-3 py-2 text-left sm:px-4 sm:py-2.5"
                       >
                         <span className="flex min-w-0 flex-col">
-                          {/* スマホは列が狭いので「〇〇駅からの道のり／Googleマップで見る」の2行にする（PCは元の文言） */}
-                          <span className="whitespace-nowrap text-xs font-bold text-navy-950 sm:whitespace-normal sm:text-[13px]">
-                            <span className="sm:hidden">
-                              {e.station.name}からの道のり
-                            </span>
-                            <span className="hidden sm:inline">
-                              {e.station.name}から{resort.name}まで
-                            </span>
+                          {/* PCは「〇〇駅から〇〇まで」の下に「Googleマップで道のりを見る ↗」。
+                              スマホは列が狭いので「Googleマップで／道のりを見る ↗」の2行だけにする */}
+                          <span className="hidden text-[13px] font-bold text-navy-950 sm:inline">
+                            {e.station.name}から{resort.name}まで
                           </span>
-                          <span className="text-xs font-semibold text-navy-700">
-                            <span className="inline-flex items-center gap-1 whitespace-nowrap sm:hidden">
-                              Googleマップで見る
+                          <span className="text-xs font-semibold leading-snug text-navy-700">
+                            <span className="inline-block">Googleマップで</span>
+                            <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                              道のりを見る
                               <ExternalIcon />
                             </span>
-                            <span className="hidden sm:inline">
-                              Googleマップで道のりを見る
-                            </span>
                           </span>
-                        </span>
-                        <span className="hidden shrink-0 text-navy-700 sm:inline">
-                          <ExternalIcon />
                         </span>
                         <span className="sr-only">
-                          <span className="sm:hidden">
-                            （{resort.name}まで）
-                          </span>
-                          （新しいタブで開く）
+                          （{e.station.name}から{resort.name}
+                          まで。新しいタブで開く）
                         </span>
                       </a>
                     </div>
