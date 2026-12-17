@@ -36,6 +36,11 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/steep", label: "急斜面（最大斜度ランキング）", icon: "sparkle" },
   { href: "/course-count", label: "コースが多いスキー場", icon: "data" },
   {
+    href: "/gondola",
+    label: "ゴンドラ・ロープウェイがあるスキー場",
+    icon: "gondola",
+  },
+  {
     href: "/advanced",
     label: "上級者向けコースが多いスキー場",
     icon: "layers",
