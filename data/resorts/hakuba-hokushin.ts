@@ -65,9 +65,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
+    openingLabel: "オープン延期（日程未定）",
     // 12/12予定から積雪不足で延期し12/19（土）予定（公式 kashimayari.net/snow/ 2026-12-08 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-10",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     url: "https://www.kashimayari.net/snow/",
     tags: ["キッズパーク"],
   }),
@@ -182,9 +182,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "戸隠",
     status: "planned",
+    openingLabel: "オープン延期（日程未定）",
     // 12/12予定から積雪不足で延期し12/19（土）（公式 togakusi.com 12/11更新「オープン日延期のお知らせ」。2026-12-12 確認）
-    updatedAt: "2026-12-12",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     stats: [{ label: "コース数", value: "19" }],
     tags: ["キッズパーク", "非圧雪パウダー"],
     url: "https://www.togakusi.com/ski/",

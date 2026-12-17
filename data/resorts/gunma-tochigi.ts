@@ -61,9 +61,10 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "minakami",
     areaLabel: "谷川岳",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
     tags: ["ロープウェイ", "非圧雪パウダー"],
     url: "https://tanigawadake-joch.com/mt-t/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "oguna-hotaka",
@@ -87,7 +88,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "minakami",
     areaLabel: "尾瀬",
     status: "planned",
-    openingDate: "2026-12-21",
+    openingDate: "2026-12-24",
     stats: [
       { label: "コース数", value: "9" },
       { label: "リフト数", value: "6" },
@@ -95,6 +96,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["スノーパーク"],
     url: "https://ozetokura.co.jp/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "palcall",
