@@ -50,7 +50,7 @@ export function OpenStatusList({
       <div className="md:hidden">
         {groupRows(rows, groupPrefs).map((g) => (
           <section key={g.pref} aria-label={g.pref}>
-            <h3 className={GROUP_LABEL}>{g.pref}</h3>
+            <h3 className={`${GROUP_LABEL} sticky top-0 z-10`}>{g.pref}</h3>
             <OpenStatusList rows={g.rows} />
           </section>
         ))}
@@ -147,7 +147,7 @@ export function OpenStatusTable({
               <th
                 scope="colgroup"
                 colSpan={6}
-                className={`${GROUP_LABEL} text-left`}
+                className={`${GROUP_LABEL} sticky top-[44px] z-10 text-left`}
               >
                 {g.pref}
               </th>
