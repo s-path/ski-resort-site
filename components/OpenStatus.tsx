@@ -103,8 +103,8 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
       <div
         key={`${tab}-${area}`}
         role="tabpanel"
-        // 表の高さは一定にして、行が多いときは中でスクロールする（タブを切り替えてもページの長さが変わらないように）
-        className="h-[476px] overflow-y-auto overscroll-contain rounded-xl border border-line md:h-[516px]"
+        // 表の高さは一定（PC・スマホとも10行ほど）にして、行が多いときは中でスクロールする（タブを切り替えてもページの長さが変わらないように）
+        className="thin-scroll h-[830px] overflow-y-auto overscroll-contain rounded-xl border border-line md:h-[628px]"
       >
         {/* まとめたタブは県ごとに分け、細い見出しで県名を出す */}
         <OpenStatusList
