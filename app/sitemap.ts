@@ -51,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/long-run",
       "/steep",
       "/course-count",
+      "/gondola",
       "/advanced",
       "/kids-free",
       "/shuttle",

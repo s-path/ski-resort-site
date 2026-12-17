@@ -37,6 +37,7 @@ const GROUPS: { title: string; hrefs: string[] }[] = [
       "/long-run",
       "/steep",
       "/course-count",
+      "/gondola",
       "/advanced",
     ],
   },
