@@ -138,14 +138,16 @@ export function DriveSection({
                         href={routeFromUrl(resort, e.station.name)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn inline-flex w-full items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-2.5 text-left "
+                        className="btn inline-flex w-full items-center justify-between gap-2 rounded-lg border border-line bg-white px-3 py-2 text-left sm:gap-3 sm:px-4 sm:py-2.5"
                       >
                         <span className="flex min-w-0 flex-col">
-                          <span className="text-[13px] font-bold text-navy-950">
+                          {/* スマホは列が狭いので「〇〇駅から〇〇まで」は読み上げだけにして、ボタンを低くする */}
+                          <span className="sr-only text-[13px] font-bold text-navy-950 sm:not-sr-only">
                             {e.station.name}から{resort.name}まで
                           </span>
-                          <span className="text-xs font-semibold text-navy-700">
-                            Googleマップで道のりを見る
+                          <span className="text-xs font-semibold leading-snug text-navy-700">
+                            <span className="inline-block">Googleマップで</span>
+                            <span className="inline-block">道のりを見る</span>
                           </span>
                         </span>
                         <span className="shrink-0 text-navy-700">
