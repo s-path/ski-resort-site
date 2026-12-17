@@ -46,8 +46,22 @@ export function DriveSection({
                     最寄り
                   </span>
                 )}
+                {/* スマホは駅名の行の右端に置き、行を増やさない */}
+                <a
+                  href={routeFromUrl(resort, e.station.name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn ml-auto inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-line bg-white px-2.5 py-1 text-xs font-semibold text-navy-700 sm:hidden"
+                >
+                  Googleマップで道のり
+                  <ExternalIcon />
+                  <span className="sr-only">
+                    （{e.station.name}から{resort.name}まで。新しいタブで開く）
+                  </span>
+                </a>
               </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+              {/* PCは地図のボタンを右端に小さく置き、行の高さを増やさない */}
+              <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                 <dl className="grid grid-cols-2 gap-3 sm:gap-6">
                   <div className="flex flex-col gap-0.5">
                     <dt className="text-xs text-sub">高速道路を使う</dt>
@@ -138,20 +152,13 @@ export function DriveSection({
                   href={routeFromUrl(resort, e.station.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn inline-flex w-full items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-2.5 text-left sm:w-fit sm:min-w-[320px]"
+                  className="btn hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-white px-3 py-1.5 text-xs font-semibold text-navy-700 sm:inline-flex"
                 >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="text-[13px] font-bold text-navy-950">
-                      {e.station.name}から{resort.name}まで
-                    </span>
-                    <span className="text-xs font-semibold text-navy-700">
-                      Googleマップで道のりを見る
-                    </span>
+                  Googleマップで道のりを見る
+                  <ExternalIcon />
+                  <span className="sr-only">
+                    （{e.station.name}から{resort.name}まで。新しいタブで開く）
                   </span>
-                  <span className="shrink-0 text-navy-700">
-                    <ExternalIcon />
-                  </span>
-                  <span className="sr-only">（新しいタブで開く）</span>
                 </a>
               </div>
             </li>
