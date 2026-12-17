@@ -205,7 +205,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "草津",
     status: "planned",
-    openingLabel: "オープン日は確認中（公式サイトがつながらないため）",
+    openingLabel: "オープン日は確認中",
     stats: [
       SNOW,
       { label: "ロングラン", value: "4 km" },
