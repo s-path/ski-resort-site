@@ -83,23 +83,27 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
         </button>
       </div>
 
-      {chips.length > 0 && (
-        <AreaChipRows
-          legend={`${active.label}のエリア`}
-          chips={chips}
-          total={prefRows.length}
-          selected={chip?.key}
-          onSelect={(key) => {
-            setArea(key);
-            rotate.stop();
-          }}
-        />
-      )}
+      {/* エリアのチップがないタブでも同じ高さを取っておき、タブを切り替えても表の位置が動かないようにする */}
+      <div className="min-h-8">
+        {chips.length > 0 && (
+          <AreaChipRows
+            legend={`${active.label}のエリア`}
+            chips={chips}
+            total={prefRows.length}
+            selected={chip?.key}
+            onSelect={(key) => {
+              setArea(key);
+              rotate.stop();
+            }}
+          />
+        )}
+      </div>
 
       <div
         key={`${tab}-${area}`}
         role="tabpanel"
-        className="overflow-hidden rounded-xl border border-line"
+        // 表の高さは一定にして、行が多いときは中でスクロールする（タブを切り替えてもページの長さが変わらないように）
+        className="h-[476px] overflow-y-auto overscroll-contain rounded-xl border border-line md:h-[516px]"
       >
         <OpenStatusList rows={rows} />
         <OpenStatusTable rows={rows} />

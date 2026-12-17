@@ -78,7 +78,7 @@ const ROW =
 export function OpenStatusTable({ rows }: { rows: Resort[] }) {
   return (
     <table className="hidden w-full border-collapse text-sm md:table">
-      <thead>
+      <thead className="sticky top-0 z-20">
         <tr className="bg-mist text-left text-xs text-sub">
           <th scope="col" className="w-12 py-3.5 pl-3">
             <span className="sr-only">お気に入り</span>
