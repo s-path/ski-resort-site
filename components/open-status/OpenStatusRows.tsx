@@ -17,6 +17,17 @@ function dateSuffix(r: Resort): string {
   return r.openingDate ? (DATE_SUFFIX[r.status] ?? "") : "";
 }
 
+/** 県ごとに分ける（県の並びは groupPrefs の順。県の中は元の並びのまま） */
+function groupRows(rows: Resort[], prefs: string[]) {
+  return prefs
+    .map((pref) => ({ pref, rows: rows.filter((r) => r.prefecture === pref) }))
+    .filter((g) => g.rows.length > 0);
+}
+
+/** まとめたタブで、県の区切りに出す細い見出し */
+const GROUP_LABEL =
+  "bg-navy-950 px-4 py-1 text-[11px] font-bold tracking-[0.08em] text-white";
+
 const EMPTY = "この県のスキー場はまだ登録されていません。";
 
 /** 行ごとに少しずつ遅らせて表示する */
@@ -26,7 +37,26 @@ const rowAnimation = (n: number, step: number) => ({
 });
 
 /** スマホ向けのリスト */
-export function OpenStatusList({ rows }: { rows: Resort[] }) {
+export function OpenStatusList({
+  rows,
+  groupPrefs,
+}: {
+  rows: Resort[];
+  /** 指定すると県ごとに分け、県名の細い見出しを入れる */
+  groupPrefs?: string[];
+}) {
+  if (groupPrefs) {
+    return (
+      <div className="md:hidden">
+        {groupRows(rows, groupPrefs).map((g) => (
+          <section key={g.pref} aria-label={g.pref}>
+            <h3 className={`${GROUP_LABEL} sticky top-0 z-10`}>{g.pref}</h3>
+            <OpenStatusList rows={g.rows} />
+          </section>
+        ))}
+      </div>
+    );
+  }
   return (
     <ul className="divide-y divide-line md:hidden">
       {rows.map((r, n) => (
@@ -75,10 +105,20 @@ const ROW =
   "reveal relative border-t border-line transition-colors hover:bg-mist";
 
 /** PC向けの表 */
-export function OpenStatusTable({ rows }: { rows: Resort[] }) {
+export function OpenStatusTable({
+  rows,
+  groupPrefs,
+}: {
+  rows: Resort[];
+  /** 指定すると県ごとに分け、県名の細い見出しの行を入れる */
+  groupPrefs?: string[];
+}) {
+  const groups = groupPrefs
+    ? groupRows(rows, groupPrefs)
+    : [{ pref: "", rows }];
   return (
     <table className="hidden w-full border-collapse text-sm md:table">
-      <thead>
+      <thead className="sticky top-0 z-20">
         <tr className="bg-mist text-left text-xs text-sub">
           <th scope="col" className="w-12 py-3.5 pl-3">
             <span className="sr-only">お気に入り</span>
@@ -100,39 +140,54 @@ export function OpenStatusTable({ rows }: { rows: Resort[] }) {
           </th>
         </tr>
       </thead>
-      <tbody>
-        {rows.map((r, n) => (
-          <tr key={r.id} className={ROW} style={rowAnimation(n, 0.05)}>
-            <td className="relative z-10 py-2 pl-3">
-              <FavoriteStar id={r.id} name={r.name} />
-            </td>
-            <td className="px-5 py-4 font-semibold">
-              <Link
-                href={`/resorts/${r.id}`}
-                className="tlink group inline-flex items-center gap-0.5 text-ink after:absolute after:inset-0 after:content-['']"
+      {groups.map((g) => (
+        <tbody key={g.pref || "all"}>
+          {g.pref && (
+            <tr>
+              <th
+                scope="colgroup"
+                colSpan={6}
+                className={`${GROUP_LABEL} sticky top-[44px] z-10 text-left`}
               >
-                {r.name}
-                <Chevron size={16} />
-              </Link>
-            </td>
-            <td className="px-5 py-4">
-              <span className="inline-flex flex-wrap items-center gap-2">
-                <PrefChip prefecture={r.prefecture} />
-                <span className="text-sub">{r.areaLabel}</span>
-              </span>
-            </td>
-            <td className="px-5 py-4">
-              <OpenBadge status={r.status} />
-            </td>
-            <td className="px-5 py-4 text-sub">
-              {openingDateCell(r)}
-              {r.status === "planned" && dateSuffix(r)}
-            </td>
-            <td className="px-5 py-4 text-right tabular-nums text-sub">
-              {r.snow ? snowValue(r.snow) : r.stats[0]?.value}
-            </td>
-          </tr>
-        ))}
+                {g.pref}
+              </th>
+            </tr>
+          )}
+          {g.rows.map((r, n) => (
+            <tr key={r.id} className={ROW} style={rowAnimation(n, 0.05)}>
+              <td className="relative z-10 py-2 pl-3">
+                <FavoriteStar id={r.id} name={r.name} />
+              </td>
+              <td className="px-5 py-4 font-semibold">
+                <Link
+                  href={`/resorts/${r.id}`}
+                  className="tlink group inline-flex items-center gap-0.5 text-ink after:absolute after:inset-0 after:content-['']"
+                >
+                  {r.name}
+                  <Chevron size={16} />
+                </Link>
+              </td>
+              <td className="px-5 py-4">
+                <span className="inline-flex flex-wrap items-center gap-2">
+                  <PrefChip prefecture={r.prefecture} />
+                  <span className="text-sub">{r.areaLabel}</span>
+                </span>
+              </td>
+              <td className="px-5 py-4">
+                <OpenBadge status={r.status} />
+              </td>
+              <td className="px-5 py-4 text-sub">
+                {openingDateCell(r)}
+                {r.status === "planned" && dateSuffix(r)}
+              </td>
+              <td className="px-5 py-4 text-right tabular-nums text-sub">
+                {r.snow ? snowValue(r.snow) : r.stats[0]?.value}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+      <tbody>
         {rows.length === 0 && (
           <tr className={ROW}>
             <td colSpan={6} className="px-5 py-10 text-center text-sub">

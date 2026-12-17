@@ -39,8 +39,9 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
   const sorted = sortByStatus(resorts);
   const active = TABS.find((t) => t.key === tab) ?? TABS[0];
   const prefRows = rowsForPrefs(sorted, active.prefs);
-  // 「すべて」タブは県が混ざるのでエリアのチップを出さない
-  const chips = active.prefs ? areaChips(prefRows) : [];
+  // 「すべて」タブと、少ない県をまとめたタブは県が混ざるのでエリアのチップを出さない
+  const multi = (active.prefs?.length ?? 0) > 1;
+  const chips = active.prefs && !multi ? areaChips(prefRows) : [];
   const chip =
     area === "all"
       ? undefined
@@ -83,26 +84,37 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
         </button>
       </div>
 
-      {chips.length > 0 && (
-        <AreaChipRows
-          legend={`${active.label}のエリア`}
-          chips={chips}
-          total={prefRows.length}
-          selected={chip?.key}
-          onSelect={(key) => {
-            setArea(key);
-            rotate.stop();
-          }}
-        />
-      )}
+      {/* エリアのチップがないタブでも同じ高さを取っておき、タブを切り替えても表の位置が動かないようにする */}
+      <div className="min-h-8">
+        {chips.length > 0 && (
+          <AreaChipRows
+            legend={`${active.label}のエリア`}
+            chips={chips}
+            total={prefRows.length}
+            selected={chip?.key}
+            onSelect={(key) => {
+              setArea(key);
+              rotate.stop();
+            }}
+          />
+        )}
+      </div>
 
       <div
         key={`${tab}-${area}`}
         role="tabpanel"
-        className="overflow-hidden rounded-xl border border-line"
+        // 表の高さは一定にして、行が多いときは中でスクロールする（タブを切り替えてもページの長さが変わらないように）
+        className="h-[476px] overflow-y-auto overscroll-contain rounded-xl border border-line md:h-[516px]"
       >
-        <OpenStatusList rows={rows} />
-        <OpenStatusTable rows={rows} />
+        {/* まとめたタブは県ごとに分け、細い見出しで県名を出す */}
+        <OpenStatusList
+          rows={rows}
+          groupPrefs={multi ? (active.prefs ?? undefined) : undefined}
+        />
+        <OpenStatusTable
+          rows={rows}
+          groupPrefs={multi ? (active.prefs ?? undefined) : undefined}
+        />
       </div>
     </div>
   );
