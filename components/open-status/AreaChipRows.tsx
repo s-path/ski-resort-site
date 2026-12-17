@@ -24,15 +24,15 @@ export function AreaChipRows({
   ];
   return (
     <fieldset
-      // スマホは2段に分けて横スクロール（スクロールバーは出さない）。PCは折り返し
+      // スマホは1段で横スクロール（スクロールバーは出さない）。段の数を変えないので、県を切り替えても高さが変わらない。PCは折り返し
       // fieldset は既定で中身の幅まで広がるため min-w-0 で画面幅に収める
       className="no-scrollbar -mx-4 min-w-0 max-w-[100vw] overflow-x-auto px-4 sm:mx-0 sm:max-w-full sm:px-0"
     >
       <legend className="sr-only">{legend}</legend>
-      <div className="flex w-max flex-col gap-1.5 sm:w-auto sm:flex-row sm:flex-wrap">
+      <div className="flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
         {splitInTwo(items).map((row) => (
-          // PCでは段の区切りをなくし（contents）、すべてのチップを1つの折り返し行に並べる
-          <div key={row[0]?.key} className="flex gap-1.5 sm:contents">
+          // 段の区切りはなくし（contents）、すべてのチップを1行に並べる
+          <div key={row[0]?.key} className="contents">
             {row.map((c) => {
               const on = c.key === "all" ? !selected : c.key === selected;
               return (

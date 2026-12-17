@@ -12,12 +12,15 @@ export type Tab = { key: string; label: string; prefs: string[] | null };
 export const TABS: Tab[] = [
   { key: "all", label: "すべて", prefs: null },
   { key: "gunma", label: "群馬", prefs: ["群馬"] },
-  { key: "tochigi", label: "栃木", prefs: ["栃木"] },
   { key: "niigata", label: "新潟", prefs: ["新潟"] },
   { key: "nagano", label: "長野", prefs: ["長野"] },
-  { key: "yamanashi", label: "山梨", prefs: ["山梨"] },
   { key: "fukushima", label: "福島", prefs: ["福島"] },
-  { key: "other", label: "埼玉・静岡", prefs: ["埼玉", "静岡"] },
+  // スキー場の少ない県はまとめて1つのタブにする（タブを切り替えても表の高さが大きく変わらないように）
+  {
+    key: "other",
+    label: "栃木・山梨ほか",
+    prefs: ["栃木", "山梨", "埼玉", "静岡"],
+  },
 ];
 
 /** 自動切り替えで回すタブ（「すべて」は長いので外す） */
