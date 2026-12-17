@@ -39,8 +39,9 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
   const sorted = sortByStatus(resorts);
   const active = TABS.find((t) => t.key === tab) ?? TABS[0];
   const prefRows = rowsForPrefs(sorted, active.prefs);
-  // 「すべて」タブは県が混ざるのでエリアのチップを出さない
-  const chips = active.prefs ? areaChips(prefRows) : [];
+  // 「すべて」タブと、少ない県をまとめたタブは県が混ざるのでエリアのチップを出さない
+  const multi = (active.prefs?.length ?? 0) > 1;
+  const chips = active.prefs && !multi ? areaChips(prefRows) : [];
   const chip =
     area === "all"
       ? undefined
@@ -105,8 +106,15 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
         // 表の高さは一定にして、行が多いときは中でスクロールする（タブを切り替えてもページの長さが変わらないように）
         className="h-[476px] overflow-y-auto overscroll-contain rounded-xl border border-line md:h-[516px]"
       >
-        <OpenStatusList rows={rows} />
-        <OpenStatusTable rows={rows} />
+        {/* まとめたタブは県ごとに分け、細い見出しで県名を出す */}
+        <OpenStatusList
+          rows={rows}
+          groupPrefs={multi ? (active.prefs ?? undefined) : undefined}
+        />
+        <OpenStatusTable
+          rows={rows}
+          groupPrefs={multi ? (active.prefs ?? undefined) : undefined}
+        />
       </div>
     </div>
   );
