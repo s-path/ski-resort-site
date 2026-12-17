@@ -65,9 +65,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
+    openingLabel: "オープン延期（日程未定）",
     // 12/12予定から積雪不足で延期し12/19（土）予定（公式 kashimayari.net/snow/ 2026-12-08 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-10",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     url: "https://www.kashimayari.net/snow/",
     tags: ["キッズパーク"],
   }),
@@ -118,8 +118,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "木島平",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-17",
     openingLabel: "オープン延期（日程未定）",
+    url: "https://kijimadaira-ski.com/",
   }),
   more({
     id: "togari",
@@ -128,8 +129,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "飯山",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
     tags: ["ナイター", "温泉"],
+    url: "https://togari.jp/winter/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "x-jam",
@@ -140,6 +143,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     openingDate: "2026-12-23",
     tags: ["スノーパーク", "キッズパーク"],
+    url: "https://x-jam.jp/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "yomase",
@@ -150,6 +155,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     openingDate: "2026-12-23",
     tags: ["温泉"],
+    url: "https://x-jam.jp/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "komaruyama",
@@ -182,9 +189,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "戸隠",
     status: "planned",
+    openingLabel: "オープン延期（日程未定）",
     // 12/12予定から積雪不足で延期し12/19（土）（公式 togakusi.com 12/11更新「オープン日延期のお知らせ」。2026-12-12 確認）
-    updatedAt: "2026-12-12",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     stats: [{ label: "コース数", value: "19" }],
     tags: ["キッズパーク", "非圧雪パウダー"],
     url: "https://www.togakusi.com/ski/",
@@ -196,7 +203,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "飯綱",
     status: "planned",
-    openingDate: "2026-12-24",
+    openingLabel: "12月下旬",
     stats: [{ label: "コース数", value: "12" }],
+    url: "https://iizunaresort.com/",
+    updatedAt: "2026-12-17",
   }),
 ];

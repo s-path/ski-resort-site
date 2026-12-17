@@ -24,9 +24,10 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 akakura-ski.com「本日の営業」2026-12-11 13:00更新。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-17",
     openingLabel: "オープン延期（日程未定）",
     tags: ["温泉"],
+    url: "https://akakura-ski.com/",
   }),
   more({
     id: "akakura-kanko",
@@ -35,10 +36,10 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
     url: "https://akr-ski.com/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-17",
     tags: ["春スキー"],
   }),
   more({
@@ -60,10 +61,11 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingDate: "2026-12-26",
     stats: [{ label: "最長滑走", value: "8.5 km" }],
     tags: ["ゴンドラ", "小学生リフト無料"],
     url: "https://www.princehotels.co.jp/ski/myoko/winter/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "charmant-hiuchi",
@@ -72,10 +74,10 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "糸魚川",
     status: "planned",
-    openingDate: "2026-12-18",
+    openingLabel: "オープン延期（日程未定）",
     url: "https://charmant-hiuchi.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-17",
     tags: ["非圧雪パウダー", "春スキー"],
   }),
   more({

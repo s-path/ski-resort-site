@@ -122,6 +122,8 @@ export const INITIAL_RESORTS: Resort[] = [
       { label: "練馬ICから", value: "約110分" },
     ],
     tags: ["スキーヤー専用", "ファミリー向け"],
+    url: "https://www.katashinakogen.co.jp/",
+    updatedAt: "2026-12-17",
   },
   {
     id: "kawaba",
@@ -254,9 +256,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "北軽井沢",
     status: "planned",
+    openingDate: "2026-12-24",
     // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-10",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     stats: [
       SNOW,
       { label: "標高", value: "1,300 m" },
@@ -264,6 +266,7 @@ export const INITIAL_RESORTS: Resort[] = [
       { label: "碓氷軽井沢ICから", value: "約45分" },
     ],
     tags: ["キッズパーク", "雪遊びエリア"],
+    url: "https://karuizawa-snowpark.com/",
   },
   {
     id: "yuzawa-kogen",
@@ -355,9 +358,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kiyosato",
     areaLabel: "清里",
     status: "planned",
+    openingDate: "2026-12-24",
     // 12/12予定から延期し12/19（土）（公式 sunmeadows.co.jp/winter/。2026-12-10 確認）
-    updatedAt: "2026-12-10",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     stats: [
       SNOW,
       { label: "山頂標高", value: "1,900 m" },
@@ -374,10 +377,10 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "fuji",
     areaLabel: "富士山麓",
     status: "planned",
-    openingLabel: "12月中旬",
+    openingLabel: "12月下旬",
     url: "https://www.fujiten.net/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-17",
     stats: [
       SNOW,
       { label: "標高", value: "1,285–1,485 m" },
@@ -429,7 +432,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "苗場",
     status: "planned",
-    openingDate: "2026-12-18",
+    openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
       { label: "コース数", value: "24" },
@@ -438,6 +441,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "ナイター", "キッズパーク"],
     url: "https://www.princehotels.co.jp/ski/naeba/",
+    updatedAt: "2026-12-17",
   },
   {
     id: "kandatsu",
@@ -484,7 +488,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "越後湯沢",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
@@ -493,6 +497,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "春スキー", "新幹線で行ける"],
     url: "https://gala.co.jp/winter/",
+    updatedAt: "2026-12-17",
   },
   {
     id: "maiko",
@@ -501,7 +506,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "舞子",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
     stats: [
       SNOW,
       { label: "コース数", value: "26" },
@@ -510,6 +515,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "ナイター", "キッズパーク"],
     url: "https://www.maiko-resort.com/",
+    updatedAt: "2026-12-17",
   },
   {
     id: "goryu",
@@ -586,9 +592,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "富士見",
     status: "planned",
+    openingLabel: "オープン延期（日程未定）",
     // 12/12予定からオープン延期で12/19（土）（公式 fujimipanorama.com/snow/ 2026-12-08 のお知らせ。2026-12-09 確認）
-    updatedAt: "2026-12-09",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     stats: [
       SNOW,
       { label: "コース数", value: "7" },
@@ -605,9 +611,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "車山",
     status: "planned",
+    openingLabel: "オープン延期（日程未定）",
     // 12/12予定から積雪状況により延期し12/19（土）（公式 winter.kurumayama-skypark.com。2026-12-12 確認）
-    updatedAt: "2026-12-12",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     stats: [
       SNOW,
       { label: "標高", value: "1,560–1,925 m" },
@@ -624,7 +630,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "野辺山",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（12/25ごろ〜年末の見込み）",
     stats: [
       SNOW,
       { label: "コース数", value: "5" },
@@ -633,6 +639,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ナイター", "キッズパーク"],
     url: "https://nobeyama.chateraiseski.jp/",
+    updatedAt: "2026-12-17",
   },
   {
     id: "chateraise-koumi",
@@ -641,9 +648,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "小海",
     status: "planned",
+    openingLabel: "オープン延期（12/23前後を予定・12/21ごろ発表）",
     // 12/15予定からオープン延期で12/19（土）予定（公式 koumi.chateraiseski.jp 12/7更新。2026-12-09 確認）
-    updatedAt: "2026-12-09",
-    openingDate: "2026-12-19",
+    updatedAt: "2026-12-17",
     stats: [
       SNOW,
       { label: "最長滑走", value: "2,500 m" },
