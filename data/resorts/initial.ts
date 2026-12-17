@@ -205,7 +205,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "草津",
     status: "planned",
-    openingDate: "2026-12-18",
+    openingLabel: "オープン日は確認中（公式サイトがつながらないため）",
     stats: [
       SNOW,
       { label: "ロングラン", value: "4 km" },
@@ -214,6 +214,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "温泉", "キッズパーク"],
     url: "https://www.932-onsen.com/winter/",
+    updatedAt: "2026-12-18",
   },
   {
     id: "manza",
