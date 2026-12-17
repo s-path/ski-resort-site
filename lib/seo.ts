@@ -59,7 +59,10 @@ export function openingTitlePart(r: Resort): string {
   }
   if (isPostponed(r)) return "オープン延期・最新情報";
   if (r.openingDate) return `オープン日は${formatShortDate(r.openingDate)}`;
-  if (r.openingLabel) return `オープン日は${r.openingLabel}`;
+  if (r.openingLabel)
+    return r.openingLabel.startsWith("オープン日")
+      ? r.openingLabel
+      : `オープン日は${r.openingLabel}`;
   return "オープン日";
 }
 
