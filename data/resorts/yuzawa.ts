@@ -10,8 +10,10 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "湯沢",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
+    url: "https://iwa-ppara.com/",
     tags: ["キッズパーク", "ナイター", "駅から無料バス"],
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "yuzawa-nakazato",
@@ -20,10 +22,10 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "湯沢",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
     url: "https://www.yuzawa-nakazato.com/winter/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-17",
     tags: ["キッズパーク", "新幹線で行ける"],
   }),
   more({
@@ -36,6 +38,8 @@ export const MORE_YUZAWA: Resort[] = [
     openingDate: "2026-12-19",
     stats: [{ label: "コース数", value: "11" }],
     tags: ["駅から無料バス"],
+    url: "https://www.park-resort.com/ski/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "naspa",
@@ -72,6 +76,8 @@ export const MORE_YUZAWA: Resort[] = [
     areaLabel: "南魚沼",
     status: "planned",
     openingDate: "2026-12-26",
+    url: "https://chateau-shiozawa.jp/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "muika",
@@ -90,10 +96,11 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    openingDate: "2026-12-19",
+    openingLabel: "オープン延期（日程未定）",
     stats: [{ label: "コース数", value: "11" }],
     tags: ["ロープウェイ"],
     url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "hakkaisan-sanroku",
@@ -104,6 +111,8 @@ export const MORE_YUZAWA: Resort[] = [
     status: "planned",
     openingDate: "2026-12-25",
     tags: ["ソリ専用ゲレンデ"],
+    url: "https://hakkai36.com/",
+    updatedAt: "2026-12-17",
   }),
   more({
     id: "okutadami",
