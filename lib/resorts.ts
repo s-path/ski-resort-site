@@ -141,6 +141,16 @@ export function unconfirmedOpening(r: Resort, today: string): boolean {
   return !r.updatedAt || r.updatedAt < r.openingDate;
 }
 
+/** data/closures.ts の誤り（知らない id・期間が逆）は build を止める */
+function checkClosures(): void {
+  const ids = new Set(RESORT_DATA.map((r) => r.id));
+  const bad = CLOSURES.filter(
+    (c) => !ids.has(c.resortId) || (c.until !== undefined && c.until < c.from),
+  ).map((c) => c.resortId);
+  if (bad.length) throw new Error(`data/closures.ts の誤り：${bad.join(", ")}`);
+}
+checkClosures();
+
 export const resorts: Resort[] = RESORT_DATA;
 for (const r of resorts) {
   attachDetail(r);

@@ -10,7 +10,8 @@
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
     "video": "sh scripts/video/make.sh",
-    "check:official": "pnpm dlx tsx scripts/check/official.ts"
+    "check:official": "pnpm dlx tsx scripts/check/official.ts",
+    "check:data": "pnpm dlx tsx scripts/check/data.ts"
   },
   "dependencies": {
     "@fontsource/allura": "^5.3.0",
