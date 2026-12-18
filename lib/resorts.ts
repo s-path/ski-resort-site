@@ -119,9 +119,25 @@ function dateDependentStatus(r: Resort): void {
           r.openingDate !== undefined &&
           r.openingDate <= today);
       if (!opened) return planned;
+      if (planned === "planned" && unconfirmedOpening(r, today))
+        return "unknown";
       return activeClosure(r.id, today) ? "paused" : "open";
     },
   });
+}
+
+/** オープン予定日を過ぎてから何日のあいだ、確認していなければ「確認中」にするか */
+export const UNCONFIRMED_OPENING_DAYS = 7;
+
+/**
+ * オープン予定日を過ぎたのに、その日以降に公式で確かめていない（updatedAt が予定日より前）。
+ * 雪不足で直前に延期されることが多いので、確かめるまでは「営業中」にせず「確認中」にする。
+ * 予定日から UNCONFIRMED_OPENING_DAYS 日を過ぎたものは、以前に確かめて営業中になったものとして扱う。
+ */
+export function unconfirmedOpening(r: Resort, today: string): boolean {
+  if (!r.openingDate || r.openingDate > today) return false;
+  if (r.openingDate < daysBefore(today, UNCONFIRMED_OPENING_DAYS)) return false;
+  return !r.updatedAt || r.updatedAt < r.openingDate;
 }
 
 export const resorts: Resort[] = RESORT_DATA;
