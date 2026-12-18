@@ -66,17 +66,6 @@ export const CLOSURES: Closure[] = [
     checkedAt: "2026-12-08T17:01",
   },
   {
-    resortId: "kazawa",
-    from: "2026-12-09",
-    until: "2026-12-11",
-    reason: "大会でゲレンデを貸し切るため、一般営業はお休み。",
-    source: {
-      label: "鹿沢スノーエリア 公式サイト",
-      url: "http://www.kazawa.com/snow/",
-    },
-    checkedAt: "2026-12-09T11:30",
-  },
-  {
     resortId: "okutadami",
     from: "2026-12-10",
     reason:
@@ -98,19 +87,6 @@ export const CLOSURES: Closure[] = [
       url: "https://yunomaru.co.jp/2026/12/17/%E5%96%B6%E6%A5%AD%E5%86%8D%E9%96%8B%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
     },
     checkedAt: "2026-12-17T22:40",
-  },
-  {
-    resortId: "sugadaira",
-    from: "2026-12-07",
-    until: "2026-12-10",
-    reason:
-      "営業休止中。12月11日に裏太郎ゲレンデ、12月12日に大松山Goの原、12月19日に日の出ゲレンデを再開・オープンする予定（天候やゲレンデ状況で延期の場合あり）。",
-    source: {
-      label:
-        "菅平高原スノーリゾート 公式サイト（営業休止のお知らせと今後の営業予定）",
-      url: "https://sugadaira-snowresort.com/1600/",
-    },
-    checkedAt: "2026-12-10T07:00",
   },
   {
     resortId: "ryuo",
@@ -137,30 +113,5 @@ export const CLOSURES: Closure[] = [
       url: "https://yachiho-kogen.com/ski/manage25-26/index5_1-2.shtml",
     },
     checkedAt: "2026-12-17T10:18",
-  },
-  {
-    resortId: "tambara",
-    from: "2026-12-11",
-    until: "2026-12-16",
-    reason:
-      "気温上昇と降雨による融雪で、安全なゲレンデを保てないため一時休止。12月17日（木）から営業を再開すると発表されています（17〜18日は第5リフト・第1リフトA線、センターコース下部を未圧雪で開放の予定。積雪・天候で営業内容が変わる場合あり）。",
-    source: {
-      label:
-        "たんばらスキーパーク 公式サイト（【営業再開】12月17日(木)より再オープン決定！・12月15日）",
-      url: "https://www.tambara.co.jp/winter/news/261217_re_open/",
-    },
-    checkedAt: "2026-12-16T07:55",
-  },
-  {
-    resortId: "hunter",
-    from: "2026-12-11",
-    until: "2026-12-17",
-    reason:
-      "気温上昇による融雪のため、全リフト運休・全コースクローズ。12月18日（金）から営業を再開すると発表されています。",
-    source: {
-      label: "ハンターマウンテン塩原 公式サイト（お知らせ・12月16日）",
-      url: "https://www.hunter.co.jp/winter/news/",
-    },
-    checkedAt: "2026-12-17T22:40",
   },
 ];
