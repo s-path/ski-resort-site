@@ -11,15 +11,15 @@ import type { ResortCourseStatus } from "@/lib/course-types";
 export const COURSE_STATUS: ResortCourseStatus[] = [
   {
     resortId: "goryu",
-    // とおみゲレンデは公式の表示「とおみゲレンデ：滑走可能」（2026/12/17 06:45 更新）
-    // いいもりは公式のコース14本すべて「滑走不可」（2026/12/17 09:07 更新）
+    // とおみゲレンデは公式の表示「とおみゲレンデ：滑走可能」（2026/12/18 07:37 更新）
+    // いいもりは公式のコース14本すべて「滑走不可」（2026/12/18 11:07 更新）
     // アルプス平は公式がコース単位（パノラマ・グランプリなど）の表示で、一覧のゲレンデ名と対応づけられないため入れない
     courses: { とおみゲレンデ: "open", いいもりゲレンデ: "closed" },
     source: {
       label: "エイブル白馬五竜 公式サイト（ゲレンデ状況）",
       url: "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
     },
-    observedAt: "2026-12-17T06:45",
-    checkedAt: "2026-12-17T10:18",
+    observedAt: "2026-12-18T07:37",
+    checkedAt: "2026-12-18T11:51",
   },
 ];
