@@ -212,7 +212,7 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "群馬",
     areaKey: "kusatsu",
     areaLabel: "草津",
-    status: "planned",
+    status: "unknown",
     openingLabel: OPENING_CHECKING,
     stats: [
       SNOW,

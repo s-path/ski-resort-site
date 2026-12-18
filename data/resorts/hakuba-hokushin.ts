@@ -30,7 +30,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "hakuba",
     areaLabel: "白馬",
-    status: "planned",
+    status: "unknown",
     openingLabel: checking("12/18はコース・リフトとも運行なし"),
     tags: ["ナイター"],
     url: "https://sanosaka.jp/",
