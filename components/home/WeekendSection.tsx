@@ -102,12 +102,13 @@ export function WeekendSection() {
                     >
                       <Link
                         href={`/resorts/${r.id}`}
-                        className="group flex h-full items-center gap-1.5 rounded-lg border border-line py-1.5 pr-1.5 pl-2.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none sm:rounded-full"
+                        className="group flex h-full items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none sm:rounded-full"
                       >
                         <span className="min-w-0 truncate sm:hidden">
                           {short}
                         </span>
                         <span className="hidden sm:inline">{r.name}</span>
+                        <Chevron size={14} className="-ml-1 text-muted" />
                         {tag && (
                           <span
                             className="shrink-0 rounded-full px-1.5 text-[10px] font-bold tracking-wide"
@@ -116,7 +117,6 @@ export function WeekendSection() {
                             {tag.text}
                           </span>
                         )}
-                        <Chevron size={14} className="ml-auto text-muted" />
                       </Link>
                     </li>
                   );
