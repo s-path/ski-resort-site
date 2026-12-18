@@ -1,3 +1,4 @@
+import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -50,7 +51,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "猪苗代",
     status: "planned",
-    openingLabel: "オープン延期（12/30までの営業開始を予定）",
+    openingLabel: postponed("12/30までの営業開始を予定"),
     // 営業予定 2026/12/18〜2027/3/22。ナイトゲレンデは 12/19〜3/13 の土曜と指定日（公式 inawashiro-ski.com/information/113/。2026-12-12 確認）
     updatedAt: "2026-12-17",
     stats: [
@@ -70,7 +71,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 3コース・リフト3基・最長1,400m（公式 urabandai-ski.jp/business/。2026-12-12 確認）
     // 12/18予定の営業開始は積雪不足で延期（公式 urabandai-ski.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）
-    openingLabel: "オープン延期（新しい日程は確認中）",
+    openingLabel: postponed("新しい日程は確認中"),
     updatedAt: "2026-12-16",
     stats: [
       { label: "コース数", value: "3" },
@@ -86,7 +87,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "猪苗代",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 営業期間 12/19〜3/22、月曜定休（公式 numajiri-ski.jp/price.html。2026-12-12 確認）
     updatedAt: "2026-12-17",
     stats: [
@@ -116,7 +117,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "猪苗代",
     status: "planned",
     // 12/10 予定のオープンは延期、新しい日は未定（公式 inawashiro-minowa.com/information/10/ 2026-12-08 のお知らせ。2026-12-14 確認）
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     updatedAt: "2026-12-14",
     stats: [
       { label: "コース数", value: "8" },
@@ -170,7 +171,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "南会津",
     status: "planned",
     // 12/18予定の営業開始は延期（公式 takatsue.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）。旧称「会津高原たかつえスキー場」
-    openingLabel: "オープン延期（新しい日程は確認中）",
+    openingLabel: postponed("新しい日程は確認中"),
     updatedAt: "2026-12-16",
     // リフトはトップページの稼働状況に8基（2026-12-13 確認）
     stats: [{ label: "リフト数", value: "8" }],
@@ -184,7 +185,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "minamiaizu",
     areaLabel: "南会津",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 今シーズンの営業 12/19〜3/22、水・木定休（祝日と 1/1〜1/12 は営業）。全10コース（公式 takahata-ski.net。2026-12-12 確認）
     updatedAt: "2026-12-17",
     stats: [
@@ -201,7 +202,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "minamiaizu",
     areaLabel: "南会津",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 12コース・リフト6基（公式 daikura.net）。今季のオープン日は公式サイトに見当たらない（2026-12-12 確認）
     updatedAt: "2026-12-17",
     stats: [
@@ -217,7 +218,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "minamiaizu",
     areaLabel: "南会津",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 12コース・ペアリフト3基・最長3,000m（公式 nango-ski.com/management/）。
     // 同じページの開場期間「12月20日〜3月22日」は年の記載がなく今季の値か分からないため入れていない（2026-12-12 確認）
     updatedAt: "2026-12-17",
@@ -237,7 +238,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "minamiaizu",
     areaLabel: "檜枝岐",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 2026/12/19〜2027/3/22（予定）、土日祝・冬休みのみ営業。2コースの上級者向け（公式 oze-info.jp/ozh_shop/ski/。2026-12-12 確認）
     updatedAt: "2026-12-17",
     stats: [{ label: "コース数", value: "2" }],
