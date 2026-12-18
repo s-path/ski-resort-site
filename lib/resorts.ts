@@ -2,7 +2,7 @@ import { AREA_GROUPS } from "@/data/areas";
 import { CLOSURES } from "@/data/closures";
 import { RESORT_DATA } from "@/data/resorts";
 import { GELANDE_SNOW } from "@/data/snow";
-import { isSightseeingOnlyLabel } from "./opening-labels";
+import { isCheckingLabel, isSightseeingOnlyLabel } from "./opening-labels";
 import { RESORT_DETAILS } from "./resort-details";
 import {
   type Closure,
@@ -265,6 +265,8 @@ const STATUS_TEXT: Partial<Record<ResortStatus, string>> = {
 
 /** 「12/19 オープン予定」「12月中旬 オープン予定」。日付も目安もなければ undefined */
 function plannedText(r: Resort): string | undefined {
+  // 「オープン日は確認中」はそのまま出す（「〜 オープン予定」を付けない）
+  if (isCheckingLabel(r.openingLabel)) return r.openingLabel;
   const when = r.openingDate ? formatShortDate(r.openingDate) : r.openingLabel;
   return when ? `${when} オープン予定` : undefined;
 }
