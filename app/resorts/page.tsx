@@ -26,6 +26,7 @@ const FEATURE_KEYS = new Set<string>([
   "kids",
   "spring",
   "shinkansen",
+  "shuttle",
 ]);
 
 type Props = {
