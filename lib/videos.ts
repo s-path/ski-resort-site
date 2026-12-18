@@ -28,6 +28,7 @@ import firstTricks20261227 from "@/content/videos/2026-12-27-first-tricks.json";
 import spring20261228 from "@/content/videos/2026-12-28-spring.json";
 import earlyMorning20261229 from "@/content/videos/2026-12-29-early-morning.json";
 import gondola20261230 from "@/content/videos/2026-12-30-gondola.json";
+import { historyFor } from "@/lib/history";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 
@@ -161,4 +162,22 @@ export function videoForPath(path: string) {
 /** 動画の内容がいつ時点のものか（asOf がなければ公開日） */
 export function videoAsOf(v: { date: string; asOf?: string }) {
   return v.asOf ?? v.date;
+}
+
+/**
+ * 動画の内容を確かめた日（asOf）より後に、オープン日・営業状況が変わったスキー場（data/history.ts の記録から）。
+ * 動画は作り直せないので、ページに「その後変わった」と出すのに使う
+ */
+export function changedSince(v: VideoSpec): { id: string; name: string }[] {
+  const asOf = videoAsOf(v);
+  const ids = new Set(
+    v.sections.flatMap((s) =>
+      s.items.flatMap((i) => (i.resortId ? [i.resortId] : [])),
+    ),
+  );
+  return [...ids].flatMap((id) => {
+    const changed = historyFor(id).some((h) => h.date > asOf);
+    const r = changed ? getResort(id) : undefined;
+    return r ? [{ id, name: r.name }] : [];
+  });
 }
