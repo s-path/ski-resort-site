@@ -1,3 +1,4 @@
+import { driveFrom } from "./drive";
 import {
   AREA_GROUPS,
   type AreaKey,
@@ -15,7 +16,12 @@ export type FeatureKey =
   | "spring"
   | "shinkansen";
 
-export type SortKey = "recommended" | "opening" | "name" | "prefecture";
+export type SortKey =
+  | "recommended"
+  | "opening"
+  | "name"
+  | "prefecture"
+  | "drive";
 
 export type Feature = {
   key: FeatureKey;
@@ -118,7 +124,19 @@ const COMPARE: Record<
   name: (a, b) => a.name.localeCompare(b.name, "ja"),
   prefecture: (a, b) =>
     PREF_ORDER.indexOf(a.prefecture) - PREF_ORDER.indexOf(b.prefecture),
+  drive: (a, b) => driveMinutes(a, "tokyo") - driveMinutes(b, "tokyo"),
 };
+
+const driveCache = new Map<string, number>();
+/** 駅から車で行く時間の目安（分）。位置のデータがなければ最後に並ぶよう Infinity */
+export function driveMinutes(r: Resort, stationId: string): number {
+  const key = `${stationId}:${r.id}`;
+  const cached = driveCache.get(key);
+  if (cached !== undefined) return cached;
+  const m = driveFrom(r, stationId)?.minutes ?? Number.POSITIVE_INFINITY;
+  driveCache.set(key, m);
+  return m;
+}
 
 /** おすすめ順はデータの並びのまま */
 export function sortResorts(list: Resort[], sort: SortKey): Resort[] {
