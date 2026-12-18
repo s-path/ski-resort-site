@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icons";
+import { track } from "@/lib/analytics";
 import type { LiveStream } from "@/lib/livecams";
 import { streamEmbedUrl, streamWatchUrl } from "@/lib/livecams";
 
@@ -35,6 +36,10 @@ export function LiveStreamCard({
   }, [id]);
   const play = () => {
     window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: id }));
+    track("livecam_play", {
+      stream_id: id,
+      page_path: window.location.pathname,
+    });
     if (window.matchMedia("(max-width: 639px)").matches) {
       setModal(true);
       dialogRef.current?.showModal();

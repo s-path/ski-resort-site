@@ -4,6 +4,7 @@ import { GUIDE_LINKS } from "@/components/GuidePage";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { resorts } from "@/lib/resorts";
 import { gaId, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 // フォントは自前で配信（Google Fonts への外部リクエストをなくして表示を速くする）
 import "@fontsource/inter/400.css";
@@ -53,8 +54,23 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <BottomNav />
-        <SiteAnalytics gaId={gaId()} />
+        <SiteAnalytics gaId={gaId()} officialHosts={officialHosts()} />
       </body>
     </html>
   );
+}
+
+/** スキー場の公式サイトのホスト名（公式サイトへのクリックを数えるため。www. は外す） */
+function officialHosts(): string[] {
+  const hosts = new Set<string>();
+  for (const r of resorts)
+    for (const u of [r.url, r.newsUrl]) {
+      if (!u) continue;
+      try {
+        hosts.add(new URL(u).host.replace(/^www\./, ""));
+      } catch {
+        // 壊れた URL は数えない
+      }
+    }
+  return [...hosts].sort();
 }
