@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Chevron } from "@/components/Chevron";
 import { prefColor } from "@/lib/prefectures";
 import {
   AREA_GROUPS,
@@ -34,7 +35,7 @@ function shortName(name: string): string {
 
 /** スマホの2列で、名前とラベルが半分の幅（約165px）に収まらなければ1行を使う */
 function isWide(name: string, tag: Tag | null): boolean {
-  const px = name.length * 13 + (tag ? tag.text.length * 6.5 + 18 : 0) + 26;
+  const px = name.length * 13 + (tag ? tag.text.length * 6.5 + 18 : 0) + 42; // 余白・枠・矢印
   return px > 165;
 }
 
@@ -90,7 +91,7 @@ export function WeekendSection() {
                 {p}
                 <span className="text-xs">{rs.length}か所</span>
               </p>
-              <ul className="grid grid-cols-2 gap-1.5 p-2.5 sm:flex sm:flex-wrap sm:p-3">
+              <ul className="grid grid-flow-row-dense grid-cols-2 gap-1.5 p-2.5 sm:flex sm:flex-wrap sm:p-3">
                 {rs.map((r) => {
                   const tag = tagOf(r, today, sat, sun);
                   const short = shortName(r.name);
@@ -101,7 +102,7 @@ export function WeekendSection() {
                     >
                       <Link
                         href={`/resorts/${r.id}`}
-                        className="flex h-full items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 hover:border-navy-700 sm:rounded-full"
+                        className="group flex h-full items-center gap-1.5 rounded-lg border border-line py-1.5 pr-1.5 pl-2.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none sm:rounded-full"
                       >
                         <span className="min-w-0 truncate sm:hidden">
                           {short}
@@ -115,6 +116,7 @@ export function WeekendSection() {
                             {tag.text}
                           </span>
                         )}
+                        <Chevron size={14} className="ml-auto text-muted" />
                       </Link>
                     </li>
                   );
