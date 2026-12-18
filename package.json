@@ -12,7 +12,8 @@
     "video": "sh scripts/video/make.sh",
     "check:official": "pnpm dlx tsx scripts/check/official.ts",
     "check:data": "pnpm dlx tsx scripts/check/data.ts",
-    "check:links": "pnpm dlx tsx scripts/check/links.ts"
+    "check:links": "pnpm dlx tsx scripts/check/links.ts",
+    "check:youtube": "pnpm dlx tsx scripts/check/youtube.ts"
   },
   "dependencies": {
     "@fontsource/allura": "^5.3.0",
