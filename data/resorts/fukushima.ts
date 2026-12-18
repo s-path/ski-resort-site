@@ -136,9 +136,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "nakadori",
     areaLabel: "安達太良",
     status: "planned",
-    // 営業期間 12/19〜3/7。5コース・リフト3基（公式 adatara-resort.com/ski/。2026-12-12 確認）
-    openingDate: "2026-12-19",
-    updatedAt: "2026-12-12",
+    // 12/19 オープン予定だったが、12/17 の降雨による融雪でオープン延期。営業開始の目途が立ち次第ホームページで発表（公式 adatara-resort.com/ski/。2026-12-19 確認）
+    // 5コース・リフト3基（公式 adatara-resort.com/ski/。2026-12-12 確認）
+    openingLabel: POSTPONED_TBD,
+    updatedAt: "2026-12-19",
     stats: [
       { label: "コース数", value: "5" },
       { label: "リフト数", value: "3" },
@@ -265,9 +266,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "okuaizu",
     areaLabel: "喜多方",
     status: "planned",
-    // 12/19（土）オープン予定（公式 sites.google.com/view/sannokura-area/）。ナイター営業あり（喜多方市 city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html。2026-12-12 確認）
-    openingDate: "2026-12-19",
-    updatedAt: "2026-12-12",
+    // 12/19 オープン予定だったが、ゲレンデに十分な積雪がなくオープン延期。今季のリフト運行は第2リフトのみ（公式 sites.google.com/view/sannokura-area/。2026-12-19 確認）
+    // ナイター営業あり（喜多方市 city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html。2026-12-12 確認）
+    openingLabel: POSTPONED_TBD,
+    updatedAt: "2026-12-19",
     tags: ["ナイター"],
     url: "https://sites.google.com/view/sannokura-area/",
     mapQuery: "三ノ倉スキー場 喜多方",

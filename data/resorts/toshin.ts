@@ -22,11 +22,11 @@ export const MORE_TOSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "sugadaira",
     areaLabel: "菅平",
-    // 12/12予定から雪不足で延期し、現時点の予定は12/19（土）（公式 minenoharakogen.com/news-261209/ 2026-12-09 のお知らせ。2026-12-10 確認）
+    // 12/12・12/19予定から雪不足で再延期し、新しいオープン予定日は12/26（土）（公式 minenoharakogen.com「【オープン再延期のお詫び】」2026-12-16 のお知らせ。2026-12-19 確認）
     // 土日祝と12/28〜1/5、一部の平日のみ営業（公式 minenoharakogen.com/news26110102/）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    openingDate: "2026-12-26",
     url: "https://minenoharakogen.com/",
   }),
   more({
