@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ALL_AREA_KEYS,
   countByDesc,
@@ -105,6 +105,24 @@ export function useResortFilters(resorts: Resort[], init: InitialFilters) {
     setQuery("");
     choosePref("all");
   };
+
+  // 検索語・設備の絞り込み・並び替えを URL に残す（共有・再読み込みで同じ一覧になるように）
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const url = new URL(window.location.href);
+    const set = (key: string, value: string) => {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    };
+    set("q", query.trim());
+    set("f", [...features].join(","));
+    set("sort", sort === "recommended" ? "" : sort);
+    window.history.replaceState(null, "", url);
+  }, [query, features, sort]);
 
   const list = useMemo(
     () =>
