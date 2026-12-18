@@ -105,7 +105,7 @@ export default async function ResortPage({ params }: Props) {
           <SeasonSection resort={r} tickets={tickets} />
           <OpenNearbySection resort={r} />
           <HistorySection resortId={r.id} />
-          <LiveCamSection cams={liveCamsFor(r.id)} />
+          <LiveCamSection cams={liveCamsFor(r.id)} resortName={r.name} />
           <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
           <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
