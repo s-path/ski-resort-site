@@ -167,6 +167,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "shiga",
     areaLabel: "北志賀",
     status: "unknown",
+    url: "https://www.komaruyama.jp/komaruyama-ski/",
   }),
   more({
     id: "kurohime",
