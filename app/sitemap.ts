@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/open-status",
       "/opening",
       "/postponed",
+      "/updates",
       "/new-year",
       "/early-bird",
       "/season-pass",

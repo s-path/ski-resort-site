@@ -7,6 +7,7 @@ import { CourseSection } from "@/components/resort/CourseSection";
 import { DriveSection } from "@/components/resort/DriveSection";
 import { FaqSection } from "@/components/resort/FaqSection";
 import { GroupSection } from "@/components/resort/GroupSection";
+import { HistorySection } from "@/components/resort/HistorySection";
 import { LiftHoursSection } from "@/components/resort/LiftHoursSection";
 import { LiveCamSection } from "@/components/resort/LiveCamSection";
 import { OpenNearbySection } from "@/components/resort/OpenNearbySection";
@@ -103,6 +104,7 @@ export default async function ResortPage({ params }: Props) {
         >
           <SeasonSection resort={r} tickets={tickets} />
           <OpenNearbySection resort={r} />
+          <HistorySection resortId={r.id} />
           <LiveCamSection cams={liveCamsFor(r.id)} />
           <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
