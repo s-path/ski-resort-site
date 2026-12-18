@@ -1,7 +1,8 @@
 "use client";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { classifyLink, track } from "@/lib/analytics";
 
 /** この端末を計測から外す印（localStorage のキー） */
 const KEY = "snowline-notrack";
@@ -19,7 +20,28 @@ function optedOut() {
  * 運営者の閲覧を数えないよう、?notrack=1 を一度開いた端末（ブラウザ）では計測しない。?notrack=0 で元に戻す。
  * 印は localStorage に残るので、次からは普通に見ても計測されない
  */
-export function SiteAnalytics({ gaId }: { gaId?: string }) {
+export function SiteAnalytics({
+  gaId,
+  officialHosts,
+}: {
+  gaId?: string;
+  /** スキー場の公式サイトのホスト名（www. なし）。公式サイトへのクリックを数えるのに使う */
+  officialHosts: string[];
+}) {
+  const hosts = useMemo(() => new Set(officialHosts), [officialHosts]);
+  // 外へのリンクのクリック（公式サイト・アフィリエイト・地図）を数える。1か所でまとめて拾う
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      if (!a) return;
+      const hit = classifyLink(a.getAttribute("href") ?? "", hosts);
+      if (hit)
+        track(hit.name, { ...hit.params, page_path: window.location.pathname });
+    };
+    document.addEventListener("click", onClick, { capture: true });
+    return () =>
+      document.removeEventListener("click", onClick, { capture: true });
+  }, [hosts]);
   // 印を確かめるまでは GA を読み込まない（読み込んでから止めると最初の1回が送られてしまうため）
   const [ready, setReady] = useState(false);
   const [off, setOff] = useState(false);
