@@ -21,12 +21,12 @@ export const CLOSURES: Closure[] = [
     resortId: "kagura",
     from: "2026-12-07",
     reason:
-      "高温と降雨による融雪で、営業を続けるのが難しいため。再開は降雪とゲレンデの状況を見て発表されます。",
+      "高温と降雨による融雪で営業を中止中。12月19日（土）・20日（日）のかぐらエリアの営業も見合わせ、19日オープン予定だった田代エリアもオープンを延期。21日（月）以降は降雪とゲレンデの状況を見て発表されます。",
     source: {
-      label: "かぐらスキー場 公式サイト（12月7日以降営業中止のお知らせ）",
-      url: "https://www.princehotels.co.jp/ski/kagura/informations/2026winter_close/",
+      label: "かぐらスキー場 公式サイト（今後の営業につきまして・12月16日）",
+      url: "https://www.princehotels.co.jp/ski/kagura/informations/2026winter_notice/",
     },
-    checkedAt: "2026-12-08T17:01",
+    checkedAt: "2026-12-19T05:20",
   },
   {
     resortId: "kawaba",
@@ -53,17 +53,6 @@ export const CLOSURES: Closure[] = [
       url: "https://www.happo-one.jp/news/39887/",
     },
     checkedAt: "2026-12-17T22:40",
-  },
-  {
-    resortId: "shiga-ichinose-family",
-    from: "2026-12-10",
-    reason:
-      "連日の高温と降雨で積雪が少ないため、当面の間営業を見合わせ（12月9日は第2ペアリフトA線のみ営業）。再開はコンディションが整い次第。",
-    source: {
-      label: "志賀高原 中央エリア 公式サイト（12月9日以降の営業予定について）",
-      url: "https://shigakogen.co.jp/",
-    },
-    checkedAt: "2026-12-08T17:01",
   },
   {
     resortId: "okutadami",

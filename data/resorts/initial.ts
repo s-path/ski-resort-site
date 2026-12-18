@@ -1,4 +1,5 @@
 import {
+  checking,
   OPENING_CHECKING,
   POSTPONED_TBD,
   postponed,
@@ -231,7 +232,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "万座",
     status: "planned",
+    // 12/19（土）オープン予定どおり（公式トップ「2026年12月19日（土）オープン予定」・12/19付「リフト・コース営業予定」。2026-12-19 確認）
     openingDate: "2026-12-19",
+    updatedAt: "2026-12-19",
     stats: [
       SNOW,
       { label: "標高", value: "1,800 m" },
@@ -331,8 +334,10 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "栃木",
     areaKey: "nasu",
     areaLabel: "日光",
-    status: "planned",
-    openingDate: "2026-12-19",
+    // 公式サイト（トップ・TOPICS）に今季のオープン日の告知がなく、12/19のゲレンデ情報もすべて「調整中」（2026-12-19 確認）
+    status: "unknown",
+    openingLabel: checking("公式サイトに今季のオープン日の告知なし"),
+    updatedAt: "2026-12-19",
     stats: [
       SNOW,
       { label: "コース数", value: "10" },
@@ -409,8 +414,8 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingDate: "2026-12-19",
     url: "https://misaka.kamuisp.com/",
-    // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    // オープン日は公式サイトで確認（12/19オープン。ゲレンデ幅は8〜10m。2026-12-19 確認）
+    updatedAt: "2026-12-19",
     stats: [
       SNOW,
       { label: "標高", value: "850–1,050 m" },
@@ -443,7 +448,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "苗場",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // オープン延期。12/18（金）からプリンス第2ゴンドラの観光営業とアクティビティのみ（積雪不足で滑走不可。公式トップ・12/17更新のお知らせ。2026-12-19 確認）
+    openingLabel: sightseeingOnly("12/18"),
     stats: [
       SNOW,
       { label: "コース数", value: "24" },
@@ -452,7 +458,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "ナイター", "キッズパーク"],
     url: "https://www.princehotels.co.jp/ski/naeba/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
   },
   {
     id: "kandatsu",
@@ -508,7 +514,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "春スキー", "新幹線で行ける"],
     url: "https://gala.co.jp/winter/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
   },
   {
     id: "maiko",

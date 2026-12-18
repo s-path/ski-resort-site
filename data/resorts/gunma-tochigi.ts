@@ -15,7 +15,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     stats: [{ label: "コース数", value: "12" }],
     tags: ["キッズパーク"],
     url: "https://www.minakami-ski.jp/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
   }),
   more({
     id: "fujiwara",

@@ -1,4 +1,4 @@
-import { POSTPONED_TBD } from "@/lib/opening-labels";
+import { checking, POSTPONED_TBD, sightseeingOnly } from "@/lib/opening-labels";
 import { NO_VALUE, type Resort, type ResortStatus } from "@/lib/resort-types";
 import { SNOW } from "./helpers";
 
@@ -51,12 +51,14 @@ function shiga(o: {
   };
 }
 
-// 志賀高原の中央エリアのうち、一の瀬ファミリー・高天ヶ原（12/5〜）以外は 12/19 から営業予定
-// （公式 shigakogen.co.jp/lift-price/ の各スキー場の営業期間。2026-12-09 確認）
+// 志賀高原の中央エリアのうち、一の瀬ファミリー・高天ヶ原（12/5〜）以外は 12/19 から営業予定だった
+// （公式 shigakogen.co.jp/lift-price/ の各スキー場の営業期間。2026-12-09 確認）。
+// 12/18の公式のお知らせ（志賀高原中央エリア・営業についてのお知らせ）に、12/19からの滑走営業の案内はなく、
+// 始まるのは東館山ゴンドラの観光営業と山の駅だけ。オープン日は「確認中」にする（2026-12-19 確認）
 const CENTRAL_LATER = {
-  status: "planned",
-  openingDate: "2026-12-19",
-  updatedAt: "2026-12-09",
+  status: "unknown",
+  openingLabel: checking("12/19からの滑走営業は公式で案内なし"),
+  updatedAt: "2026-12-19",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -190,6 +192,9 @@ export const SHIGA_RESORTS: Resort[] = [
     lift: "higashitateyama",
     url: `${SHIGA_URL}higashitateyama-ski/`,
     ...CENTRAL_LATER,
+    // 12/19から東館山ゴンドラを観光ゴンドラとして営業（山頂駅からゲレンデへの滑走は不可）
+    status: "planned",
+    openingLabel: sightseeingOnly("12/19"),
     tags: ["ゴンドラ"],
   }),
   shiga({

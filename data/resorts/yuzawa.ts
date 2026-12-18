@@ -1,4 +1,4 @@
-import { POSTPONED_TBD } from "@/lib/opening-labels";
+import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -40,7 +40,7 @@ export const MORE_YUZAWA: Resort[] = [
     stats: [{ label: "コース数", value: "11" }],
     tags: ["駅から無料バス"],
     url: "https://www.park-resort.com/ski/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
   }),
   more({
     id: "naspa",
@@ -64,9 +64,10 @@ export const MORE_YUZAWA: Resort[] = [
     status: "planned",
     // 12/12（土）予定のオープンは少雪のため延期、新しい日は未定。12/16（水）まで見合わせ、17日以降は降雪を見て案内
     // （公式 https://www.jkokusai.co.jp/gelande/index.cgi 2026-12-14 08時現在の表示。2026-12-15 確認）
-    openingLabel: POSTPONED_TBD,
+    // 少雪のため12/20（日）までオープンを見合わせ。21日以降は降雪を見て案内（公式「スキー場営業予定（12月18日）」。2026-12-19 確認）
+    openingLabel: postponed("12/20まで見合わせ・21日以降は後日発表"),
     url: "https://jkokusai.co.jp/ski/",
-    updatedAt: "2026-12-15",
+    updatedAt: "2026-12-19",
     tags: ["キッズパーク", "ナイター", "駅直結"],
   }),
   more({
@@ -101,7 +102,7 @@ export const MORE_YUZAWA: Resort[] = [
     stats: [{ label: "コース数", value: "11" }],
     tags: ["ロープウェイ"],
     url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
   }),
   more({
     id: "hakkaisan-sanroku",

@@ -7,6 +7,7 @@ import type { GelandeSnow } from "@/lib/resort-types";
 export const GELANDE_SNOW: GelandeSnow[] = [
   {
     resortId: "goryu",
+    // 公式の表示に観測時刻がないため observedAt は入れない
     top: 50,
     base: 30,
     source: {
@@ -14,17 +15,18 @@ export const GELANDE_SNOW: GelandeSnow[] = [
         "エイブル白馬五竜 公式サイト（マウンテンレポート：アルプス平・とおみ）",
       url: "https://www.hakubagoryu.jp/mountain-report-and-forecast/",
     },
-    checkedAt: "2026-12-16T07:55",
+    checkedAt: "2026-12-19T05:40",
   },
   {
     resortId: "tsugaike",
-    top: 78,
+    top: 96,
     base: 0,
+    observedAt: "2026-12-18T06:49",
     source: {
-      label: "つがいけマウンテンリゾート 公式サイト（スノー：山頂駅・山麓駅）",
-      url: "https://www.tsugaike.gr.jp/snow",
+      label: "つがいけマウンテンリゾート 公式サイト（積雪：山頂駅・山麓駅）",
+      url: "https://www.tsugaike.gr.jp/",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-19T05:40",
   },
   {
     resortId: "karuizawa-prince",
@@ -94,14 +96,14 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "happo",
-    // 黒菱（1,680m）が公式の積雪表示でいちばん上の地点。山麓（ゴンドラ山麓駅）は12/15更新のため入れない
-    top: 60,
-    observedAt: "2026-12-17T08:01",
+    // 黒菱（1,680m）が公式の積雪表示でいちばん上の地点。兎平（1,400m）は30cm（12/18 07:57）、ゴンドラ山麓駅は0cm
+    top: 62,
+    observedAt: "2026-12-18T07:20",
     source: {
       label: "白馬八方尾根スキー場 公式サイト（積雪：黒菱 1,680m）",
       url: "https://www.happo-one.jp/",
     },
-    checkedAt: "2026-12-17T10:18",
+    checkedAt: "2026-12-19T05:40",
   },
   {
     resortId: "nekoma",
@@ -146,10 +148,10 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "gala",
     depth: 0,
     source: {
-      label: "GALA湯沢スキー場 公式サイト（トップの現況）",
+      label: "GALA湯沢スキー場 公式サイト（TODAY'S CONDITION 2026.12.19）",
       url: "https://gala.co.jp/winter/",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-19T05:25",
   },
   {
     resortId: "urabandai",
@@ -178,5 +180,37 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       url: "https://tanigawadake-joch.com/mt-t/conditions/",
     },
     checkedAt: "2026-12-14T06:30",
+  },
+  {
+    resortId: "manza",
+    // 山頂は公式の表示が空欄のため入れない
+    base: 20,
+    observedAt: "2026-12-18T08:00",
+    source: {
+      label: "万座温泉スキー場 公式サイト（本日のゲレンデ情報）",
+      url: "https://www.princehotels.co.jp/ski/manza/winter/",
+    },
+    checkedAt: "2026-12-19T05:15",
+  },
+  {
+    resortId: "naeba",
+    top: 0,
+    base: 0,
+    observedAt: "2026-12-18T08:00",
+    source: {
+      label: "苗場スキー場 公式サイト（本日のゲレンデ情報）",
+      url: "https://www.princehotels.co.jp/ski/naeba/winter/",
+    },
+    checkedAt: "2026-12-19T05:20",
+  },
+  {
+    resortId: "kamui-misaka",
+    // 公式は「毎日7:00更新」とだけあり、日付・時刻の表示がないため observedAt は入れない
+    depth: 30,
+    source: {
+      label: "カムイみさかスキー場 公式サイト（本日の天気・積雪）",
+      url: "https://misaka.kamuisp.com/",
+    },
+    checkedAt: "2026-12-19T05:30",
   },
 ];

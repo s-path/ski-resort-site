@@ -10,6 +10,112 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-19
+  {
+    date: "2026-12-19",
+    resortId: "shiga-ichinose-family",
+    text: "12/18 12時から営業を再開（第2ペアリフトA線）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-higashitateyama",
+    text: "12/19から観光ゴンドラのみ。スキーの営業開始は未定",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-sunvalley",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-maruike",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-hasuike",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-giant",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-hoppo-bunadaira",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-nishitateyama",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-terakoya",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-tanne",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-ichinose-diamond",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "shiga-ichinose-yamanokami",
+    text: "オープン日（12/19）を「確認中」に変更（公式で12/19からの滑走営業の案内なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "adatara",
+    text: "オープン日（12/19）を延期（日程未定）に変更",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "sannokura",
+    text: "オープン日（12/19）を延期（日程未定）に変更",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "ikenotaira",
+    text: "オープン日（12/19）を延期（最短12/20を目指す・未確定）に変更",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "minenohara",
+    text: "オープン予定日を12/26に変更（延期・日程未定から）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "iizuna",
+    text: "オープン予定日を12/24に変更（12月下旬から）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "naeba",
+    text: "12/18から観光営業のみ。スキーの営業開始は未定",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "joetsu-kokusai",
+    text: "オープン延期（12/20まで見合わせ・21日以降は後日発表）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "edelweiss",
+    text: "オープン日（12/19）を「確認中」に変更（公式に今季のオープン日の告知なし）",
+  },
+  {
+    date: "2026-12-19",
+    resortId: "kagura",
+    text: "休業中。12/19・20も営業見合わせ、田代エリアのオープンも延期",
+  },
   // 2026-12-18
   {
     date: "2026-12-18",
