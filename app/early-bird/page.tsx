@@ -65,6 +65,7 @@ export default function EarlyBirdPage() {
                 {d.until && (
                   <span className="rounded-md bg-[#FFFBD1] px-2 py-0.5 text-xs font-semibold text-[#7A5600]">
                     {formatShortDate(d.until)}まで
+                    {daysLeftLabel(d.until)}
                   </span>
                 )}
                 {d.url && (
@@ -86,4 +87,15 @@ export default function EarlyBirdPage() {
       )}
     </GuidePage>
   );
+}
+
+/** 締め切りまでの日数（「・あと3日」「・今日まで」）。7日より先なら出さない */
+function daysLeftLabel(until: string): string {
+  const today = todayInTokyo();
+  const days = Math.round(
+    (Date.parse(`${until}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) /
+      86_400_000,
+  );
+  if (days < 0 || days > 7) return "";
+  return days === 0 ? "・今日まで" : `・あと${days}日`;
 }
