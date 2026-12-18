@@ -36,6 +36,12 @@ export function OpenSection() {
           オープン日一覧を見る →
         </Link>
         <Link
+          href="/updates"
+          className="tlink text-sm font-semibold text-navy-700"
+        >
+          更新記録（延期・再開など）→
+        </Link>
+        <Link
           href="/early-bird"
           className="tlink text-sm font-semibold text-navy-700"
         >
