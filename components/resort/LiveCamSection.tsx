@@ -1,15 +1,27 @@
 import Link from "next/link";
 import { ExternalIcon } from "@/components/Badges";
 import { Icon } from "@/components/Icons";
+import { LiveStreamGrid } from "@/components/LiveStreamGrid";
 import type { LiveCam } from "@/lib/livecams";
 import { formatJaDate } from "@/lib/site";
 import { card } from "./styles";
 
 /** 公式のライブカメラへのリンク（データがないスキー場では何も出さない） */
-export function LiveCamSection({ cams }: { cams: LiveCam[] }) {
+export function LiveCamSection({
+  cams,
+  resortName,
+}: {
+  cams: LiveCam[];
+  resortName: string;
+}) {
   if (cams.length === 0) return null;
+  // 公式ページに埋め込まれている YouTube のライブ配信は、このページの中でも見られるようにする
+  const streams = cams.flatMap((c) => c.streams ?? []);
   return (
     <section aria-label="ライブカメラ" className="flex flex-col gap-2">
+      {streams.length > 0 && (
+        <LiveStreamGrid streams={streams} resortName={resortName} />
+      )}
       <ul className="flex flex-col gap-2">
         {cams.map((c) => (
           <li key={c.url}>
