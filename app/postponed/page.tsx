@@ -35,6 +35,9 @@ function ClosureNote({ resort: r }: { resort: Resort }) {
     <span className="flex flex-col gap-1">
       <span className="font-bold text-navy-950">休業：{period(c)}</span>
       <span>{c.reason}</span>
+      {c.decision && (
+        <span className="font-bold text-navy-950">判断：{c.decision}</span>
+      )}
       <span className="relative z-10 text-xs text-sub">
         出典：
         <a

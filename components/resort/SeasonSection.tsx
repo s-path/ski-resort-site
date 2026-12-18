@@ -86,6 +86,7 @@ function ClosureNotice({ closure: c }: { closure: Closure }) {
     >
       <p className="font-bold">一時休業中：{period}</p>
       <p>{c.reason}</p>
+      {c.decision && <p className="font-bold">判断：{c.decision}</p>}
       <p className="text-xs text-[#9A3412]">
         出典：
         <a
