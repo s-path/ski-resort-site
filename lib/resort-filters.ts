@@ -105,13 +105,22 @@ export function inScope(r: Resort, { pref, area }: Scope): boolean {
   );
 }
 
+/** 検索用に揃える：全角英数→半角、カタカナ→ひらがな、大文字→小文字、空白・「・」を除く */
+export function normalizeForSearch(s: string): string {
+  return s
+    .normalize("NFKC")
+    .replace(/[\u30a1-\u30f6]/g, (c) =>
+      String.fromCharCode(c.charCodeAt(0) - 0x60),
+    )
+    .toLowerCase()
+    .replace(/[\s・･]/g, "");
+}
+
 function matchesQuery(r: Resort, query: string): boolean {
-  const q = query.trim();
-  return (
-    !q ||
-    r.name.includes(q) ||
-    r.areaLabel.includes(q) ||
-    r.prefecture.includes(q)
+  const q = normalizeForSearch(query);
+  if (!q) return true;
+  return [r.name, r.areaLabel, r.prefecture, r.group ?? ""].some((t) =>
+    normalizeForSearch(t).includes(q),
   );
 }
 
