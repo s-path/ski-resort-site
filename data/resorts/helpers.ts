@@ -26,6 +26,7 @@ export function more(o: {
   updatedAt?: string;
   group?: string;
   mapQuery?: string;
+  newsUrl?: string;
 }): Resort {
   const stats = o.stats ?? [];
   return {

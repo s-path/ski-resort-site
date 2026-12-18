@@ -41,6 +41,7 @@ export const MORE_MYOKO: Resort[] = [
     // オープン日は公式サイトで確認（2026-12-09）
     updatedAt: "2026-12-17",
     tags: ["春スキー"],
+    newsUrl: "https://akr-ski.com/news/",
   }),
   more({
     id: "ikenotaira",
