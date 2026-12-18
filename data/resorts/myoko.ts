@@ -54,6 +54,7 @@ export const MORE_MYOKO: Resort[] = [
     status: "planned",
     openingDate: "2026-12-19",
     tags: ["キッズパーク", "温泉"],
+    url: "https://alpenblick-resort.com/",
   }),
   more({
     id: "suginohara",

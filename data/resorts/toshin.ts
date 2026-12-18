@@ -76,6 +76,7 @@ export const MORE_TOSHIN: Resort[] = [
     // 当初11/30予定 → 人工降雪が進み11/27に前倒し（公式発表）
     openingDate: "2026-11-27",
     newsUrl: "https://yachiho-kogen.com/ski/manage25-26/index5_1-2.shtml",
+    url: "https://yachiho-kogen.com/ski/",
   }),
   more({
     id: "shirakaba-2in1",
