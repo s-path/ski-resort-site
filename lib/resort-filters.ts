@@ -5,6 +5,7 @@ import {
   openingSortKey,
   type Resort,
 } from "./resorts";
+import { hasPublicShuttle } from "./shuttles";
 
 // 「スキー場を探す」の絞り込みと並び替え（画面に依存しない処理）
 
@@ -14,7 +15,8 @@ export type FeatureKey =
   | "gondola"
   | "kids"
   | "spring"
-  | "shinkansen";
+  | "shinkansen"
+  | "shuttle";
 
 export type SortKey =
   | "recommended"
@@ -65,6 +67,12 @@ export const FEATURES: Feature[] = [
     label: "新幹線で行ける",
     short: "新幹線",
     test: (r) => r.tags.includes("新幹線で行ける"),
+  },
+  {
+    key: "shuttle",
+    label: "シャトルバスあり",
+    short: "シャトル",
+    test: (r) => hasPublicShuttle(r.id),
   },
 ];
 
