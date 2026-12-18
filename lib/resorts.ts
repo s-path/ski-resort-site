@@ -100,8 +100,33 @@ export function cardStats(r: Resort): Stat[] {
  * - 公式のゲレンデ積雪は、確認から SNOW_MAX_AGE_DAYS 日以内のものだけ（data/snow.ts）
  * r.status・r.closure・r.snow をそのまま使えるよう、ゲッターに置き換える。
  */
+/** データに書いた状態（日付で変わる前の status） */
+const BASE_STATUS = new WeakMap<Resort, ResortStatus>();
+
+/**
+ * ある日の状態（今日以外の日を見るとき用。中身は status のゲッターと同じ判定）。
+ * 先の日を見るときは、まだ確かめようがないので「予定日を過ぎたのに未確認」の判定はしない
+ */
+export function statusOn(r: Resort, day: string): ResortStatus {
+  const planned = BASE_STATUS.get(r) ?? r.status;
+  const opened =
+    planned === "open" ||
+    (planned === "planned" &&
+      r.openingDate !== undefined &&
+      r.openingDate <= day);
+  if (!opened) return planned;
+  if (
+    planned === "planned" &&
+    day <= todayInTokyo() &&
+    unconfirmedOpening(r, day)
+  )
+    return "unknown";
+  return activeClosure(r.id, day) ? "paused" : "open";
+}
+
 function dateDependentStatus(r: Resort): void {
   const planned: ResortStatus = r.status;
+  BASE_STATUS.set(r, planned);
   Object.defineProperty(r, "closure", {
     enumerable: true,
     get: (): Closure | undefined => activeClosure(r.id, todayInTokyo()),
