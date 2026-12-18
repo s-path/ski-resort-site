@@ -97,6 +97,8 @@ export type Closure = {
   until?: string;
   /** 休業の理由（公式の発表のとおりに短く） */
   reason: string;
+  /** 再開するかどうかを公式が判断・発表する予定（例：「12/19 10時ごろ判断」）。公式に書かれているときだけ */
+  decision?: string;
   source: { label: string; url: string };
   /** 公式サイトで確かめた日時（YYYY-MM-DDTHH:mm、日本時間） */
   checkedAt: string;
