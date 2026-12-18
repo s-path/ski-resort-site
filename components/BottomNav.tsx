@@ -29,7 +29,7 @@ export function BottomNav() {
               <Link
                 href={it.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold ${active ? "text-navy-700" : "text-sub"}`}
+                className={`flex h-14 flex-col items-center justify-center gap-0.5 whitespace-nowrap text-[10px] font-semibold tracking-tight ${active ? "text-navy-700" : "text-sub"}`}
               >
                 <Icon name={it.icon} size={20} />
                 {it.label}
