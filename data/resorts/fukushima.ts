@@ -59,6 +59,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     ],
     tags: ["ナイター", "キッズパーク", "駐車場無料"],
     url: "https://www.inawashiro-ski.com/",
+    newsUrl: "https://www.inawashiro-ski.com/information/",
   }),
   more({
     id: "urabandai",
@@ -191,6 +192,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
       { label: "最長滑走", value: "3.5 km" },
     ],
     url: "https://www.takahata-ski.net/",
+    newsUrl: "https://www.takahata-ski.net/information/",
   }),
   more({
     id: "daikura",
@@ -226,6 +228,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     ],
     tags: ["ハーフパイプ", "スノーパーク", "駐車場無料"],
     url: "https://www.nango-ski.com/",
+    newsUrl: "https://www.nango-ski.com/information/",
   }),
   more({
     id: "hinoemata",

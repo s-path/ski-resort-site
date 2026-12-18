@@ -70,6 +70,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "キッズパーク", "スノーパーク"],
     url: "https://www.hunter.co.jp/",
+    newsUrl: "https://www.hunter.co.jp/winter/news/",
   },
   {
     id: "tambara",
@@ -141,6 +142,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["非圧雪エリア", "人工降雪機", "キッズパーク"],
     url: "https://www.kawaba.co.jp/",
+    newsUrl: "https://www.kawaba.co.jp/topics/",
   },
   {
     id: "marunuma",
@@ -351,6 +353,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "スノーパーク", "キッズパーク"],
     url: "https://www.happo-one.jp/",
+    newsUrl: "https://www.happo-one.jp/news/",
   },
   {
     id: "sunmeadows",
@@ -370,6 +373,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["キッズパーク", "スノーパーク"],
     url: "http://www.sunmeadows.co.jp/",
+    newsUrl: "https://www.sunmeadows.co.jp/news_w/",
   },
   {
     id: "fujiten",
@@ -517,6 +521,7 @@ export const INITIAL_RESORTS: Resort[] = [
     tags: ["ゴンドラ", "ナイター", "キッズパーク"],
     url: "https://www.maiko-resort.com/",
     updatedAt: "2026-12-17",
+    newsUrl: "https://www.maiko-resort.com/news/",
   },
   {
     id: "goryu",
@@ -585,6 +590,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "ナイター", "春スキー", "キッズパーク"],
     url: "https://nozawaski.com/",
+    newsUrl: "https://nozawaski.com/report/",
   },
   {
     id: "fujimi-panorama",
@@ -604,6 +610,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ"],
     url: "https://www.fujimipanorama.com/snow/",
+    newsUrl: "https://www.fujimipanorama.com/snow/news/",
   },
   {
     id: "kurumayama",
@@ -641,6 +648,7 @@ export const INITIAL_RESORTS: Resort[] = [
     tags: ["ナイター", "キッズパーク"],
     url: "https://nobeyama.chateraiseski.jp/",
     updatedAt: "2026-12-17",
+    newsUrl: "https://nobeyama.chateraiseski.jp/news/",
   },
   {
     id: "chateraise-koumi",
@@ -660,5 +668,6 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["キッズパーク"],
     url: "https://koumi.chateraiseski.jp/",
+    newsUrl: "https://koumi.chateraiseski.jp/news/",
   },
 ];

@@ -71,6 +71,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     updatedAt: "2026-12-17",
     url: "https://www.kashimayari.net/snow/",
     tags: ["キッズパーク"],
+    newsUrl: "https://www.kashimayari.net/snow/topics/",
   }),
   more({
     id: "jigatake",
@@ -196,6 +197,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     stats: [{ label: "コース数", value: "19" }],
     tags: ["キッズパーク", "非圧雪パウダー"],
     url: "https://www.togakusi.com/ski/",
+    newsUrl: "https://www.togakusi.com/ski/information/",
   }),
   more({
     id: "iizuna",

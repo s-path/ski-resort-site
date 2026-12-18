@@ -75,6 +75,7 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     // 当初11/30予定 → 人工降雪が進み11/27に前倒し（公式発表）
     openingDate: "2026-11-27",
+    newsUrl: "https://yachiho-kogen.com/ski/manage25-26/index5_1-2.shtml",
   }),
   more({
     id: "shirakaba-2in1",
@@ -148,5 +149,6 @@ export const MORE_TOSHIN: Resort[] = [
     tags: ["キッズパーク", "初心者ゲレンデ"],
     url: "https://www.tateshina-tokyu.com/ski/",
     updatedAt: "2026-12-17",
+    newsUrl: "https://www.tateshina-tokyu.com/ski/info/",
   }),
 ];

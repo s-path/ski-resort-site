@@ -86,6 +86,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     tags: ["キッズパーク", "スノーパーク", "非圧雪パウダー"],
     url: "https://k-hotaka.jp/ogna/",
     updatedAt: "2026-12-17",
+    newsUrl: "https://k-hotaka.jp/ogna/news/",
   }),
   more({
     id: "oze-tokura",
