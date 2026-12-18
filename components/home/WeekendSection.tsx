@@ -42,6 +42,13 @@ function isWide(name: string, tag: Tag | null): boolean {
  * トップの「今週末に滑れるスキー場」。土曜か日曜に営業予定（いま営業中で休業の予定がない、
  * または週末までにオープン・再開予定）のスキー場を、県の色のカードにまとめて並べる。
  */
+// スキー場が多い県はカードを横に広げ、チップを横に並べる（PCで1列だけ縦長にならないように）
+function spanClass(n: number): string {
+  if (n >= 10) return "sm:col-span-2 lg:col-span-3";
+  if (n >= 6) return "lg:col-span-2";
+  return "";
+}
+
 export function WeekendSection() {
   const today = todayInTokyo();
   const [sat, sun] = weekendDays(today);
@@ -67,14 +74,14 @@ export function WeekendSection() {
           （日）の営業予定（公式発表から）。雪不足で直前に変わることがあるので、出かける前に公式サイトで確かめてください
         </p>
       </div>
-      <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:grid-flow-row-dense lg:grid-cols-3">
         {prefs.map((p) => {
           const c = prefColor(p);
           const rs = list.filter((r) => r.prefecture === p);
           return (
             <div
               key={p}
-              className="overflow-hidden rounded-xl border border-line bg-white"
+              className={`overflow-hidden rounded-xl border border-line bg-white ${spanClass(rs.length)}`}
             >
               <p
                 className="flex items-center justify-between px-4 py-2 text-sm font-bold"
