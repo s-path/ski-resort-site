@@ -51,6 +51,19 @@ export function earlyBirdDeals(today: string) {
   );
 }
 
+/** 締め切りのないお得な買い方（Web割・セット券など）。スキー場の並び順のまま */
+export function ongoingDeals(today: string) {
+  const rows: { resort: Resort; deal: Deal }[] = [];
+  for (const r of resorts) {
+    const t = getTickets(r.id);
+    if (!t) continue;
+    for (const deal of activeDeals(t, today)) {
+      if (!deal.until) rows.push({ resort: r, deal });
+    }
+  }
+  return rows;
+}
+
 /**
  * 小学生のリフト券が無料になるスキー場（2026-11-23 時点、各スキー場の発表より）。
  * always: いつでも無料 / 条件つきは note に書く

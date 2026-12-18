@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ExternalIcon, PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
 import { GuidePage } from "@/components/GuidePage";
-import { earlyBirdDeals } from "@/lib/guides";
+import { earlyBirdDeals, ongoingDeals } from "@/lib/guides";
 import { formatShortDate } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
 import { todayInTokyo } from "@/lib/site";
@@ -23,12 +23,13 @@ export const revalidate = 21600;
 
 export default function EarlyBirdPage() {
   const rows = earlyBirdDeals(todayInTokyo());
+  const ongoing = ongoingDeals(todayInTokyo());
   const items = [...new Map(rows.map((x) => [x.resort.id, x.resort])).values()];
   return (
     <GuidePage
       path="/early-bird"
       title={title}
-      lead={`いま買える早割・Web割のリフト券は${rows.length}件です。窓口より大幅に安くなるものが多いので、行く予定のスキー場があれば締め切り前にチェックしてください。`}
+      lead={`いま買える締め切りつきの早割は${rows.length}件、締め切りのないWeb割・お得な買い方は${ongoing.length}件です。窓口より大幅に安くなるものが多いので、行く予定のスキー場があれば締め切り前にチェックしてください。`}
       items={items}
       prefFilter
     >
@@ -84,6 +85,53 @@ export default function EarlyBirdPage() {
             </li>
           ))}
         </ol>
+      )}
+      {ongoing.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-xl font-bold text-navy-950">
+            締め切りのないWeb割・お得な買い方
+            <span className="ml-2 text-sm font-normal text-sub">
+              {ongoing.length}件
+            </span>
+          </h2>
+          <ul
+            data-pref-list
+            className="divide-y divide-line overflow-hidden rounded-xl border border-line"
+          >
+            {ongoing.map(({ resort: r, deal: d }) => (
+              <li
+                key={`${r.id}-${d.title}`}
+                data-pref={r.prefecture}
+                className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-5"
+              >
+                <span className="flex min-w-0 flex-wrap items-center gap-2 text-sm">
+                  <PrefChip prefecture={r.prefecture} />
+                  <Link
+                    href={`/resorts/${r.id}`}
+                    className="tlink font-bold text-navy-950"
+                  >
+                    {r.name}
+                  </Link>
+                  <span className="text-[13px] text-[#4B5563]">
+                    {d.title}：{d.detail}
+                  </span>
+                </span>
+                {d.url && (
+                  <a
+                    href={d.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tlink inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold text-navy-700"
+                  >
+                    購入ページへ
+                    <ExternalIcon />
+                    <span className="sr-only">（新しいタブで開く）</span>
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </GuidePage>
   );
