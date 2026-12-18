@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatShortDate, resorts, statusOn } from "@/lib/resorts";
+import { AREA_GROUPS, formatShortDate, resorts, statusOn } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 import { SectionHeading } from "./SectionHeading";
 
@@ -25,7 +25,10 @@ export function WeekendSection() {
     (r) => statusOn(r, sat) === "open" || statusOn(r, sun) === "open",
   );
   if (list.length === 0) return null;
-  const byPref = new Map<string, typeof list>();
+  // 県の並びはサイト全体と同じ（群馬・新潟・長野…）
+  const byPref = new Map<string, typeof list>(
+    AREA_GROUPS.map((g) => [g.label, []]),
+  );
   for (const r of list) {
     const arr = byPref.get(r.prefecture) ?? [];
     arr.push(r);
@@ -40,37 +43,40 @@ export function WeekendSection() {
         <SectionHeading
           eyebrow="THIS WEEKEND"
           icon="calendar"
-          title={`今週末（${formatShortDate(sat)}・${formatShortDate(sun)}）に滑れるスキー場`}
+          title="今週末に滑れるスキー場"
         />
         <p className="text-[13px] text-sub">
-          公式発表の営業予定から。雪不足で直前に変わることがあるので、出かける前に公式サイトで確かめてください
+          {formatShortDate(sat)}（土）・{formatShortDate(sun)}
+          （日）の営業予定（公式発表から）。雪不足で直前に変わることがあるので、出かける前に公式サイトで確かめてください
         </p>
       </div>
       <div className="flex flex-col gap-3">
-        {[...byPref].map(([pref, rs]) => (
-          <div
-            key={pref}
-            className="flex flex-wrap items-baseline gap-x-3 gap-y-2"
-          >
-            <span className="w-12 shrink-0 text-xs font-bold text-sub">
-              {pref}
-            </span>
-            {rs.map((r) => (
-              <Link
-                key={r.id}
-                href={`/resorts/${r.id}`}
-                className="rounded-full border border-line bg-white px-3 py-1 text-[13px] font-semibold text-navy-950 hover:border-navy-700"
-              >
-                {r.name}
-                {statusOn(r, sat) !== "open" && (
-                  <span className="ml-1 text-[11px] font-normal text-sub">
-                    （{formatShortDate(sun)}のみ）
-                  </span>
-                )}
-              </Link>
-            ))}
-          </div>
-        ))}
+        {[...byPref]
+          .filter(([, rs]) => rs.length > 0)
+          .map(([pref, rs]) => (
+            <div
+              key={pref}
+              className="flex flex-wrap items-baseline gap-x-3 gap-y-2"
+            >
+              <span className="w-12 shrink-0 text-xs font-bold text-sub">
+                {pref}
+              </span>
+              {rs.map((r) => (
+                <Link
+                  key={r.id}
+                  href={`/resorts/${r.id}`}
+                  className="rounded-full border border-line bg-white px-3 py-1 text-[13px] font-semibold text-navy-950 hover:border-navy-700"
+                >
+                  {r.name}
+                  {statusOn(r, sat) !== "open" && (
+                    <span className="ml-1 text-[11px] font-normal text-sub">
+                      （{formatShortDate(sun)}のみ）
+                    </span>
+                  )}
+                </Link>
+              ))}
+            </div>
+          ))}
       </div>
       <p className="text-xs text-sub">{list.length}か所</p>
     </section>
