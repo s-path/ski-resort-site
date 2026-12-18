@@ -7,6 +7,7 @@ import { isPostponed, type Resort, statusLabel } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 import {
+  changedSince,
   getVideo,
   publishedVideos,
   sectionResorts,
@@ -132,6 +133,7 @@ export default async function VideoPage({
             {v.title}
           </h1>
           <p className="text-[15px] leading-[1.9] text-[#4B5563]">{v.intro}</p>
+          <ChangedNote video={v} />
           {v.stat && (
             <p className="flex w-fit items-baseline gap-2 rounded-xl border border-line bg-white px-4 py-3">
               <span className="text-[13px] font-semibold text-sub">
@@ -276,5 +278,25 @@ export default async function VideoPage({
         動画まとめの一覧へ →
       </Link>
     </article>
+  );
+}
+
+/** 動画の内容を確かめた日より後に、オープン日・営業状況が変わったスキー場があれば知らせる */
+function ChangedNote({ video }: { video: Parameters<typeof changedSince>[0] }) {
+  const list = changedSince(video);
+  if (list.length === 0) return null;
+  return (
+    <p className="rounded-lg bg-[#FFF7ED] px-4 py-3 text-[13px] leading-[1.8] text-[#9A3412]">
+      <span className="font-bold">この動画のあとに変わったこと：</span>
+      {list.map((r, i) => (
+        <span key={r.id}>
+          {i > 0 && "・"}
+          <Link href={`/resorts/${r.id}`} className="tlink">
+            {r.name}
+          </Link>
+        </span>
+      ))}
+      のオープン日・営業状況が変わりました。最新の情報は各スキー場のページで確かめてください。
+    </p>
   );
 }
