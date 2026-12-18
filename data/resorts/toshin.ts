@@ -1,3 +1,4 @@
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -25,7 +26,7 @@ export const MORE_TOSHIN: Resort[] = [
     // 土日祝と12/28〜1/5、一部の平日のみ営業（公式 minenoharakogen.com/news26110102/）
     updatedAt: "2026-12-17",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://minenoharakogen.com/",
   }),
   more({
@@ -61,7 +62,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "saku",
     areaLabel: "佐久",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://saku-parada.jp/ski/",
     tags: ["キッズパーク", "初心者ゲレンデ"],
     updatedAt: "2026-12-17",
@@ -104,7 +105,7 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     // 12/12予定のオープンは雪作りができず延期、新しい日は未定（公式 whitebirch.co.jp 2026-12-08 のお知らせ。2026-12-10 確認）
     updatedAt: "2026-12-10",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://whitebirch.co.jp/winter-season/kokusai/",
   }),
   more({
@@ -116,7 +117,7 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     // 12/12のオープンを雪不足で延期、安全に滑れる積雪がそろい次第オープン（新しい日は未定）（公式 https://royalhill.co.jp/ 。2026-12-14 確認）
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://royalhill.co.jp/",
   }),
   more({

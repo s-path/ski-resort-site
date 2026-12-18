@@ -1,3 +1,9 @@
+import {
+  OPENING_CHECKING,
+  POSTPONED_TBD,
+  postponed,
+  sightseeingOnly,
+} from "@/lib/opening-labels";
 import { NO_VALUE, type Resort } from "@/lib/resort-types";
 import { SNOW } from "./helpers";
 import { SHIGA_RESORTS } from "./shiga";
@@ -98,7 +104,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 oze-iwakura.co.jp 2026-12-09 のお知らせ。2026-12-14 確認）
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
       { label: "コース数", value: NO_VALUE },
@@ -172,7 +178,7 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 okutone.jp「本日の営業」2026-12-10 17:30更新。2026-12-14 確認）
     status: "planned",
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
       { label: "コース数", value: NO_VALUE },
@@ -207,7 +213,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "草津",
     status: "planned",
-    openingLabel: "オープン日は確認中",
+    openingLabel: OPENING_CHECKING,
     stats: [
       SNOW,
       { label: "ロングラン", value: "4 km" },
@@ -280,7 +286,7 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/18はロープウェイの冬季観光営業のみ開始。スキー営業の開始は降雪・ゲレンデの状況を見て告知（公式 https://www.yuzawakogen.com/topics/winter-info-topics/ 2026-12-11 17:00更新。2026-12-12 確認）
     status: "planned",
     updatedAt: "2026-12-12",
-    openingLabel: "スキー営業開始は未定（12/18から観光営業のみ）",
+    openingLabel: sightseeingOnly("12/18"),
     stats: [
       SNOW,
       { label: "標高", value: "370–1,170 m" },
@@ -437,7 +443,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "苗場",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
       { label: "コース数", value: "24" },
@@ -457,7 +463,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-14 確認）
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
@@ -476,7 +482,7 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/18予定のオープンは降雪の見込みが立たず見合わせ、準備が整い次第オープン（観光ゴンドラは12/18から営業）（公式 https://ishiuchi.or.jp/winter/event-all/ 2026-12-11 08:00更新。2026-12-14 確認）
     status: "planned",
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
       { label: "コース数", value: "23" },
@@ -493,7 +499,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "越後湯沢",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
@@ -511,7 +517,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "舞子",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
       { label: "コース数", value: "26" },
@@ -599,7 +605,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "富士見",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 12/12予定からオープン延期で12/19（土）（公式 fujimipanorama.com/snow/ 2026-12-08 のお知らせ。2026-12-09 確認）
     updatedAt: "2026-12-17",
     stats: [
@@ -619,7 +625,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "車山",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 12/12予定から積雪状況により延期し12/19（土）（公式 winter.kurumayama-skypark.com。2026-12-12 確認）
     updatedAt: "2026-12-17",
     stats: [
@@ -638,7 +644,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "野辺山",
     status: "planned",
-    openingLabel: "オープン延期（12/25ごろ〜年末の見込み）",
+    openingLabel: postponed("12/25ごろ〜年末の見込み"),
     stats: [
       SNOW,
       { label: "コース数", value: "5" },
@@ -657,7 +663,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "小海",
     status: "planned",
-    openingLabel: "オープン延期（12/23前後を予定・12/21ごろ発表）",
+    openingLabel: postponed("12/23前後を予定・12/21ごろ発表"),
     // 12/15予定からオープン延期で12/19（土）予定（公式 koumi.chateraiseski.jp 12/7更新。2026-12-09 確認）
     updatedAt: "2026-12-17",
     stats: [

@@ -1,3 +1,4 @@
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -10,7 +11,7 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "湯沢",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://iwa-ppara.com/",
     tags: ["キッズパーク", "ナイター", "駅から無料バス"],
     updatedAt: "2026-12-17",
@@ -22,7 +23,7 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "湯沢",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://www.yuzawa-nakazato.com/winter/",
     // オープン日は公式サイトで確認（2026-12-09）
     updatedAt: "2026-12-17",
@@ -63,7 +64,7 @@ export const MORE_YUZAWA: Resort[] = [
     status: "planned",
     // 12/12（土）予定のオープンは少雪のため延期、新しい日は未定。12/16（水）まで見合わせ、17日以降は降雪を見て案内
     // （公式 https://www.jkokusai.co.jp/gelande/index.cgi 2026-12-14 08時現在の表示。2026-12-15 確認）
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://jkokusai.co.jp/ski/",
     updatedAt: "2026-12-15",
     tags: ["キッズパーク", "ナイター", "駅直結"],
@@ -96,7 +97,7 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [{ label: "コース数", value: "11" }],
     tags: ["ロープウェイ"],
     url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
