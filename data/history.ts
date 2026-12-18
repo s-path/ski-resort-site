@@ -13,6 +13,11 @@ export const HISTORY: HistoryEntry[] = [
   // 2026-12-18
   {
     date: "2026-12-18",
+    resortId: "echo-valley",
+    text: "今季は休業（2020-21シーズンから休業中）",
+  },
+  {
+    date: "2026-12-18",
     resortId: "kusatsu",
     text: "オープン日（12/18）を「確認中」に変更",
   },
