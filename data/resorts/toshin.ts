@@ -138,7 +138,10 @@ export const MORE_TOSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "yatsu",
     areaLabel: "白樺湖",
-    status: "unknown",
+    // 2020-21シーズンから休業が続いている（運営者の判断で 2026-12-18 に変更。公式サイトなし）
+    updatedAt: "2026-12-18",
+    status: "closed",
+    longClosed: true,
   }),
   more({
     id: "tateshina-tokyu",

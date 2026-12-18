@@ -94,7 +94,7 @@ export default function PostponedPage() {
       {closed.length > 0 && (
         <section className="flex flex-col gap-4">
           <IconHeading icon="close">
-            今季は営業しないスキー場（{closed.length}か所）
+            営業しないスキー場（今季休業・休業中 {closed.length}か所）
           </IconHeading>
           <ResortList items={closed} />
         </section>

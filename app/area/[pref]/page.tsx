@@ -53,7 +53,7 @@ function groupsOf(items: Resort[]): Group[] {
     },
     {
       id: "closed",
-      heading: "今季は営業休止のスキー場",
+      heading: "営業休止中のスキー場",
       items: items.filter((r) => r.status === "closed"),
     },
   ].filter((g) => g.items.length > 0);
