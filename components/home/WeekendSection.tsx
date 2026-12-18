@@ -3,24 +3,14 @@ import { prefColor } from "@/lib/prefectures";
 import {
   AREA_GROUPS,
   formatShortDate,
+  openThisWeekend,
   type Resort,
   resorts,
   statusOn,
+  weekendDays,
 } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 import { SectionHeading } from "./SectionHeading";
-
-/** 今日から見て次の土曜日（今日が土曜なら今日、日曜なら今日）と、その翌日 */
-function weekendDays(today: string): [string, string] {
-  const d = new Date(`${today}T00:00:00Z`);
-  const dow = d.getUTCDay(); // 0=日
-  const toSat = dow === 0 ? -1 : 6 - dow;
-  const sat = new Date(d);
-  sat.setUTCDate(d.getUTCDate() + toSat);
-  const sun = new Date(sat);
-  sun.setUTCDate(sat.getUTCDate() + 1);
-  return [sat.toISOString().slice(0, 10), sun.toISOString().slice(0, 10)];
-}
 
 /** 名前の横に付けるラベル（土日とも営業中のものには付けない） */
 type Tag = { text: string; bg: string; fg: string };
@@ -55,9 +45,7 @@ function isWide(name: string, tag: Tag | null): boolean {
 export function WeekendSection() {
   const today = todayInTokyo();
   const [sat, sun] = weekendDays(today);
-  const list = resorts.filter(
-    (r) => statusOn(r, sat) === "open" || statusOn(r, sun) === "open",
-  );
+  const list = openThisWeekend(resorts, today);
   if (list.length === 0) return null;
   // 県の並びはサイト全体と同じ（群馬・栃木・新潟・長野…）
   const prefs = AREA_GROUPS.map((g) => g.label).filter((p) =>

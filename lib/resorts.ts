@@ -270,3 +270,23 @@ function plannedText(r: Resort): string | undefined {
   const when = r.openingDate ? formatShortDate(r.openingDate) : r.openingLabel;
   return when ? `${when} オープン予定` : undefined;
 }
+
+/** 今日から見て次の土曜日（今日が土曜なら今日、日曜なら今日）と、その翌日 */
+export function weekendDays(today: string): [string, string] {
+  const d = new Date(`${today}T00:00:00Z`);
+  const dow = d.getUTCDay(); // 0=日
+  const toSat = dow === 0 ? -1 : 6 - dow;
+  const sat = new Date(d);
+  sat.setUTCDate(d.getUTCDate() + toSat);
+  const sun = new Date(sat);
+  sun.setUTCDate(sat.getUTCDate() + 1);
+  return [sat.toISOString().slice(0, 10), sun.toISOString().slice(0, 10)];
+}
+
+/** 今週末（土・日のどちらか）に営業予定のスキー場 */
+export function openThisWeekend(list: Resort[], today: string): Resort[] {
+  const [sat, sun] = weekendDays(today);
+  return list.filter(
+    (r) => statusOn(r, sat) === "open" || statusOn(r, sun) === "open",
+  );
+}
