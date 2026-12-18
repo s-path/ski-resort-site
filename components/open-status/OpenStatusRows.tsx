@@ -3,7 +3,7 @@ import { PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
 import { FavoriteStar } from "@/components/FavoriteButton";
 import { openingDateCell } from "@/lib/open-status";
-import { type Resort, snowValue } from "@/lib/resorts";
+import { formatShortDate, type Resort, snowValue } from "@/lib/resorts";
 import { OpenBadge } from "./OpenBadge";
 
 /** スマホの一覧で、日付の後ろに付ける言葉（「12/19 予定」「12/3 から」） */
@@ -15,6 +15,16 @@ const DATE_SUFFIX: Partial<Record<Resort["status"], string>> = {
 /** 日付のときだけ「予定」「から」を付ける（「オープン延期（日程未定）」などの文には付けない） */
 function dateSuffix(r: Resort): string {
   return r.openingDate ? (DATE_SUFFIX[r.status] ?? "") : "";
+}
+
+/** 最後に公式で確かめた日（「12/17 確認」）。営業中・今季休業のものは出さない */
+function CheckedNote({ resort: r }: { resort: Resort }) {
+  if (!r.updatedAt || r.status === "open" || r.status === "closed") return null;
+  return (
+    <span className="block text-[11px] text-muted">
+      {formatShortDate(r.updatedAt)} 確認
+    </span>
+  );
 }
 
 /** 県ごとに分ける（県の並びは groupPrefs の順。県の中は元の並びのまま） */
@@ -77,6 +87,11 @@ export function OpenStatusList({
               <span className="inline-flex min-w-0 items-center gap-2 text-xs">
                 <PrefChip prefecture={r.prefecture} />
                 <span className="truncate text-sub">{r.areaLabel}</span>
+                {r.snow && (
+                  <span className="shrink-0 tabular-nums text-sub">
+                    積雪 {snowValue(r.snow)}
+                  </span>
+                )}
               </span>
             </span>
             <span className="flex min-w-0 items-center gap-2">
@@ -85,6 +100,7 @@ export function OpenStatusList({
                 <span className="text-right text-xs leading-snug tabular-nums text-sub">
                   {openingDateCell(r)}
                   {dateSuffix(r)}
+                  <CheckedNote resort={r} />
                 </span>
               </span>
               <Chevron className="shrink-0 text-muted" />
@@ -179,6 +195,7 @@ export function OpenStatusTable({
               <td className="px-5 py-4 text-sub">
                 {openingDateCell(r)}
                 {r.status === "planned" && dateSuffix(r)}
+                <CheckedNote resort={r} />
               </td>
               <td className="px-5 py-4 text-right tabular-nums text-sub">
                 {r.snow ? snowValue(r.snow) : r.stats[0]?.value}

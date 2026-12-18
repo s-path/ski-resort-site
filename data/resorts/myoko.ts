@@ -1,3 +1,4 @@
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -12,7 +13,7 @@ export const MORE_MYOKO: Resort[] = [
     status: "planned",
     // 12/12予定の営業開始は積雪不足で延期、新しい日は未定（公式 lottehotel.com/arai-resort/ja のお知らせ https://www.lottehotel.com/arai-resort/ja/promotion/notice/20261113-1 の追記。2026-12-14 確認）
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://www.lottehotel.com/arai-resort/ja",
     tags: ["非圧雪パウダー", "ゴンドラ", "春スキー"],
   }),
@@ -25,7 +26,7 @@ export const MORE_MYOKO: Resort[] = [
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 akakura-ski.com「本日の営業」2026-12-11 13:00更新。2026-12-14 確認）
     updatedAt: "2026-12-17",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     tags: ["温泉"],
     url: "https://akakura-ski.com/",
   }),
@@ -36,11 +37,12 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://akr-ski.com/",
     // オープン日は公式サイトで確認（2026-12-09）
     updatedAt: "2026-12-17",
     tags: ["春スキー"],
+    newsUrl: "https://akr-ski.com/news/",
   }),
   more({
     id: "ikenotaira",
@@ -53,6 +55,7 @@ export const MORE_MYOKO: Resort[] = [
     status: "planned",
     openingDate: "2026-12-19",
     tags: ["キッズパーク", "温泉"],
+    url: "https://alpenblick-resort.com/",
   }),
   more({
     id: "suginohara",
@@ -74,7 +77,7 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "糸魚川",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://charmant-hiuchi.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
     updatedAt: "2026-12-17",

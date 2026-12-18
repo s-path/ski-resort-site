@@ -1,3 +1,4 @@
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import { NO_VALUE, type Resort, type ResortStatus } from "@/lib/resort-types";
 import { SNOW } from "./helpers";
 
@@ -113,7 +114,7 @@ export const SHIGA_RESORTS: Resort[] = [
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 okushigakogenresort.com 2026-12-08 のお知らせ。2026-12-14 確認）
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
   }),
   shiga({
     id: "shiga-ichinose-family",

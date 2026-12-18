@@ -2,6 +2,7 @@ import { AREA_GROUPS } from "@/data/areas";
 import { CLOSURES } from "@/data/closures";
 import { RESORT_DATA } from "@/data/resorts";
 import { GELANDE_SNOW } from "@/data/snow";
+import { isCheckingLabel, isSightseeingOnlyLabel } from "./opening-labels";
 import { RESORT_DETAILS } from "./resort-details";
 import {
   type Closure,
@@ -99,8 +100,33 @@ export function cardStats(r: Resort): Stat[] {
  * - 公式のゲレンデ積雪は、確認から SNOW_MAX_AGE_DAYS 日以内のものだけ（data/snow.ts）
  * r.status・r.closure・r.snow をそのまま使えるよう、ゲッターに置き換える。
  */
+/** データに書いた状態（日付で変わる前の status） */
+const BASE_STATUS = new WeakMap<Resort, ResortStatus>();
+
+/**
+ * ある日の状態（今日以外の日を見るとき用。中身は status のゲッターと同じ判定）。
+ * 先の日を見るときは、まだ確かめようがないので「予定日を過ぎたのに未確認」の判定はしない
+ */
+export function statusOn(r: Resort, day: string): ResortStatus {
+  const planned = BASE_STATUS.get(r) ?? r.status;
+  const opened =
+    planned === "open" ||
+    (planned === "planned" &&
+      r.openingDate !== undefined &&
+      r.openingDate <= day);
+  if (!opened) return planned;
+  if (
+    planned === "planned" &&
+    day <= todayInTokyo() &&
+    unconfirmedOpening(r, day)
+  )
+    return "unknown";
+  return activeClosure(r.id, day) ? "paused" : "open";
+}
+
 function dateDependentStatus(r: Resort): void {
   const planned: ResortStatus = r.status;
+  BASE_STATUS.set(r, planned);
   Object.defineProperty(r, "closure", {
     enumerable: true,
     get: (): Closure | undefined => activeClosure(r.id, todayInTokyo()),
@@ -119,10 +145,36 @@ function dateDependentStatus(r: Resort): void {
           r.openingDate !== undefined &&
           r.openingDate <= today);
       if (!opened) return planned;
+      if (planned === "planned" && unconfirmedOpening(r, today))
+        return "unknown";
       return activeClosure(r.id, today) ? "paused" : "open";
     },
   });
 }
+
+/** オープン予定日を過ぎてから何日のあいだ、確認していなければ「確認中」にするか */
+export const UNCONFIRMED_OPENING_DAYS = 7;
+
+/**
+ * オープン予定日を過ぎたのに、その日以降に公式で確かめていない（updatedAt が予定日より前）。
+ * 雪不足で直前に延期されることが多いので、確かめるまでは「営業中」にせず「確認中」にする。
+ * 予定日から UNCONFIRMED_OPENING_DAYS 日を過ぎたものは、以前に確かめて営業中になったものとして扱う。
+ */
+export function unconfirmedOpening(r: Resort, today: string): boolean {
+  if (!r.openingDate || r.openingDate > today) return false;
+  if (r.openingDate < daysBefore(today, UNCONFIRMED_OPENING_DAYS)) return false;
+  return !r.updatedAt || r.updatedAt < r.openingDate;
+}
+
+/** data/closures.ts の誤り（知らない id・期間が逆）は build を止める */
+function checkClosures(): void {
+  const ids = new Set(RESORT_DATA.map((r) => r.id));
+  const bad = CLOSURES.filter(
+    (c) => !ids.has(c.resortId) || (c.until !== undefined && c.until < c.from),
+  ).map((c) => c.resortId);
+  if (bad.length) throw new Error(`data/closures.ts の誤り：${bad.join(", ")}`);
+}
+checkClosures();
 
 export const resorts: Resort[] = RESORT_DATA;
 for (const r of resorts) {
@@ -191,6 +243,8 @@ export function openingSummary(r: Resort): string {
 
 /** 営業状況のバッジの短い文 */
 export function statusLabel(r: Resort): string {
+  if (r.status === "planned" && isSightseeingOnlyLabel(r.openingLabel))
+    return "観光営業のみ（スキーは未定）";
   if (isPostponed(r)) return r.openingLabel ?? "";
   const planned = r.status === "planned" ? plannedText(r) : undefined;
   return STATUS_TEXT[r.status] ?? planned ?? "営業状況 確認中";
@@ -211,6 +265,8 @@ const STATUS_TEXT: Partial<Record<ResortStatus, string>> = {
 
 /** 「12/19 オープン予定」「12月中旬 オープン予定」。日付も目安もなければ undefined */
 function plannedText(r: Resort): string | undefined {
+  // 「オープン日は確認中」はそのまま出す（「〜 オープン予定」を付けない）
+  if (isCheckingLabel(r.openingLabel)) return r.openingLabel;
   const when = r.openingDate ? formatShortDate(r.openingDate) : r.openingLabel;
   return when ? `${when} オープン予定` : undefined;
 }

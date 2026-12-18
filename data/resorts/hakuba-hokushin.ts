@@ -1,3 +1,9 @@
+import {
+  checking,
+  POSTPONED_TBD,
+  postponed,
+  sightseeingOnly,
+} from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -12,7 +18,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期（休場は12/12〜18に延長）、新しい日は未定（公式 hgp.co.jp/cortina/ski/。2026-12-14 確認）
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 2026-27から白馬乗鞍温泉と「HAKUBA NORTH」として連携。リフト券は共通（公式 nori-cor.com。2026-12-09 確認）
     url: "https://www.nori-cor.com/",
     group: "HAKUBA NORTH",
@@ -24,8 +30,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "hakuba",
     areaLabel: "白馬",
-    status: "planned",
-    openingLabel: "オープン日は確認中（12/18はコース・リフトとも運行なし）",
+    status: "unknown",
+    openingLabel: checking("12/18はコース・リフトとも運行なし"),
     tags: ["ナイター"],
     url: "https://sanosaka.jp/",
     updatedAt: "2026-12-18",
@@ -37,7 +43,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "白馬",
     status: "planned",
-    openingLabel: "スキー営業開始は未定（12/18から観光営業のみ）",
+    openingLabel: sightseeingOnly("12/18"),
     url: "https://iwatake-mountain-resort.com/",
     // オープン日は公式サイトで確認（2026-12-09）
     updatedAt: "2026-12-18",
@@ -52,7 +58,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "小谷",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は確認できず（公式 hakunori.com/news/ 2026-12-09「2027スキー場OPEN延期のお知らせ」。2026-12-14 確認）
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://www.hakunori.com/",
     updatedAt: "2026-12-14",
     // 2026-27から白馬コルチナと「HAKUBA NORTH」として連携。リフト券は共通
@@ -66,11 +72,12 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 12/12予定から積雪不足で延期し12/19（土）予定（公式 kashimayari.net/snow/ 2026-12-08 のお知らせ。2026-12-10 確認）
     updatedAt: "2026-12-17",
     url: "https://www.kashimayari.net/snow/",
     tags: ["キッズパーク"],
+    newsUrl: "https://www.kashimayari.net/snow/topics/",
   }),
   more({
     id: "jigatake",
@@ -81,7 +88,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/11予定のオープンは延期、新しい日は確認できず（公式 jiigatake.com 2026-12-08 のお知らせ。2026-12-14 確認）
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://jiigatake.com/",
   }),
   more({
@@ -93,7 +100,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 madarao.jp/14324 2026-12-09 のお知らせ。2026-12-14 確認）
     updatedAt: "2026-12-14",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     stats: [{ label: "コース数", value: "32" }],
     tags: ["非圧雪パウダー", "ナイター", "キッズパーク"],
     url: "https://www.madarao.jp/",
@@ -105,7 +112,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "斑尾",
     status: "planned",
-    openingLabel: "オープン延期（12/21以降は毎日16時に発表）",
+    openingLabel: postponed("12/21以降は毎日16時に発表"),
     url: "https://www.tangram.jp/",
     // 2026-12-15 公式サイトで確認：積雪不足で12/20までオープンを延期。キッズパーク・観光リフトは営業中
     updatedAt: "2026-12-15",
@@ -120,7 +127,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-14 確認）
     updatedAt: "2026-12-17",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     url: "https://kijimadaira-ski.com/",
   }),
   more({
@@ -130,7 +137,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "飯山",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     tags: ["ナイター", "温泉"],
     url: "https://togari.jp/winter/",
     updatedAt: "2026-12-17",
@@ -166,6 +173,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "shiga",
     areaLabel: "北志賀",
     status: "unknown",
+    url: "https://www.komaruyama.jp/komaruyama-ski/",
   }),
   more({
     id: "kurohime",
@@ -190,12 +198,13 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "戸隠",
     status: "planned",
-    openingLabel: "オープン延期（日程未定）",
+    openingLabel: POSTPONED_TBD,
     // 12/12予定から積雪不足で延期し12/19（土）（公式 togakusi.com 12/11更新「オープン日延期のお知らせ」。2026-12-12 確認）
     updatedAt: "2026-12-17",
     stats: [{ label: "コース数", value: "19" }],
     tags: ["キッズパーク", "非圧雪パウダー"],
     url: "https://www.togakusi.com/ski/",
+    newsUrl: "https://www.togakusi.com/ski/information/",
   }),
   more({
     id: "iizuna",

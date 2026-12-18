@@ -6,6 +6,7 @@ import { OpenSection } from "@/components/home/OpenSection";
 import { SnowSection } from "@/components/home/SnowSection";
 import { TricksSection } from "@/components/home/TricksSection";
 import { VideosSection } from "@/components/home/VideosSection";
+import { WeekendSection } from "@/components/home/WeekendSection";
 import { jsonLdString } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -41,6 +42,7 @@ export default function Home() {
       <HomeHero />
       <VideosSection />
       <TricksSection />
+      <WeekendSection />
       <OpenSection />
       <NightSection />
       <AreaSection />

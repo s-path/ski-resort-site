@@ -97,6 +97,8 @@ export type Closure = {
   until?: string;
   /** 休業の理由（公式の発表のとおりに短く） */
   reason: string;
+  /** 再開するかどうかを公式が判断・発表する予定（例：「12/19 10時ごろ判断」）。公式に書かれているときだけ */
+  decision?: string;
   source: { label: string; url: string };
   /** 公式サイトで確かめた日時（YYYY-MM-DDTHH:mm、日本時間） */
   checkedAt: string;
@@ -138,6 +140,8 @@ export type Resort = {
   tags: string[];
   /** 公式サイト。確認できたものだけ */
   url?: string;
+  /** 公式サイトのお知らせ一覧（オープン・延期・休業の発表が載るページ）。確認作業でトップを経由せずに見るため */
+  newsUrl?: string;
   /** 公式サイト以外の便利なリンク（ゲレンデマップ・リフト運行状況など） */
   links?: { label: string; url: string }[];
   /** Googleマップの検索語（名前だけで場所が定まらないときに指定） */

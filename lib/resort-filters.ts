@@ -1,9 +1,11 @@
+import { driveFrom } from "./drive";
 import {
   AREA_GROUPS,
   type AreaKey,
   openingSortKey,
   type Resort,
 } from "./resorts";
+import { hasPublicShuttle } from "./shuttles";
 
 // 「スキー場を探す」の絞り込みと並び替え（画面に依存しない処理）
 
@@ -13,9 +15,16 @@ export type FeatureKey =
   | "gondola"
   | "kids"
   | "spring"
-  | "shinkansen";
+  | "shinkansen"
+  | "shuttle";
 
-export type SortKey = "recommended" | "opening" | "name" | "prefecture";
+export type SortKey =
+  | "recommended"
+  | "opening"
+  | "name"
+  | "prefecture"
+  | "drive"
+  | `drive-${string}`;
 
 export type Feature = {
   key: FeatureKey;
@@ -59,6 +68,12 @@ export const FEATURES: Feature[] = [
     short: "新幹線",
     test: (r) => r.tags.includes("新幹線で行ける"),
   },
+  {
+    key: "shuttle",
+    label: "シャトルバスあり",
+    short: "シャトル",
+    test: (r) => hasPublicShuttle(r.id),
+  },
 ];
 
 /** すべてのエリア */
@@ -90,13 +105,22 @@ export function inScope(r: Resort, { pref, area }: Scope): boolean {
   );
 }
 
+/** 検索用に揃える：全角英数→半角、カタカナ→ひらがな、大文字→小文字、空白・「・」を除く */
+export function normalizeForSearch(s: string): string {
+  return s
+    .normalize("NFKC")
+    .replace(/[\u30a1-\u30f6]/g, (c) =>
+      String.fromCharCode(c.charCodeAt(0) - 0x60),
+    )
+    .toLowerCase()
+    .replace(/[\s・･]/g, "");
+}
+
 function matchesQuery(r: Resort, query: string): boolean {
-  const q = query.trim();
-  return (
-    !q ||
-    r.name.includes(q) ||
-    r.areaLabel.includes(q) ||
-    r.prefecture.includes(q)
+  const q = normalizeForSearch(query);
+  if (!q) return true;
+  return [r.name, r.areaLabel, r.prefecture, r.group ?? ""].some((t) =>
+    normalizeForSearch(t).includes(q),
   );
 }
 
@@ -111,18 +135,46 @@ export function filterResorts(resorts: Resort[], f: Filters): Resort[] {
 }
 
 const COMPARE: Record<
-  Exclude<SortKey, "recommended">,
+  Exclude<SortKey, "recommended" | `drive-${string}`>,
   (a: Resort, b: Resort) => number
 > = {
   opening: (a, b) => openingSortKey(a).localeCompare(openingSortKey(b)),
   name: (a, b) => a.name.localeCompare(b.name, "ja"),
   prefecture: (a, b) =>
     PREF_ORDER.indexOf(a.prefecture) - PREF_ORDER.indexOf(b.prefecture),
+  drive: (a, b) => driveMinutes(a, "tokyo") - driveMinutes(b, "tokyo"),
 };
+
+/** 並び替えで選べる出発駅（東京駅は "drive"） */
+export const DRIVE_SORT_STATIONS = [
+  { id: "omiya", label: "大宮駅" },
+  { id: "yokohama", label: "横浜駅" },
+  { id: "chiba", label: "千葉駅" },
+  { id: "takasaki", label: "高崎駅" },
+  { id: "utsunomiya", label: "宇都宮駅" },
+] as const;
+
+const driveCache = new Map<string, number>();
+/** 駅から車で行く時間の目安（分）。位置のデータがなければ最後に並ぶよう Infinity */
+export function driveMinutes(r: Resort, stationId: string): number {
+  const key = `${stationId}:${r.id}`;
+  const cached = driveCache.get(key);
+  if (cached !== undefined) return cached;
+  const m = driveFrom(r, stationId)?.minutes ?? Number.POSITIVE_INFINITY;
+  driveCache.set(key, m);
+  return m;
+}
 
 /** おすすめ順はデータの並びのまま */
 export function sortResorts(list: Resort[], sort: SortKey): Resort[] {
-  return sort === "recommended" ? list : [...list].sort(COMPARE[sort]);
+  if (sort === "recommended") return list;
+  if (sort.startsWith("drive-")) {
+    const station = sort.slice("drive-".length);
+    return [...list].sort(
+      (a, b) => driveMinutes(a, station) - driveMinutes(b, station),
+    );
+  }
+  return [...list].sort(COMPARE[sort as keyof typeof COMPARE]);
 }
 
 /** 値ごとの件数を、多い順に並べる */
