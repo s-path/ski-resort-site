@@ -62,6 +62,10 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
           tabs={TABS}
           current={tab}
           countOf={(t) => rowsForPrefs(sorted, t.prefs).length}
+          openCountOf={(t) =>
+            rowsForPrefs(sorted, t.prefs).filter((r) => r.status === "open")
+              .length
+          }
           onSelect={(key) => {
             setTab(key);
             setArea("");
