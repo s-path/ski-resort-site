@@ -9,6 +9,7 @@ import { FaqSection } from "@/components/resort/FaqSection";
 import { GroupSection } from "@/components/resort/GroupSection";
 import { LiftHoursSection } from "@/components/resort/LiftHoursSection";
 import { LiveCamSection } from "@/components/resort/LiveCamSection";
+import { OpenNearbySection } from "@/components/resort/OpenNearbySection";
 import { ParkingSection } from "@/components/resort/ParkingSection";
 import { ResortHero } from "@/components/resort/ResortHero";
 import { ResortSidebar } from "@/components/resort/ResortSidebar";
@@ -101,6 +102,7 @@ export default async function ResortPage({ params }: Props) {
           style={{ animationDelay: "0.15s" }}
         >
           <SeasonSection resort={r} tickets={tickets} />
+          <OpenNearbySection resort={r} />
           <LiveCamSection cams={liveCamsFor(r.id)} />
           <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
