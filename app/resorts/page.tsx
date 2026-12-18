@@ -5,6 +5,7 @@ import {
   ResortExplorer,
   type SortKey,
 } from "@/components/ResortExplorer";
+import { DRIVE_SORT_STATIONS } from "@/lib/resort-filters";
 import { AREA_GROUPS, type AreaKey, resorts } from "@/lib/resorts";
 
 export const metadata: Metadata = {
@@ -45,8 +46,9 @@ export default async function ResortsPage({ searchParams }: Props) {
     sort === "opening" ||
     sort === "name" ||
     sort === "prefecture" ||
-    sort === "drive"
-      ? sort
+    sort === "drive" ||
+    DRIVE_SORT_STATIONS.some((st) => sort === `drive-${st.id}`)
+      ? (sort as SortKey)
       : undefined;
   // ?pref=新潟 で県を選んだ状態にする（掲載している県だけ受け付ける）
   const prefParam = first(sp.pref);

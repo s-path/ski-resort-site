@@ -12,6 +12,8 @@ import { ResortCard } from "./ResortCard";
 
 export type { FeatureKey, SortKey } from "@/lib/resort-filters";
 
+import { DRIVE_SORT_STATIONS } from "@/lib/resort-filters";
+
 /** 「スキー場を探す」：絞り込み欄・県などのボタン・結果の一覧 */
 export function ResortExplorer({
   resorts,
@@ -58,6 +60,11 @@ export function ResortExplorer({
               <option value="recommended">おすすめ順</option>
               <option value="opening">オープンが早い順</option>
               <option value="drive">東京駅から車で近い順</option>
+              {DRIVE_SORT_STATIONS.map((st) => (
+                <option key={st.id} value={`drive-${st.id}`}>
+                  {st.label}から車で近い順
+                </option>
+              ))}
               {/* 県ごとの並びは上の県ボタンで。URL の ?sort=prefecture で来たときだけ選択肢を残す */}
               {sort === "prefecture" && (
                 <option value="prefecture">県ごと</option>

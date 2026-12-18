@@ -21,7 +21,8 @@ export type SortKey =
   | "opening"
   | "name"
   | "prefecture"
-  | "drive";
+  | "drive"
+  | `drive-${string}`;
 
 export type Feature = {
   key: FeatureKey;
@@ -117,7 +118,7 @@ export function filterResorts(resorts: Resort[], f: Filters): Resort[] {
 }
 
 const COMPARE: Record<
-  Exclude<SortKey, "recommended">,
+  Exclude<SortKey, "recommended" | `drive-${string}`>,
   (a: Resort, b: Resort) => number
 > = {
   opening: (a, b) => openingSortKey(a).localeCompare(openingSortKey(b)),
@@ -126,6 +127,15 @@ const COMPARE: Record<
     PREF_ORDER.indexOf(a.prefecture) - PREF_ORDER.indexOf(b.prefecture),
   drive: (a, b) => driveMinutes(a, "tokyo") - driveMinutes(b, "tokyo"),
 };
+
+/** 並び替えで選べる出発駅（東京駅は "drive"） */
+export const DRIVE_SORT_STATIONS = [
+  { id: "omiya", label: "大宮駅" },
+  { id: "yokohama", label: "横浜駅" },
+  { id: "chiba", label: "千葉駅" },
+  { id: "takasaki", label: "高崎駅" },
+  { id: "utsunomiya", label: "宇都宮駅" },
+] as const;
 
 const driveCache = new Map<string, number>();
 /** 駅から車で行く時間の目安（分）。位置のデータがなければ最後に並ぶよう Infinity */
@@ -140,7 +150,14 @@ export function driveMinutes(r: Resort, stationId: string): number {
 
 /** おすすめ順はデータの並びのまま */
 export function sortResorts(list: Resort[], sort: SortKey): Resort[] {
-  return sort === "recommended" ? list : [...list].sort(COMPARE[sort]);
+  if (sort === "recommended") return list;
+  if (sort.startsWith("drive-")) {
+    const station = sort.slice("drive-".length);
+    return [...list].sort(
+      (a, b) => driveMinutes(a, station) - driveMinutes(b, station),
+    );
+  }
+  return [...list].sort(COMPARE[sort as keyof typeof COMPARE]);
 }
 
 /** 値ごとの件数を、多い順に並べる */
