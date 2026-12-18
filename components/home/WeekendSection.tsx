@@ -102,7 +102,7 @@ export function WeekendSection() {
                     >
                       <Link
                         href={`/resorts/${r.id}`}
-                        className="group flex h-full items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none sm:rounded-full"
+                        className="group flex h-full items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none"
                       >
                         <span className="min-w-0 truncate sm:hidden">
                           {short}
