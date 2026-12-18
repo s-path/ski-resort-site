@@ -2,6 +2,7 @@ import { AREA_GROUPS } from "@/data/areas";
 import { CLOSURES } from "@/data/closures";
 import { RESORT_DATA } from "@/data/resorts";
 import { GELANDE_SNOW } from "@/data/snow";
+import { isSightseeingOnlyLabel } from "./opening-labels";
 import { RESORT_DETAILS } from "./resort-details";
 import {
   type Closure,
@@ -207,6 +208,8 @@ export function openingSummary(r: Resort): string {
 
 /** 営業状況のバッジの短い文 */
 export function statusLabel(r: Resort): string {
+  if (r.status === "planned" && isSightseeingOnlyLabel(r.openingLabel))
+    return "観光営業のみ（スキーは未定）";
   if (isPostponed(r)) return r.openingLabel ?? "";
   const planned = r.status === "planned" ? plannedText(r) : undefined;
   return STATUS_TEXT[r.status] ?? planned ?? "営業状況 確認中";
