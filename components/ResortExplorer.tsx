@@ -57,6 +57,7 @@ export function ResortExplorer({
             >
               <option value="recommended">おすすめ順</option>
               <option value="opening">オープンが早い順</option>
+              <option value="drive">東京駅から車で近い順</option>
               {/* 県ごとの並びは上の県ボタンで。URL の ?sort=prefecture で来たときだけ選択肢を残す */}
               {sort === "prefecture" && (
                 <option value="prefecture">県ごと</option>

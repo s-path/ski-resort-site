@@ -42,7 +42,10 @@ export default async function ResortsPage({ searchParams }: Props) {
   const f = first(sp.f);
   const sort = first(sp.sort);
   const initialSort: SortKey | undefined =
-    sort === "opening" || sort === "name" || sort === "prefecture"
+    sort === "opening" ||
+    sort === "name" ||
+    sort === "prefecture" ||
+    sort === "drive"
       ? sort
       : undefined;
   // ?pref=新潟 で県を選んだ状態にする（掲載している県だけ受け付ける）
