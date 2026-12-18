@@ -65,6 +65,26 @@ const SHIGA_TICKET: TicketInfo = {
   },
 };
 
+/** X-JAM高井富士・よませ温泉の共通券（2026-12-18 に公式サイトで確認） */
+const XJAM_YOMASE_TICKET: TicketInfo = {
+  season: "current",
+  adultMin: 5200,
+  adultMax: 5200,
+  ageNote:
+    "X-JAM高井富士・よませ温泉の共通券。大人＝中学生以上、こども＝小学生、未就学児は無料",
+  rows: [
+    { label: "1日券", adult: "5,200円", child: "2,500円" },
+    { label: "2日券（連続）", adult: "10,000円", child: "4,800円" },
+    { label: "午前券・午後券", adult: "3,800円", child: "2,000円" },
+  ],
+  notes: [
+    "シニア（50〜64歳）1日券4,600円、Gシニア（65歳〜）3,600円",
+    "長野県民は平日限定1日券4,000円（年末年始・土日祝を除く、県民証明が必要）",
+  ],
+  deals: [],
+  source: { label: "公式サイト", url: "https://x-jam.jp/liftpass/" },
+};
+
 function shigaTickets(): Record<string, TicketInfo> {
   return Object.fromEntries(
     resorts
@@ -1621,6 +1641,51 @@ export const tickets: Record<string, TicketInfo> = {
       label: "公式サイト",
       url: "https://sugadaira-snowresort.com/ticket/",
     },
+  },
+  // 以下は 2026-12-18 に公式サイトで確認
+  "x-jam": XJAM_YOMASE_TICKET,
+  yomase: XJAM_YOMASE_TICKET,
+  "chateau-shiozawa": {
+    season: "current",
+    adultMin: 4800,
+    adultMax: 4800,
+    ageNote: "こども＝小学生、未就学児は無料（日帰りのみ）",
+    rows: [
+      { label: "1日券", adult: "4,800円", child: "2,500円" },
+      { label: "2日券", adult: "6,500円", child: "3,500円" },
+      { label: "午前券（8:30〜13:00）", adult: "3,500円", child: "2,000円" },
+      { label: "午後券（12:00〜16:30）", adult: "3,000円", child: "2,000円" },
+    ],
+    notes: [
+      "シニア（60歳以上）1日券3,000円、親子ペア（大人＋小学生以下）1日券6,500円",
+      "新潟県民・群馬県民は大人1日券4,000円、南魚沼市民は3,500円（身分証明が必要）",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://chateau-shiozawa.jp/lift-rental-price/",
+    },
+  },
+  sanosaka: {
+    season: "current",
+    adultMin: 5300,
+    adultMax: 5700,
+    ageNote:
+      "大人＝中学生以上、こども＝小学生、未就学児は無料（リフト券は必要）",
+    rows: [
+      { label: "1日券（窓口）", adult: "5,700円", child: "1,500円" },
+      { label: "1日券（Web）", adult: "5,300円" },
+      { label: "5時間券（窓口）", adult: "5,200円" },
+      { label: "3時間券（窓口）", adult: "4,400円" },
+    ],
+    notes: ["Webで買うと1日券が400円安い（QRコードを自動発券機で引き換え）"],
+    deals: [
+      {
+        title: "Web購入",
+        detail: "大人1日券5,300円（窓口より400円安い）",
+      },
+    ],
+    source: { label: "公式サイト", url: "https://sanosaka.jp/lift/" },
   },
 };
 

@@ -6,7 +6,12 @@ import { Icon, type IconName } from "@/components/Icons";
 import { OpenStatus } from "@/components/OpenStatus";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { byOpening } from "@/lib/guides";
-import { type Resort, resorts } from "@/lib/resorts";
+import {
+  isPostponed,
+  openThisWeekend,
+  type Resort,
+  resorts,
+} from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
 import { todayInTokyo } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
@@ -24,8 +29,8 @@ export const metadata: Metadata = pageMetadata(
   description,
 );
 
-// オープン予定日を過ぎたら「営業中」に切り替わるよう、6時間ごとに作り直す
-export const revalidate = 21600;
+// オープン予定日の朝に公式で確かめた結果がすぐ出るよう、1時間ごとに作り直す
+export const revalidate = 3600;
 
 /** "2026-11-29" に days 日足した日付（東京の日付として計算） */
 function addDays(date: string, days: number) {
@@ -110,6 +115,10 @@ export default function OpenStatusPage() {
   );
   const later = planned.filter((r) => !thisWeek.includes(r));
   const unknown = all.filter((r) => r.status === "unknown");
+  const weekend = openThisWeekend(all, today);
+  const postponedOrPaused = all.filter(
+    (r) => r.status === "paused" || isPostponed(r),
+  );
   const latestVideo = publishedVideos()[0];
 
   return (
@@ -119,12 +128,19 @@ export default function OpenStatusPage() {
       lead={`関東から行けるスキー場${all.length}か所のうち、いま営業中なのは${open.length}か所${paused.length > 0 ? `（ほかに雨・雪不足などで一時休業中が${paused.length}か所）` : ""}。これから7日以内に${thisWeek.length}か所がオープンする予定です。オープン日は積雪によって前後するため、出かける前に公式サイトも確認してください。`}
       items={[...open, ...thisWeek]}
     >
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Stat
           icon="open"
           label="営業中"
           value={open.length}
           href="#open-now"
+          tone="text-[#16A34A]"
+        />
+        <Stat
+          icon="calendar"
+          label="今週末に滑れる"
+          value={weekend.length}
+          href="/#weekend"
           tone="text-[#16A34A]"
         />
         <Stat
@@ -140,6 +156,13 @@ export default function OpenStatusPage() {
           value={later.length}
           href="#later"
           tone="text-navy-700"
+        />
+        <Stat
+          icon="clock"
+          label="延期・一時休業中"
+          value={postponedOrPaused.length}
+          href="/postponed"
+          tone="text-[#DC2626]"
         />
         <Stat
           icon="search"

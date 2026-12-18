@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { track } from "./analytics";
 
 // お気に入りはこの端末のブラウザ（localStorage）に保存する。会員機能ができたらサーバーに移す
 const KEY = "snowline:favorites";
@@ -57,6 +58,7 @@ export function useFavorites() {
   const set = useMemo(() => new Set(ids), [ids]);
   const toggle = useCallback((id: string) => {
     const now = parse(read());
+    if (!now.includes(id)) track("favorite_add", { resort_id: id });
     write(now.includes(id) ? now.filter((x) => x !== id) : [id, ...now]);
   }, []);
   const has = useCallback((id: string) => set.has(id), [set]);

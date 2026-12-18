@@ -29,12 +29,19 @@ const BADGE: Record<
   },
 };
 
-export function OpenBadge({ status }: { status: Resort["status"] }) {
+export function OpenBadge({
+  status,
+  longClosed,
+}: {
+  status: Resort["status"];
+  /** 何シーズンも休業が続いている（「休業中」と出す） */
+  longClosed?: boolean;
+}) {
   const b = BADGE[status];
   return (
     <span className={`${BASE} ${b.cls}`}>
       {b.dot && <span className={b.dot} />}
-      {b.label}
+      {status === "closed" && longClosed ? "休業中" : b.label}
     </span>
   );
 }

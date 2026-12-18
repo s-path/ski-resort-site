@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: path },
     openGraph: { type: "article", url: path, title, description },
-    twitter: { title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -115,11 +115,13 @@ export default async function ResortPage({ params }: Props) {
             data={coursesFor(r.id)}
             status={courseStatusFor(r.id, todayInTokyo())}
           />
-          <TicketSection
-            tickets={tickets}
-            officialUrl={r.url}
-            resortName={r.name}
-          />
+          {!r.longClosed && (
+            <TicketSection
+              tickets={tickets}
+              officialUrl={r.url}
+              resortName={r.name}
+            />
+          )}
           <RentalSection rental={getRental(r.id)} />
           <SchoolSection lessons={schoolLessonsFor(r.id)} />
           <ResortMap resort={r} />

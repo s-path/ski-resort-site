@@ -233,7 +233,7 @@ export function isPostponed(r: Resort): boolean {
  * 例：「12/3から営業中」「12/19 オープン予定」「一時休業中」
  */
 export function openingSummary(r: Resort): string {
-  const fixed = SUMMARY_TEXT[r.status];
+  const fixed = r.status === "closed" ? closedText(r) : SUMMARY_TEXT[r.status];
   if (fixed) return fixed;
   if (isPostponed(r)) return r.openingLabel ?? "";
   if (r.status === "open" && r.openingDate)
@@ -246,6 +246,7 @@ export function statusLabel(r: Resort): string {
   if (r.status === "planned" && isSightseeingOnlyLabel(r.openingLabel))
     return "観光営業のみ（スキーは未定）";
   if (isPostponed(r)) return r.openingLabel ?? "";
+  if (r.status === "closed") return closedText(r);
   const planned = r.status === "planned" ? plannedText(r) : undefined;
   return STATUS_TEXT[r.status] ?? planned ?? "営業状況 確認中";
 }
@@ -263,10 +264,35 @@ const STATUS_TEXT: Partial<Record<ResortStatus, string>> = {
   closed: "今季休業",
 };
 
+/** 今季休業の表示。何シーズンも休業が続いているものは「休業中」 */
+export function closedText(r: Resort): string {
+  return r.longClosed ? "休業中" : "今季休業";
+}
+
 /** 「12/19 オープン予定」「12月中旬 オープン予定」。日付も目安もなければ undefined */
 function plannedText(r: Resort): string | undefined {
   // 「オープン日は確認中」はそのまま出す（「〜 オープン予定」を付けない）
   if (isCheckingLabel(r.openingLabel)) return r.openingLabel;
   const when = r.openingDate ? formatShortDate(r.openingDate) : r.openingLabel;
   return when ? `${when} オープン予定` : undefined;
+}
+
+/** 今日から見て次の土曜日（今日が土曜なら今日、日曜なら今日）と、その翌日 */
+export function weekendDays(today: string): [string, string] {
+  const d = new Date(`${today}T00:00:00Z`);
+  const dow = d.getUTCDay(); // 0=日
+  const toSat = dow === 0 ? -1 : 6 - dow;
+  const sat = new Date(d);
+  sat.setUTCDate(d.getUTCDate() + toSat);
+  const sun = new Date(sat);
+  sun.setUTCDate(sat.getUTCDate() + 1);
+  return [sat.toISOString().slice(0, 10), sun.toISOString().slice(0, 10)];
+}
+
+/** 今週末（土・日のどちらか）に営業予定のスキー場 */
+export function openThisWeekend(list: Resort[], today: string): Resort[] {
+  const [sat, sun] = weekendDays(today);
+  return list.filter(
+    (r) => statusOn(r, sat) === "open" || statusOn(r, sun) === "open",
+  );
 }

@@ -36,7 +36,9 @@ export function OpenNearbySection({ resort: r }: { resort: Resort }) {
         近くで今滑れるスキー場
       </IconHeading>
       <p className="text-sm leading-[1.8] text-[#4B5563]">
-        {r.name}はまだ滑れません。同じエリア・{r.prefecture}
+        {r.name}は
+        {r.status === "closed" ? "営業していません" : "まだ滑れません"}
+        。同じエリア・{r.prefecture}
         県で営業中のスキー場です。
       </p>
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
