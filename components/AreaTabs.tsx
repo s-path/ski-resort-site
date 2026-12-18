@@ -43,7 +43,11 @@ export function AreaTabs({ resorts }: { resorts: Item[] }) {
         <div
           role="tablist"
           aria-label="県"
-          className="flex flex-wrap gap-1 rounded-full border border-line bg-mist p-1"
+          // スマホでは県を1行に等分して並べる（折り返して2段にしない）。PC はこれまでどおり
+          className="grid w-full gap-1 rounded-full border border-line bg-mist p-1 sm:flex sm:w-auto sm:flex-wrap"
+          style={{
+            gridTemplateColumns: `repeat(${TABS.length}, minmax(0, 1fr))`,
+          }}
         >
           {TABS.map((t) => {
             const on = t.label === tab;
@@ -54,7 +58,7 @@ export function AreaTabs({ resorts }: { resorts: Item[] }) {
                 role="tab"
                 aria-selected={on}
                 onClick={() => setTab(t.label)}
-                className={`chip min-h-10 rounded-full border px-[18px] text-sm font-semibold ${
+                className={`chip min-h-10 whitespace-nowrap rounded-full border px-0 text-sm font-semibold sm:px-[18px] ${
                   on
                     ? "border-navy-700 bg-navy-700 text-white"
                     : "border-transparent text-[#4B5563]"
