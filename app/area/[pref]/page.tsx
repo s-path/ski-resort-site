@@ -7,7 +7,15 @@ import { Panel } from "@/components/Panel";
 import { PrefMap } from "@/components/PrefMap";
 import { areaPagesIn, areaPath } from "@/lib/area-pages";
 import { PREF_PAGES, prefPage, resortsIn } from "@/lib/guides";
-import { isPostponed, type Resort } from "@/lib/resorts";
+import {
+  formatShortDate,
+  isPostponed,
+  openThisWeekend,
+  type Resort,
+  statusOn,
+  weekendDays,
+} from "@/lib/resorts";
+import { todayInTokyo } from "@/lib/site";
 
 type Props = { params: Promise<{ pref: string }> };
 
@@ -77,8 +85,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// オープン予定日を過ぎたら「営業中」に切り替わるよう、6時間ごとに作り直す
-export const revalidate = 21600;
+// オープン予定日の朝に公式で確かめた結果がすぐ出るよう、1時間ごとに作り直す
+export const revalidate = 3600;
 
 export default async function AreaPage({ params }: Props) {
   const { pref } = await params;
@@ -93,6 +101,7 @@ export default async function AreaPage({ params }: Props) {
       lead={description}
       items={items}
     >
+      <AtAGlance items={items} label={p.label} />
       {areaPagesIn(p.slug).length > 0 && (
         <Panel icon="pin" title="エリアで見る">
           <div className="flex flex-wrap gap-2">
@@ -109,7 +118,11 @@ export default async function AreaPage({ params }: Props) {
         </Panel>
       )}
       {groupsOf(items).map((g) => (
-        <section key={g.id} className="flex flex-col gap-4">
+        <section
+          key={g.id}
+          id={g.id}
+          className="flex scroll-mt-4 flex-col gap-4"
+        >
           <IconHeading icon="calendar" count={`${g.items.length}か所`}>
             {g.heading}
           </IconHeading>
@@ -118,5 +131,61 @@ export default async function AreaPage({ params }: Props) {
       ))}
       <PrefMap prefecture={p.prefecture} label={p.label} />
     </GuidePage>
+  );
+}
+
+/** ページの上で「いま滑れる所」「今週末に滑れる所」をひと目で見せる（下の一覧へ飛べる） */
+function AtAGlance({ items, label }: { items: Resort[]; label: string }) {
+  const today = todayInTokyo();
+  const [sat, sun] = weekendDays(today);
+  const weekend = openThisWeekend(items, today);
+  const groups = groupsOf(items);
+  return (
+    <Panel icon="open" title={`${label}県でいま・今週末に滑れるスキー場`}>
+      <div className="flex flex-col gap-3">
+        {weekend.length > 0 ? (
+          <ul className="flex flex-wrap gap-1.5">
+            {weekend.map((r) => {
+              const now = r.status === "open";
+              const note = now
+                ? null
+                : statusOn(r, sat) === "open"
+                  ? r.openingDate && r.openingDate > today
+                    ? `${formatShortDate(r.openingDate)} OPEN`
+                    : "再開"
+                  : `${formatShortDate(sun)}のみ`;
+              return (
+                <li key={r.id}>
+                  <Link
+                    href={`/resorts/${r.id}`}
+                    className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-semibold text-navy-950 hover:border-navy-700"
+                  >
+                    {r.name}
+                    {note && (
+                      <span className="rounded-full bg-[#FEF9C3] px-1.5 text-[10px] font-bold text-[#713F12]">
+                        {note}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="text-sm text-sub">
+            今週末（{formatShortDate(sat)}・{formatShortDate(sun)}
+            ）に営業予定のスキー場はまだありません。
+          </p>
+        )}
+        <p className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+          {groups.map((g) => (
+            <a key={g.id} href={`#${g.id}`} className="tlink text-navy-700">
+              {g.heading.replace(/(の|する)?スキー場$/, "")}（{g.items.length}
+              ）↓
+            </a>
+          ))}
+        </p>
+      </div>
+    </Panel>
   );
 }
