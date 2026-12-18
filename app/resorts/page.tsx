@@ -57,8 +57,10 @@ export default async function ResortsPage({ searchParams }: Props) {
     prefParam && resorts.some((r) => r.prefecture === prefParam)
       ? prefParam
       : undefined;
-  const features: FeatureKey[] = [];
-  if (f && FEATURE_KEYS.has(f)) features.push(f as FeatureKey);
+  // ?f=night,kids のように複数の設備をカンマでつなげられる
+  const features = (f ?? "")
+    .split(",")
+    .filter((k): k is FeatureKey => FEATURE_KEYS.has(k));
 
   return (
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pb-16 pt-6 sm:gap-7 sm:px-6 sm:pb-[88px] sm:pt-10">
