@@ -213,9 +213,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "飯綱",
     status: "planned",
-    openingLabel: "12月下旬",
+    // オープンは12/24（木）予定。積雪・天候で変わる場合あり（公式 iizunaresort.com/news/1292/ 2026-09-25 のお知らせ・トップのバナー「12月24日OPEN予定！」。2026-12-19 確認）
+    openingDate: "2026-12-24",
     stats: [{ label: "コース数", value: "12" }],
     url: "https://iizunaresort.com/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
   }),
 ];
