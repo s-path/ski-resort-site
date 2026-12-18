@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuidePage, ResortList } from "@/components/GuidePage";
+import { OpeningCalendar } from "@/components/OpeningCalendar";
 import { byOpening } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
@@ -32,6 +33,7 @@ export default function OpeningPage() {
         </Link>
         にまとめています。
       </p>
+      <OpeningCalendar items={items} />
       <ResortList items={items} />
     </GuidePage>
   );
