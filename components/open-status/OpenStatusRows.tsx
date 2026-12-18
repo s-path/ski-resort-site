@@ -96,7 +96,7 @@ export function OpenStatusList({
             </span>
             <span className="flex min-w-0 items-center gap-2">
               <span className="flex min-w-0 flex-col items-end gap-1">
-                <OpenBadge status={r.status} />
+                <OpenBadge status={r.status} longClosed={r.longClosed} />
                 <span className="text-right text-xs leading-snug tabular-nums text-sub">
                   {openingDateCell(r)}
                   {dateSuffix(r)}
@@ -190,7 +190,7 @@ export function OpenStatusTable({
                 </span>
               </td>
               <td className="px-5 py-4">
-                <OpenBadge status={r.status} />
+                <OpenBadge status={r.status} longClosed={r.longClosed} />
               </td>
               <td className="px-5 py-4 text-sub">
                 {openingDateCell(r)}

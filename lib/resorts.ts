@@ -233,7 +233,7 @@ export function isPostponed(r: Resort): boolean {
  * 例：「12/3から営業中」「12/19 オープン予定」「一時休業中」
  */
 export function openingSummary(r: Resort): string {
-  const fixed = SUMMARY_TEXT[r.status];
+  const fixed = r.status === "closed" ? closedText(r) : SUMMARY_TEXT[r.status];
   if (fixed) return fixed;
   if (isPostponed(r)) return r.openingLabel ?? "";
   if (r.status === "open" && r.openingDate)
@@ -246,6 +246,7 @@ export function statusLabel(r: Resort): string {
   if (r.status === "planned" && isSightseeingOnlyLabel(r.openingLabel))
     return "観光営業のみ（スキーは未定）";
   if (isPostponed(r)) return r.openingLabel ?? "";
+  if (r.status === "closed") return closedText(r);
   const planned = r.status === "planned" ? plannedText(r) : undefined;
   return STATUS_TEXT[r.status] ?? planned ?? "営業状況 確認中";
 }
@@ -262,6 +263,11 @@ const STATUS_TEXT: Partial<Record<ResortStatus, string>> = {
   paused: "一時休業",
   closed: "今季休業",
 };
+
+/** 今季休業の表示。何シーズンも休業が続いているものは「休業中」 */
+export function closedText(r: Resort): string {
+  return r.longClosed ? "休業中" : "今季休業";
+}
 
 /** 「12/19 オープン予定」「12月中旬 オープン予定」。日付も目安もなければ undefined */
 function plannedText(r: Resort): string | undefined {

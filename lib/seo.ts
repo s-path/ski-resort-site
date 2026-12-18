@@ -20,7 +20,10 @@ const EARLY_DEAL = /早割|前売/;
  * 「早割」は今買える早割・前売り券があるとき、「割引」はそれ以外のお得な買い方があるときだけ
  */
 export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
-  if (r.status === "closed") return `${r.name} 2026-27 今季は営業休止`;
+  if (r.status === "closed")
+    return r.longClosed
+      ? `${r.name} 休業中`
+      : `${r.name} 2026-27 今季は営業休止`;
   const parts = [openingTitlePart(r)];
   // 営業中は「今日滑れるか」を探す人向けに、公式のゲレンデ積雪があれば入れる
   if (r.status === "open" && r.snow) parts.push("積雪");
@@ -92,7 +95,10 @@ export function openingQuestion(r: Resort): string {
 
 /** 今季の営業状況を1文で */
 export function openingSentence(r: Resort) {
-  if (r.status === "closed") return "今季は営業を休止しています。";
+  if (r.status === "closed")
+    return r.longClosed
+      ? "営業を休止しています。"
+      : "今季は営業を休止しています。";
   if (r.status === "paused")
     return "今季は営業を始めていますが、現在は雨や雪不足などで一時休業中です。";
   if (r.status === "open" && r.openingDate)

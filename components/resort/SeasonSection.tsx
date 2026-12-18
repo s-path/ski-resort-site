@@ -30,6 +30,22 @@ export function SeasonSection({
   resort: Resort;
   tickets: TicketInfo | undefined;
 }) {
+  // 何シーズンも休業が続いているスキー場は、今季の営業・料金の欄を出さず、休業中とだけ伝える
+  if (r.longClosed)
+    return (
+      <section className="flex flex-col gap-4">
+        <IconHeading icon="calendar">営業状況</IconHeading>
+        <div className={`${card} flex flex-col gap-2 p-5`}>
+          <span className="text-lg font-bold">
+            <StatusBadge resort={r} />
+          </span>
+          <p className="text-sm leading-[1.8] text-[#4B5563]">
+            {r.name}は{r.prefecture}・{r.areaLabel}
+            のスキー場です。営業を休止しています。
+          </p>
+        </div>
+      </section>
+    );
   return (
     <section className="flex flex-col gap-4">
       <IconHeading icon="calendar">2026-27シーズンの営業</IconHeading>
