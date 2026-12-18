@@ -8,12 +8,15 @@ export function StatusTabs({
   tabs,
   current,
   countOf,
+  openCountOf,
   onSelect,
   meter,
 }: {
   tabs: Tab[];
   current: string;
   countOf: (t: Tab) => number;
+  /** そのタブのうち営業中の数（0 なら出さない） */
+  openCountOf?: (t: Tab) => number;
   onSelect: (key: string) => void;
   /** 自動切り替え中のメーター。止めているときは undefined */
   meter?: { duration: number; running: boolean };
@@ -62,6 +65,13 @@ export function StatusTabs({
             >
               {countOf(t)}
             </span>
+            {(openCountOf?.(t) ?? 0) > 0 && (
+              <span
+                className={`text-[11px] font-bold ${on ? "text-[#BBF7D0]" : "text-[#15803D]"}`}
+              >
+                営業{openCountOf?.(t)}
+              </span>
+            )}
             {on && meter && (
               <span
                 key={current}
