@@ -128,6 +128,11 @@ export function splitInTwo<T>(items: T[]): T[][] {
 
 /** 表の「営業開始」欄の文字 */
 export function openingDateCell(r: Resort): string {
+  // 一時休業中はオープン日ではなく、休業の期限（なければ再開未定）を出す
+  if (r.closure)
+    return r.closure.until
+      ? `${formatShortDate(r.closure.until)}まで休業`
+      : "再開日は未定";
   return r.openingDate
     ? formatShortDate(r.openingDate)
     : (r.openingLabel ?? "—");
