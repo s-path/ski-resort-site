@@ -40,13 +40,14 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdString(WEBSITE_JSON_LD) }}
       />
       <HomeHero />
-      <VideosSection />
-      <TricksSection />
+      {/* シーズン中にいちばん見られる「今週末」「オープン状況」を上に。技の一覧は読み物なので最後に置く */}
       <WeekendSection />
       <OpenSection />
+      <VideosSection />
       <NightSection />
       <AreaSection />
       <SnowSection />
+      <TricksSection />
     </>
   );
 }
