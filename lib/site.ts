@@ -29,6 +29,20 @@ export function todayInTokyo() {
   );
 }
 
+/**
+ * Google AdSense のパブリッシャーID（ca-pub-＋16桁）。サイト運営者（s-path）のアカウントのもので、
+ * ページのHTMLと /ads.txt に出る公開の値。public/ads.txt の pub- 番号と同じにする。
+ * 別のIDで試すときだけ NEXT_PUBLIC_ADSENSE_CLIENT を入れる。"off" を入れるとタグもプライバシーポリシーの項も出さない
+ */
+const ADSENSE_CLIENT = "ca-pub-3030163720098003";
+
+export function adsenseClient() {
+  const v = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
+  if (v === "off") return undefined;
+  const id = v || ADSENSE_CLIENT;
+  return /^ca-pub-\d{16}$/.test(id) ? id : undefined;
+}
+
 /** Google アナリティクス（GA4）の測定ID（G-XXXXXXX）。未設定なら GA のタグもプライバシーポリシーの GA の項も出さない */
 export function gaId() {
   return normalizeGaId(process.env.NEXT_PUBLIC_GA_ID);

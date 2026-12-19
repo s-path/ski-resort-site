@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { amazonTag } from "@/lib/gear";
 import { hotelsEnabled } from "@/lib/hotels";
-import { gaId } from "@/lib/site";
+import { adsenseClient, gaId } from "@/lib/site";
 
 const title = "プライバシーポリシー";
 const description =
-  "SNOWLINE 関東で使っているアクセス解析（Google アナリティクス）、地図の埋め込み、お気に入りの保存、アフィリエイト広告について説明します。";
+  "SNOWLINE 関東で使っているアクセス解析（Google アナリティクス）、地図の埋め込み、お気に入りの保存、アフィリエイト広告、広告の配信（Google AdSense）について説明します。";
 
 export const metadata: Metadata = {
   title,
@@ -151,6 +151,37 @@ export default function PrivacyPage() {
               Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。
             </p>
           )}
+        </Section>
+      )}
+
+      {adsenseClient() && (
+        <Section heading="広告の配信（Google AdSense）">
+          <p>
+            当サイトは、Google の広告サービス「Google
+            AdSense」を利用しています。Google などの第三者配信事業者は Cookie
+            を使い、当サイトやほかのサイトへの過去のアクセス情報にもとづいて広告を配信することがあります。
+          </p>
+          <p>
+            パーソナライズ広告は、Google の
+            <a
+              href="https://adssettings.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tlink font-semibold"
+            >
+              広告設定
+            </a>
+            で無効にできます。Google が広告で情報をどう使うかは、
+            <a
+              href="https://policies.google.com/technologies/ads?hl=ja"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tlink font-semibold"
+            >
+              Google のポリシーと規約（広告）
+            </a>
+            をご覧ください。
+          </p>
         </Section>
       )}
 
