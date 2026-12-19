@@ -550,3 +550,13 @@ h3 {
   background: #94a3b8;
   border-radius: 3px;
 }
+
+/* 広告の枠：広告が返ってくるまでは高さ0にして、空白と「広告」ラベルを見せない。
+   display:none にすると AdSense が枠の横幅を測れず広告を取りに行けないので、幅は残したまま畳む。
+   置き場所はどれも gap-8（32px）の縦並びなので、上下 -16px で前後の間隔を元どおりにする。 */
+.ad-slot:not(:has(ins.adsbygoogle[data-ad-status="filled"])) {
+  height: 0;
+  margin-block: -16px;
+  overflow: hidden;
+  visibility: hidden;
+}
