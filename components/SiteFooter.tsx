@@ -22,6 +22,7 @@ const GROUPS: { title: string; hrefs: string[] }[] = [
     title: "料金・お得",
     hrefs: [
       "/tickets",
+      "/cost",
       "/early-bird",
       "/season-pass",
       "/kids-free",
