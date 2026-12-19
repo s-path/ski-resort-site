@@ -1,5 +1,4 @@
 import {
-  checking,
   POSTPONED_TBD,
   postponed,
   sightseeingOnly,
@@ -30,11 +29,13 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "hakuba",
     areaLabel: "白馬",
-    status: "unknown",
-    openingLabel: checking("12/18はコース・リフトとも運行なし"),
+    status: "planned",
+    // 12/18 予定の営業開始は積雪状況により延期。オープン日は降雪とゲレンデの状況を見て発表（レストランなど一部施設は 12/19 から営業）
+    // （公式 sanosaka.jp「スキー場営業延期のお知らせ」「12月19日からの営業について」2026-12-18。2026-12-19 確認）
+    openingLabel: POSTPONED_TBD,
     tags: ["ナイター"],
     url: "https://sanosaka.jp/",
-    updatedAt: "2026-12-18",
+    updatedAt: "2026-12-19",
   }),
   more({
     id: "iwatake",
