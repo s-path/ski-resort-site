@@ -17,6 +17,7 @@ import kandaShops20261216 from "@/content/videos/2026-12-16-kanda-shops.json";
 import beginner20261217 from "@/content/videos/2026-12-17-beginner.json";
 import train20261218 from "@/content/videos/2026-12-18-train.json";
 import cost20261219 from "@/content/videos/2026-12-19-cost.json";
+import fromSaitamaGunma20261219 from "@/content/videos/2026-12-19-from-saitama-gunma.json";
 import januaryHoliday20261219 from "@/content/videos/2026-12-19-january-holiday.json";
 import school20261219 from "@/content/videos/2026-12-19-school.json";
 import echigoYuzawa20261220 from "@/content/videos/2026-12-20-echigo-yuzawa.json";
@@ -108,6 +109,7 @@ const SPECS: VideoSpec[] = [
   school20261219,
   cost20261219,
   januaryHoliday20261219,
+  fromSaitamaGunma20261219,
   echigoYuzawa20261220,
   hakuba20261221,
   longRun20261222,

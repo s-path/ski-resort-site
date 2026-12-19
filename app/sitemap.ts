@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { AREA_PAGES, areaPath } from "@/lib/area-pages";
+import { FROM_ROUTES, fromRoutePath } from "@/lib/from-routes";
 import { PREF_PAGES } from "@/lib/guides";
 import { resorts } from "@/lib/resorts";
 import { absoluteUrl, todayInTokyo } from "@/lib/site";
@@ -63,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/livecam",
       "/spring",
       "/near-tokyo",
+      ...FROM_ROUTES.map(fromRoutePath),
       "/cost",
       "/videos",
       "/site-map",
