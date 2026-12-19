@@ -1,4 +1,4 @@
-import { POSTPONED_TBD } from "@/lib/opening-labels";
+import { checking, POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -35,12 +35,15 @@ export const MORE_YUZAWA: Resort[] = [
     prefecture: "新潟",
     areaKey: "yuzawa",
     areaLabel: "湯沢",
-    status: "planned",
-    openingDate: "2026-12-19",
+    status: "unknown",
+    // 公式の予定表は「12/19 スキー場オープン」のままだが、当日の営業案内・リフト運行情報は出ていない（公式 park-resort.com/ski/。2026-12-19 確認）
+    openingLabel: checking(
+      "公式の予定は12/19オープン。当日の営業案内は出ていない",
+    ),
     stats: [{ label: "コース数", value: "11" }],
     tags: ["駅から無料バス"],
     url: "https://www.park-resort.com/ski/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-19",
   }),
   more({
     id: "naspa",
