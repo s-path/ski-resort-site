@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Tag } from "@/components/Tag";
 import type { Resort } from "@/lib/resorts";
 import { card } from "./styles";
 
@@ -20,7 +19,7 @@ function SideCard({
   );
 }
 
-/** 詳細ページ右側：リフト・設備（なければ特徴タグ）・アクセス */
+/** 詳細ページ右側：リフト・設備・アクセス（特徴タグはページ上部に出す） */
 export function ResortSidebar({ resort: r }: { resort: Resort }) {
   const d = r.detail;
   return (
@@ -40,7 +39,7 @@ export function ResortSidebar({ resort: r }: { resort: Resort }) {
           </ul>
         </SideCard>
       )}
-      {d?.facilities ? (
+      {d?.facilities && (
         <SideCard title="設備">
           <ul className="flex flex-col gap-2.5 text-sm">
             {d.facilities.map((f) => (
@@ -55,16 +54,6 @@ export function ResortSidebar({ resort: r }: { resort: Resort }) {
             ))}
           </ul>
         </SideCard>
-      ) : (
-        r.tags.length > 0 && (
-          <SideCard title="特徴">
-            <div className="flex flex-wrap gap-2">
-              {r.tags.map((t) => (
-                <Tag key={t} label={t} />
-              ))}
-            </div>
-          </SideCard>
-        )
       )}
       {d?.access && (
         <SideCard title="アクセス" gap="gap-3">

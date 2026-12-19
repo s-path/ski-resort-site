@@ -3631,6 +3631,13 @@ function assertCourseStatusNames(list: ResortCourseStatus[]) {
 }
 assertCourseStatusNames(COURSE_STATUS);
 
+/** コースの滑走状況を確かめている公式ページ（日付は問わない。今日の値がないときの案内に使う） */
+export function courseStatusSource(
+  id: string,
+): ResortCourseStatus["source"] | undefined {
+  return COURSE_STATUS.find((s) => s.resortId === id)?.source;
+}
+
 /** 今日確かめたコースの滑走状況（確認した日が今日でなければ出さない） */
 export function courseStatusFor(
   id: string,

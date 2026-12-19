@@ -15,7 +15,8 @@ export function LiveStreamGrid({
   streams: LiveStream[];
   resortName: string;
 }) {
-  const [open, setOpen] = useState(false);
+  // 隠れるのが1台だけなら、ボタンを押させずに全部見せる
+  const [open, setOpen] = useState(streams.length <= FIRST + 1);
   const rest = streams.length - FIRST;
   return (
     <div className="flex flex-col gap-3">
@@ -29,7 +30,7 @@ export function LiveStreamGrid({
           </div>
         ))}
       </div>
-      {rest > 0 && (
+      {rest > 1 && (
         <button
           type="button"
           aria-expanded={open}

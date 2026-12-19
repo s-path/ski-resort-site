@@ -28,7 +28,11 @@ import { liftHoursFor } from "@/lib/lift-hours";
 import { liveCamsFor } from "@/lib/livecams";
 import { parkingFor } from "@/lib/parking";
 import { getRental } from "@/lib/rentals";
-import { courseStatusFor, coursesFor } from "@/lib/resort-courses";
+import {
+  courseStatusFor,
+  courseStatusSource,
+  coursesFor,
+} from "@/lib/resort-courses";
 import { resortFaqs } from "@/lib/resort-faq";
 import { resortSpecs } from "@/lib/resort-specs";
 import { getResort, resorts } from "@/lib/resorts";
@@ -114,6 +118,8 @@ export default async function ResortPage({ params }: Props) {
           <CourseSection
             data={coursesFor(r.id)}
             status={courseStatusFor(r.id, todayInTokyo())}
+            openToday={r.status === "open"}
+            statusSource={courseStatusSource(r.id)}
           />
           {!r.longClosed && (
             <TicketSection
@@ -131,7 +137,10 @@ export default async function ResortPage({ params }: Props) {
           <ParkingSection parking={parkingFor(r.id)} />
           <GroupSection resort={r} />
           <NearbyHotels resort={r} />
-          <FaqSection faqs={resortFaqs(r, tickets, todayInTokyo())} />
+          <FaqSection
+            faqs={resortFaqs(r, tickets, todayInTokyo())}
+            resortName={r.name}
+          />
         </div>
         <ResortSidebar resort={r} />
       </div>

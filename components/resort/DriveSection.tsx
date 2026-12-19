@@ -5,6 +5,9 @@ import { routeFromUrl } from "@/lib/maps";
 import type { Resort } from "@/lib/resorts";
 import { card } from "./styles";
 
+/** 最初から出す駅の数（近い順）。残りは「ほかの駅からの目安を見る」で開く */
+const SHOW_FIRST = 3;
+
 /** スキー場詳細：主要駅から車で行くときの目安（高速・一般道） */
 export function DriveSection({
   resort,
@@ -18,6 +21,110 @@ export function DriveSection({
   // 近い駅（所要時間が短い順）に並べる。同じ時間なら data/drive.ts の順のまま
   const sorted = [...estimates].sort((a, b) => minutesOf(a) - minutesOf(b));
   const fastest = minutesOf(sorted[0]);
+  const row = (e: DriveEstimate) => {
+    const h = e.highway;
+    const near = minutesOf(e) === fastest;
+    return (
+      <li
+        key={e.station.id}
+        className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-start sm:gap-4 sm:px-5"
+      >
+        {/* 駅名と「最寄り」：スマホは横並び、PCは縦に並べて列の幅を詰める */}
+        <div className="flex shrink-0 items-center gap-2 sm:w-[76px] sm:flex-col sm:items-start sm:gap-1 sm:pt-0.5">
+          <span className="font-bold text-navy-950">{e.station.name}</span>
+          {near && (
+            <span className="rounded-md bg-[#FFFBD1] px-1.5 py-0.5 text-[11px] font-semibold text-[#7A5600]">
+              最寄り
+            </span>
+          )}
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+          <dl className="grid grid-cols-2 gap-3 sm:gap-6">
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-xs text-sub">高速道路を使う</dt>
+              {h ? (
+                <dd className="flex flex-col gap-0.5">
+                  <span className="text-[15px] font-bold tabular-nums text-navy-950">
+                    {formatMinutes(h.minutes)}
+                    <span className="ml-1.5 text-[13px] font-normal text-sub">
+                      {h.km}km
+                    </span>
+                  </span>
+                  <table className="mt-0.5 w-fit whitespace-nowrap text-[13px] tabular-nums text-[#4B5563]">
+                    <caption className="sr-only">
+                      {e.station.name}からの高速料金（ETC・普通車）
+                    </caption>
+                    <thead>
+                      <tr className="text-[11px] text-sub">
+                        <th scope="col" className="pr-3 text-left font-normal">
+                          ETC
+                        </th>
+                        <th scope="col" className="pr-3 text-right font-normal">
+                          平日
+                        </th>
+                        <th scope="col" className="text-right font-normal">
+                          土日祝
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row" className="pr-3 text-left font-normal">
+                          片道
+                        </th>
+                        <td className="pr-3 text-right">{yen(h.toll)}</td>
+                        <td className="text-right">{yen(h.tollWeekend)}</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="pr-3 text-left font-normal">
+                          往復
+                        </th>
+                        <td className="pr-3 text-right">{yen(h.toll * 2)}</td>
+                        <td className="text-right">{yen(h.tollWeekend * 2)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <span className="text-xs text-sub">{h.exit}で降りる</span>
+                </dd>
+              ) : (
+                <dd className="text-[13px] text-[#4B5563]">
+                  一般道とほぼ変わらないため、一般道がおすすめ
+                </dd>
+              )}
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-xs text-sub">一般道だけ</dt>
+              <dd className="text-[15px] font-bold tabular-nums text-navy-950">
+                {formatMinutes(e.local.minutes)}
+                <span className="ml-1.5 text-[13px] font-normal text-sub">
+                  {e.local.km}km
+                </span>
+              </dd>
+            </div>
+          </dl>
+          <a
+            href={routeFromUrl(resort, e.station.name)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn inline-flex w-full items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-2.5 text-left sm:w-fit sm:min-w-[320px]"
+          >
+            <span className="flex min-w-0 flex-col">
+              <span className="text-[13px] font-bold text-navy-950">
+                {e.station.name}から{resort.name}まで
+              </span>
+              <span className="text-xs font-semibold text-navy-700">
+                Googleマップで道のりを見る
+              </span>
+            </span>
+            <span className="shrink-0 text-navy-700">
+              <ExternalIcon />
+            </span>
+            <span className="sr-only">（新しいタブで開く）</span>
+          </a>
+        </div>
+      </li>
+    );
+  };
   return (
     <section className="flex flex-col gap-4" aria-labelledby="drive-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -28,136 +135,22 @@ export function DriveSection({
       </div>
 
       <ul className={`${card} divide-y divide-line overflow-hidden`}>
-        {sorted.map((e) => {
-          const h = e.highway;
-          const near = minutesOf(e) === fastest;
-          return (
-            <li
-              key={e.station.id}
-              className="flex flex-col gap-2 px-4 py-3.5 sm:flex-row sm:items-start sm:gap-4 sm:px-5"
-            >
-              {/* 駅名と「最寄り」：スマホは横並び、PCは縦に並べて列の幅を詰める */}
-              <div className="flex shrink-0 items-center gap-2 sm:w-[76px] sm:flex-col sm:items-start sm:gap-1 sm:pt-0.5">
-                <span className="font-bold text-navy-950">
-                  {e.station.name}
-                </span>
-                {near && (
-                  <span className="rounded-md bg-[#FFFBD1] px-1.5 py-0.5 text-[11px] font-semibold text-[#7A5600]">
-                    最寄り
-                  </span>
-                )}
-              </div>
-              <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-                <dl className="grid grid-cols-2 gap-3 sm:gap-6">
-                  <div className="flex flex-col gap-0.5">
-                    <dt className="text-xs text-sub">高速道路を使う</dt>
-                    {h ? (
-                      <dd className="flex flex-col gap-0.5">
-                        <span className="text-[15px] font-bold tabular-nums text-navy-950">
-                          {formatMinutes(h.minutes)}
-                          <span className="ml-1.5 text-[13px] font-normal text-sub">
-                            {h.km}km
-                          </span>
-                        </span>
-                        <table className="mt-0.5 w-fit whitespace-nowrap text-[13px] tabular-nums text-[#4B5563]">
-                          <caption className="sr-only">
-                            {e.station.name}からの高速料金（ETC・普通車）
-                          </caption>
-                          <thead>
-                            <tr className="text-[11px] text-sub">
-                              <th
-                                scope="col"
-                                className="pr-3 text-left font-normal"
-                              >
-                                ETC
-                              </th>
-                              <th
-                                scope="col"
-                                className="pr-3 text-right font-normal"
-                              >
-                                平日
-                              </th>
-                              <th
-                                scope="col"
-                                className="text-right font-normal"
-                              >
-                                土日祝
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <th
-                                scope="row"
-                                className="pr-3 text-left font-normal"
-                              >
-                                片道
-                              </th>
-                              <td className="pr-3 text-right">{yen(h.toll)}</td>
-                              <td className="text-right">
-                                {yen(h.tollWeekend)}
-                              </td>
-                            </tr>
-                            <tr>
-                              <th
-                                scope="row"
-                                className="pr-3 text-left font-normal"
-                              >
-                                往復
-                              </th>
-                              <td className="pr-3 text-right">
-                                {yen(h.toll * 2)}
-                              </td>
-                              <td className="text-right">
-                                {yen(h.tollWeekend * 2)}
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                        <span className="text-xs text-sub">
-                          {h.exit}で降りる
-                        </span>
-                      </dd>
-                    ) : (
-                      <dd className="text-[13px] text-[#4B5563]">
-                        一般道とほぼ変わらないため、一般道がおすすめ
-                      </dd>
-                    )}
-                  </div>
-                  <div className="flex flex-col gap-0.5">
-                    <dt className="text-xs text-sub">一般道だけ</dt>
-                    <dd className="text-[15px] font-bold tabular-nums text-navy-950">
-                      {formatMinutes(e.local.minutes)}
-                      <span className="ml-1.5 text-[13px] font-normal text-sub">
-                        {e.local.km}km
-                      </span>
-                    </dd>
-                  </div>
-                </dl>
-                <a
-                  href={routeFromUrl(resort, e.station.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn inline-flex w-full items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-2.5 text-left sm:w-fit sm:min-w-[320px]"
-                >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="text-[13px] font-bold text-navy-950">
-                      {e.station.name}から{resort.name}まで
-                    </span>
-                    <span className="text-xs font-semibold text-navy-700">
-                      Googleマップで道のりを見る
-                    </span>
-                  </span>
-                  <span className="shrink-0 text-navy-700">
-                    <ExternalIcon />
-                  </span>
-                  <span className="sr-only">（新しいタブで開く）</span>
-                </a>
-              </div>
-            </li>
-          );
-        })}
+        {sorted.slice(0, SHOW_FIRST).map(row)}
       </ul>
+      {sorted.length > SHOW_FIRST && (
+        // 駅が多いとページが長くなるので、近い順に最初の数駅だけ出し、残りは開いて見る
+        <details className="group flex flex-col gap-3">
+          <summary className="chip flex min-h-11 w-full cursor-pointer list-none items-center justify-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-navy-700 sm:w-fit [&::-webkit-details-marker]:hidden">
+            <span className="group-open:hidden">
+              ほかの駅からの目安を見る（{sorted.length - SHOW_FIRST}駅）
+            </span>
+            <span className="hidden group-open:inline">閉じる</span>
+          </summary>
+          <ul className={`${card} mt-3 divide-y divide-line overflow-hidden`}>
+            {sorted.slice(SHOW_FIRST).map(row)}
+          </ul>
+        </details>
+      )}
 
       <EtcDiscounts />
 
