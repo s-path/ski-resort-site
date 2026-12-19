@@ -341,7 +341,7 @@ export function ResortList({
 }
 
 /**
- * スマホでは perPage 件ずつのブロックに分けて横スクロール（縦に長くなりすぎないように）。
+ * スマホでは最初の perPage 件だけ縦に出し、残りは「残り○件を見る」で開く（縦スクロールと横スワイプが取り合わないように）。
  * PC（sm 以上）は従来どおり1つの一覧で表示する
  */
 export function ResortPager({
@@ -351,33 +351,25 @@ export function ResortPager({
   items: Resort[];
   perPage?: number;
 }) {
-  const pages: Resort[][] = [];
-  for (let i = 0; i < items.length; i += perPage) {
-    pages.push(items.slice(i, i + perPage));
-  }
+  const first = items.slice(0, perPage);
+  const rest = items.slice(perPage);
   return (
     <>
-      <div className="sm:hidden">
-        {pages.length > 1 && (
-          <p className="mb-2 text-xs text-sub">
-            全{items.length}件・横にスワイプ →
-          </p>
-        )}
-        <div className="no-scrollbar -mx-4 flex max-w-[100vw] snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1">
-          {pages.map((page, i) => (
-            <div
-              key={page[0]?.id}
-              className={`flex shrink-0 snap-start flex-col gap-1.5 ${pages.length > 1 ? "w-[86vw]" : "w-full"}`}
-            >
-              <ResortList items={page} compact />
-              {pages.length > 1 && (
-                <p className="text-right text-[11px] tabular-nums text-muted">
-                  {i * perPage + 1}〜{i * perPage + page.length}件目
-                </p>
-              )}
+      <div className="flex flex-col gap-2 sm:hidden">
+        <ResortList items={first} compact />
+        {rest.length > 0 && (
+          <details className="group flex flex-col gap-2">
+            <summary className="chip flex min-h-11 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-navy-700 [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">
+                残り{rest.length}件を見る（全{items.length}件）
+              </span>
+              <span className="hidden group-open:inline">閉じる</span>
+            </summary>
+            <div className="mt-2">
+              <ResortList items={rest} compact />
             </div>
-          ))}
-        </div>
+          </details>
+        )}
       </div>
       <div className="hidden sm:block">
         <ResortList items={items} />

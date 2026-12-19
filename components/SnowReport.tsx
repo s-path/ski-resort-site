@@ -47,7 +47,26 @@ export function SnowAreas({ report }: { report: SnowReport }) {
         <p className="text-sm font-semibold text-navy-950">
           積雪データを取得できませんでした
         </p>
-        <p className="text-xs text-sub">しばらくしてから再度お試しください。</p>
+        <p className="text-xs text-sub">
+          しばらくしてから再度お試しください。いまの積雪は
+          <a
+            href="https://www.jma.go.jp/bosai/amedas/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tlink font-semibold text-navy-700"
+          >
+            気象庁のアメダス
+            <span className="sr-only">（新しいタブで開く）</span>
+          </a>
+          で、各スキー場が発表しているゲレンデ積雪は
+          <Link
+            href="/open-status"
+            className="tlink font-semibold text-navy-700"
+          >
+            オープン状況の一覧
+          </Link>
+          で確かめられます。
+        </p>
       </div>
     );
   }

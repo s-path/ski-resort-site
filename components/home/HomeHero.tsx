@@ -118,13 +118,13 @@ export function HomeHero() {
 
         <div className="flex flex-col gap-1.5">
           <span className="text-[11px] text-sub">よく使う条件</span>
-          {/* 1行に並べ、はみ出す分は横スクロール（スクロールバーは出さない） */}
-          <div className="no-scrollbar -mx-4 flex max-w-[100vw] gap-1.5 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
+          {/* 折り返して全部見せる（横スクロールだと右端の条件に気づきにくいため） */}
+          <div className="flex flex-wrap gap-1.5">
             {QUICK.map((q) => (
               <Link
                 key={q.key}
                 href={`/resorts?f=${q.key}`}
-                className="chip inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-field bg-white px-3 py-1.5 text-xs text-ink"
+                className="chip inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-field bg-white px-3 py-2 text-xs text-ink"
               >
                 <Icon name={q.icon} size={12} className="text-navy-700" />
                 {q.label}

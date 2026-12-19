@@ -142,7 +142,7 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
         onClick={() => setStopped((s) => !s)}
         aria-pressed={stopped}
         aria-label={stopped ? "自動で次の動画へ進める" : "自動で進むのを止める"}
-        className="chip inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line bg-white text-navy-700"
+        className="chip hit inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line bg-white text-navy-700"
       >
         <Icon name={stopped ? "playCircle" : "pause"} size={12} />
       </button>
@@ -156,7 +156,7 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
         {!reduced && order.length > 1 && controls}
         <Link
           href="/videos"
-          className="tlink ml-auto shrink-0 text-sm font-semibold text-navy-700 sm:hidden"
+          className="tlink hit ml-auto shrink-0 text-sm font-semibold text-navy-700 sm:hidden"
         >
           すべて見る →
         </Link>

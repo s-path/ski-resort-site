@@ -50,11 +50,31 @@ export function TrickMarquee() {
       ))}
     </ul>
   );
+  // 流れ続ける帯は止められるようにする（タッチ操作ではマウスを乗せて止めることができないため）。
+  // JS を使わず、チェックボックスの状態で CSS のアニメーションを止める
   return (
-    <div className="marquee-mask overflow-hidden py-2">
-      <div className="marquee-track flex w-max">
-        {row(false)}
-        {row(true)}
+    <div className="flex flex-col">
+      <input
+        type="checkbox"
+        id="trick-marquee-pause"
+        className="marquee-toggle peer sr-only"
+      />
+      <label
+        htmlFor="trick-marquee-pause"
+        className="hit mx-4 flex w-fit cursor-pointer items-center gap-1.5 self-end text-xs font-semibold text-sub peer-focus-visible:outline peer-focus-visible:outline-2 motion-reduce:hidden sm:mx-6"
+      >
+        <span className="marquee-label-run">
+          <span aria-hidden="true">❚❚ </span>流れを止める
+        </span>
+        <span className="marquee-label-stop">
+          <span aria-hidden="true">▶ </span>流れを再開
+        </span>
+      </label>
+      <div className="marquee-mask overflow-hidden py-2">
+        <div className="marquee-track flex w-max">
+          {row(false)}
+          {row(true)}
+        </div>
       </div>
     </div>
   );

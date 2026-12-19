@@ -1,5 +1,6 @@
 import { GEAR_CHECKED_AT } from "./gear";
 import { RENTAL_CHECKED_AT } from "./rentals";
+import { courseStatusFor } from "./resort-courses";
 import { type Resort, resorts } from "./resorts";
 import { SEASON_PASSES_CHECKED_AT } from "./season-passes";
 import { SHOPS_CHECKED_AT } from "./shops";
@@ -19,7 +20,10 @@ const latest = (...dates: (string | undefined)[]) =>
     .sort()
     .at(-1) as string;
 
-/** スキー場の詳細ページ：料金・レンタル・SNS の確認日、個別に直した日、オープン予定日（その日に「営業中」に変わる）のうち最も新しい日 */
+/**
+ * スキー場の詳細ページ：料金・レンタル・SNS の確認日、個別に直した日、オープン予定日（その日に「営業中」に変わる）、
+ * ページに出しているゲレンデ積雪・一時休業・今日のコース滑走状況を確かめた日のうち最も新しい日
+ */
 export function resortUpdatedAt(r: Resort, today = todayInTokyo()) {
   const opened =
     r.openingDate && r.openingDate <= today ? r.openingDate : undefined;
@@ -30,6 +34,9 @@ export function resortUpdatedAt(r: Resort, today = todayInTokyo()) {
     r.updatedAt,
     r.detail?.checkedAt,
     opened,
+    r.snow?.checkedAt.slice(0, 10),
+    r.closure?.checkedAt.slice(0, 10),
+    courseStatusFor(r.id, today)?.checkedAt.slice(0, 10),
   );
 }
 

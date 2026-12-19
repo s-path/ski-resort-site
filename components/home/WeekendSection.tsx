@@ -18,10 +18,23 @@ type Tag = { text: string; bg: string; fg: string };
 const NEW_TAG = { bg: "#FEF9C3", fg: "#713F12" };
 const SUN_TAG = { bg: "#DBEAFE", fg: "#1E3A8A" };
 
+/** 前の日（YYYY-MM-DD） */
+function dayBefore(day: string): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
 function tagOf(r: Resort, today: string, sat: string, sun: string): Tag | null {
   if (statusOn(r, sat) !== "open")
     return { text: `${formatShortDate(sun)}のみ`, ...SUN_TAG };
-  if (statusOn(r, today) === "open") return null;
+  if (statusOn(r, today) === "open") {
+    // 週末の当日にオープン・再開したところは、昨日までと違うことが分かるように札を付ける
+    if (today < sat || statusOn(r, dayBefore(today)) === "open") return null;
+    return r.openingDate === today
+      ? { text: "本日OPEN", ...NEW_TAG }
+      : { text: "本日再開", ...NEW_TAG };
+  }
   // 今は滑れず、週末までに始まる：オープン前ならオープン日、休業中なら再開
   if (r.openingDate && r.openingDate > today)
     return { text: `${formatShortDate(r.openingDate)} OPEN`, ...NEW_TAG };
@@ -35,7 +48,14 @@ function shortName(name: string): string {
 
 /** スマホの2列で、名前とラベルが半分の幅（約165px）に収まらなければ1行を使う */
 function isWide(name: string, tag: Tag | null): boolean {
-  const px = name.length * 13 + (tag ? tag.text.length * 6.5 + 18 : 0) + 42; // 余白・枠・矢印
+  // 札の文字は10px：数字・記号は約6.5px、かなと漢字は約10px
+  const tagPx = tag
+    ? [...tag.text].reduce(
+        (n, ch) => n + (/[\x20-\x7e]/.test(ch) ? 6.5 : 10),
+        0,
+      ) + 18
+    : 0;
+  const px = name.length * 13 + tagPx + 42; // 余白・枠・矢印
   return px > 165;
 }
 

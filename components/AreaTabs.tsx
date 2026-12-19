@@ -109,7 +109,7 @@ export function AreaTabs({ resorts }: { resorts: Item[] }) {
       {prefPage && (
         <Link
           href={`/area/${prefPage.slug}`}
-          className="tlink w-fit text-sm font-semibold text-navy-700"
+          className="tlink hit w-fit text-sm font-semibold text-navy-700"
         >
           {prefPage.label}のスキー場をすべて見る →
         </Link>

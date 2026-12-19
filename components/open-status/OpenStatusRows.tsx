@@ -98,8 +98,14 @@ export function OpenStatusList({
               <span className="flex min-w-0 flex-col items-end gap-1">
                 <OpenBadge status={r.status} longClosed={r.longClosed} />
                 <span className="text-right text-xs leading-snug tabular-nums text-sub">
-                  {openingDateCell(r)}
-                  {dateSuffix(r)}
+                  {/* 延期の理由などの長い文は2行で切る（全文はスキー場のページにある） */}
+                  <span
+                    className="line-clamp-2 max-w-[11em]"
+                    title={openingDateCell(r)}
+                  >
+                    {openingDateCell(r)}
+                    {dateSuffix(r)}
+                  </span>
                   <CheckedNote resort={r} />
                 </span>
               </span>
