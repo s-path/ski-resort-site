@@ -104,6 +104,8 @@ type Props = {
   prefItems?: Resort[];
   /** 県の切り替えの初期表示を、いちばん件数の多い県にする */
   prefInitialFirst?: boolean;
+  /** 県の切り替えの先頭に「営業中」を足し、最初はいま営業中のスキー場だけを見せる（営業中が0か所なら足さない） */
+  prefOpenFirst?: boolean;
   /** リード下の注意書き（スキー場ではないページ用）。省略時は更新日とスキー場の公式確認のお願い */
   note?: ReactNode;
   /** トップと現在のページのあいだに入れるパンくず（例：県のページ） */
@@ -122,6 +124,7 @@ export function GuidePage({
   prefFilter = false,
   prefItems,
   prefInitialFirst = false,
+  prefOpenFirst = false,
   note,
   crumbs = [],
   icon,
@@ -226,6 +229,11 @@ export function GuidePage({
         <PrefFilter
           prefs={countPrefs(prefItems ?? items)}
           initialFirst={prefInitialFirst}
+          openCount={
+            prefOpenFirst
+              ? (prefItems ?? items).filter((r) => r.status === "open").length
+              : 0
+          }
         >
           {children}
         </PrefFilter>
@@ -318,6 +326,7 @@ export function ResortList({
           <li
             key={r.id}
             data-pref={r.prefecture}
+            data-open={r.status === "open" ? "" : undefined}
             className="group relative flex items-center gap-2 py-4 pl-4 pr-2 transition-colors hover:bg-mist sm:gap-4 sm:pl-5 sm:pr-3"
           >
             <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">

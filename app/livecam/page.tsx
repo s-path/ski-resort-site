@@ -45,19 +45,21 @@ export default function LiveCamPage() {
       items={[...withStreams, ...others].map((e) => e.resort)}
       prefFilter
       prefInitialFirst
+      prefOpenFirst
     >
       <section className="flex flex-col gap-4">
         <IconHeading icon="camera" count={`${withStreams.length}か所`}>
           YouTubeで見られるライブカメラ
         </IconHeading>
         <p className="text-xs text-sub">
-          県を選ぶと切り替わります。画像を押すと再生します（音は出ません）。配信は天候や機器の都合で止まっていることがあります。
+          最初は、いま営業中のスキー場のカメラだけを出しています。県や「すべて」を選ぶと切り替わります。画像を押すと再生します（音は出ません）。配信は天候や機器の都合で止まっていることがあります。
         </p>
         <ul className="flex flex-col gap-4">
           {withStreams.map(({ resort: r, cams }) => (
             <li
               key={r.id}
               data-pref={r.prefecture}
+              data-open={r.status === "open" ? "" : undefined}
               className="flex flex-col gap-3 rounded-xl border border-line p-4 sm:p-5"
             >
               <div className="flex flex-col gap-1.5">

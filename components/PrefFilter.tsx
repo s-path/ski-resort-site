@@ -7,27 +7,38 @@ import type { PrefCount } from "@/lib/prefCount";
 /**
  * 特集ページのカードを県で切り替える。
  * カード（li など）に data-pref="群馬" を付けておくと、選んだ県以外を CSS で隠す（globals.css の [data-pref-sel]）。
+ * カードに data-open を付けて openCount を渡すと、先頭に「営業中」のチップが付く（[data-pref-sel="open"]）。
  * チップは件数の多い順、「すべて」は最後。初期選択は「すべて」（initialFirst なら件数のいちばん多い県）。
  */
 export function PrefFilter({
   prefs,
   initialFirst = false,
+  openCount = 0,
   children,
 }: {
   prefs: PrefCount[];
   /** 初期表示をいちばん件数の多い県にする（「すべて」だと長くなりすぎるページ用） */
   initialFirst?: boolean;
+  /**
+   * いま営業中のスキー場の数。1以上なら先頭に「営業中」のチップを足し、最初はそれを選ぶ
+   * （カードには data-open を付けておく）
+   */
+  openCount?: number;
   children: ReactNode;
 }) {
   const [sel, setSel] = useState<string>(
-    initialFirst ? (prefs[0]?.pref ?? "") : "",
+    openCount > 0 ? "open" : initialFirst ? (prefs[0]?.pref ?? "") : "",
   );
   // 1県だけなら切り替える意味がないので、チップを出さずにそのまま表示
   if (prefs.length < 2) return <>{children}</>;
   // 初期表示は「すべて」（ランキングの上位が隠れないように）
   const current = sel || "all";
   const total = prefs.reduce((n, p) => n + p.count, 0);
-  const chips = [...prefs, { pref: "all", count: total }];
+  const chips = [
+    ...(openCount > 0 ? [{ pref: "open", count: openCount }] : []),
+    ...prefs,
+    { pref: "all", count: total },
+  ];
   const half = chips.length > 4 ? Math.ceil(chips.length / 2) : chips.length;
   const rows = [chips.slice(0, half), chips.slice(half)].filter(
     (r) => r.length > 0,
@@ -53,7 +64,11 @@ export function PrefFilter({
                         : "border-line bg-white text-[#4B5563]"
                     }`}
                   >
-                    {c.pref === "all" ? "すべて" : c.pref}
+                    {c.pref === "all"
+                      ? "すべて"
+                      : c.pref === "open"
+                        ? "営業中"
+                        : c.pref}
                     <span className="chip-count text-[11px] font-medium tabular-nums text-sub">
                       {c.count}
                     </span>
