@@ -22,33 +22,53 @@ export function LiveCamSection({
       {streams.length > 0 && (
         <LiveStreamGrid streams={streams} resortName={resortName} />
       )}
-      <ul className="flex flex-col gap-2">
-        {cams.map((c) => (
-          <li key={c.url}>
-            <a
-              href={c.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${card} btn flex items-center gap-3 bg-white px-4 py-3`}
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-mist text-navy-700">
-                <Icon name="camera" size={18} />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-sm font-bold text-navy-950">
-                  ライブカメラでゲレンデを見る
+      {streams.length > 0 ? (
+        // ページ内で見られる配信があるときは、公式のカメラページは控えめなリンクにする（大きなカードが続かないように）
+        <ul className="flex flex-col gap-1">
+          {cams.map((c) => (
+            <li key={c.url}>
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tlink hit inline-flex items-center gap-1 text-[13px] font-semibold text-navy-700"
+              >
+                公式サイトで見る：{c.label}
+                <ExternalIcon />
+                <span className="sr-only">（新しいタブで開く）</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {cams.map((c) => (
+            <li key={c.url}>
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${card} btn flex items-center gap-3 bg-white px-4 py-3`}
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-mist text-navy-700">
+                  <Icon name="camera" size={18} />
                 </span>
-                <span className="text-xs text-sub">
-                  公式サイト：{c.label}
-                  {c.note ? `。${c.note}` : ""}
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="text-sm font-bold text-navy-950">
+                    ライブカメラでゲレンデを見る
+                  </span>
+                  <span className="text-xs text-sub">
+                    公式サイト：{c.label}
+                    {c.note ? `。${c.note}` : ""}
+                  </span>
                 </span>
-              </span>
-              <ExternalIcon />
-              <span className="sr-only">（新しいタブで開く）</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+                <ExternalIcon />
+                <span className="sr-only">（新しいタブで開く）</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       <p className="text-[11px] text-muted">
         <time dateTime={cams[0].checkedAt}>
           {formatJaDate(cams[0].checkedAt)}

@@ -7,6 +7,17 @@ import { formatJaDate } from "@/lib/site";
 import { card } from "./styles";
 
 /** ゲレンデ情報：解説・数字・コースレベル・主要駅から車の目安・出典 */
+/**
+ * 表の最後のマスを残りの幅いっぱいに広げ、右下に空きマスが出ないようにする
+ * （スマホは2列、PC は3列）
+ */
+function lastCellSpan(i: number, n: number): string {
+  if (i !== n - 1) return "";
+  const sp = n % 2 === 1 ? "col-span-2" : "";
+  const pc = ["sm:col-span-1", "sm:col-span-3", "sm:col-span-2"][n % 3];
+  return `${sp} ${pc}`;
+}
+
 export function SpecsSection({
   resort: r,
   specs,
@@ -30,10 +41,10 @@ export function SpecsSection({
         <dl
           className={`${card} grid grid-cols-2 overflow-hidden sm:grid-cols-3`}
         >
-          {specs.map((s) => (
+          {specs.map((s, i) => (
             <div
               key={s.label}
-              className="-mb-px -mr-px border-b border-r border-line p-5"
+              className={`-mb-px -mr-px border-b border-r border-line p-5 ${lastCellSpan(i, specs.length)}`}
             >
               <dt className="text-xs text-sub">{s.label}</dt>
               <dd className="mt-1.5 text-lg font-bold tabular-nums">

@@ -58,10 +58,16 @@ const levelsOf = (c: Course): CourseLevel[] =>
 export function CourseSection({
   data,
   status,
+  openToday = false,
+  statusSource,
 }: {
   data?: ResortCourses;
   /** 今日の滑走状況（今日確かめたものがあるときだけ渡す） */
   status?: ResortCourseStatus;
+  /** 今日営業しているか。営業中で今日の滑走状況がないときは「未確認」と案内する */
+  openToday?: boolean;
+  /** 滑走状況を確かめている公式ページ（未確認の案内のリンク先） */
+  statusSource?: ResortCourseStatus["source"];
 }) {
   if (!data || data.courses.length === 0) return null;
   const { courses } = data;
@@ -183,6 +189,28 @@ export function CourseSection({
         >
           残り{courses.length - SHOWN}本も見る
         </label>
+      )}
+      {!status && openToday && (
+        <p className="rounded-lg bg-mist px-3 py-2 text-xs leading-[1.7] text-sub">
+          今日のコースごとの滑走状況は、まだ公式で確認できていません（1日2回・朝と昼に確認しています）。
+          {statusSource ? (
+            <>
+              最新の状況は
+              <a
+                href={statusSource.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tlink font-semibold text-navy-700"
+              >
+                {statusSource.label}
+                <span className="sr-only">（新しいタブで開く）</span>
+              </a>
+              で確かめてください。
+            </>
+          ) : (
+            "最新の状況は公式のゲレンデ情報で確かめてください。"
+          )}
+        </p>
       )}
       {status && (
         <p className="text-xs leading-[1.7] text-sub">

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ExternalIcon, PrefChip, StatusBadge } from "@/components/Badges";
-import { CopyUrlButton } from "@/components/CopyUrlButton";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ShareButton } from "@/components/ShareButton";
 import { SnsLinks } from "@/components/SnsLinks";
+import { Tag } from "@/components/Tag";
 import { areaPathFor } from "@/lib/area-pages";
 import type { Resort } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
@@ -46,27 +46,37 @@ export function ResortHero({ resort: r, description, updatedAt }: Props) {
             <p className="max-w-[640px] text-[15px] leading-[1.8] text-sub">
               {description}
             </p>
+            {/* 特徴（ゴンドラ・ナイターなど）は名前のすぐ下に出し、最初に目に入るようにする */}
+            {r.tags.length > 0 && (
+              <ul aria-label="特徴" className="flex flex-wrap gap-1.5">
+                {r.tags.map((t) => (
+                  <li key={t}>
+                    <Tag label={t} />
+                  </li>
+                ))}
+              </ul>
+            )}
             <p className="text-xs text-sub">
               <time dateTime={updatedAt}>{formatJaDate(updatedAt)}</time>
               更新
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <FavoriteButton id={r.id} />
-            <ShareButton title={`${r.name}｜オープン日・営業状況`} />
+          {/* いちばん使う「公式サイトで確認」を先頭に（スマホは横いっぱい）。共有はページの共有1つにまとめる */}
+          <div className="flex w-full flex-wrap gap-3 sm:w-auto">
             {r.url && (
               <a
                 href={r.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn inline-flex h-11 items-center gap-2 rounded-lg bg-navy-700 px-[18px] text-sm font-semibold text-white"
+                className="btn inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-navy-700 px-[18px] text-sm font-semibold text-white sm:w-auto"
               >
                 公式サイトで確認
                 <ExternalIcon />
                 <span className="sr-only">（新しいタブで開く）</span>
               </a>
             )}
-            {r.url && <CopyUrlButton url={r.url} />}
+            <FavoriteButton id={r.id} />
+            <ShareButton title={`${r.name}｜オープン日・営業状況`} />
             {r.links?.map((l) => (
               <a
                 key={l.url}
