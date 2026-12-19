@@ -296,6 +296,17 @@ tbody tr:hover {
 .marquee-mask:focus-within .marquee-track {
   animation-play-state: paused;
 }
+/* 「流れを止める」（TrickMarquee のチェックボックス）で止める */
+.marquee-toggle:checked ~ .marquee-mask .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-label-stop,
+.marquee-toggle:checked ~ label .marquee-label-run {
+  display: none;
+}
+.marquee-toggle:checked ~ label .marquee-label-stop {
+  display: inline;
+}
 .marquee-mask {
   mask-image: linear-gradient(
     to right,
