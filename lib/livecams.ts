@@ -52,7 +52,8 @@ export const STREAM_COUNT = STREAM_CAMS.reduce(
 
 /** 埋め込みのURL（プライバシー強化モード。押したときだけ読み込む） */
 export function streamEmbedUrl(s: LiveStream): string {
-  const q = "autoplay=1&mute=1&playsinline=1&rel=0";
+  // enablejsapi=1：再生できないときのエラーを受け取るため（components/LiveStreamCard.tsx）
+  const q = "autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1";
   if (s.videoId)
     return `https://www.youtube-nocookie.com/embed/${s.videoId}?${q}`;
   if (s.channelId)
