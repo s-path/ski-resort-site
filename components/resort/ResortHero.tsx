@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ExternalIcon, PrefChip, StatusBadge } from "@/components/Badges";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { Icon } from "@/components/Icons";
 import { ShareButton } from "@/components/ShareButton";
 import { SnsLinks } from "@/components/SnsLinks";
 import { Tag } from "@/components/Tag";
 import { areaPathFor } from "@/lib/area-pages";
+import { routeLabel, routeUrl } from "@/lib/maps";
 import type { Resort } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
 import { getSns } from "@/lib/sns";
@@ -75,6 +77,17 @@ export function ResortHero({ resort: r, description, updatedAt }: Props) {
                 <span className="sr-only">（新しいタブで開く）</span>
               </a>
             )}
+            {/* 自分の所からどう行くかをすぐ見られるように、現在地からの道のりも上に置く */}
+            <a
+              href={routeUrl(r)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="chip inline-flex min-h-11 w-full items-center gap-2 rounded-lg border border-navy-700 bg-white px-[18px] py-2 text-left text-sm font-semibold leading-snug text-navy-700 sm:w-auto"
+            >
+              <Icon name="pin" size={16} className="shrink-0" />
+              <span className="min-w-0">{routeLabel(r)}</span>
+              <span className="sr-only">（新しいタブで開く）</span>
+            </a>
             <FavoriteButton id={r.id} />
             <ShareButton title={`${r.name}｜オープン日・営業状況`} />
             {r.links?.map((l) => (

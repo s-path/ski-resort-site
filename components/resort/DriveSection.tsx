@@ -1,7 +1,7 @@
 import { ExternalIcon } from "@/components/Badges";
 import { IconHeading } from "@/components/IconHeading";
 import { type DriveEstimate, formatMinutes, yen } from "@/lib/drive";
-import { routeFromUrl } from "@/lib/maps";
+import { routeFromUrl, routeLabel, routeUrl } from "@/lib/maps";
 import type { Resort } from "@/lib/resorts";
 import { card } from "./styles";
 
@@ -133,6 +133,20 @@ export function DriveSection({
         </IconHeading>
         <span className="text-xs text-sub">所要時間・高速料金の目安</span>
       </div>
+
+      {/* 現在地からの道のり（駅ごとのボタンの前に置く） */}
+      <a
+        href={routeUrl(resort)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-lg bg-navy-700 px-4 py-2.5 text-left text-sm font-semibold leading-snug text-white sm:w-fit"
+      >
+        <span className="min-w-0">{routeLabel(resort)}</span>
+        <span className="shrink-0">
+          <ExternalIcon />
+        </span>
+        <span className="sr-only">（新しいタブで開く）</span>
+      </a>
 
       <ul className={`${card} divide-y divide-line overflow-hidden`}>
         {sorted.slice(0, SHOW_FIRST).map(row)}

@@ -13,6 +13,11 @@ export function routeUrl(r: Resort) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery(r))}`;
 }
 
+/** 現在地からの道のりを開くボタン・リンクの文言（サイト内で同じ文言にそろえる） */
+export function routeLabel(r: Pick<Resort, "name">) {
+  return `現在地から${r.name}までの道のりをGoogleマップで見る`;
+}
+
 /** Googleマップで、指定した場所（駅など）からスキー場までの車のルートを開くURL */
 export function routeFromUrl(r: Resort, origin: string) {
   const q = new URLSearchParams({
