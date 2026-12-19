@@ -89,28 +89,29 @@ export function HomeHero() {
         </div>
 
         {/* 検索はスキー場一覧ページで行う（スマホでは絞り込みパネルを閉じた状態で表示。PCは常に表示） */}
+        {/* 検索とライブカメラは横に並べる。スマホは半分ずつの幅にし、収まるよう矢印を省く（幅320pxなど、並ばない端末では縦に折り返す） */}
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/resorts"
-            className="btn inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
+            className="btn inline-flex h-9 min-w-[160px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-field bg-white px-2 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)] sm:w-fit sm:min-w-0 sm:flex-none sm:justify-start sm:gap-1.5 sm:px-3.5"
           >
             <Icon name="search" size={14} />
             条件でスキー場を検索
-            <span aria-hidden="true" className="text-sub">
+            <span aria-hidden="true" className="hidden text-sub sm:inline">
               →
             </span>
           </Link>
           {/* 公式ライブカメラの一覧（その日のゲレンデを見に来る人の入口） */}
           <Link
             href="/livecam"
-            className="btn inline-flex h-9 w-fit items-center gap-1.5 rounded-lg border border-field bg-white px-3.5 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)]"
+            className="btn inline-flex h-9 min-w-[160px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-field bg-white px-2 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)] sm:w-fit sm:min-w-0 sm:flex-none sm:justify-start sm:gap-1.5 sm:px-3.5"
           >
             <span className="inline-flex items-center gap-1 rounded bg-[#E5484D] px-1 py-px text-[10px] font-bold tracking-wide text-white">
               <span className="h-1 w-1 rounded-full bg-white" />
               LIVE
             </span>
             ライブカメラを見る
-            <span aria-hidden="true" className="text-sub">
+            <span aria-hidden="true" className="hidden text-sub sm:inline">
               →
             </span>
           </Link>
