@@ -1,4 +1,4 @@
-import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -51,9 +51,10 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     // 積雪が十分でないため 12/19（土）の営業開始を見送り。最短で 12/20（日）のオープンを目指すが確定ではない（公式 alpenblick-resort.com/ski/26-27open 2026-12-15 更新。2026-12-19 確認）
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-20",
     status: "planned",
-    openingLabel: postponed("最短12/20を目指す・未確定"),
+    // 積雪が足りず営業開始日は未定（公式 https://alpenblick-resort.com/ski/26-27open 12/18更新。2026-12-20 確認）
+    openingLabel: POSTPONED_TBD,
     tags: ["キッズパーク", "温泉"],
     url: "https://alpenblick-resort.com/",
   }),
