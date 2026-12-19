@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AdSlot } from "@/components/AdSlot";
 import { NearbyHotels } from "@/components/NearbyHotels";
 import { RentalSection } from "@/components/RentalSection";
 import { ResortMap } from "@/components/ResortMap";
@@ -45,7 +46,7 @@ import {
   resortTitle,
 } from "@/lib/seo";
 import { shuttlesFor } from "@/lib/shuttles";
-import { todayInTokyo } from "@/lib/site";
+import { adsenseClient, todayInTokyo } from "@/lib/site";
 import { getTickets } from "@/lib/tickets";
 import { trainRoutesFor } from "@/lib/trains";
 import { resortUpdatedAt } from "@/lib/updated";
@@ -109,6 +110,7 @@ export default async function ResortPage({ params }: Props) {
           <SeasonSection resort={r} tickets={tickets} />
           <OpenNearbySection resort={r} />
           <HistorySection resortId={r.id} />
+          <AdSlot place="resortMid" client={adsenseClient()} />
           <LiveCamSection cams={liveCamsFor(r.id)} resortName={r.name} />
           <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
@@ -137,6 +139,7 @@ export default async function ResortPage({ params }: Props) {
           <ParkingSection parking={parkingFor(r.id)} />
           <GroupSection resort={r} />
           <NearbyHotels resort={r} />
+          <AdSlot place="resortBottom" client={adsenseClient()} />
           <FaqSection
             faqs={resortFaqs(r, tickets, todayInTokyo())}
             resortName={r.name}

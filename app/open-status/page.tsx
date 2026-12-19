@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AdSlot } from "@/components/AdSlot";
 import { GuidePage, ResortPager } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { Icon, type IconName } from "@/components/Icons";
@@ -13,7 +14,7 @@ import {
   resorts,
 } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
-import { todayInTokyo } from "@/lib/site";
+import { adsenseClient, todayInTokyo } from "@/lib/site";
 import { publishedVideos } from "@/lib/videos";
 
 /** ページの見出し（h1）。検索結果に出すタイトルは SEO_TITLE */
@@ -198,6 +199,7 @@ export default function OpenStatusPage() {
         </section>
       )}
 
+      <AdSlot place="openStatusTop" client={adsenseClient()} />
       <Section
         id="this-week"
         icon="calendar"
@@ -214,6 +216,7 @@ export default function OpenStatusPage() {
         items={open}
         empty="いま営業中のスキー場はありません。"
       />
+      <AdSlot place="openStatusMid" client={adsenseClient()} />
       <Section
         id="later"
         icon="clock"
