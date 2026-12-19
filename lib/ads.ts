@@ -5,7 +5,7 @@
 // 場所ごとに成績を分けて見たくなったら、AD_SLOTS にその場所だけ別のIDを入れる。
 
 /** すべての場所で使う広告ユニットのID（数字だけ）。空なら広告の枠は出ない */
-export const AD_SLOT_DEFAULT = "";
+export const AD_SLOT_DEFAULT = "9678192111";
 
 export const AD_PLACES = {
   /** オープン状況：件数のまとめの下（一覧の前） */
