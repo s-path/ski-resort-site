@@ -1,5 +1,5 @@
 import {
-  OPENING_CHECKING,
+  checking,
   POSTPONED_TBD,
   postponed,
   sightseeingOnly,
@@ -212,8 +212,10 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "群馬",
     areaKey: "kusatsu",
     areaLabel: "草津",
-    status: "unknown",
-    openingLabel: OPENING_CHECKING,
+    status: "planned",
+    // 12/18 予定のゲレンデオープンは積雪不足で延期。営業開始日は決まり次第発表（パルスゴンドラなどは営業）
+    // （公式 932-onsen.com/winter/news/840.php 2026-12-16 のお知らせ。2026-12-19 確認）
+    openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
       { label: "ロングラン", value: "4 km" },
@@ -222,7 +224,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "温泉", "キッズパーク"],
     url: "https://www.932-onsen.com/winter/",
-    updatedAt: "2026-12-18",
+    updatedAt: "2026-12-19",
   },
   {
     id: "manza",
@@ -231,7 +233,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "万座",
     status: "planned",
+    // 12/19 オープン。8:00 現在 コース1/14・リフト1/4（公式 princehotels.co.jp/ski/manza/winter/ 本日のゲレンデ情報。2026-12-19 確認）
     openingDate: "2026-12-19",
+    updatedAt: "2026-12-19",
     stats: [
       SNOW,
       { label: "標高", value: "1,800 m" },
@@ -331,8 +335,10 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "栃木",
     areaKey: "nasu",
     areaLabel: "日光",
-    status: "planned",
-    openingDate: "2026-12-19",
+    status: "unknown",
+    // 12/19 オープン予定だったが、公式の「今日のコンディション」「滑走可能コース」が 12/19 は調整中で、営業を確かめられない（公式 edelsnow.com。2026-12-19 確認）
+    openingLabel: checking("12/19は公式のゲレンデ情報が調整中"),
+    updatedAt: "2026-12-19",
     stats: [
       SNOW,
       { label: "コース数", value: "10" },
@@ -409,8 +415,8 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingDate: "2026-12-19",
     url: "https://misaka.kamuisp.com/",
-    // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    // 12/19 オープン。第1ペアリフト運行・レインボーコースのみ・積雪30cm（公式 misaka.kamuisp.com 本日のリフト運行状況。2026-12-19 確認）
+    updatedAt: "2026-12-19",
     stats: [
       SNOW,
       { label: "標高", value: "850–1,050 m" },

@@ -1,4 +1,4 @@
-import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
+import { checking, POSTPONED_TBD, postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -253,10 +253,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     prefecture: "福島",
     areaKey: "okuaizu",
     areaLabel: "只見",
-    status: "planned",
-    // ゲレンデオープンは 12/19（土）予定（公式 tadamikousya.sakura.ne.jp/ski/。2026-12-12 確認）
-    openingDate: "2026-12-19",
-    updatedAt: "2026-12-12",
+    status: "unknown",
+    // 公式は「ゲレンデオープンは 12/19（土）を予定」のままで、当日オープンしたかは出ていない（公式 tadamikousya.sakura.ne.jp/ski/。2026-12-19 確認）
+    openingLabel: checking("公式は「12/19オープン予定」のまま"),
+    updatedAt: "2026-12-19",
     url: "https://tadamikousya.sakura.ne.jp/ski/",
   }),
   more({
