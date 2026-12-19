@@ -150,10 +150,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "shiga",
     areaLabel: "北志賀",
     status: "planned",
-    openingDate: "2026-12-23",
+    // 12/23予定のオープンは積雪がないため延期、12/26（土）予定に（公式 2026-12-19付「オープン延期のお知らせ」。2026-12-20 確認）
+    openingDate: "2026-12-26",
     tags: ["スノーパーク", "キッズパーク"],
     url: "https://x-jam.jp/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-20",
   }),
   more({
     id: "yomase",
@@ -162,10 +163,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "shiga",
     areaLabel: "北志賀",
     status: "planned",
-    openingDate: "2026-12-23",
+    // 12/23予定のオープンは積雪がないため延期、12/26（土）予定に（公式 2026-12-19付「オープン延期のお知らせ」。2026-12-20 確認）
+    openingDate: "2026-12-26",
     tags: ["温泉"],
     url: "https://x-jam.jp/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-20",
   }),
   more({
     id: "komaruyama",
