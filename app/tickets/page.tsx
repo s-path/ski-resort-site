@@ -11,9 +11,9 @@ import { pageMetadata } from "@/lib/seo";
 import { todayInTokyo } from "@/lib/site";
 import { activeDeals, adultPriceLabel } from "@/lib/tickets";
 
-const title = "リフト券の料金比較【2026-27】関東から行けるスキー場を安い順に";
+const title = "リフト券が安いスキー場【2026-27】関東の1日券を安い順に比較";
 const description =
-  "関東から行けるスキー場のリフト1日券の料金を安い順に比較。大人・こどもの料金、早割やWeb割の有無もまとめています。安く滑りたいときのリフト券の選び方も紹介。";
+  "関東から行けるスキー場で、リフト券が安いのはどこ？大人1日券の料金を安い順に比較し、安いスキー場トップ5と県ごとのいちばん安いスキー場をまとめました。こどもの料金、早割・Web割の有無、リフト券を安く買うコツも紹介。";
 
 export const metadata: Metadata = pageMetadata("/tickets", title, description);
 
@@ -30,6 +30,12 @@ export default function TicketsPage() {
   const rows = resortsByAdultPrice();
   const deals = earlyBirdDeals(today);
   const cheapest = rows[0];
+  const top5 = rows.slice(0, 5);
+  // 県ごとのいちばん安いスキー場（rows は安い順なので、県が最初に出てきた行がその県の最安）
+  const byPref = rows.filter(
+    (x, i) =>
+      rows.findIndex((y) => y.resort.prefecture === x.resort.prefecture) === i,
+  );
   return (
     <GuidePage
       path="/tickets"
@@ -58,6 +64,77 @@ export default function TicketsPage() {
         </Link>
       </div>
 
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-bold text-navy-950">
+          リフト券が安いスキー場トップ5
+        </h2>
+        <ol className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {top5.map(({ resort: r, tickets: t }, i) => (
+            // スマホは2列なので、1位だけ横いっぱいにして5件で空きマスが出ないようにする
+            <li
+              key={r.id}
+              className={i === 0 ? "col-span-2 sm:col-span-1" : ""}
+            >
+              <Link
+                href={`/resorts/${r.id}`}
+                className="chip flex h-full flex-col gap-1 rounded-xl border border-line bg-white p-3"
+              >
+                <span className="text-xs font-bold text-navy-700">
+                  {i + 1}位
+                </span>
+                <span className="text-sm font-bold leading-snug text-navy-950">
+                  {r.group ?? r.name}
+                </span>
+                <span className="text-[15px] font-bold tabular-nums text-navy-950">
+                  {adultPriceLabel(t)}
+                </span>
+                <span className="text-xs text-sub">
+                  {r.prefecture}・{r.areaLabel}
+                  {SEASON_LABEL[t.season].short &&
+                    `（${SEASON_LABEL[t.season].short}）`}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-bold text-navy-950">
+          県ごとのいちばん安いスキー場
+        </h2>
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {byPref.map(({ resort: r, tickets: t }) => (
+            <li key={r.id}>
+              <Link
+                href={`/resorts/${r.id}`}
+                className="chip flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3"
+              >
+                <span className="flex min-w-0 flex-col items-start gap-0.5">
+                  <PrefChip prefecture={r.prefecture} />
+                  <span className="truncate text-sm font-bold text-navy-950">
+                    {r.group ?? r.name}
+                  </span>
+                </span>
+                <span className="shrink-0 text-sm font-bold tabular-nums text-navy-950">
+                  {adultPriceLabel(t)}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-sub">
+          往復の高速代も足した「1日の費用」で比べるなら
+          <Link href="/cost" className="tlink font-semibold">
+            スキー・スノボ1日の費用（総額で比較）
+          </Link>
+          へ。
+        </p>
+      </section>
+
+      <h2 className="text-lg font-bold text-navy-950">
+        全{rows.length}か所のリフト券（大人1日券が安い順）
+      </h2>
       <div className="overflow-hidden rounded-xl border border-line">
         <table className="w-full text-sm">
           <caption className="sr-only">
