@@ -10,9 +10,9 @@ import { type Resort, resorts } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
 import { formatJaDate } from "@/lib/site";
 
-const title = "東京から近いスキー場【2026-27】車で日帰りできる順";
+const title = "関東から日帰りできるスキー場【2026-27】東京から車で近い順";
 const description =
-  "東京駅から車で行きやすいスキー場を、所要時間の目安が短い順にまとめました。2時間30分・3時間・3時間30分以内に分け、降りるIC・土日祝の高速代（往復）・大宮駅からの時間も一覧で比べられます。";
+  "関東から日帰りで行けるスキー場を、東京駅から車で行く所要時間の目安が短い順にまとめました。2時間30分・3時間・3時間30分以内に分け、降りるIC・土日祝の高速代（往復）・大宮駅からの時間も比べられます。日帰りのコツと電車で行ける所も紹介。";
 
 export const metadata: Metadata = pageMetadata(
   "/near-tokyo",
@@ -97,7 +97,7 @@ export default function NearTokyoPage() {
     <GuidePage
       path="/near-tokyo"
       title={title}
-      lead={`東京駅から車で行くときの所要時間の目安が短い順に、3時間30分以内のスキー場${listed.length}か所を並べました。3時間以内は${within3h}か所${nearest ? `で、いちばん近いのは${nearest.resort.name}（約${formatMinutes(nearest.minutes)}）` : ""}です。どれも渋滞や雪道を含まない目安なので、土日の朝夕は1〜2時間ほど余裕をみてください。`}
+      lead={`関東から日帰りしやすいスキー場として、東京駅から車で行くときの所要時間の目安が短い順に、3時間30分以内のスキー場${listed.length}か所を並べました。3時間以内は${within3h}か所${nearest ? `で、いちばん近いのは${nearest.resort.name}（約${formatMinutes(nearest.minutes)}）` : ""}です。どれも渋滞や雪道を含まない目安なので、土日の朝夕は1〜2時間ほど余裕をみてください。`}
       items={listed.map((x) => x.resort)}
       prefFilter
     >
@@ -155,13 +155,27 @@ export default function NearTokyoPage() {
         <p className="text-xs text-sub">2026年12月10日にNEXCOの発表で確認</p>
       </Panel>
 
-      <Panel icon="train" title="車がないときは">
+      <Panel icon="train" title="車がないときは（電車で日帰り）">
         <p className="text-sm leading-[1.8] text-[#4B5563]">
-          駅から無料のバスが出ているスキー場もあります。
+          新幹線の駅から近いスキー場なら、電車でも日帰りできます。東京駅からの時間は
+          <Link href="/train" className="tlink font-semibold">
+            電車で行けるスキー場
+          </Link>
+          に、駅から無料のバスが出ているところは
           <Link href="/shuttle" className="tlink font-semibold">
             シャトルバスで行けるスキー場
           </Link>
           にまとめています。
+        </p>
+      </Panel>
+
+      <Panel icon="deal" title="日帰りの費用を比べるなら">
+        <p className="text-sm leading-[1.8] text-[#4B5563]">
+          リフト券と往復の高速代を足した「1日に最低かかる額」で比べると、近いのに安い所、遠いけれど合計は変わらない所が分かります。
+          <Link href="/cost" className="tlink font-semibold">
+            スキー・スノボ1日の費用（総額で比較）
+          </Link>
+          を見てください。
         </p>
       </Panel>
 
