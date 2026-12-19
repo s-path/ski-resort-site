@@ -48,5 +48,6 @@
 ## 広告（Google AdSense）
 
 - 広告の枠は `components/AdSlot.tsx`、置く場所と広告ユニットのIDは `lib/ads.ts`。IDが空の間は何も出ない
+- 広告が返ってこない間は枠ごと畳む（`app/globals.css` の `.ad-slot`。gap-8 の縦並びに置く前提）
 - 枠には「広告」のラベルを付け、公式サイト・道のり・購入のボタンのすぐ隣には置かない（押し間違いを誘わないため）
 - 置く場所を手元で確かめるときは `NEXT_PUBLIC_AD_PREVIEW=1 pnpm build`（オレンジの見本の枠が出る。Vercel には入れない）

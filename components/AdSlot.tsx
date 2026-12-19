@@ -50,7 +50,7 @@ export function AdSlot({
   }
   if (!slot || !client) return null;
   return (
-    <aside className="flex flex-col gap-1" aria-label="広告">
+    <aside className="ad-slot flex flex-col gap-1" aria-label="広告">
       <span className="text-[11px] text-muted">広告</span>
       <ins
         className="adsbygoogle block min-h-[100px]"
