@@ -5,7 +5,13 @@ import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { resorts } from "@/lib/resorts";
-import { gaId, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import {
+  adsenseClient,
+  gaId,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 // フォントは自前で配信（Google Fonts への外部リクエストをなくして表示を速くする）
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
@@ -47,8 +53,19 @@ export const viewport: Viewport = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const adsense = adsenseClient();
   return (
     <html lang="ja">
+      {/* Google AdSense のコード。サイトの確認と広告の配信に使うので、全ページの head に入れる */}
+      {adsense && (
+        <head>
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense}`}
+            crossOrigin="anonymous"
+          />
+        </head>
+      )}
       <body className="flex min-h-screen flex-col bg-white pb-[calc(3.5rem+env(safe-area-inset-bottom))] font-sans text-ink sm:pb-0">
         <SiteHeader guides={GUIDE_LINKS} />
         <main className="flex-1">{children}</main>
