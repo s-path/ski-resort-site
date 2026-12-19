@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GUIDE_LINKS } from "@/components/GuidePage";
+import { FROM_ROUTES, fromRoutePath } from "@/lib/from-routes";
 import { amazonTag } from "@/lib/gear";
 import { hotelsEnabled } from "@/lib/hotels";
 
@@ -46,7 +47,13 @@ const GROUPS: { title: string; hrefs: string[] }[] = [
   },
   {
     title: "アクセス",
-    hrefs: ["/near-tokyo", "/train", "/shuttle", "/parking"],
+    hrefs: [
+      "/near-tokyo",
+      ...FROM_ROUTES.map(fromRoutePath),
+      "/train",
+      "/shuttle",
+      "/parking",
+    ],
   },
   {
     title: "道具・ショップ",

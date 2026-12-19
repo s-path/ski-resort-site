@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Chevron } from "@/components/Chevron";
 import { Panel } from "@/components/Panel";
 import { ShareButton } from "@/components/ShareButton";
+import { FROM_ROUTES, fromRouteLabel, fromRoutePath } from "@/lib/from-routes";
 import { PREF_PAGES } from "@/lib/guides";
 import { countPrefs } from "@/lib/prefCount";
 import { openingSummary, type Resort } from "@/lib/resorts";
@@ -61,6 +62,11 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
     label: "関東から日帰り（東京から近い順）",
     icon: "car",
   },
+  ...FROM_ROUTES.map((r) => ({
+    href: fromRoutePath(r),
+    label: fromRouteLabel(r),
+    icon: "car" as const,
+  })),
   { href: "/shuttle", label: "シャトルバスで行けるスキー場", icon: "bus" },
   { href: "/train", label: "電車で行けるスキー場", icon: "train" },
   { href: "/parking", label: "駐車場が無料のスキー場", icon: "car" },
