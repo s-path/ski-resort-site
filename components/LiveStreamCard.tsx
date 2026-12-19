@@ -6,6 +6,85 @@ import { track } from "@/lib/analytics";
 import type { LiveStream } from "@/lib/livecams";
 import { streamEmbedUrl, streamWatchUrl } from "@/lib/livecams";
 
+/** YouTube の埋め込みが出す「再生できない」エラー（配信の作り直しで動画IDが変わった・埋め込み不可など） */
+const EMBED_ORIGINS = [
+  "https://www.youtube-nocookie.com",
+  "https://www.youtube.com",
+];
+
+/**
+ * 埋め込みの iframe が再生エラーを出したら知らせる。
+ * YouTube の埋め込みは enablejsapi=1 のとき postMessage で状態を送ってくるので、onError だけ受け取る
+ * （プレーヤー用のスクリプトは読み込まない）
+ */
+function useEmbedError(
+  frame: React.RefObject<HTMLIFrameElement | null>,
+  active: boolean,
+  onError: (code: number) => void,
+) {
+  const cb = useRef(onError);
+  cb.current = onError;
+  useEffect(() => {
+    if (!active) return;
+    const el = frame.current;
+    if (!el) return;
+    const send = (msg: object) =>
+      el.contentWindow?.postMessage(JSON.stringify(msg), "*");
+    const listen = () => {
+      send({ event: "listening", id: 1, channel: "widget" });
+      send({
+        event: "command",
+        func: "addEventListener",
+        args: ["onError"],
+        id: 1,
+        channel: "widget",
+      });
+    };
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== el.contentWindow) return;
+      if (!EMBED_ORIGINS.includes(e.origin)) return;
+      try {
+        const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+        if (data?.event === "onError") cb.current(Number(data.info) || 0);
+      } catch {
+        // YouTube 以外の形式のメッセージは無視する
+      }
+    };
+    window.addEventListener("message", onMessage);
+    el.addEventListener("load", listen);
+    // 読み込みが先に終わっていても届くように、少し間をあけて何度か送る
+    const timers = [500, 1500, 3000].map((ms) => window.setTimeout(listen, ms));
+    return () => {
+      window.removeEventListener("message", onMessage);
+      el.removeEventListener("load", listen);
+      for (const t of timers) window.clearTimeout(t);
+    };
+  }, [frame, active]);
+}
+
+/** 再生できなかったときの案内 */
+function Unavailable({ watchUrl }: { watchUrl: string }) {
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-950 px-4 text-center text-white">
+      <p className="text-[13px] font-bold leading-snug">
+        いまはこのページで再生できません
+      </p>
+      <p className="text-[11px] leading-relaxed text-white/75">
+        配信が止まっているか、配信先が変わった可能性があります。公式のライブカメラのページでご確認ください。
+      </p>
+      <a
+        href={watchUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[11px] underline underline-offset-2"
+      >
+        YouTubeで開く
+        <span className="sr-only">（新しいタブで開く）</span>
+      </a>
+    </div>
+  );
+}
+
 /** 再生を始めたことをほかのカードに知らせるイベント名 */
 const PLAY_EVENT = "livecam:play";
 
@@ -25,6 +104,19 @@ export function LiveStreamCard({
   // スマホは押したら画面いっぱいのモーダルで再生する（カードの中だと小さすぎるため）
   const [modal, setModal] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [failed, setFailed] = useState(false);
+  const cardFrame = useRef<HTMLIFrameElement>(null);
+  const modalFrame = useRef<HTMLIFrameElement>(null);
+  const onEmbedError = (code: number) => {
+    setFailed(true);
+    track("livecam_error", {
+      stream_id: stream.videoId ?? stream.playlistId ?? stream.channelId ?? "",
+      error_code: code,
+      page_path: window.location.pathname,
+    });
+  };
+  useEmbedError(cardFrame, playing && !failed, onEmbedError);
+  useEmbedError(modalFrame, modal && !failed, onEmbedError);
   const id = stream.videoId ?? stream.playlistId ?? stream.channelId ?? "";
   // 同時に再生するのは1台だけ。ほかのカードが再生を始めたら、こちらは止めてサムネイルに戻す
   useEffect(() => {
@@ -61,8 +153,11 @@ export function LiveStreamCard({
   return (
     <figure className="flex flex-col gap-1.5">
       <div className="relative aspect-video overflow-hidden rounded-xl border border-line bg-navy-950">
-        {playing ? (
+        {failed && playing ? (
+          <Unavailable watchUrl={streamWatchUrl(stream)} />
+        ) : playing ? (
           <iframe
+            ref={cardFrame}
             src={streamEmbedUrl(stream)}
             title={`${title}のライブカメラ`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
@@ -147,8 +242,12 @@ export function LiveStreamCard({
           </div>
           <div className="flex flex-1 items-center">
             <div className="relative aspect-video w-full bg-black">
-              {modal && (
+              {modal && failed && (
+                <Unavailable watchUrl={streamWatchUrl(stream)} />
+              )}
+              {modal && !failed && (
                 <iframe
+                  ref={modalFrame}
                   src={streamEmbedUrl(stream)}
                   title={`${title}のライブカメラ`}
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"

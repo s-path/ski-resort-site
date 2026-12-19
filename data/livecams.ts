@@ -32,7 +32,7 @@ export type LiveCam = {
 
 const CHECKED = "2026-12-15";
 /** YouTube の配信を確かめた日 */
-const STREAMS_CHECKED = "2026-12-16";
+const STREAMS_CHECKED = "2026-12-20";
 
 export const LIVE_CAMS: LiveCam[] = [
   {
@@ -47,7 +47,7 @@ export const LIVE_CAMS: LiveCam[] = [
         label: "国体女子沢・リーゼン・エキスパートコース",
         videoId: "Isvsz0lBjrk",
       },
-      { label: "ロマンス・チャンピオンAコース", videoId: "G0EJcTHSphY" },
+      { label: "ロマンス・チャンピオンAコース", videoId: "eoXmqr4-uGg" },
       { label: "西山ゲレンデ レストランホルン前", videoId: "yLmHCuy4Wlg" },
     ],
     checkedAt: STREAMS_CHECKED,
@@ -189,16 +189,21 @@ export const LIVE_CAMS: LiveCam[] = [
   {
     resortId: "marunuma",
     url: "https://www.marunuma.jp/winter/live/",
-    label: "ライブ映像（バイオレットコース・ロープウェイ山頂）",
+    label: "ライブ映像（ゲレンデ・ロープウェイ山頂・国道120号）",
     streams: [
-      { label: "バイオレットコース（標高1,500m）", videoId: "cqvEOhOzN2o" },
+      { label: "バイオレットコース（標高1,500m）", videoId: "ssElC7fQZYI" },
+      { label: "イエローB・Cコース（標高1,400m）", videoId: "3hgMep15-6M" },
       {
         label: "ロープウェイ山頂駅・日光白根山（標高2,000m）",
-        videoId: "0Q2YZBnp7vk",
+        videoId: "NBf5LeevhYQ",
       },
       {
         label: "ロープウェイ山頂駅・天空テラス（標高2,000m）",
         videoId: "9jCIRhmuvJc",
+      },
+      {
+        label: "丸沼高原入口・国道120号線（標高1,400m）",
+        videoId: "frotEQ3I470",
       },
     ],
     checkedAt: STREAMS_CHECKED,
@@ -283,7 +288,7 @@ export const LIVE_CAMS: LiveCam[] = [
     url: "https://ryuoo.com/",
     label: "山頂ソラテラスのライブカメラ",
     note: "公式サイトのトップにあります",
-    streams: [{ label: "山頂ソラテラス", videoId: "prhO6TI0MIc" }],
+    streams: [{ label: "山頂ソラテラス", videoId: "htnJ1BxeD0k" }],
     checkedAt: STREAMS_CHECKED,
   },
   {
@@ -297,7 +302,8 @@ export const LIVE_CAMS: LiveCam[] = [
     resortId: "mt-t",
     url: "https://tanigawadake-joch.com/mt-t/conditions/",
     label: "ライブカメラ（コンディションのページ）",
-    streams: [{ label: "ゲレンデ", videoId: "mtmG4otKIBw" }],
+    // 公式ページが「チャンネルの配信中のライブ」で埋め込んでいる（配信を立て直しても追従する）
+    streams: [{ label: "ゲレンデ", channelId: "UCGohMl8EseTMaNo37hAssLA" }],
     checkedAt: STREAMS_CHECKED,
   },
   {
@@ -339,7 +345,7 @@ export const LIVE_CAMS: LiveCam[] = [
     url: "https://yunomaru.co.jp/live-camera/",
     label: "ライブカメラ（第2ゲレンデなど）",
     streams: [
-      { label: "第2ゲレンデ", videoId: "i_iFJXlh3x0" },
+      { label: "第2ゲレンデ", videoId: "hCL4Q7c5cK4" },
       { label: "湯の丸高原（上田ケーブルビジョン）", videoId: "xmDBEMbt-jg" },
     ],
     checkedAt: STREAMS_CHECKED,
