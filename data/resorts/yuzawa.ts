@@ -1,4 +1,4 @@
-import { checking, POSTPONED_TBD } from "@/lib/opening-labels";
+import { checking, POSTPONED_TBD, postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -52,10 +52,12 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "湯沢",
     status: "planned",
+    // 12/24（木）オープン予定のまま。営業開始の可否は12/21（月）に公式で発表
+    // （公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-18付。2026-12-20 確認）
     openingDate: "2026-12-24",
     url: "https://www.naspa.co.jp/ski/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-20",
     tags: ["初心者ゲレンデ", "ナイター"],
   }),
   more({
@@ -65,11 +67,11 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    // 12/12（土）予定のオープンは少雪のため延期、新しい日は未定。12/16（水）まで見合わせ、17日以降は降雪を見て案内
-    // （公式 https://www.jkokusai.co.jp/gelande/index.cgi 2026-12-14 08時現在の表示。2026-12-15 確認）
-    openingLabel: POSTPONED_TBD,
+    // 少雪のため12/21（月）までオープンを見合わせ。12/22（火）以降は降雪状況を見て案内
+    // （公式 https://jkokusai.co.jp/ski/news/20261210/ 12/19 8:00現在。2026-12-20 確認）
+    openingLabel: postponed("12/21まで見合わせ・22日以降は後日発表"),
     url: "https://jkokusai.co.jp/ski/",
-    updatedAt: "2026-12-15",
+    updatedAt: "2026-12-20",
     tags: ["キッズパーク", "ナイター", "駅直結"],
   }),
   more({
@@ -79,9 +81,10 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    openingDate: "2026-12-26",
+    // 積雪不足でスキー場の営業を延期、営業日は未定（公式トップ 2026-12-19付のお知らせ。2026-12-20 確認）
+    openingLabel: POSTPONED_TBD,
     url: "https://chateau-shiozawa.jp/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-20",
   }),
   more({
     id: "muika",
@@ -89,9 +92,13 @@ export const MORE_YUZAWA: Resort[] = [
     prefecture: "新潟",
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
-    status: "planned",
-    openingDate: "2026-12-24",
+    status: "unknown",
+    // 公式のスキーページは「営業開始日は決まり次第お知らせ」。同じページに「12月24日予定」の記事も残っていて、日付を確かめられない
+    // （公式 https://www.muikamachi.com/ski/ 2026-12-20 確認）
+    openingLabel: checking("公式は「営業開始日は決まり次第お知らせ」"),
+    url: "https://www.muikamachi.com/ski/",
     tags: ["キッズ向け緩斜面"],
+    updatedAt: "2026-12-20",
   }),
   more({
     id: "muikamachi-hakkaisan",
