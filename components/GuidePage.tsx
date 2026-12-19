@@ -5,6 +5,7 @@ import { Panel } from "@/components/Panel";
 import { ShareButton } from "@/components/ShareButton";
 import { FROM_ROUTES, fromRouteLabel, fromRoutePath } from "@/lib/from-routes";
 import { PREF_PAGES } from "@/lib/guides";
+import { routeLabel, routeUrl } from "@/lib/maps";
 import { countPrefs } from "@/lib/prefCount";
 import { openingSummary, type Resort } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
@@ -327,6 +328,17 @@ export function ResortList({
                 {note && (
                   <span className="text-[13px] text-[#4B5563]">{note(r)}</span>
                 )}
+                {/* 行全体がスキー場ページへのリンクなので、道のりのリンクは上に重ねる */}
+                <a
+                  href={routeUrl(r)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tlink relative z-10 inline-flex w-fit items-start gap-1 text-xs font-semibold leading-snug text-navy-700"
+                >
+                  <Icon name="pin" size={13} className="mt-0.5 shrink-0" />
+                  <span>{routeLabel(r)}</span>
+                  <span className="sr-only">（新しいタブで開く）</span>
+                </a>
               </div>
               {/* スマホは「項目名 値」を1行に、PC は項目名の下に値（右寄せ） */}
               <dl className="flex shrink-0 flex-col gap-0.5 text-sm sm:flex-row sm:gap-6 sm:text-right">

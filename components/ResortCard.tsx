@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Chevron } from "@/components/Chevron";
 import { LevelBar } from "@/components/LevelBar";
 import { Tag } from "@/components/Tag";
-import { routeUrl } from "@/lib/maps";
+import { routeLabel, routeUrl } from "@/lib/maps";
 import { prefColor } from "@/lib/prefectures";
 import { cardStats, NO_VALUE, type Resort } from "@/lib/resorts";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
@@ -120,7 +120,7 @@ export function ResortCard({
         </div>
       )}
 
-      {/* 詳細を見る（1行目）と、ルート・公式サイトのボタン（2行目）。スマホの幅でもボタンが1行に収まるように分ける */}
+      {/* 詳細を見る・現在地からの道のり・公式サイトを縦に並べる（道のりのボタンは文言が長いので、幅いっぱいにして折り返す） */}
       <div className="mt-auto flex flex-col gap-2 border-t border-line pt-3.5">
         {/* 見た目の目印だけ（カード全体がリンク） */}
         <span
@@ -129,16 +129,16 @@ export function ResortCard({
         >
           詳細を見る →
         </span>
-        <span className="flex items-center gap-2">
+        <span className="flex flex-col items-start gap-2">
           <a
             href={routeUrl(r)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${r.name}までのルートをGoogleマップで調べる（新しいタブで開く）`}
-            className="chip relative z-10 inline-flex min-h-9 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-line bg-white px-2.5 text-xs font-semibold text-[#4B5563] sm:flex-none sm:px-3"
+            className="btn relative z-10 inline-flex min-h-9 w-full items-center gap-1.5 rounded-lg bg-navy-700 px-2.5 py-1.5 text-left text-xs font-semibold leading-snug text-white sm:px-3"
           >
-            <Icon name="pin" size={14} className="text-navy-700" />
-            Googleマップでルート
+            <Icon name="pin" size={14} className="shrink-0" />
+            <span className="min-w-0">{routeLabel(r)}</span>
+            <span className="sr-only">（新しいタブで開く）</span>
           </a>
           {r.url ? (
             <a

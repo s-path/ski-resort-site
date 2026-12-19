@@ -1,5 +1,5 @@
 import { IconHeading } from "@/components/IconHeading";
-import { mapQuery, routeUrl } from "@/lib/maps";
+import { mapQuery, routeLabel, routeUrl } from "@/lib/maps";
 import type { Resort } from "@/lib/resorts";
 import { Icon } from "./Icons";
 
@@ -34,10 +34,10 @@ export function ResortMap({ resort: r }: { resort: Resort }) {
           href={route}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn inline-flex h-11 items-center gap-2 rounded-lg bg-navy-700 px-[18px] text-sm font-semibold text-white"
+          className="btn inline-flex min-h-11 items-center gap-2 rounded-lg bg-navy-700 px-[18px] py-2 text-left text-sm font-semibold leading-snug text-white"
         >
-          <Icon name="pin" size={16} />
-          Googleマップでルートを調べる
+          <Icon name="pin" size={16} className="shrink-0" />
+          {routeLabel(r)}
           <span className="sr-only">（新しいタブで開く）</span>
         </a>
         <a
