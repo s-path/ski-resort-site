@@ -416,6 +416,22 @@ tbody tr:hover {
 }
 
 /* 特集ページの県切り替え（components/PrefFilter.tsx）。選んだ県以外のカードを隠し、空になった一覧は案内文に置き換える */
+/* 「営業中」を選んだとき：営業中（data-open）でないカードを隠す */
+[data-pref-sel="open"] [data-pref]:not([data-open]) {
+  display: none;
+}
+[data-pref-sel="open"] [data-pref-list]:not(:has([data-open])) {
+  border: 0;
+}
+[data-pref-sel="open"] [data-pref-list]:not(:has([data-open]))::before {
+  content: "いま営業中のスキー場はありません";
+  display: block;
+  border-radius: 12px;
+  background: var(--color-mist);
+  padding: 16px;
+  font-size: 13px;
+  color: #6b7280;
+}
 [data-pref-sel="群馬"] [data-pref]:not([data-pref="群馬"]) {
   display: none;
 }
