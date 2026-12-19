@@ -26,6 +26,11 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
     icon: "calendar",
   },
   { href: "/new-year", label: "年末年始に滑れるスキー場", icon: "sparkle" },
+  {
+    href: "/january-holiday",
+    label: "1月の3連休に滑れるスキー場",
+    icon: "calendar",
+  },
   { href: "/tickets", label: "リフト券の料金比較", icon: "ticket" },
   { href: "/cost", label: "1日の費用（総額で比較）", icon: "deal" },
   { href: "/early-bird", label: "早割リフト券まとめ", icon: "deal" },

@@ -14,6 +14,7 @@ const GROUPS: { title: string; hrefs: string[] }[] = [
       "/updates",
       "/livecam",
       "/new-year",
+      "/january-holiday",
       "/early-morning",
       "/spring",
     ],
