@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AdSlot } from "@/components/AdSlot";
 import { Chevron } from "@/components/Chevron";
 import { Panel } from "@/components/Panel";
 import { ShareButton } from "@/components/ShareButton";
@@ -9,7 +10,12 @@ import { routeLabel, routeUrl } from "@/lib/maps";
 import { countPrefs } from "@/lib/prefCount";
 import { openingSummary, type Resort } from "@/lib/resorts";
 import { jsonLdString } from "@/lib/seo";
-import { absoluteUrl, DATA_UPDATED_AT, formatJaDate } from "@/lib/site";
+import {
+  absoluteUrl,
+  adsenseClient,
+  DATA_UPDATED_AT,
+  formatJaDate,
+} from "@/lib/site";
 import { adultPriceLabel, getTickets } from "@/lib/tickets";
 import { videoDateLabel, videoForPath } from "@/lib/videos";
 import { PrefChip, StatusBadge } from "./Badges";
@@ -226,6 +232,8 @@ export function GuidePage({
       ) : (
         children
       )}
+
+      <AdSlot place="guideBottom" client={adsenseClient()} />
 
       {video && (
         <Panel icon="play" title="この特集を動画で">
