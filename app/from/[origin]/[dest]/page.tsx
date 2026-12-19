@@ -10,6 +10,7 @@ import { DRIVE_MADE_AT, driveFrom, formatMinutes, yen } from "@/lib/drive";
 import {
   FROM_ROUTES,
   type FromRoute,
+  fromRouteLabel,
   fromRoutePath,
   getFromRoute,
 } from "@/lib/from-routes";
@@ -32,7 +33,8 @@ function titleFor(r: FromRoute) {
 }
 
 function descriptionFor(r: FromRoute) {
-  return `${r.originLabel}から行きやすい${r.prefecture}のスキー場を、${r.stationName}から車で行く所要時間の目安が短い順にまとめました。降りるIC・土日祝の高速代（往復）・いまの営業状況・リフト券の料金を並べて比べられます。`;
+  const also = r.alsoFrom.map((a) => a.stationName).join("・");
+  return `${r.originLabel}から行きやすい${r.prefecture}のスキー場を、${r.stationName}から車で行く所要時間の目安が短い順にまとめました。${also ? `${also}からの時間、` : ""}降りるIC・土日祝の高速代（往復）・いまの営業状況・リフト券の料金を並べて比べられます。`;
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -50,6 +52,8 @@ type Row = {
   resort: Resort;
   minutes: number;
   drive: NonNullable<ReturnType<typeof driveFrom>>;
+  /** ほかの出発地からの時間（分） */
+  also: { stationName: string; minutes: number }[];
 };
 
 function rows(route: FromRoute): Row[] {
@@ -57,7 +61,13 @@ function rows(route: FromRoute): Row[] {
     .filter((r) => r.prefecture === route.prefecture && r.status !== "closed")
     .flatMap((r) => {
       const drive = driveFrom(r, route.stationId);
-      return drive ? [{ resort: r, minutes: drive.minutes, drive }] : [];
+      if (!drive) return [];
+      if (route.maxMinutes && drive.minutes > route.maxMinutes) return [];
+      const also = route.alsoFrom.flatMap((a) => {
+        const d = driveFrom(r, a.stationId);
+        return d ? [{ stationName: a.stationName, minutes: d.minutes }] : [];
+      });
+      return [{ resort: r, minutes: drive.minutes, drive, also }];
     })
     .sort(
       (a, b) =>
@@ -87,9 +97,16 @@ function noteFor(list: Row[], stationName: string) {
           </span>
           {h ? `（${h.exit}で降りる）` : "（一般道）"}
         </span>
+        {row.also.length > 0 && (
+          <span className="text-xs text-[#4B5563]">
+            {row.also
+              .map((a) => `${a.stationName} 約${formatMinutes(a.minutes)}`)
+              .join("・")}
+          </span>
+        )}
         {h && (
           <span className="text-xs text-sub">
-            土日祝の高速代 往復約{yen(h.tollWeekend * 2)}
+            土日祝の高速代 往復約{yen(h.tollWeekend * 2)}（{stationName}発）
           </span>
         )}
       </span>
@@ -113,7 +130,11 @@ export default async function FromRoutePage({ params }: Params) {
     .filter((g) => g.items.length > 0);
   const nearest = all[0];
   const openNow = all.filter((x) => x.resort.status === "open");
-  const lead = `${route.originLabel}から車で行きやすい${route.prefecture}のスキー場${all.length}か所を、${route.stationName}からの所要時間の目安が短い順に並べました。${nearest ? `いちばん近いのは${nearest.resort.name}（約${formatMinutes(nearest.minutes)}）で、` : ""}多くは${route.highway}を使います。${openNow.length > 0 ? `いま営業中なのは${openNow.length}か所です。` : "いま営業中のスキー場はありません。"}時間は渋滞や雪道を含まない目安なので、土日の朝夕は1〜2時間ほど余裕をみてください。`;
+  const scope = route.maxMinutes
+    ? `${route.stationName}から${formatMinutes(route.maxMinutes)}以内の${all.length}か所`
+    : `${all.length}か所`;
+  const alsoNames = route.alsoFrom.map((a) => a.stationName).join("・");
+  const lead = `${route.originLabel}から車で行きやすい${route.prefecture}のスキー場${scope}を、${route.stationName}からの所要時間の目安が短い順に並べました。${alsoNames ? `${alsoNames}からの時間も出しています。` : ""}${nearest ? `いちばん近いのは${nearest.resort.name}（約${formatMinutes(nearest.minutes)}）で、` : ""}多くは${route.highway}を使います。${openNow.length > 0 ? `いま営業中なのは${openNow.length}か所です。` : "いま営業中のスキー場はありません。"}時間は渋滞や雪道を含まない目安なので、土日の朝夕は1〜2時間ほど余裕をみてください。`;
   return (
     <GuidePage
       path={path}
@@ -226,6 +247,15 @@ export default async function FromRoutePage({ params }: Params) {
             </Link>
             ：オープン日とリフト券の料金をエリアごとに見られます。
           </li>
+          {FROM_ROUTES.filter(
+            (r) => r.origin === route.origin && r.dest !== route.dest,
+          ).map((r) => (
+            <li key={r.dest}>
+              <Link href={fromRoutePath(r)} className="tlink font-semibold">
+                {fromRouteLabel(r)}
+              </Link>
+            </li>
+          ))}
           <li>
             <Link href="/cost" className="tlink font-semibold">
               スキー・スノボ1日の費用（総額で比較）
@@ -245,7 +275,8 @@ export default async function FromRoutePage({ params }: Params) {
         所要時間・高速料金は、地図をもとにした概算（
         {formatJaDate(DRIVE_MADE_AT)}
         作成）で、{route.stationName}
-        を起点にしています。渋滞・積雪・チェーン規制は含みません。高速料金はETC・普通車です。各スキー場のページに、主要駅からの目安とGoogleマップの道のりへのリンクがあります。
+        を起点にしています（{alsoNames}
+        からの時間は2026年12月19日に追加）。渋滞・積雪・チェーン規制は含みません。高速料金はETC・普通車です。各スキー場のページに、主要駅からの目安とGoogleマップの道のりへのリンクがあります。
       </p>
     </GuidePage>
   );
