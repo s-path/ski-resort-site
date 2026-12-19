@@ -7,6 +7,7 @@ import { sendGAEvent } from "@next/third-parties/google";
  * - affiliate_click … 楽天トラベル（A8.net 経由）・Amazon へのリンク
  * - map_click … Google マップの道のり
  * - livecam_play … ライブカメラの再生
+ * - livecam_error … ライブカメラが再生できなかった（stream_id で配信が分かる。動画IDの直しどき）
  * - favorite_add … お気に入りに追加
  */
 export function track(

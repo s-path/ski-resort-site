@@ -33,3 +33,10 @@
 
 - `pnpm exec biome check --write .` → `pnpm exec tsc --noEmit` → `pnpm test` → `pnpm build`
 - PR の本文に、変えたスキー場ごとの「前 → 後」と出典のURL、確かめられなかったスキー場を書く
+
+## ライブカメラが再生できなくなったら
+
+- スキー場が配信を立て直すと、YouTube の動画IDが変わり、埋め込みが「再生できません」になる（ページでは「いまはこのページで再生できません」と出る）
+- GA4 の `livecam_error` イベントの `stream_id` で、どの配信が止まっているか分かる
+- 公式のライブカメラのページで今の埋め込みを確かめ、`data/livecams.ts` の `videoId` を直す。確かめた日は `STREAMS_CHECKED`
+- 公式が「チャンネルの配信中のライブ」（`embed/live_stream?channel=UC…`）で埋め込んでいるときは `channelId` にすると、立て直しても追従する
