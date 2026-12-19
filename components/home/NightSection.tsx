@@ -29,7 +29,7 @@ export function NightSection() {
         />
         <Link
           href="/night"
-          className="tlink ml-auto shrink-0 text-sm font-semibold text-navy-700"
+          className="tlink hit ml-auto shrink-0 text-sm font-semibold text-navy-700"
         >
           すべて見る →
         </Link>

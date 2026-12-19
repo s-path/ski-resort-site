@@ -198,6 +198,19 @@ body {
   transform: scaleX(1);
 }
 
+/* 押せる範囲を最低 44px 四方に広げる（見た目の大きさは変えない）。小さなボタン・文字リンク用 */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  top: min(0px, calc(50% - 22px));
+  bottom: min(0px, calc(50% - 22px));
+  left: min(0px, calc(50% - 22px));
+  right: min(0px, calc(50% - 22px));
+}
+
 /* テキストリンク：下線が左から右に流れる */
 .tlink {
   background-image: linear-gradient(currentColor, currentColor);

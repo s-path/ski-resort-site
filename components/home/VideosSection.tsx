@@ -22,7 +22,7 @@ export function VideosSection() {
         />
         <Link
           href="/videos"
-          className="tlink ml-auto hidden shrink-0 text-sm font-semibold text-navy-700 sm:inline"
+          className="tlink hit ml-auto hidden shrink-0 text-sm font-semibold text-navy-700 sm:inline"
         >
           すべて見る →
         </Link>
