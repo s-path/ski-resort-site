@@ -11,6 +11,10 @@ export type FromRoute = {
   /** 所要時間の起点にする駅（data/drive.ts の STATIONS の id と名前） */
   stationId: string;
   stationName: string;
+  /** 同じ県のほかの出発地（各スキー場の行に、ここからの時間も出す） */
+  alsoFrom: { stationId: string; stationName: string }[];
+  /** これより遠いスキー場は載せない（分）。数が多い県を日帰りしやすい範囲に絞るとき */
+  maxMinutes?: number;
   /** URL の行き先（例：gunma。/area/<dest> と同じ） */
   dest: string;
   prefecture: Prefecture;
@@ -24,24 +28,74 @@ export type FromRoute = {
   train: string;
 };
 
+// 埼玉の出発地：大宮駅を基準に並べ、川越・所沢・熊谷からの時間も添える
+const SAITAMA = {
+  origin: "saitama",
+  originLabel: "埼玉",
+  stationId: "omiya",
+  stationName: "大宮駅",
+  alsoFrom: [
+    { stationId: "kawagoe", stationName: "川越駅" },
+    { stationId: "tokorozawa", stationName: "所沢駅" },
+    { stationId: "kumagaya", stationName: "熊谷駅" },
+  ],
+} as const;
+
+const SAITAMA_START_TIP =
+  "並び順は大宮駅からの時間です。川越駅・所沢駅・熊谷駅からの目安も、各スキー場の行に出しています。関越道のICに近い所から出るほど短くなります。";
+const SNOW_ROAD_TIP =
+  "ICからスキー場までは山道です。雪や凍結で時間が延びるので、スタッドレスタイヤかチェーンは必ず用意してください。チェーン規制の区間では、スタッドレスでもチェーンが必要になることがあります。";
+
 export const FROM_ROUTES: FromRoute[] = [
   {
-    origin: "saitama",
-    originLabel: "埼玉",
-    stationId: "omiya",
-    stationName: "大宮駅",
+    ...SAITAMA,
+    alsoFrom: [...SAITAMA.alsoFrom],
     dest: "gunma",
     prefecture: "群馬",
     bands: [150, 165],
     highway: "関越道",
     tips: [
-      "時間は大宮駅を出て、高速道路を渋滞なしで走ったときの目安です。川越・所沢・熊谷など関越道のICに近い所から出れば、そのぶん短くなります。",
+      SAITAMA_START_TIP,
       "ほとんどのスキー場は関越道の沼田IC・水上IC・渋川伊香保ICで降ります。土日の朝は関越道の下りが、夕方は上りが混みやすく、帰りは1〜2時間多くかかることもあります。",
-      "ICからスキー場までは山道です。雪や凍結で時間が延びるので、スタッドレスタイヤかチェーンは必ず用意してください。チェーン規制の区間では、スタッドレスでもチェーンが必要になることがあります。",
+      SNOW_ROAD_TIP,
       "嬬恋・万座・草津は、関越道と上信越道のどちらからも行けます。ICを降りてからの一般道が長いので、ほかのエリアより時間に余裕をみてください。",
     ],
     train:
       "大宮駅からは上越新幹線で上毛高原駅へ行けます。駅からバスで行けるスキー場もあります。",
+  },
+  {
+    ...SAITAMA,
+    alsoFrom: [...SAITAMA.alsoFrom],
+    dest: "niigata",
+    prefecture: "新潟",
+    bands: [165, 190],
+    highway: "関越道",
+    tips: [
+      SAITAMA_START_TIP,
+      "湯沢・南魚沼のスキー場は、関越道の湯沢IC・塩沢石打IC・六日町ICで降ります。ICから近い所が多く、新潟の中では日帰りしやすいエリアです。",
+      "関越トンネルを抜けると雪の量が大きく変わります。群馬側が晴れていても新潟側は雪のことがあり、トンネルの前後でチェーン規制が出ることもあります。",
+      "妙高のスキー場は、関越道から藤岡JCTで上信越道に入り、妙高高原ICで降ります。大宮駅から3時間45分ほどかかるので、泊まりで行く人が多いエリアです。",
+      SNOW_ROAD_TIP,
+    ],
+    train:
+      "大宮駅からは上越新幹線で越後湯沢駅へ行けます。駅から無料のシャトルバスが出ているスキー場もあります。",
+  },
+  {
+    ...SAITAMA,
+    alsoFrom: [...SAITAMA.alsoFrom],
+    dest: "nagano",
+    prefecture: "長野",
+    maxMinutes: 210,
+    bands: [175, 195],
+    highway: "関越道から上信越道",
+    tips: [
+      SAITAMA_START_TIP,
+      "軽井沢・佐久・菅平・北志賀のスキー場は、関越道から藤岡JCTで上信越道に入ります。軽井沢と佐久は長野の中でいちばん近く、日帰りしやすいエリアです。",
+      "白樺湖・蓼科・車山のスキー場は、中部横断道の佐久南ICで降りてから峠道が続きます。距離のわりに時間がかかるので、余裕をみてください。",
+      "白馬・野沢温泉・志賀高原など、大宮駅から3時間30分を超えるスキー場はこのページに載せていません。長野のスキー場一覧から探してください。",
+      SNOW_ROAD_TIP,
+    ],
+    train: "大宮駅からは北陸新幹線で軽井沢駅・佐久平駅・長野駅へ行けます。",
   },
 ];
 

@@ -351,6 +351,35 @@ export const STATIONS: Station[] = [
   },
 ];
 
+/**
+ * 特集「◯◯から行きやすいスキー場」（/from/…）だけで使う出発地。
+ * スキー場ページの「主要駅から」の一覧や並べ替えには出さない。
+ * 駅からICまでの時間・距離は、地図をもとにした概算（2026-12-19 作成）
+ */
+export const ORIGIN_STATIONS: Station[] = [
+  {
+    id: "kawagoe",
+    name: "川越駅",
+    at: [35.907, 139.483],
+    cityMinutes: 15,
+    entries: [{ ic: "kawagoe", minutes: 15, km: 5 }],
+  },
+  {
+    id: "tokorozawa",
+    name: "所沢駅",
+    at: [35.787, 139.473],
+    cityMinutes: 15,
+    entries: [{ ic: "tokorozawa", minutes: 15, km: 5 }],
+  },
+  {
+    id: "kumagaya",
+    name: "熊谷駅",
+    at: [36.139, 139.39],
+    cityMinutes: 10,
+    entries: [{ ic: "hanazono", minutes: 35, km: 18 }],
+  },
+];
+
 /** 高速の出口からスキー場まで（一般道の目安） */
 export type Exit = { ic: string; minutes: number; km: number };
 

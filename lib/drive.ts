@@ -3,6 +3,7 @@ import {
   type Destination,
   HIGHWAYS,
   type LatLng,
+  ORIGIN_STATIONS,
   SHIGA,
   STATIONS,
   type Station,
@@ -297,8 +298,13 @@ export const DRIVE_MADE_AT = "2026-12-10";
 
 /** ある駅からの目安（高速を使うならその時間、使わないなら一般道の時間）。位置のデータがなければ undefined */
 export function driveFrom(r: Resort, stationId: string) {
-  const e = driveEstimates(r)?.find((x) => x.station.id === stationId);
-  if (!e) return undefined;
+  const dest = destinationFor(r);
+  // 主要駅のほか、特集ページ用の出発地（ORIGIN_STATIONS）も使える
+  const station = [...STATIONS, ...ORIGIN_STATIONS].find(
+    (x) => x.id === stationId,
+  );
+  if (!dest || !station) return undefined;
+  const e = estimate(station, dest);
   return {
     estimate: e,
     minutes: e.highway?.minutes ?? e.local.minutes,
