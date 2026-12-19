@@ -75,9 +75,52 @@ export function SiteFooter() {
   return (
     <footer className="bg-navy-950 text-[12px] leading-[1.8] text-[#CBD5E1]">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-10 sm:px-6 sm:py-12">
+        {/* スマホはジャンルごとに開閉する（リンクが約40本あり、全部並べると長いため） */}
+        <nav aria-label="特集" className="flex flex-col sm:hidden">
+          {groups.map((g) => (
+            <details key={g.title} className="group border-b border-white/10">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[14px] font-semibold text-white [&::-webkit-details-marker]:hidden">
+                {g.title}
+                <span
+                  aria-hidden="true"
+                  className="text-lg leading-none text-[#94A3B8] transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <div className="flex flex-col pb-3">
+                {g.links.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="py-2 text-[13px] text-[#CBD5E1]"
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </div>
+            </details>
+          ))}
+          <div className="flex flex-col gap-1 pt-4">
+            <span className="text-[14px] font-semibold text-white">
+              県から探す
+            </span>
+            <div className="grid grid-cols-3 gap-x-3">
+              {prefs.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="py-2 text-[13px] text-[#CBD5E1]"
+                >
+                  {l.label.replace("のスキー場", "")}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </nav>
         <nav
           aria-label="特集"
-          className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-6"
+          className="hidden gap-x-4 gap-y-6 sm:grid sm:grid-cols-3 lg:grid-cols-6"
         >
           {groups.map((g) => (
             <div key={g.title} className="flex flex-col gap-0.5">

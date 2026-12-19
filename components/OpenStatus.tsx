@@ -81,7 +81,7 @@ export function OpenStatus({ resorts }: { resorts: Resort[] }) {
           type="button"
           onClick={rotate.toggle}
           aria-pressed={rotate.auto}
-          className="tlink inline-flex items-center gap-1.5 text-xs font-semibold text-sub"
+          className="tlink hit inline-flex items-center gap-1.5 text-xs font-semibold text-sub"
         >
           <span aria-hidden="true">{rotate.auto ? "❚❚" : "▶"}</span>
           {rotate.auto ? "自動切り替えを停止" : "自動切り替えを再開"}
