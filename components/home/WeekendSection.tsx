@@ -272,31 +272,35 @@ export function WeekendSection() {
         tabs={tabs}
         initial={initial}
         legend={
-          <p className="text-xs leading-relaxed text-sub">
-            <span className="mr-1 inline-flex items-center gap-1 font-bold text-navy-950">
+          <ul className="-mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] leading-[1.5] text-sub">
+            <li className="flex items-center gap-1">
               <span
                 aria-hidden="true"
-                className="inline-block h-2.5 w-2.5 rounded-full"
+                className="h-2 w-2 shrink-0 rounded-full"
                 style={{ background: NEW_DOT }}
               />
-              NEW
-            </span>
-            は今週に入ってから滑れるようになった所、
-            <span
-              className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
-              style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
-            >
-              OPEN・再開
-            </span>
-            はその日から滑れる所、
-            <span
-              className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
-              style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
-            >
-              のみ
-            </span>
-            は週末のうちその日だけ滑れる所です
-          </p>
+              <span className="font-bold text-navy-950">NEW</span>
+              今週から滑れるようになった所
+            </li>
+            <li className="flex items-center gap-1">
+              <span
+                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.5]"
+                style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
+              >
+                OPEN・再開
+              </span>
+              その日から滑れる所
+            </li>
+            <li className="flex items-center gap-1">
+              <span
+                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.5]"
+                style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
+              >
+                のみ
+              </span>
+              週末のうちその日だけ滑れる所
+            </li>
+          </ul>
         }
       />
     </section>
