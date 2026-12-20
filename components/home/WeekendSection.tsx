@@ -268,32 +268,37 @@ export function WeekendSection() {
         icon="calendar"
         title="滑れるスキー場"
       />
-      <DayTabs tabs={tabs} initial={initial} />
-      <p className="text-xs leading-relaxed text-sub">
-        <span className="mr-1 inline-flex items-center gap-1 font-bold text-navy-950">
-          <span
-            aria-hidden="true"
-            className="inline-block h-2.5 w-2.5 rounded-full"
-            style={{ background: NEW_DOT }}
-          />
-          NEW
-        </span>
-        は今週に入ってから滑れるようになった所、
-        <span
-          className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
-          style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
-        >
-          OPEN・再開
-        </span>
-        はその日から滑れる所、
-        <span
-          className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
-          style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
-        >
-          のみ
-        </span>
-        は週末のうちその日だけ滑れる所です
-      </p>
+      <DayTabs
+        tabs={tabs}
+        initial={initial}
+        legend={
+          <p className="text-xs leading-relaxed text-sub">
+            <span className="mr-1 inline-flex items-center gap-1 font-bold text-navy-950">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2.5 w-2.5 rounded-full"
+                style={{ background: NEW_DOT }}
+              />
+              NEW
+            </span>
+            は今週に入ってから滑れるようになった所、
+            <span
+              className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
+              style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
+            >
+              OPEN・再開
+            </span>
+            はその日から滑れる所、
+            <span
+              className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
+              style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
+            >
+              のみ
+            </span>
+            は週末のうちその日だけ滑れる所です
+          </p>
+        }
+      />
     </section>
   );
 }

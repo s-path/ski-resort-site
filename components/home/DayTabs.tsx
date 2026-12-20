@@ -21,9 +21,12 @@ export type DayTab = {
 export function DayTabs({
   tabs,
   initial,
+  legend,
 }: {
   tabs: DayTab[];
   initial: string;
+  /** 丸や札の意味の説明。説明文と一覧の間に出す */
+  legend?: ReactNode;
 }) {
   const [sel, setSel] = useState(initial);
   const id = useId();
@@ -71,6 +74,7 @@ export function DayTabs({
           className="flex flex-col gap-4"
         >
           <p className="text-[13px] leading-relaxed text-sub">{t.note}</p>
+          {legend}
           {t.content}
         </div>
       ))}
