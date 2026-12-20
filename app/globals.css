@@ -457,17 +457,17 @@ h3 {
 }
 
 /* スマホの画面下の固定ナビの背景：水のような半透明。
-   後ろを軽くぼかして透かし、上半分のつや（::before）・左上の光の筋（::after）・ふちの光と下の薄い青（box-shadow）で厚みを出す。
+   白はほとんど入れず、後ろをごく軽くぼかして透かし（後ろの文字がうっすら読める程度）、上半分のつや（::before）・左上の光の筋（::after）・ふちの光と下の薄い青（box-shadow）で厚みを出す。
    中のボタン（青い丸・アイコン・文字）には手を入れない */
 .nav-water {
   background: linear-gradient(
     180deg,
-    rgb(255 255 255 / 0.46),
-    rgb(255 255 255 / 0.24) 48%,
-    rgb(255 255 255 / 0.35)
+    rgb(255 255 255 / 0.03),
+    rgb(255 255 255 / 0) 48%,
+    rgb(255 255 255 / 0.02)
   );
-  -webkit-backdrop-filter: blur(9px) saturate(1.9) brightness(1.05);
-  backdrop-filter: blur(9px) saturate(1.9) brightness(1.05);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.9) brightness(1.05);
+  backdrop-filter: blur(1.5px) saturate(1.9) brightness(1.05);
   border-color: rgb(255 255 255 / 0.85);
   box-shadow:
     0 10px 30px rgb(15 23 42 / 0.18),
@@ -486,8 +486,8 @@ h3 {
   border-radius: 999px;
   background: linear-gradient(
     180deg,
-    rgb(255 255 255),
-    rgb(255 255 255 / 0.35) 55%,
+    rgb(255 255 255 / 0.5),
+    rgb(255 255 255 / 0.175) 55%,
     rgb(255 255 255 / 0)
   );
   pointer-events: none;
