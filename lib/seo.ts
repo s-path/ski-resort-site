@@ -105,16 +105,53 @@ export function openingSentence(r: Resort) {
     return `${formatShortDate(r.openingDate)}から営業中です。`;
   if (r.status === "planned" && r.openingDate)
     return `今季は${formatShortDate(r.openingDate)}にオープン予定です。`;
-  if (isPostponed(r))
-    return "今季のオープンは延期され、新しいオープン日はまだ発表されていません。";
+  if (isPostponed(r)) {
+    const detail = postponedDetail(r);
+    return detail
+      ? `今季のオープンは延期されています（${detail}）。`
+      : "今季のオープンは延期され、新しいオープン日はまだ発表されていません。";
+  }
   if (r.status === "planned" && r.openingLabel)
     return `今季は${r.openingLabel}にオープン予定です。`;
   return "今季のオープン日は確認中です。";
 }
 
+/** 「オープン延期（12/30までの営業開始を予定）」の、かっこの中（公式の見込み）。「日程未定」だけのときは空 */
+function postponedDetail(r: Resort): string {
+  const m = r.openingLabel?.match(/（(.+)）\s*$/);
+  if (!m || m[1].startsWith("日程未定")) return "";
+  return m[1];
+}
+
+/**
+ * 当初のオープン予定日の1文。公式の営業期間に書かれていた開始日（data/season-end.ts の startDate）が、
+ * 延期中か、今の予定日より前のときだけ出す（「例年いつごろ開くか」を知りたい人向け）
+ */
+function originalPlanSentence(r: Resort): string {
+  if (r.status !== "planned") return "";
+  const start = seasonEndFor(r.id)?.startDate;
+  if (!start) return "";
+  if (isPostponed(r))
+    return `当初は${formatShortDate(start)}にオープンする予定でした。`;
+  if (r.openingDate && start < r.openingDate)
+    return `当初の予定（${formatShortDate(start)}）から延期されています。`;
+  return "";
+}
+
+/** 「12/17に公式サイトで確かめた」：オープン前・延期中・確認中のスキー場で、確かめた日が新しいときだけ */
+function confirmedSentence(r: Resort): string {
+  if (r.status !== "planned" && r.status !== "unknown") return "";
+  if (!r.updatedAt) return "";
+  // 古い日付を出すと「放置されている」ように見えるので、ここ3日以内に確かめたものだけ
+  const limit = new Date(`${todayInTokyo()}T00:00:00Z`);
+  limit.setUTCDate(limit.getUTCDate() - 3);
+  if (r.updatedAt < limit.toISOString().slice(0, 10)) return "";
+  return `この内容は${formatShortDate(r.updatedAt)}に公式サイトで確かめたものです。`;
+}
+
 /** 「いつから？」への答え（ページの本文と構造化データで同じ文） */
 export function openingAnswer(r: Resort): string {
-  return `${openingSentence(r)}オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。`;
+  return `${openingSentence(r)}${originalPlanSentence(r)}${confirmedSentence(r)}オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。`;
 }
 
 /** 詳細ページの description。データから自動で組み立てる（120字前後） */
