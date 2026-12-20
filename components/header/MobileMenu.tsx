@@ -27,13 +27,13 @@ export function MobileMenu({
   return (
     <div
       id={id}
-      className={`fixed inset-x-0 bottom-0 top-14 overflow-y-auto md:top-[68px] bg-white transition-[opacity,visibility] duration-200 motion-reduce:transition-none lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+      className={`fixed inset-x-0 bottom-0 top-14 flex flex-col md:top-[68px] bg-white transition-[opacity,visibility] duration-200 motion-reduce:transition-none lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       inert={!open}
     >
+      {/* スクロールする範囲は、画面下の固定ナビの上まで。メニューの中身が固定ナビの下にもぐらないようにする */}
       <nav
         aria-label="メニュー"
-        // スマホは画面下の固定ナビ（高さ56px＋下のすき間）に隠れないよう、下の余白を広く取る
-        className="flex flex-col gap-6 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 sm:pb-10"
+        className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 pb-8 pt-4 sm:pb-10"
       >
         {/* メイン：2カラムのタイル */}
         <ul className="grid grid-cols-2 gap-2">
@@ -105,6 +105,11 @@ export function MobileMenu({
           </section>
         )}
       </nav>
+      {/* スマホの固定ナビ（高さ56px＋下のすき間）の分だけ、白い余白をあける。固定ナビはこの上に乗る */}
+      <div
+        aria-hidden="true"
+        className="h-[calc(56px+(env(safe-area-inset-bottom)+10px)/2+8px)] shrink-0 border-t border-line sm:hidden"
+      />
     </div>
   );
 }
