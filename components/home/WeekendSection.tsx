@@ -12,7 +12,6 @@ import {
 } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 import { type DayTab, DayTabs } from "./DayTabs";
-import { SectionHeading } from "./SectionHeading";
 
 /** 名前の横に付けるラベル（土日とも営業中のものには付けない） */
 type Tag = { text: string; bg: string; fg: string };
@@ -253,6 +252,8 @@ export function WeekendSection() {
     {
       key: "today",
       label: "今日",
+      eyebrow: "TODAY",
+      title: "今日滑れるスキー場",
       count: todayList.length,
       note: `${formatShortDate(today)}（${weekdayOf(today)}）に営業中のスキー場（公式発表から）。${caution}`,
       content: (
@@ -266,6 +267,8 @@ export function WeekendSection() {
     {
       key: "tomorrow",
       label: "明日",
+      eyebrow: "TOMORROW",
+      title: "明日滑れるスキー場",
       count: tomorrowList.length,
       note: `${formatShortDate(tomorrow)}（${weekdayOf(tomorrow)}）の営業予定（公式発表から）。${caution}`,
       content: (
@@ -279,6 +282,8 @@ export function WeekendSection() {
     {
       key: "weekend",
       label: "今週末",
+      eyebrow: "THIS WEEKEND",
+      title: "今週末滑れるスキー場",
       count: weekendList.length,
       note: `${formatShortDate(sat)}（土）・${formatShortDate(sun)}（日）の営業予定（公式発表から）。${caution}`,
       content: (
@@ -295,14 +300,10 @@ export function WeekendSection() {
       id="weekend"
       className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-5 px-4 pt-12 sm:px-6 sm:pt-14"
     >
-      <SectionHeading
-        eyebrow={head.eyebrow}
-        icon="calendar"
-        title={head.title}
-      />
       <DayTabs
         tabs={tabs}
         initial={head.initial}
+        initialHead={{ eyebrow: head.eyebrow, title: head.title }}
         legend={
           <ul className="-mb-2 -mt-2 flex flex-wrap items-center gap-x-3 gap-y-px text-[11px] leading-[1.3] text-sub">
             <li className="flex items-center gap-1">
