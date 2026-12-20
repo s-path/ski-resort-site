@@ -105,10 +105,10 @@ export function MobileMenu({
           </section>
         )}
       </nav>
-      {/* スマホの固定ナビ（高さ56px＋下のすき間）の分だけ、白い余白をあける。固定ナビはこの上に乗る */}
+      {/* スマホの固定ナビ（高さ56px＋下のすき間）の分だけ、余白をあける（メニューと同じ白で、線や色は付けない）。固定ナビはこの上に乗る */}
       <div
         aria-hidden="true"
-        className="h-[calc(56px+(env(safe-area-inset-bottom)+10px)/2+8px)] shrink-0 border-t border-line sm:hidden"
+        className="h-[calc(56px+(env(safe-area-inset-bottom)+10px)/2+8px)] shrink-0 sm:hidden"
       />
     </div>
   );
