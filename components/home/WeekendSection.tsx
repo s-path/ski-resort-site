@@ -41,6 +41,21 @@ function tagOf(r: Resort, today: string, sat: string, sun: string): Tag | null {
   return { text: "再開", ...NEW_TAG };
 }
 
+/** 今週の月曜の前の日（先週の日曜）。この日に滑れなかった所が「今週から滑れるようになった所」 */
+function lastSunday(sat: string): string {
+  const d = new Date(`${sat}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 6);
+  return d.toISOString().slice(0, 10);
+}
+
+/** 今週（月曜〜）に入ってから滑れるようになったスキー場か（オープン・再開のどちらも） */
+function isNewThisWeek(r: Resort, sat: string): boolean {
+  return statusOn(r, lastSunday(sat)) !== "open";
+}
+
+/** チップの左上に付ける「NEW」の丸 */
+const NEW_DOT = "#EF4444";
+
 /** スマホで短く見せる名前（「〜スキー場」などを省く。正式名はリンク先にある） */
 function shortName(name: string): string {
   return name.replace(/(スキー場|スキーリゾート|スノーリゾート)$/, "");
@@ -76,9 +91,14 @@ export function WeekendSection() {
   const list = openThisWeekend(resorts, today);
   if (list.length === 0) return null;
   // 県の並びはサイト全体と同じ（群馬・栃木・新潟・長野…）
-  const prefs = AREA_GROUPS.map((g) => g.label).filter((p) =>
-    list.some((r) => r.prefecture === p),
-  );
+  const known = AREA_GROUPS.map((g) => g.label);
+  const prefs = [
+    ...known.filter((p) => list.some((r) => r.prefecture === p)),
+    // 県の区分にない県（静岡など）のスキー場も漏らさず、最後に並べる
+    ...[...new Set(list.map((r) => r.prefecture))].filter(
+      (p) => !known.includes(p),
+    ),
+  ];
   return (
     <section
       id="weekend"
@@ -114,6 +134,7 @@ export function WeekendSection() {
               <ul className="grid grid-flow-row-dense grid-cols-2 gap-1.5 p-2.5 sm:flex sm:flex-wrap sm:p-3">
                 {rs.map((r) => {
                   const tag = tagOf(r, today, sat, sun);
+                  const fresh = isNewThisWeek(r, sat);
                   const short = shortName(r.name);
                   return (
                     <li
@@ -122,8 +143,16 @@ export function WeekendSection() {
                     >
                       <Link
                         href={`/resorts/${r.id}`}
-                        className="group flex h-full items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none"
+                        className="group relative flex h-full items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none"
                       >
+                        {fresh && (
+                          <span
+                            className="absolute -left-0.5 -top-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                            style={{ background: NEW_DOT }}
+                          >
+                            <span className="sr-only">今週から滑れる</span>
+                          </span>
+                        )}
                         <span className="min-w-0 truncate sm:hidden">
                           {short}
                         </span>
@@ -148,6 +177,15 @@ export function WeekendSection() {
       </div>
       <p className="text-xs text-sub">
         {list.length}か所。
+        <span className="mx-1 inline-flex items-center gap-1 font-bold text-navy-950">
+          <span
+            aria-hidden="true"
+            className="inline-block h-2.5 w-2.5 rounded-full"
+            style={{ background: NEW_DOT }}
+          />
+          NEW
+        </span>
+        は今週に入ってから滑れるようになった所、
         <span
           className="mx-1 rounded-full px-1.5 text-[10px] font-bold"
           style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
