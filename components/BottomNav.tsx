@@ -12,15 +12,17 @@ const ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: "/favorites", label: "お気に入り", icon: "star" },
 ];
 
-/** スマホの画面下に固定するナビ（PC では出さない）。角を丸めて、画面の端から少し浮かせて置く */
+/** スマホの画面下に固定するナビ（PC では出さない）。角を丸めて、画面の端から少し浮かせて置く。
+ * 背景は水のような半透明（globals.css の .nav-water。後ろをぼかし、上につやとふちの光を入れる）。
+ * 下のすき間は（ホームバーの領域＋10px）の半分。ホームバーのない端末で5px、ある端末（約34px）で約22px */
 export function BottomNav() {
   const path = usePathname();
   return (
     <nav
       aria-label="よく使うページ"
-      className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-40 rounded-full border border-line bg-white/95 px-1.5 max-[359px]:inset-x-1.5 max-[359px]:px-1 shadow-[0_6px_20px_rgba(15,23,42,0.14)] backdrop-blur sm:hidden"
+      className="fixed inset-x-3 bottom-[calc((env(safe-area-inset-bottom)+10px)/2)] z-40 nav-water overflow-hidden rounded-full border px-1.5 max-[359px]:inset-x-1.5 max-[359px]:px-1 sm:hidden"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="relative grid grid-cols-5">
         {ITEMS.map((it) => {
           const active =
             it.href === "/" ? path === "/" : path.startsWith(it.href);

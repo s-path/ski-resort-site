@@ -33,7 +33,7 @@ export function MobileMenu({
       <nav
         aria-label="メニュー"
         // スマホは画面下の固定ナビ（高さ56px＋下のすき間）に隠れないよう、下の余白を広く取る
-        className="flex flex-col gap-6 px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-4 sm:pb-10"
+        className="flex flex-col gap-6 px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom)/2)] pt-4 sm:pb-10"
       >
         {/* メイン：2カラムのタイル */}
         <ul className="grid grid-cols-2 gap-2">
