@@ -5,6 +5,7 @@ import { GuidePage, ResortPager } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { Icon, type IconName } from "@/components/Icons";
 import { OpenStatus } from "@/components/OpenStatus";
+import { OpenStayAreas } from "@/components/OpenStayAreas";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { byOpening } from "@/lib/guides";
 import {
@@ -216,6 +217,7 @@ export default function OpenStatusPage() {
         items={open}
         empty="いま営業中のスキー場はありません。"
       />
+      <OpenStayAreas open={open} />
       <AdSlot place="openStatusMid" client={adsenseClient()} />
       <Section
         id="later"
