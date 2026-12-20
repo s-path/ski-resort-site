@@ -113,10 +113,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "斑尾",
     status: "planned",
-    openingLabel: postponed("12/21以降は毎日16時に発表"),
+    openingLabel: postponed("12/21まで見合わせ・22日以降は21日午前に発表"),
     url: "https://www.tangram.jp/",
-    // 2026-12-15 公式サイトで確認：積雪不足で12/20までオープンを延期。キッズパーク・観光リフトは営業中
-    updatedAt: "2026-12-15",
+    // 2026-12-20 公式サイトで確認：積雪不足で12/21（月）までオープンを見合わせ。22日以降の営業は21日午前中を目途に更新。
+    // キッズパーク・観光リフトは営業中
+    updatedAt: "2026-12-20",
     tags: ["キッズパーク"],
   }),
   more({

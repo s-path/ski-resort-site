@@ -11,11 +11,13 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "minakami",
     areaLabel: "水上",
     status: "planned",
-    openingLabel: postponed("12/22までクローズ・23日以降は後日発表"),
+    // オープン延期の第2報：12/23（水）〜25（金）もクローズ。12/26（土）以降は追って案内
+    // （公式 https://www.minakami-ski.jp/ 2026-12-20 確認）
+    openingLabel: postponed("12/25までクローズ・26日以降は後日発表"),
     stats: [{ label: "コース数", value: "12" }],
     tags: ["キッズパーク"],
     url: "https://www.minakami-ski.jp/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-20",
   }),
   more({
     id: "fujiwara",
