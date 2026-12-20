@@ -11,6 +11,7 @@ import {
   weekendDays,
 } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
+import { type DayTab, DayTabs } from "./DayTabs";
 import { SectionHeading } from "./SectionHeading";
 
 /** 名前の横に付けるラベル（土日とも営業中のものには付けない） */
@@ -41,6 +42,42 @@ function tagOf(r: Resort, today: string, sat: string, sun: string): Tag | null {
   return { text: "再開", ...NEW_TAG };
 }
 
+/** 「今日」「明日」の一覧の札：その日にオープン・再開する所だけ */
+function dayTagOf(r: Resort, day: string, word: "本日" | "明日"): Tag | null {
+  if (statusOn(r, dayBefore(day)) === "open") return null;
+  return r.openingDate === day
+    ? { text: `${word}OPEN`, ...NEW_TAG }
+    : { text: `${word}再開`, ...NEW_TAG };
+}
+
+/** その日の週の月曜の前の日（先週の日曜）。この日に滑れなかった所が「今週から滑れるようになった所」 */
+function lastSunday(day: string): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  const sinceMonday = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - sinceMonday - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+/** 今週（月曜〜）に入ってから滑れるようになったスキー場か（オープン・再開のどちらも） */
+function isNewThisWeek(r: Resort, day: string): boolean {
+  return statusOn(r, lastSunday(day)) !== "open";
+}
+
+/** 次の日（YYYY-MM-DD） */
+function dayAfter(day: string): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+function weekdayOf(day: string): string {
+  return WEEKDAYS[new Date(`${day}T00:00:00Z`).getUTCDay()];
+}
+
+/** チップの左上に付ける「NEW」の丸 */
+const NEW_DOT = "#EF4444";
+
 /** スマホで短く見せる名前（「〜スキー場」などを省く。正式名はリンク先にある） */
 function shortName(name: string): string {
   return name.replace(/(スキー場|スキーリゾート|スノーリゾート)$/, "");
@@ -59,10 +96,6 @@ function isWide(name: string, tag: Tag | null): boolean {
   return px > 165;
 }
 
-/**
- * トップの「今週末に滑れるスキー場」。土曜か日曜に営業予定（いま営業中で休業の予定がない、
- * または週末までにオープン・再開予定）のスキー場を、県の色のカードにまとめて並べる。
- */
 // スキー場が多い県はカードを横に広げ、チップを横に並べる（PCで1列だけ縦長にならないように）
 function spanClass(n: number): string {
   if (n >= 10) return "sm:col-span-2 lg:col-span-3";
@@ -70,98 +103,196 @@ function spanClass(n: number): string {
   return "";
 }
 
+/** 県の色のカードに、スキー場のチップを並べる */
+function Cards({
+  list,
+  tagFor,
+  weekOf,
+}: {
+  list: Resort[];
+  tagFor: (r: Resort) => Tag | null;
+  /** 「今週から滑れる」を判断する日（その日の週で見る） */
+  weekOf: string;
+}) {
+  if (list.length === 0)
+    return (
+      <p className="rounded-xl bg-mist px-4 py-4 text-[13px] text-sub">
+        この日に営業予定のスキー場は、まだありません。
+      </p>
+    );
+  // 県の並びはサイト全体と同じ（群馬・栃木・新潟・長野…）
+  const known = AREA_GROUPS.map((g) => g.label);
+  const prefs = [
+    ...known.filter((p) => list.some((r) => r.prefecture === p)),
+    // 県の区分にない県（静岡など）のスキー場も漏らさず、最後に並べる
+    ...[...new Set(list.map((r) => r.prefecture))].filter(
+      (p) => !known.includes(p),
+    ),
+  ];
+  return (
+    <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:grid-flow-row-dense lg:grid-cols-3">
+      {prefs.map((p) => {
+        const c = prefColor(p);
+        const rs = list.filter((r) => r.prefecture === p);
+        return (
+          <div
+            key={p}
+            className={`overflow-hidden rounded-xl border border-line bg-white ${spanClass(rs.length)}`}
+          >
+            <p
+              className="flex items-center justify-between px-4 py-2 text-sm font-bold"
+              style={{ background: c.bg, color: c.fg }}
+            >
+              {p}
+              <span className="text-xs">{rs.length}か所</span>
+            </p>
+            <ul className="grid grid-flow-row-dense grid-cols-2 gap-1.5 p-2.5 sm:flex sm:flex-wrap sm:p-3">
+              {rs.map((r) => {
+                const tag = tagFor(r);
+                const fresh = isNewThisWeek(r, weekOf);
+                const short = shortName(r.name);
+                return (
+                  <li
+                    key={r.id}
+                    className={isWide(short, tag) ? "col-span-2" : ""}
+                  >
+                    <Link
+                      href={`/resorts/${r.id}`}
+                      className="group relative flex h-full items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none"
+                    >
+                      {fresh && (
+                        <span
+                          className="absolute -left-0.5 -top-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white"
+                          style={{ background: NEW_DOT }}
+                        >
+                          <span className="sr-only">今週から滑れる</span>
+                        </span>
+                      )}
+                      <span className="min-w-0 truncate sm:hidden">
+                        {short}
+                      </span>
+                      <span className="hidden sm:inline">{r.name}</span>
+                      <Chevron size={14} className="-ml-1 text-muted" />
+                      {tag && (
+                        <span
+                          className="shrink-0 rounded-full px-1.5 text-[10px] font-bold tracking-wide"
+                          style={{ background: tag.bg, color: tag.fg }}
+                        >
+                          {tag.text}
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * トップの「滑れるスキー場」。今日・明日・今週末を切り替えて、その日に営業予定のスキー場を
+ * 県の色のカードにまとめて並べる。最初に見せるのは、月〜木が「今日」、金〜日が「今週末」
+ */
 export function WeekendSection() {
   const today = todayInTokyo();
+  const tomorrow = dayAfter(today);
   const [sat, sun] = weekendDays(today);
-  const list = openThisWeekend(resorts, today);
-  if (list.length === 0) return null;
-  // 県の並びはサイト全体と同じ（群馬・栃木・新潟・長野…）
-  const prefs = AREA_GROUPS.map((g) => g.label).filter((p) =>
-    list.some((r) => r.prefecture === p),
-  );
+  const openOn = (day: string) =>
+    resorts.filter((r) => statusOn(r, day) === "open");
+  const todayList = openOn(today);
+  const tomorrowList = openOn(tomorrow);
+  const weekendList = openThisWeekend(resorts, today);
+  if (
+    todayList.length === 0 &&
+    tomorrowList.length === 0 &&
+    weekendList.length === 0
+  )
+    return null;
+  const dow = new Date(`${today}T00:00:00Z`).getUTCDay();
+  // 月〜木は今日の状況、金〜日は週末の予定を先に見せる
+  const initial = dow >= 1 && dow <= 4 ? "today" : "weekend";
+  const caution =
+    "雪不足で直前に変わることがあるので、出かける前に公式サイトで確かめてください";
+  const tabs: DayTab[] = [
+    {
+      key: "today",
+      label: "今日",
+      count: todayList.length,
+      note: `${formatShortDate(today)}（${weekdayOf(today)}）に営業中のスキー場（公式発表から）。${caution}`,
+      content: (
+        <Cards
+          list={todayList}
+          tagFor={(r) => dayTagOf(r, today, "本日")}
+          weekOf={today}
+        />
+      ),
+    },
+    {
+      key: "tomorrow",
+      label: "明日",
+      count: tomorrowList.length,
+      note: `${formatShortDate(tomorrow)}（${weekdayOf(tomorrow)}）の営業予定（公式発表から）。${caution}`,
+      content: (
+        <Cards
+          list={tomorrowList}
+          tagFor={(r) => dayTagOf(r, tomorrow, "明日")}
+          weekOf={tomorrow}
+        />
+      ),
+    },
+    {
+      key: "weekend",
+      label: "今週末",
+      count: weekendList.length,
+      note: `${formatShortDate(sat)}（土）・${formatShortDate(sun)}（日）の営業予定（公式発表から）。${caution}`,
+      content: (
+        <Cards
+          list={weekendList}
+          tagFor={(r) => tagOf(r, today, sat, sun)}
+          weekOf={sat}
+        />
+      ),
+    },
+  ];
   return (
     <section
       id="weekend"
       className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-5 px-4 pt-12 sm:px-6 sm:pt-14"
     >
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-        <SectionHeading
-          eyebrow="THIS WEEKEND"
-          icon="calendar"
-          title="今週末に滑れるスキー場"
-        />
-        <p className="text-[13px] text-sub">
-          {formatShortDate(sat)}（土）・{formatShortDate(sun)}
-          （日）の営業予定（公式発表から）。雪不足で直前に変わることがあるので、出かける前に公式サイトで確かめてください
-        </p>
-      </div>
-      <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 sm:grid-flow-row-dense lg:grid-cols-3">
-        {prefs.map((p) => {
-          const c = prefColor(p);
-          const rs = list.filter((r) => r.prefecture === p);
-          return (
-            <div
-              key={p}
-              className={`overflow-hidden rounded-xl border border-line bg-white ${spanClass(rs.length)}`}
-            >
-              <p
-                className="flex items-center justify-between px-4 py-2 text-sm font-bold"
-                style={{ background: c.bg, color: c.fg }}
-              >
-                {p}
-                <span className="text-xs">{rs.length}か所</span>
-              </p>
-              <ul className="grid grid-flow-row-dense grid-cols-2 gap-1.5 p-2.5 sm:flex sm:flex-wrap sm:p-3">
-                {rs.map((r) => {
-                  const tag = tagOf(r, today, sat, sun);
-                  const short = shortName(r.name);
-                  return (
-                    <li
-                      key={r.id}
-                      className={isWide(short, tag) ? "col-span-2" : ""}
-                    >
-                      <Link
-                        href={`/resorts/${r.id}`}
-                        className="group flex h-full items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none"
-                      >
-                        <span className="min-w-0 truncate sm:hidden">
-                          {short}
-                        </span>
-                        <span className="hidden sm:inline">{r.name}</span>
-                        <Chevron size={14} className="-ml-1 text-muted" />
-                        {tag && (
-                          <span
-                            className="shrink-0 rounded-full px-1.5 text-[10px] font-bold tracking-wide"
-                            style={{ background: tag.bg, color: tag.fg }}
-                          >
-                            {tag.text}
-                          </span>
-                        )}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          );
-        })}
-      </div>
-      <p className="text-xs text-sub">
-        {list.length}か所。
+      <SectionHeading
+        eyebrow="WHERE TO SKI"
+        icon="calendar"
+        title="滑れるスキー場"
+      />
+      <DayTabs tabs={tabs} initial={initial} />
+      <p className="text-xs leading-relaxed text-sub">
+        <span className="mr-1 inline-flex items-center gap-1 font-bold text-navy-950">
+          <span
+            aria-hidden="true"
+            className="inline-block h-2.5 w-2.5 rounded-full"
+            style={{ background: NEW_DOT }}
+          />
+          NEW
+        </span>
+        は今週に入ってから滑れるようになった所、
         <span
-          className="mx-1 rounded-full px-1.5 text-[10px] font-bold"
+          className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
           style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
         >
           OPEN・再開
         </span>
-        は今週末から滑れる所、
+        はその日から滑れる所、
         <span
-          className="mx-1 rounded-full px-1.5 text-[10px] font-bold"
+          className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
           style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
         >
           のみ
         </span>
-        はその日だけ滑れる所です
+        は週末のうちその日だけ滑れる所です
       </p>
     </section>
   );
