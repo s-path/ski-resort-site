@@ -52,9 +52,9 @@ export default function LiveCamPage() {
           YouTubeで見られるライブカメラ
         </IconHeading>
         <p className="text-xs text-sub">
-          最初は、いま営業中のスキー場のカメラだけを出しています。県や「すべて」を選ぶと切り替わります。画像を押すと再生します（音は出ません）。配信は天候や機器の都合で止まっていることがあります。
+          最初は、いま営業中のスキー場のカメラだけを出しています。県を選ぶと、その県の営業中だけに絞れます。「営業中だけ」を外すと、営業前のスキー場も出ます。画像を押すと再生します（音は出ません）。配信は天候や機器の都合で止まっていることがあります。
         </p>
-        <ul className="flex flex-col gap-4">
+        <ul data-pref-list className="flex flex-col gap-4">
           {withStreams.map(({ resort: r, cams }) => (
             <li
               key={r.id}

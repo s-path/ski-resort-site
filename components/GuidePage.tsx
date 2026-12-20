@@ -104,7 +104,7 @@ type Props = {
   prefItems?: Resort[];
   /** 県の切り替えの初期表示を、いちばん件数の多い県にする */
   prefInitialFirst?: boolean;
-  /** 県の切り替えの先頭に「営業中」を足し、最初はいま営業中のスキー場だけを見せる（営業中が0か所なら足さない） */
+  /** 「営業中だけ」の切り替えを足し、最初はいま営業中のスキー場だけを見せる。県と組み合わせて絞り込める（営業中が0か所なら足さない） */
   prefOpenFirst?: boolean;
   /** リード下の注意書き（スキー場ではないページ用）。省略時は更新日とスキー場の公式確認のお願い */
   note?: ReactNode;
@@ -229,10 +229,12 @@ export function GuidePage({
         <PrefFilter
           prefs={countPrefs(prefItems ?? items)}
           initialFirst={prefInitialFirst}
-          openCount={
+          openPrefs={
             prefOpenFirst
-              ? (prefItems ?? items).filter((r) => r.status === "open").length
-              : 0
+              ? countPrefs(
+                  (prefItems ?? items).filter((r) => r.status === "open"),
+                )
+              : undefined
           }
         >
           {children}
