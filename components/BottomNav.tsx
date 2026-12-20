@@ -29,9 +29,9 @@ export function BottomNav() {
               <Link
                 href={it.href}
                 aria-current={active ? "page" : undefined}
-                className={`my-1.5 flex h-[52px] w-full max-w-[68px] flex-col items-center justify-center gap-0.5 whitespace-nowrap rounded-full text-[10px] font-semibold tracking-tight max-[359px]:text-[9px] max-[359px]:tracking-tighter ${active ? "bg-[#E6F2FF] text-navy-700" : "text-sub"}`}
+                className={`my-1 flex h-[46px] w-full max-w-[68px] flex-col items-center justify-center gap-px whitespace-nowrap rounded-full text-[10px] font-semibold tracking-tight max-[359px]:text-[9px] max-[359px]:tracking-tighter ${active ? "bg-[#E6F2FF] text-navy-700" : "text-sub"}`}
               >
-                <Icon name={it.icon} size={20} />
+                <Icon name={it.icon} size={18} />
                 {it.label}
               </Link>
             </li>
