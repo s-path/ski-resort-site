@@ -7,6 +7,7 @@ import { SnsLinks } from "@/components/SnsLinks";
 import { Tag } from "@/components/Tag";
 import { areaPathFor } from "@/lib/area-pages";
 import { routeLabel, routeUrl } from "@/lib/maps";
+import { nearbyOpen, OPEN_NEARBY_ID } from "@/lib/nearby-open";
 import type { Resort } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
 import { getSns } from "@/lib/sns";
@@ -15,6 +16,7 @@ type Props = { resort: Resort; description: string; updatedAt: string };
 
 /** 詳細ページ上部：パンくず・名前・説明・公式サイトなどのボタン */
 export function ResortHero({ resort: r, description, updatedAt }: Props) {
+  const nearby = nearbyOpen(r).length;
   const areaHref = areaPathFor(r.areaKey);
   return (
     <section className="border-b border-line bg-mist">
@@ -65,6 +67,16 @@ export function ResortHero({ resort: r, description, updatedAt }: Props) {
           </div>
           {/* いちばん使う「公式サイトで確認」を先頭に（スマホは横いっぱい）。共有はページの共有1つにまとめる */}
           <div className="flex w-full flex-wrap gap-3 sm:w-auto">
+            {/* まだ滑れないスキー場では、いちばん知りたい「今どこなら滑れるか」へ先に案内する */}
+            {nearby > 0 && (
+              <a
+                href={`#${OPEN_NEARBY_ID}`}
+                className="btn inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#16A34A] px-[18px] py-2 text-sm font-semibold text-white sm:w-auto"
+              >
+                近くで今滑れるスキー場を見る（{nearby}か所）
+                <span aria-hidden="true">↓</span>
+              </a>
+            )}
             {r.url && (
               <a
                 href={r.url}
