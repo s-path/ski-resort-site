@@ -272,7 +272,7 @@ export function WeekendSection() {
         tabs={tabs}
         initial={initial}
         legend={
-          <ul className="-mt-2 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] leading-[1.5] text-sub">
+          <ul className="-mb-2 -mt-2 flex flex-wrap items-center gap-x-3 gap-y-px text-[11px] leading-[1.3] text-sub">
             <li className="flex items-center gap-1">
               <span
                 aria-hidden="true"
@@ -284,7 +284,7 @@ export function WeekendSection() {
             </li>
             <li className="flex items-center gap-1">
               <span
-                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.5]"
+                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.3]"
                 style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
               >
                 OPEN・再開
@@ -293,7 +293,7 @@ export function WeekendSection() {
             </li>
             <li className="flex items-center gap-1">
               <span
-                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.5]"
+                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.3]"
                 style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
               >
                 のみ
