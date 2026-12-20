@@ -103,6 +103,39 @@ function spanClass(n: number): string {
   return "";
 }
 
+/**
+ * 見出しと最初に見せる一覧を、曜日と時刻（日本時間）で切り替える。
+ * - 月曜〜木曜の正午まで：今日
+ * - 木曜の正午〜金曜の正午：今日と週末の両方（最初は今日）
+ * - 金曜の正午〜日曜：今週末
+ */
+type Phase = "today" | "both" | "weekend";
+export function phaseAt(now: Date): Phase {
+  const t = new Date(now.getTime() + 9 * 60 * 60 * 1000); // 日本時間
+  const dow = t.getUTCDay(); // 0=日
+  const beforeNoon = t.getUTCHours() < 12;
+  if (dow === 0 || dow === 6) return "weekend";
+  if (dow === 5) return beforeNoon ? "both" : "weekend";
+  if (dow === 4) return beforeNoon ? "today" : "both";
+  return "today";
+}
+const HEADS: Record<
+  Phase,
+  { eyebrow: string; title: string; initial: string }
+> = {
+  today: { eyebrow: "TODAY", title: "今日滑れるスキー場", initial: "today" },
+  both: {
+    eyebrow: "TODAY & WEEKEND",
+    title: "今日・週末滑れるスキー場",
+    initial: "today",
+  },
+  weekend: {
+    eyebrow: "THIS WEEKEND",
+    title: "今週末滑れるスキー場",
+    initial: "weekend",
+  },
+};
+
 /** 県の色のカードに、スキー場のチップを並べる */
 function Cards({
   list,
@@ -195,7 +228,7 @@ function Cards({
 
 /**
  * トップの「滑れるスキー場」。今日・明日・今週末を切り替えて、その日に営業予定のスキー場を
- * 県の色のカードにまとめて並べる。最初に見せるのは、月〜木が「今日」、金〜日が「今週末」
+ * 県の色のカードにまとめて並べる。見出しと最初に見せる一覧は、曜日と時刻で変わる（phaseAt）
  */
 export function WeekendSection() {
   const today = todayInTokyo();
@@ -212,9 +245,8 @@ export function WeekendSection() {
     weekendList.length === 0
   )
     return null;
-  const dow = new Date(`${today}T00:00:00Z`).getUTCDay();
-  // 月〜木は今日の状況、金〜日は週末の予定を先に見せる
-  const initial = dow >= 1 && dow <= 4 ? "today" : "weekend";
+  const phase = phaseAt(new Date());
+  const head = HEADS[phase];
   const caution =
     "雪不足で直前に変わることがあるので、出かける前に公式サイトで確かめてください";
   const tabs: DayTab[] = [
@@ -264,13 +296,13 @@ export function WeekendSection() {
       className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-5 px-4 pt-12 sm:px-6 sm:pt-14"
     >
       <SectionHeading
-        eyebrow="WHERE TO SKI"
+        eyebrow={head.eyebrow}
         icon="calendar"
-        title="滑れるスキー場"
+        title={head.title}
       />
       <DayTabs
         tabs={tabs}
-        initial={initial}
+        initial={head.initial}
         legend={
           <ul className="-mb-2 -mt-2 flex flex-wrap items-center gap-x-3 gap-y-px text-[11px] leading-[1.3] text-sub">
             <li className="flex items-center gap-1">
