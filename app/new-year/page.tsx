@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { BulletList, Panel } from "@/components/Panel";
+import { StayAreaLinks } from "@/components/StayAreaLinks";
 import { NEW_YEAR_BY, newYearResorts } from "@/lib/guides";
 import { NIGHT } from "@/lib/night";
 import { getResort, type Resort } from "@/lib/resorts";
@@ -48,6 +49,15 @@ export default function NewYearPage() {
         </p>
         <ResortList items={open} compact />
       </section>
+
+      <StayAreaLinks
+        id="newyear-stay-heading"
+        title="年末年始に泊まるエリアの宿を探す"
+        lead="もう営業中のスキー場があるエリアだけを並べています。年末年始は宿が早く埋まるので、すでに滑れるスキー場の近くから探すと、オープン延期に振り回されずに予定を立てられます。"
+        resorts={open}
+        rowLabel="営業中"
+        max={10}
+      />
 
       <section
         className="flex flex-col gap-3"

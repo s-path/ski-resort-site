@@ -6,6 +6,7 @@ import { IconHeading } from "@/components/IconHeading";
 import { Panel } from "@/components/Panel";
 import { ResortFacts } from "@/components/ResortFacts";
 import { SnowNearResort } from "@/components/SnowReport";
+import { StayAreaLinks } from "@/components/StayAreaLinks";
 import { getSnowReport } from "@/lib/amedas";
 import {
   AREA_PAGES,
@@ -108,6 +109,15 @@ export default async function AreaDetailPage({ params }: Props) {
           車の時間は地図をもとにした目安（渋滞・積雪を含まない）。電車の時間は新幹線のいちばん早い列車と、駅からのバス・徒歩の時間の合計で、乗り継ぎの待ち時間を含みません。
         </p>
       </section>
+
+      <StayAreaLinks
+        id="area-stay-heading"
+        title={`${a.label}のスキー場に近い宿を探す`}
+        lead={`${a.label}エリアのスキー場に近い宿です。泊まりで行くときや、朝いちばんから滑りたいときに使えます。`}
+        resorts={items}
+        rowLabel="このエリア"
+        max={4}
+      />
 
       <SnowNearResort report={snow} areaKey={a.key} />
 

@@ -5,6 +5,7 @@ import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { Panel } from "@/components/Panel";
 import { PrefMap } from "@/components/PrefMap";
+import { StayAreaLinks } from "@/components/StayAreaLinks";
 import { areaPagesIn, areaPath } from "@/lib/area-pages";
 import { PREF_PAGES, prefPage, resortsIn } from "@/lib/guides";
 import {
@@ -129,6 +130,14 @@ export default async function AreaPage({ params }: Props) {
           <ResortList items={g.items} />
         </section>
       ))}
+      <StayAreaLinks
+        id="pref-stay-heading"
+        title={`${p.label}県のスキー場に近い宿を探す`}
+        lead={`${p.label}県のスキー場があるエリアごとの宿です。泊まりで行くときや、朝いちばんから滑りたいときに使えます。`}
+        resorts={items}
+        rowLabel="このエリア"
+        max={8}
+      />
       <PrefMap prefecture={p.prefecture} label={p.label} />
     </GuidePage>
   );
