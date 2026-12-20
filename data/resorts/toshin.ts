@@ -1,4 +1,4 @@
-import { POSTPONED_TBD } from "@/lib/opening-labels";
+import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -62,10 +62,12 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "saku",
     areaLabel: "佐久",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/26（土）のオープンを目標に準備中。整い次第、平日でもオープンする予定。正式な日は決まり次第発表
+    // （公式 https://saku-parada.jp/ski/ 12/20現在。2026-12-20 確認）
+    openingLabel: postponed("12/26のオープンを目標・正式な日は後日発表"),
     url: "https://saku-parada.jp/ski/",
     tags: ["キッズパーク", "初心者ゲレンデ"],
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-20",
   }),
   more({
     id: "yachiho",
