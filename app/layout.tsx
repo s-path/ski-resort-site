@@ -66,7 +66,7 @@ export default function RootLayout({
           />
         </head>
       )}
-      <body className="flex min-h-screen flex-col bg-white pb-[calc(3.5rem+env(safe-area-inset-bottom))] font-sans text-ink sm:pb-0">
+      <body className="flex min-h-screen flex-col bg-white pb-[calc(4.5rem+env(safe-area-inset-bottom))] font-sans text-ink sm:pb-0">
         <SiteHeader guides={GUIDE_LINKS} />
         <main className="flex-1">{children}</main>
         <SiteFooter />
