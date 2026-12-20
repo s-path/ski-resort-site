@@ -12,7 +12,6 @@ import {
 } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
 import { type DayTab, DayTabs } from "./DayTabs";
-import { SectionHeading } from "./SectionHeading";
 
 /** 名前の横に付けるラベル（土日とも営業中のものには付けない） */
 type Tag = { text: string; bg: string; fg: string };
@@ -102,6 +101,39 @@ function spanClass(n: number): string {
   if (n >= 6) return "lg:col-span-2";
   return "";
 }
+
+/**
+ * 見出しと最初に見せる一覧を、曜日と時刻（日本時間）で切り替える。
+ * - 月曜〜木曜の正午まで：今日
+ * - 木曜の正午〜金曜の正午：今日と週末の両方（最初は今日）
+ * - 金曜の正午〜日曜：今週末
+ */
+type Phase = "today" | "both" | "weekend";
+export function phaseAt(now: Date): Phase {
+  const t = new Date(now.getTime() + 9 * 60 * 60 * 1000); // 日本時間
+  const dow = t.getUTCDay(); // 0=日
+  const beforeNoon = t.getUTCHours() < 12;
+  if (dow === 0 || dow === 6) return "weekend";
+  if (dow === 5) return beforeNoon ? "both" : "weekend";
+  if (dow === 4) return beforeNoon ? "today" : "both";
+  return "today";
+}
+const HEADS: Record<
+  Phase,
+  { eyebrow: string; title: string; initial: string }
+> = {
+  today: { eyebrow: "TODAY", title: "今日滑れるスキー場", initial: "today" },
+  both: {
+    eyebrow: "TODAY & WEEKEND",
+    title: "今日・週末滑れるスキー場",
+    initial: "today",
+  },
+  weekend: {
+    eyebrow: "THIS WEEKEND",
+    title: "今週末滑れるスキー場",
+    initial: "weekend",
+  },
+};
 
 /** 県の色のカードに、スキー場のチップを並べる */
 function Cards({
@@ -195,7 +227,7 @@ function Cards({
 
 /**
  * トップの「滑れるスキー場」。今日・明日・今週末を切り替えて、その日に営業予定のスキー場を
- * 県の色のカードにまとめて並べる。最初に見せるのは、月〜木が「今日」、金〜日が「今週末」
+ * 県の色のカードにまとめて並べる。見出しと最初に見せる一覧は、曜日と時刻で変わる（phaseAt）
  */
 export function WeekendSection() {
   const today = todayInTokyo();
@@ -212,15 +244,16 @@ export function WeekendSection() {
     weekendList.length === 0
   )
     return null;
-  const dow = new Date(`${today}T00:00:00Z`).getUTCDay();
-  // 月〜木は今日の状況、金〜日は週末の予定を先に見せる
-  const initial = dow >= 1 && dow <= 4 ? "today" : "weekend";
+  const phase = phaseAt(new Date());
+  const head = HEADS[phase];
   const caution =
     "雪不足で直前に変わることがあるので、出かける前に公式サイトで確かめてください";
   const tabs: DayTab[] = [
     {
       key: "today",
       label: "今日",
+      eyebrow: "TODAY",
+      title: "今日滑れるスキー場",
       count: todayList.length,
       note: `${formatShortDate(today)}（${weekdayOf(today)}）に営業中のスキー場（公式発表から）。${caution}`,
       content: (
@@ -234,6 +267,8 @@ export function WeekendSection() {
     {
       key: "tomorrow",
       label: "明日",
+      eyebrow: "TOMORROW",
+      title: "明日滑れるスキー場",
       count: tomorrowList.length,
       note: `${formatShortDate(tomorrow)}（${weekdayOf(tomorrow)}）の営業予定（公式発表から）。${caution}`,
       content: (
@@ -247,6 +282,8 @@ export function WeekendSection() {
     {
       key: "weekend",
       label: "今週末",
+      eyebrow: "THIS WEEKEND",
+      title: "今週末滑れるスキー場",
       count: weekendList.length,
       note: `${formatShortDate(sat)}（土）・${formatShortDate(sun)}（日）の営業予定（公式発表から）。${caution}`,
       content: (
@@ -263,37 +300,42 @@ export function WeekendSection() {
       id="weekend"
       className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-5 px-4 pt-12 sm:px-6 sm:pt-14"
     >
-      <SectionHeading
-        eyebrow="WHERE TO SKI"
-        icon="calendar"
-        title="滑れるスキー場"
+      <DayTabs
+        tabs={tabs}
+        initial={head.initial}
+        initialHead={{ eyebrow: head.eyebrow, title: head.title }}
+        legend={
+          <ul className="-mb-2 -mt-2 flex flex-wrap items-center gap-x-3 gap-y-px text-[11px] leading-[1.3] text-sub">
+            <li className="flex items-center gap-1">
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 shrink-0 rounded-full"
+                style={{ background: NEW_DOT }}
+              />
+              <span className="font-bold text-navy-950">NEW</span>
+              今週から滑れるようになった所
+            </li>
+            <li className="flex items-center gap-1">
+              <span
+                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.3]"
+                style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
+              >
+                OPEN・再開
+              </span>
+              その日から滑れる所
+            </li>
+            <li className="flex items-center gap-1">
+              <span
+                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.3]"
+                style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
+              >
+                のみ
+              </span>
+              週末のうちその日だけ滑れる所
+            </li>
+          </ul>
+        }
       />
-      <DayTabs tabs={tabs} initial={initial} />
-      <p className="text-xs leading-relaxed text-sub">
-        <span className="mr-1 inline-flex items-center gap-1 font-bold text-navy-950">
-          <span
-            aria-hidden="true"
-            className="inline-block h-2.5 w-2.5 rounded-full"
-            style={{ background: NEW_DOT }}
-          />
-          NEW
-        </span>
-        は今週に入ってから滑れるようになった所、
-        <span
-          className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
-          style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
-        >
-          OPEN・再開
-        </span>
-        はその日から滑れる所、
-        <span
-          className="mx-1 whitespace-nowrap rounded-full px-1.5 text-[10px] font-bold"
-          style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
-        >
-          のみ
-        </span>
-        は週末のうちその日だけ滑れる所です
-      </p>
     </section>
   );
 }
