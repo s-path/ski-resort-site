@@ -455,3 +455,67 @@ h3 {
   overflow: hidden;
   visibility: hidden;
 }
+
+/* スマホの画面下の固定ナビの背景：水のような半透明。
+   後ろを軽くぼかして透かし、上半分のつや（::before）・左上の光の筋（::after）・ふちの光と下の薄い青（box-shadow）で厚みを出す。
+   中のボタン（青い丸・アイコン・文字）には手を入れない */
+.nav-water {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.46),
+    rgb(255 255 255 / 0.24) 48%,
+    rgb(255 255 255 / 0.35)
+  );
+  -webkit-backdrop-filter: blur(9px) saturate(1.9) brightness(1.05);
+  backdrop-filter: blur(9px) saturate(1.9) brightness(1.05);
+  border-color: rgb(255 255 255 / 0.85);
+  box-shadow:
+    0 10px 30px rgb(15 23 42 / 0.18),
+    inset 0 3px 0 rgb(255 255 255),
+    inset 0 -7px 14px rgb(110 165 255 / 0.2),
+    inset 10px 0 14px -10px rgb(255 255 255 / 0.8),
+    inset -10px 0 14px -10px rgb(255 255 255 / 0.8);
+}
+.nav-water::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 2px;
+  height: 60%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255),
+    rgb(255 255 255 / 0.35) 55%,
+    rgb(255 255 255 / 0)
+  );
+  pointer-events: none;
+}
+.nav-water::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 4px;
+  width: 38%;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0),
+    rgb(255 255 255) 30%,
+    rgb(255 255 255) 70%,
+    rgb(255 255 255 / 0)
+  );
+  filter: blur(1.5px);
+  pointer-events: none;
+}
+/* 後ろをぼかせないブラウザでは、透けすぎて読みにくくならないよう白を濃くする */
+@supports not (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+  .nav-water {
+    background: rgb(255 255 255 / 0.92);
+  }
+}
