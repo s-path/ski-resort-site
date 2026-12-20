@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { BulletList, Panel } from "@/components/Panel";
+import { StayAreaLinks } from "@/components/StayAreaLinks";
 import { DRIVE_MADE_AT, driveFrom, formatMinutes } from "@/lib/drive";
 import { NIGHT, type NightInfo } from "@/lib/night";
 import { isPostponed, type Resort, resorts, statusOn } from "@/lib/resorts";
@@ -119,6 +120,15 @@ export default function JanuaryHolidayPage() {
         </p>
         <ResortList items={far.map((x) => x.resort)} note={driveNote(far)} />
       </section>
+
+      <StayAreaLinks
+        id="holiday-stay-heading"
+        title="3連休に泊まるエリアの宿を探す"
+        lead="上の「泊まりで行きたい」スキー場があるエリアです。3連休は宿が早く埋まるので、行き先を決める前に空きだけでも見ておくと安心です。"
+        resorts={far.map((x) => x.resort)}
+        rowLabel="このエリア"
+        max={10}
+      />
 
       {nights.length > 0 && (
         <section
