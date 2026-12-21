@@ -65,6 +65,11 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
     icon: "layers",
   },
   {
+    href: "/park",
+    label: "スノーパーク・ハーフパイプがあるスキー場",
+    icon: "sparkle",
+  },
+  {
     href: "/near-tokyo",
     label: "関東から日帰り（東京から近い順）",
     icon: "car",
