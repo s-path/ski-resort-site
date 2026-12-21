@@ -100,7 +100,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "斑尾",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 madarao.jp/14324 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-21",
     openingLabel: POSTPONED_TBD,
     stats: [{ label: "コース数", value: "32" }],
     tags: ["非圧雪パウダー", "ナイター", "キッズパーク"],
@@ -117,7 +117,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     url: "https://www.tangram.jp/",
     // 2026-12-20 公式サイトで確認：積雪不足で12/21（月）までオープンを見合わせ。22日以降の営業は21日午前中を目途に更新。
     // キッズパーク・観光リフトは営業中
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-21",
     tags: ["キッズパーク"],
   }),
   more({
