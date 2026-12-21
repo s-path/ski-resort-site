@@ -170,6 +170,37 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
     },
     checkedAt: "2026-12-15",
   },
+  kurohime: {
+    description:
+      "黒姫山のふもとの、家族連れと犬連れに向いたスキー場。そり・雪遊びの「黒姫ファミリーパーク」と、犬と一緒に入れる「スノードッグエリア」があります。コースは全長約1,000mの中斜面が中心で、最大斜度33度の Mouse コースや、上部がコブ斜面の Rabbit コースもあります。",
+    specs: [
+      { label: "最長のコース", value: "約1,000 m" },
+      { label: "最大斜度", value: "33°" },
+    ],
+    lifts: [
+      { label: "4人乗りリフト", count: 1 },
+      { label: "2人乗りリフト", count: 5 },
+    ],
+    facilities: [
+      { label: "レンタル", available: true },
+      { label: "更衣室・コインロッカー", available: true },
+      { label: "レストラン", available: true },
+      { label: "売店", available: true },
+      { label: "キッズパーク・そり", available: true },
+      { label: "室内ドッグラン", available: true },
+      { label: "スキー・スノーボードスクール", available: true },
+    ],
+    access: [
+      { label: "車", value: "上信越道 信濃町ICから5 km（約6分）" },
+      { label: "電車", value: "しなの鉄道 黒姫駅からタクシーで約10分" },
+    ],
+    source: {
+      label:
+        "黒姫高原スノーパーク 公式サイト（エリアガイド・営業時間・アクセス）",
+      url: "https://kurohime-kogen.co.jp/winter/area-guide/",
+    },
+    checkedAt: "2026-12-21",
+  },
   tambara: {
     description:
       "8コースのスキー場。初級のファミリーコースは長さ750m・平均斜度5度のゆるやかな斜面で、子どものスキーデビューにも向いています。",
