@@ -114,7 +114,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     url: "https://www.tangram.jp/",
     // 2026-12-21 午後に公式サイトで確認：「12月22日（火）より一部オープンいたします」。
     // キッズパーク・観光リフトは営業中
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     tags: ["キッズパーク"],
   }),
   more({
@@ -203,7 +203,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingDate: "2026-12-22",
     // 12/22（火）から営業開始。初日の運行は越水第二ペアリフトのみ
     // （公式 https://www.togakusi.com/ski/information/2026/open2026/ 12/21更新「オープン日決定のお知らせ」。2026-12-21 午後に確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     stats: [{ label: "コース数", value: "19" }],
     tags: ["キッズパーク", "非圧雪パウダー"],
     url: "https://www.togakusi.com/ski/",
