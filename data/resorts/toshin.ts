@@ -67,7 +67,7 @@ export const MORE_TOSHIN: Resort[] = [
     openingLabel: postponed("12/26のオープンを目標・正式な日は後日発表"),
     url: "https://saku-parada.jp/ski/",
     tags: ["キッズパーク", "初心者ゲレンデ"],
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "yachiho",
@@ -106,7 +106,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "白樺湖",
     status: "planned",
     // 12/12予定のオープンは雪作りができず延期、新しい日は未定（公式 whitebirch.co.jp 2026-12-08 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-10",
+    updatedAt: "2026-12-21",
     openingLabel: POSTPONED_TBD,
     url: "https://whitebirch.co.jp/winter-season/kokusai/",
   }),
@@ -118,7 +118,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "白樺湖",
     status: "planned",
     // 12/12のオープンを雪不足で延期、安全に滑れる積雪がそろい次第オープン（新しい日は未定）（公式 https://royalhill.co.jp/ 。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-21",
     openingLabel: POSTPONED_TBD,
     url: "https://royalhill.co.jp/",
   }),

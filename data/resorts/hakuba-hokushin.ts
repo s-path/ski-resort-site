@@ -31,7 +31,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["ナイター"],
     url: "https://sanosaka.jp/",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "iwatake",
@@ -43,7 +43,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingLabel: sightseeingOnly("12/18"),
     url: "https://iwatake-mountain-resort.com/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-18",
+    updatedAt: "2026-12-21",
     stats: [{ label: "コース数", value: "26" }],
     tags: ["ゴンドラ", "スノーパーク"],
   }),
@@ -57,7 +57,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     // 12/12予定のオープンは延期、新しい日は確認できず（公式 hakunori.com/news/ 2026-12-09「2027スキー場OPEN延期のお知らせ」。2026-12-14 確認）
     openingLabel: POSTPONED_TBD,
     url: "https://www.hakunori.com/",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-21",
     // 2026-27から白馬コルチナと「HAKUBA NORTH」として連携。リフト券は共通
     group: "HAKUBA NORTH",
     tags: ["温泉"],
@@ -71,7 +71,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     openingLabel: POSTPONED_TBD,
     // 12/12予定から積雪不足で延期し12/19（土）予定（公式 kashimayari.net/snow/ 2026-12-08 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     url: "https://www.kashimayari.net/snow/",
     tags: ["キッズパーク"],
     newsUrl: "https://www.kashimayari.net/snow/topics/",
@@ -125,7 +125,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "木島平",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-14 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     openingLabel: POSTPONED_TBD,
     url: "https://kijimadaira-ski.com/",
   }),
@@ -139,7 +139,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["ナイター", "温泉"],
     url: "https://togari.jp/winter/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "x-jam",
@@ -178,6 +178,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
   }),
   more({
     id: "kurohime",
+    updatedAt: "2026-12-21",
     name: "黒姫高原スノーパーク",
     prefecture: "長野",
     areaKey: "togakushi",
@@ -215,10 +216,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "飯綱",
     status: "planned",
-    // オープンは12/24（木）予定。積雪・天候で変わる場合あり（公式 iizunaresort.com/news/1292/ 2026-09-25 のお知らせ・トップのバナー「12月24日OPEN予定！」。2026-12-19 確認）
-    openingDate: "2026-12-24",
+    // 12/24（木）予定のオープンは延期。滑走に必要な積雪を確保できていないため。新しい日は準備が整い次第発表（公式 iizunaresort.com/news/1358/ 2026-12-21 のお知らせ。2026-12-21 確認）
+    openingLabel: POSTPONED_TBD,
     stats: [{ label: "コース数", value: "12" }],
     url: "https://iizunaresort.com/",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-21",
   }),
 ];

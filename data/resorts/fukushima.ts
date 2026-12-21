@@ -72,7 +72,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 3コース・リフト3基・最長1,400m（公式 urabandai-ski.jp/business/。2026-12-12 確認）
     // 12/18予定の営業開始は積雪不足で延期（公式 urabandai-ski.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）
     openingLabel: postponed("新しい日程は確認中"),
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-21",
     stats: [
       { label: "コース数", value: "3" },
       { label: "リフト数", value: "3" },
@@ -106,7 +106,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     openingDate: "2026-12-25",
     // 12/19 オープン予定（公式 listel-inawashiro.jp/snow_season/。2026-12-12 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     url: "https://www.listel-inawashiro.jp/",
   }),
   more({
@@ -173,7 +173,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 12/18予定の営業開始は延期（公式 takatsue.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）。旧称「会津高原たかつえスキー場」
     openingLabel: postponed("新しい日程は確認中"),
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-21",
     // リフトはトップページの稼働状況に8基（2026-12-13 確認）
     stats: [{ label: "リフト数", value: "8" }],
     tags: ["ハーフパイプ", "パウダー"],
@@ -256,7 +256,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "unknown",
     // 公式は「ゲレンデオープンは 12/19（土）を予定」のままで、当日オープンしたかは出ていない（公式 tadamikousya.sakura.ne.jp/ski/。2026-12-19 確認）
     openingLabel: checking("公式は「12/19オープン予定」のまま"),
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-21",
     url: "https://tadamikousya.sakura.ne.jp/ski/",
   }),
   more({
