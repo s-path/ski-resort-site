@@ -46,7 +46,7 @@ function untilPart(r: Resort): string {
 
 /**
  * title の先頭に置く営業状況。検索結果を見ただけで状況が分かるように日付を入れる。
- * 例：「オープン日は12/19」「営業中（5/5まで）」「一時休業中（12/18再開予定）」「オープン延期・最新情報」
+ * 例：「オープン日は12/24（12/21確認）」「営業中（5/5まで）」「一時休業中（12/18再開予定）」「オープン日は延期中（12/21確認）」
  * オープン後は「いつから」より「今滑れるか・いつまでか」を探す人が多いので、オープン日は入れない
  */
 export function openingTitlePart(r: Resort): string {
@@ -60,13 +60,34 @@ export function openingTitlePart(r: Resort): string {
     const u = untilPart(r);
     return u ? `営業中（${u}）` : "営業中";
   }
-  if (isPostponed(r)) return "オープン延期・最新情報";
-  if (r.openingDate) return `オープン日は${formatShortDate(r.openingDate)}`;
+  // オープン前は「〇〇スキー場 オープン日」で探す人が多いので、延期中でも「オープン日」の語を入れ、
+  // 公式で確かめた日が新しければ添える（いつの情報かが検索結果で分かるように）
+  const checked = recentCheck(r);
+  const suffix = checked ? `（${checked}確認）` : "";
+  if (isPostponed(r))
+    return checked
+      ? `オープン日は延期中${suffix}`
+      : "オープン日は延期中・最新情報";
+  if (r.openingDate)
+    return `オープン日は${formatShortDate(r.openingDate)}${suffix}`;
   if (r.openingLabel)
     return r.openingLabel.startsWith("オープン日")
       ? r.openingLabel
       : `オープン日は${r.openingLabel}`;
   return "オープン日";
+}
+
+/**
+ * 公式サイトで確かめた日（「12/21」）。オープン前・延期中・確認中のスキー場で、ここ3日以内に確かめたときだけ。
+ * 古い日付を出すと「放置されている」ように見えるので、それより前は空を返す
+ */
+function recentCheck(r: Resort): string {
+  if (r.status !== "planned" && r.status !== "unknown") return "";
+  if (!r.updatedAt) return "";
+  const limit = new Date(`${todayInTokyo()}T00:00:00Z`);
+  limit.setUTCDate(limit.getUTCDate() - 3);
+  if (r.updatedAt < limit.toISOString().slice(0, 10)) return "";
+  return formatShortDate(r.updatedAt);
 }
 
 /** "2026-12-17" → "2026-12-18"（休業の最終日の翌日が再開日） */
@@ -138,20 +159,21 @@ function originalPlanSentence(r: Resort): string {
   return "";
 }
 
-/** 「12/17に公式サイトで確かめた」：オープン前・延期中・確認中のスキー場で、確かめた日が新しいときだけ */
+/** 「この内容は12/17に公式サイトで確かめたものです。」：確かめた日が新しいときだけ */
 function confirmedSentence(r: Resort): string {
-  if (r.status !== "planned" && r.status !== "unknown") return "";
-  if (!r.updatedAt) return "";
-  // 古い日付を出すと「放置されている」ように見えるので、ここ3日以内に確かめたものだけ
-  const limit = new Date(`${todayInTokyo()}T00:00:00Z`);
-  limit.setUTCDate(limit.getUTCDate() - 3);
-  if (r.updatedAt < limit.toISOString().slice(0, 10)) return "";
-  return `この内容は${formatShortDate(r.updatedAt)}に公式サイトで確かめたものです。`;
+  const checked = recentCheck(r);
+  return checked ? `この内容は${checked}に公式サイトで確かめたものです。` : "";
 }
 
 /** 「いつから？」への答え（ページの本文と構造化データで同じ文） */
 export function openingAnswer(r: Resort): string {
   return `${openingSentence(r)}${originalPlanSentence(r)}${confirmedSentence(r)}オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。`;
+}
+
+/** 「（12/21に公式サイトで確認）」：description の営業状況の直後に添える */
+function checkedNote(r: Resort): string {
+  const checked = recentCheck(r);
+  return checked ? `（${checked}に公式サイトで確認）` : "";
 }
 
 /** 詳細ページの description。データから自動で組み立てる（120字前後） */
@@ -161,7 +183,7 @@ export function resortDescription(r: Resort, t?: TicketInfo, today?: string) {
       ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}`
       : r.status === "open" || r.status === "paused"
         ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}${seasonEndSentence(r)}${snowSentence(r)}`
-        : `${openingQuestion(r)}${openingSentence(r)}${r.prefecture}・${r.areaLabel}のスキー場です。`,
+        : `${openingQuestion(r)}${openingSentence(r)}${checkedNote(r)}${r.prefecture}・${r.areaLabel}のスキー場です。`,
   ];
   // 今季休業のスキー場は昨季の料金を出さない
   if (r.status !== "closed") {

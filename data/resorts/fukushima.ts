@@ -53,7 +53,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     openingLabel: postponed("12/30までの営業開始を予定"),
     // 営業予定 2026/12/18〜2027/3/22。ナイトゲレンデは 12/19〜3/13 の土曜と指定日（公式 inawashiro-ski.com/information/113/。2026-12-12 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     stats: [
       { label: "コース数", value: "18" },
       { label: "最大斜度", value: "42°" },

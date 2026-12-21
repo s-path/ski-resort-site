@@ -14,7 +14,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://iwa-ppara.com/",
     tags: ["キッズパーク", "ナイター", "駅から無料バス"],
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "yuzawa-nakazato",
@@ -26,7 +26,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://www.yuzawa-nakazato.com/winter/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     tags: ["キッズパーク", "新幹線で行ける"],
   }),
   more({
@@ -84,7 +84,7 @@ export const MORE_YUZAWA: Resort[] = [
     // 積雪不足でスキー場の営業を延期、営業日は未定（公式トップ 2026-12-19付のお知らせ。2026-12-20 確認）
     openingLabel: POSTPONED_TBD,
     url: "https://chateau-shiozawa.jp/",
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "muika",
@@ -112,7 +112,7 @@ export const MORE_YUZAWA: Resort[] = [
     stats: [{ label: "コース数", value: "11" }],
     tags: ["ロープウェイ"],
     url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "hakkaisan-sanroku",
