@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { NearbyHotels } from "@/components/NearbyHotels";
@@ -23,6 +24,7 @@ import { SpecsSection } from "@/components/resort/SpecsSection";
 import { TrainSection } from "@/components/resort/TrainSection";
 import { GelandeSnowSection, SnowNearResort } from "@/components/SnowReport";
 import { TicketSection } from "@/components/TicketSection";
+import { stayGuideFor } from "@/data/stay-guides";
 import { getSnowReport } from "@/lib/amedas";
 import { driveEstimates } from "@/lib/drive";
 import { liftHoursFor } from "@/lib/lift-hours";
@@ -138,6 +140,14 @@ export default async function ResortPage({ params }: Props) {
           <DriveSection resort={r} estimates={drive} />
           <ParkingSection parking={parkingFor(r.id)} />
           <GroupSection resort={r} />
+          {stayGuideFor(r.id) && (
+            <Link
+              href={`/resorts/${r.id}/stay`}
+              className="tlink self-start text-sm font-semibold"
+            >
+              {r.name}の宿泊ガイド（ゲレンデ前の宿・温泉・送迎バス）を見る
+            </Link>
+          )}
           <NearbyHotels resort={r} />
           <AdSlot place="resortBottom" client={adsenseClient()} />
           <FaqSection

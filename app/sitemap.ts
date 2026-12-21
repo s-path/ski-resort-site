@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { STAY_GUIDES } from "@/data/stay-guides";
 import { AREA_PAGES, areaPath } from "@/lib/area-pages";
 import { FROM_ROUTES, fromRoutePath } from "@/lib/from-routes";
 import { PREF_PAGES } from "@/lib/guides";
@@ -93,6 +94,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: at(resortUpdatedAt(r, today)),
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    })),
+    ...STAY_GUIDES.map((g) => ({
+      url: absoluteUrl(`/resorts/${g.resortId}/stay`),
+      lastModified: new Date(`${g.checkedAt}T00:00:00+09:00`),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 }
