@@ -16,30 +16,19 @@ export const CLOSURES: Closure[] = [
         "野沢温泉スキー場 公式サイト（今後の営業予定について・12月21日現在）",
       url: "https://nozawaski.com/report/41783/",
     },
-    checkedAt: "2026-12-21T17:40",
+    checkedAt: "2026-12-22T08:00",
   },
   {
     resortId: "kagura",
     from: "2026-12-07",
+    until: "2026-12-22",
     reason:
       "高温と降雨による融雪で営業を休止中。12月23日（水）から、かぐらエリアの営業を再開すると発表されています。田代エリアは12月26日（土）以降の営業開始予定です。",
     source: {
       label: "かぐらスキー場 公式サイト（12月23日より営業再開のご案内）",
       url: "https://www.princehotels.co.jp/ski/kagura/winter/",
     },
-    checkedAt: "2026-12-21T15:00",
-  },
-  {
-    resortId: "kawaba",
-    from: "2026-12-07",
-    until: "2026-12-21",
-    reason:
-      "気温の上昇と降雨で融雪が進み、ゲレンデのコンディションが悪化したため営業を休止中。12月22日（火）から営業を再開する予定と発表されています（桜川エクスプレスリフト・桜川コース）。",
-    source: {
-      label: "川場スキー場 公式サイト（営業再開のお知らせ・12月19日）",
-      url: "https://www.kawaba.co.jp/topics/9970/",
-    },
-    checkedAt: "2026-12-21T15:00",
+    checkedAt: "2026-12-22T08:00",
   },
   {
     resortId: "okutadami",

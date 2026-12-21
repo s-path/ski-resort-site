@@ -38,12 +38,12 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "shiga-yakebitaiyama",
-    depth: 30,
+    depth: 40,
     source: {
-      label: "志賀高原索道協会 リフト運行情報（焼額山・2026/12/17更新）",
+      label: "志賀高原索道協会 リフト運行情報（焼額山・2026/12/22更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-17T10:18",
+    checkedAt: "2026-12-22T07:58",
   },
   {
     resortId: "sugadaira",
@@ -56,52 +56,52 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "shiga-yokoteyama",
-    depth: 15,
+    depth: 20,
     source: {
-      label: "志賀高原索道協会 リフト運行情報（横手山・2026/12/17更新）",
+      label: "志賀高原索道協会 リフト運行情報（横手山・2026/12/22更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-17T10:18",
+    checkedAt: "2026-12-22T07:58",
   },
   {
     resortId: "shiga-takamagahara",
-    depth: 30,
+    depth: 50,
     source: {
       label:
-        "志賀高原索道協会 リフト運行情報（高天ヶ原マンモス・2026/12/17更新）",
+        "志賀高原索道協会 リフト運行情報（高天ヶ原マンモス・2026/12/22更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-17T10:18",
+    checkedAt: "2026-12-22T07:58",
   },
   {
     resortId: "shiga-ichinose-family",
-    depth: 15,
+    depth: 30,
     source: {
       label:
-        "志賀高原索道協会 リフト運行情報（一の瀬ファミリー・2026/12/17更新）",
+        "志賀高原索道協会 リフト運行情報（一の瀬ファミリー・2026/12/22更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-17T10:18",
+    checkedAt: "2026-12-22T07:58",
   },
   {
     resortId: "shiga-kumanoyu",
-    depth: 15,
+    depth: 30,
     source: {
-      label: "志賀高原索道協会 リフト運行情報（熊の湯・2026/12/17更新）",
+      label: "志賀高原索道協会 リフト運行情報（熊の湯・2026/12/22更新）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
-    checkedAt: "2026-12-17T10:18",
+    checkedAt: "2026-12-22T07:58",
   },
   {
     resortId: "happo",
-    // 黒菱（1,680m）が公式の積雪表示でいちばん上の地点。山麓（ゴンドラ山麓駅）は12/15更新のため入れない
-    top: 60,
-    observedAt: "2026-12-17T08:01",
+    // 兎平（1,400m）の値。黒菱と山麓は12/21の更新のため入れない
+    depth: 50,
+    observedAt: "2026-12-22T07:22",
     source: {
-      label: "白馬八方尾根スキー場 公式サイト（積雪：黒菱 1,680m）",
+      label: "白馬八方尾根スキー場 公式サイト（積雪：兎平 1,400m）",
       url: "https://www.happo-one.jp/",
     },
-    checkedAt: "2026-12-17T10:18",
+    checkedAt: "2026-12-22T08:03",
   },
   {
     resortId: "nekoma",
@@ -115,13 +115,13 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "grandeco",
-    depth: 30,
-    observedAt: "2026-12-13T07:36",
+    depth: 45,
+    observedAt: "2026-12-22T07:53",
     source: {
       label: "グランデコスノーリゾート 公式サイト（ゲレンデ情報）",
       url: "https://grandecoresort.co.jp/snow/course/",
     },
-    checkedAt: "2026-12-14T06:30",
+    checkedAt: "2026-12-22T08:03",
   },
   {
     resortId: "fujiten",
@@ -135,12 +135,12 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "togakushi",
-    depth: 5,
+    depth: 7,
     source: {
-      label: "戸隠スキー場 公式サイト（トップの積雪・2026/12/16表示）",
+      label: "戸隠スキー場 公式サイト（トップの積雪・2026/12/22表示）",
       url: "https://www.togakusi.com/ski/",
     },
-    checkedAt: "2026-12-16T07:55",
+    checkedAt: "2026-12-22T07:59",
   },
   {
     resortId: "gala",
@@ -178,5 +178,25 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       url: "https://tanigawadake-joch.com/mt-t/conditions/",
     },
     checkedAt: "2026-12-14T06:30",
+  },
+  {
+    resortId: "tangram",
+    depth: 15,
+    observedAt: "2026-12-22T07:36",
+    source: {
+      label: "タングラムスキーサーカス 公式サイト（CONDITION）",
+      url: "https://www.tangram.jp/ski/",
+    },
+    checkedAt: "2026-12-22T08:00",
+  },
+  {
+    resortId: "yachiho",
+    depth: 45,
+    source: {
+      label:
+        "八千穂高原スキー場 公式サイト（TODAY'S YACHIHO・2026年12月22日更新）",
+      url: "https://yachiho-kogen.com/ski/manage25-26/index5_1-2.shtml",
+    },
+    checkedAt: "2026-12-22T08:03",
   },
 ];

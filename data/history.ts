@@ -13,6 +13,21 @@ export const HISTORY: HistoryEntry[] = [
   // 2026-12-22
   {
     date: "2026-12-22",
+    resortId: "kawaba",
+    text: "一時休業から営業再開（滑れるのは桜川コース。桜川エクスプレスを運行）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "tangram",
+    text: "12/22（火）に一部オープン",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "togakushi",
+    text: "12/22（火）にオープン（初日は越水第二ペアリフトのみ）",
+  },
+  {
+    date: "2026-12-22",
     resortId: "naeba",
     text: "12/22（火）にオープン（滑れるのは「J1 筍平ゲレンデ」の1コースだけ）",
   },
