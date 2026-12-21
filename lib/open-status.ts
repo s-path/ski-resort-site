@@ -1,3 +1,4 @@
+import { isLowPriority } from "@/data/resorts";
 import {
   AREA_GROUPS,
   formatShortDate,
@@ -104,11 +105,15 @@ const STATUS_ORDER = {
   closed: 4,
 } as const;
 
-/** 営業中 → 一時休業 → オープン予定（日付順） → 確認中 → 今季休業 の順に並べる */
+/**
+ * 営業中 → 一時休業 → オープン予定（日付順） → 確認中 → 今季休業 の順に並べる。
+ * 同じ状況の中では、山梨・静岡・埼玉を後ろにする
+ */
 export function sortByStatus(resorts: Resort[]): Resort[] {
   return [...resorts].sort(
     (a, b) =>
       STATUS_ORDER[a.status] - STATUS_ORDER[b.status] ||
+      Number(isLowPriority(a)) - Number(isLowPriority(b)) ||
       openingSortKey(a).localeCompare(openingSortKey(b)),
   );
 }

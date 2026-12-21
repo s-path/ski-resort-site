@@ -1,3 +1,4 @@
+import { LOW_PRIORITY_PREFS } from "@/data/resorts";
 import { driveFrom } from "./drive";
 import {
   AREA_GROUPS,
@@ -86,7 +87,13 @@ export const AREA_NAME = new Map<AreaKey, string>(
   AREA_GROUPS.flatMap((g) => g.areas.map((a) => [a.key, a.short ?? a.label])),
 );
 
-const PREF_ORDER = AREA_GROUPS.map((g) => g.label);
+/** 県順の並び。山梨・静岡・埼玉は最後 */
+const PREF_ORDER = [
+  ...AREA_GROUPS.map((g) => g.label).filter(
+    (p) => !LOW_PRIORITY_PREFS.includes(p),
+  ),
+  ...LOW_PRIORITY_PREFS,
+];
 
 /** 県・エリアのボタンで選んだ範囲（"all" はすべて） */
 export type Scope = { pref: string; area: AreaKey | "all" };
