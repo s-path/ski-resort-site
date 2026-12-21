@@ -56,6 +56,11 @@ def snow(img,t):
 def rrect(d,box,r,fill,outline=None,width=0): d.rounded_rectangle(box,r,fill=fill,outline=outline,width=width)
 def text_c(d,cx,y,s,f,fill):
     w=d.textlength(s,font=f); d.text((cx-w/2,y),s,font=f,fill=fill)
+def text_in(d,box,s,f,fill,ax="c"):
+    """四角の中に文字を置く。上下は文字の見た目の高さで真ん中に、左右は ax（"c"＝中央・"l"＝左）"""
+    l,t,r,b=d.textbbox((0,0),s,font=f); x0,y0,x1,y1=box
+    x=x0+((x1-x0)-(r-l))/2-l if ax=="c" else x0-l
+    d.text((x,y0+((y1-y0)-(b-t))/2-t),s,font=f,fill=fill)
 def alpha_layer(base,layer,a):
     if a<=0: return
     if a<1:
@@ -106,15 +111,19 @@ def pref_chip(ld,x,y,pref,area,size=30):
     """県のチップ＋エリア名。戻り値は右端のx"""
     if pref:
         bgc,fgc=PREF[pref]; fp=font("Black",size); pw=ld.textlength(pref,font=fp)
-        rrect(ld,[x,y,x+pw+size,y+int(size*1.5)],int(size*0.75),bgc); ld.text((x+size//2,y+1),pref,font=fp,fill=fgc)
+        rrect(ld,[x,y,x+pw+size,y+int(size*1.5)],int(size*0.75),bgc); text_in(ld,[x,y,x+pw+size,y+int(size*1.5)],pref,fp,fgc)
         x+=pw+size+16
     if area:
-        fa=font("Bold",size); ld.text((x,y+1),area,font=fa,fill=SUB); x+=ld.textlength(area,font=fa)
+        fa=font("Bold",size); text_in(ld,[x,y,x,y+int(size*1.5)],area,fa,SUB,"l"); x+=ld.textlength(area,font=fa)
     return x
 def layer(): L=Image.new("RGBA",(W,H),(0,0,0,0)); return L,ImageDraw.Draw(L)
 LIST_HEADING=V["listHeading"]; LIST_COUNT=V.get("listCount") or f"{len(ITEMS)}か所"
-# 1件ずつ大きく見せるのは先頭から最大5件
-SPOT=ITEMS[:5]
+# 構成（video.layout）
+#   省略時：タイトル → 一覧（中身まで全部）→ 1件ずつ（先頭から最大5件）→ 数字 → 締め
+#   "teaser"：タイトル → 一覧（名前だけ。中身は「？」で伏せる）→ 1件ずつ（最大9件・説明とタグの両方）→ まとめの一覧（中身を出す）→ 数字 → 締め
+#     最初の一覧で内容が全部分かってしまい、そこで見終わるのを防ぐための構成
+TEASER=V.get("layout")=="teaser"
+SPOT=ITEMS[:9 if TEASER else 5]
 
 # ---- scene 1: title
 def s1(t):
@@ -141,9 +150,10 @@ def s1(t):
 
 # ---- scene 2: list (全体を一覧で)
 LIST_TOP=360; LIST_BOTTOM=SAFE_BOTTOM-40
-def s2(t):
+def s2(t,reveal=True,heading=None):
     img=BG.copy(); snow(img,t); d=ImageDraw.Draw(img)
     logo(d,80,110,0.8)
+    LIST_HEADING=heading or V["listHeading"]
     fh=fit(d,LIST_HEADING,"Black",80,SAFE_RIGHT-90-d.textlength(LIST_COUNT,font=font("Black",52))-24,52)
     d.text((80,215),LIST_HEADING,font=fh,fill=INK)
     d.text((80+d.textlength(LIST_HEADING,font=fh)+24,215+fh.size-52),LIST_COUNT,font=font("Black",52),fill=BLUE)
@@ -152,21 +162,24 @@ def s2(t):
     big=rh>=150
     fl=font("Black",56 if big else 42); fn=font("Black",50 if big else 38); chip=30 if big else 24
     lw=max(int(d.textlength(it.get("label") or "",font=fl)) for it in ITEMS)+48
+    if not reveal: lw=rh-40   # 伏せるときは、番号を入れる小さな四角にする
     for i,r in enumerate(ITEMS):
         k=back((t-0.1-0.1*i)/0.5); a=ease((t-0.1-0.1*i)/0.3)
         if a<=0: continue
         L,ld=layer(); y=LIST_TOP+i*(rh+gap); x=60+int(700*(1-k)); right=SAFE_RIGHT
         rrect(ld,[x,y,x+right-60,y+rh],28,(255,255,255),outline=LINE,width=2)
-        lab=r.get("label") or ""
+        lab=(r.get("label") or "") if reveal else str(i+1)
         rrect(ld,[x+20,y+20,x+20+lw,y+rh-20],22,LEMON)
         lf=fit(ld,lab,"Black",fl.size,lw-32,26)
-        ld.text((x+20+(lw-ld.textlength(lab,font=lf))/2,y+(rh-lf.size)/2-lf.size*0.18),lab,font=lf,fill=(61,46,0))
+        text_in(ld,[x+20,y+20,x+20+lw,y+rh-20],lab,lf,(61,46,0))
         nx=x+20+lw+28; maxw=x+right-60-nx-24
         name=r["name"]; fnn=fit(ld,name,"Black",fn.size,maxw,32)
         while ld.textlength(name,font=fnn)>maxw: name=name[:-2]+"…"
-        ty=y+(rh-(fn.size+chip*1.5+12))/2-6
-        ld.text((nx,ty+(fn.size-fnn.size)*0.6),name,font=fnn,fill=INK)
-        pref_chip(ld,nx,ty+fn.size+18,r.get("pref"),r.get("area"),chip)
+        # 名前＋県のチップを、行の上下の真ん中に置く（文字の見た目の高さで計る）
+        _l,_t,_r,_b=ld.textbbox((0,0),name,font=fnn); nh=_b-_t; ch=int(chip*1.5); g=14
+        ty=y+(rh-(nh+g+ch))/2
+        ld.text((nx,ty-_t),name,font=fnn,fill=INK)
+        pref_chip(ld,nx,int(ty+nh+g),r.get("pref"),r.get("area"),chip)
         alpha_layer(img,L,a)
     return img
 
@@ -188,14 +201,15 @@ def spot(i):
         fl=fit(ld,lab,"Black",120,iw-60,56) if lab else None
         fnote=font("Bold",52); notes=wrap(ld,r.get("note") or "",fnote,iw,4)
         # 説明がなければ特徴タグ（ナイター・ゴンドラなど）を並べる
-        tags=[] if notes else (r.get("tags") or [])
+        tags=(r.get("tags") or []) if (TEASER or not notes) else []
         ftag=font("Bold",40); tag_rows=[]; row=[]; rw=0
         for tg in tags:
             w=ld.textlength(tg,font=ftag)+56
             if row and rw+w>iw: tag_rows.append(row); row=[]; rw=0
             row.append(tg); rw+=w+16
         if row: tag_rows.append(row)
-        h=60+51+50+len(nlines)*(fname.size+26)+30+((fl.size+56+50) if fl else 0)+len(notes)*76+len(tag_rows)*86+50
+        gapnt=24 if (notes and tag_rows) else 0
+        h=60+51+50+len(nlines)*(fname.size+26)+30+((fl.size+56+50) if fl else 0)+len(notes)*76+gapnt+len(tag_rows)*86+50
         top=max(330,int(330+(LIST_BOTTOM-330-h)/2)); y=top+60
         rrect(ld,[x,top,x+right-60,top+h],40,(255,255,255),outline=LINE,width=2)
         ix=x+56
@@ -205,17 +219,17 @@ def spot(i):
         y+=30
         if fl:
             lw=ld.textlength(lab,font=fl)
-            rrect(ld,[ix,y,ix+lw+64,y+fl.size+56],36,LEMON); ld.text((ix+32,y+14),lab,font=fl,fill=(61,46,0))
+            rrect(ld,[ix,y,ix+lw+64,y+fl.size+56],36,LEMON); text_in(ld,[ix,y,ix+lw+64,y+fl.size+56],lab,fl,(61,46,0))
             y+=fl.size+56+50
         alpha_layer(img,L,k)
         if tag_rows:
-            L2,l2=layer()
+            L2,l2=layer(); ty0=y+len(notes)*76+gapnt
             for j,row in enumerate(tag_rows):
                 tx=ix
                 for tg in row:
                     w=l2.textlength(tg,font=ftag)+56
-                    rrect(l2,[tx,y+j*86,tx+w,y+j*86+68],34,(230,242,255)); l2.text((tx+28,y+j*86+8),tg,font=ftag,fill=BLUE); tx+=w+16
-            alpha_layer(img,L2,ease((t-0.35)/0.4)*k)
+                    rrect(l2,[tx,ty0+j*86,tx+w,ty0+j*86+68],34,(230,242,255)); l2.text((tx+28,ty0+j*86+8),tg,font=ftag,fill=BLUE); tx+=w+16
+            alpha_layer(img,L2,ease((t-(0.9 if notes else 0.35))/0.4)*k)
         if notes:
             L2,l2=layer()
             for j,line in enumerate(notes):
@@ -234,7 +248,7 @@ def s3(t):
         rrect(ld,[80,560,sw,650],45,(46,224,111))
         ld.ellipse([118,592,146,620],fill=(5,48,26))
         ld.text((166,572),V["statBadge"],font=font("Black",54),fill=(5,48,26))
-    ld.text((80,700),STAT["label"],font=fit(ld,STAT["label"],"Black",120,SAFE_RIGHT-90,72),fill=INK)
+    ld.text((80,700),STAT["label"],font=fit(ld,STAT["label"],"Black",120,SAFE_RIGHT-90,48),fill=INK)
     alpha_layer(img,L,k)
     n=STAT["value"]; cur=int(round(n*ease((t-0.4)/1.0)))
     L=Image.new("RGBA",(W,H),(0,0,0,0)); ld=ImageDraw.Draw(L)
@@ -293,9 +307,16 @@ def s4(t):
 
 
 SPOT_DUR=2.6
-SCENES=([("s1",s1,2.5),("s2",s2,4.5)]
-        +[(f"spot{i}",spot(i),SPOT_DUR) for i in range(len(SPOT))]
-        +([("s3",s3,3.0)] if STAT else [])+[("s4",s4,2.5)])
+if TEASER:
+    SPOT_DUR=3.4
+    SCENES=([("s1",s1,2.5),("s2",lambda t: s2(t,reveal=False),3.0)]
+            +[(f"spot{i}",spot(i),SPOT_DUR) for i in range(len(SPOT))]
+            +[("s2b",lambda t: s2(t,heading=V.get("summaryHeading") or "まとめ"),4.5)]
+            +([("s3",s3,3.0)] if STAT else [])+[("s4",s4,2.5)])
+else:
+    SCENES=([("s1",s1,2.5),("s2",s2,4.5)]
+            +[(f"spot{i}",spot(i),SPOT_DUR) for i in range(len(SPOT))]
+            +([("s3",s3,3.0)] if STAT else [])+[("s4",s4,2.5)])
 DURATION=sum(d for _,_,d in SCENES)
 
 def render(name,fn,dur):

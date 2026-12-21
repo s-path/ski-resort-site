@@ -30,7 +30,7 @@ const sections = spec.sections.map((s) => ({
       name: r.name,
       pref: r.prefecture,
       area: r.areaLabel,
-      tags: r.tags.slice(0, 4),
+      tags: item.tags ?? r.tags.slice(0, 4),
     };
   }),
 }));
