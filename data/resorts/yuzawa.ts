@@ -92,10 +92,9 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    // 公式のスキーページに載っている公式Instagramの投稿「今シーズンの営業開始は12月24日予定」と、公式サイトのバナーによる
-    // （持ち主の判断で反映。公式 https://www.muikamachi.com/ski/ 2026-12-21 確認）
-    // 同じページの「本日のお知らせ」は「営業開始日は決まり次第お知らせ」のままなので、前日（12/23）に確かめ直す
-    openingDate: "2026-12-24",
+    // 12/24（木）予定のオープンは積雪不足で延期、新しい日は未定（降雪の状況に応じて公式サイト・SNSで案内）
+    // （公式 https://www.muikamachi.com/info/ 2026-12-21付「【2026-27シーズン オープン延期のお知らせ】」。2026-12-21 夜に確認）
+    openingLabel: POSTPONED_TBD,
     url: "https://www.muikamachi.com/ski/",
     tags: ["キッズ向け緩斜面"],
     updatedAt: "2026-12-21",

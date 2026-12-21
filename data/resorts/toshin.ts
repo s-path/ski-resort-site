@@ -24,7 +24,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "菅平",
     // 12/12・12/19予定から雪不足で再延期し、新しいオープン予定日は12/26（土）（公式 minenoharakogen.com「【オープン再延期のお詫び】」2026-12-16 のお知らせ。2026-12-19 確認）
     // 土日祝と12/28〜1/5、一部の平日のみ営業（公式 minenoharakogen.com/news26110102/）
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-21",
     status: "planned",
     openingDate: "2026-12-26",
     url: "https://minenoharakogen.com/",
@@ -131,7 +131,7 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     openingDate: "2026-12-26",
     // 12/12予定から高温・降雨で延期し、12/19（土）のオープンを目指す（公式 blanche-ski.com/winter/ 2026-12-07 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     url: "https://blanche-ski.com/winter/",
   }),
   more({
@@ -155,7 +155,7 @@ export const MORE_TOSHIN: Resort[] = [
     openingDate: "2026-12-25",
     tags: ["キッズパーク", "初心者ゲレンデ"],
     url: "https://www.tateshina-tokyu.com/ski/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     newsUrl: "https://www.tateshina-tokyu.com/ski/info/",
   }),
 ];

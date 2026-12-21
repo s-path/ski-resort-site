@@ -152,7 +152,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingDate: "2026-12-26",
     tags: ["スノーパーク", "キッズパーク"],
     url: "https://x-jam.jp/",
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "yomase",
@@ -165,7 +165,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingDate: "2026-12-26",
     tags: ["温泉"],
     url: "https://x-jam.jp/",
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "komaruyama",

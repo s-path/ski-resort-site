@@ -51,7 +51,7 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     // 積雪が十分でないため 12/19（土）の営業開始を見送り。最短で 12/20（日）のオープンを目指すが確定ではない（公式 alpenblick-resort.com/ski/26-27open 2026-12-15 更新。2026-12-19 確認）
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-21",
     status: "planned",
     // 積雪が足りず営業開始日は未定（公式 https://alpenblick-resort.com/ski/26-27open 12/18更新。2026-12-20 確認）
     openingLabel: POSTPONED_TBD,
@@ -69,7 +69,7 @@ export const MORE_MYOKO: Resort[] = [
     stats: [{ label: "最長滑走", value: "8.5 km" }],
     tags: ["ゴンドラ", "小学生リフト無料"],
     url: "https://www.princehotels.co.jp/ski/myoko/winter/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "charmant-hiuchi",
