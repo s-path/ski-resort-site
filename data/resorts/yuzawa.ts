@@ -70,7 +70,7 @@ export const MORE_YUZAWA: Resort[] = [
     // （公式 https://jkokusai.co.jp/ski/news/20261210/ 12/21 8:00現在。2026-12-21 午後に確認）
     openingLabel: postponed("12/23まで見合わせ・24日以降は後日発表"),
     url: "https://jkokusai.co.jp/ski/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     tags: ["キッズパーク", "ナイター", "駅直結"],
   }),
   more({
@@ -122,7 +122,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingDate: "2026-12-25",
     tags: ["ソリ専用ゲレンデ"],
     url: "https://hakkai36.com/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
   }),
   more({
     id: "okutadami",

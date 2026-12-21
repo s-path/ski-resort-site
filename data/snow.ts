@@ -34,13 +34,13 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       label: "軽井沢プリンスホテルスキー場 公式サイト（コースマップ・積雪量）",
       url: "https://www.princehotels.co.jp/ski/karuizawa/winter/coursemap/",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-22T08:11",
   },
   {
     resortId: "shiga-yakebitaiyama",
     depth: 40,
     source: {
-      label: "志賀高原索道協会 リフト運行情報（焼額山・2026/12/22更新）",
+      label: "志賀高原索道協会 リフト運行情報（焼額山）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
     checkedAt: "2026-12-22T07:58",
@@ -58,7 +58,7 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "shiga-yokoteyama",
     depth: 20,
     source: {
-      label: "志賀高原索道協会 リフト運行情報（横手山・2026/12/22更新）",
+      label: "志賀高原索道協会 リフト運行情報（横手山）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
     checkedAt: "2026-12-22T07:58",
@@ -67,8 +67,7 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "shiga-takamagahara",
     depth: 50,
     source: {
-      label:
-        "志賀高原索道協会 リフト運行情報（高天ヶ原マンモス・2026/12/22更新）",
+      label: "志賀高原索道協会 リフト運行情報（高天ヶ原マンモス）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
     checkedAt: "2026-12-22T07:58",
@@ -77,8 +76,7 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "shiga-ichinose-family",
     depth: 30,
     source: {
-      label:
-        "志賀高原索道協会 リフト運行情報（一の瀬ファミリー・2026/12/22更新）",
+      label: "志賀高原索道協会 リフト運行情報（一の瀬ファミリー）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
     checkedAt: "2026-12-22T07:58",
@@ -87,7 +85,7 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "shiga-kumanoyu",
     depth: 30,
     source: {
-      label: "志賀高原索道協会 リフト運行情報（熊の湯・2026/12/22更新）",
+      label: "志賀高原索道協会 リフト運行情報（熊の湯）",
       url: "https://shigakogen-ski.or.jp/lift/index.php",
     },
     checkedAt: "2026-12-22T07:58",
@@ -198,5 +196,61 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       url: "https://yachiho-kogen.com/ski/manage25-26/index5_1-2.shtml",
     },
     checkedAt: "2026-12-22T08:03",
+  },
+  {
+    resortId: "manza",
+    base: 40,
+    source: {
+      label: "万座温泉スキー場 公式サイト（積雪情報・山麓）",
+      url: "https://www.princehotels.co.jp/ski/manza/winter/coursemap/",
+    },
+    checkedAt: "2026-12-22T08:11",
+  },
+  {
+    resortId: "hunter",
+    depth: 50,
+    source: {
+      label: "ハンターマウンテン塩原 公式サイト（運行情報・2026/12/22表示）",
+      url: "https://www.hunter.co.jp/winter/gelande/",
+    },
+    checkedAt: "2026-12-22T08:11",
+  },
+  {
+    resortId: "tambara",
+    depth: 40,
+    source: {
+      label: "たんばらスキーパーク 公式サイト（運行情報・2026/12/22表示）",
+      url: "https://www.tambara.co.jp/winter/gelande/",
+    },
+    checkedAt: "2026-12-22T08:11",
+  },
+  {
+    resortId: "ryuo",
+    depth: 30,
+    source: {
+      label: "竜王スキーパーク 公式サイト（TODAY'S RYUOO・12/22表示）",
+      url: "https://ryuoo.com/winter/",
+    },
+    checkedAt: "2026-12-22T08:14",
+  },
+  {
+    resortId: "jigatake",
+    depth: 40,
+    observedAt: "2026-12-22T07:45",
+    source: {
+      label: "爺ガ岳スキー場 公式サイト（今日のゲレンデ状況）",
+      url: "https://jiigatake.com/",
+    },
+    checkedAt: "2026-12-22T08:10",
+  },
+  {
+    resortId: "kurohime",
+    top: 20,
+    base: 10,
+    source: {
+      label: "黒姫高原スノーパーク 公式サイト（ゲレンデ情報・12/22表示）",
+      url: "https://kurohime-kogen.co.jp/winter/",
+    },
+    checkedAt: "2026-12-22T08:13",
   },
 ];

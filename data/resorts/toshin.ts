@@ -67,7 +67,7 @@ export const MORE_TOSHIN: Resort[] = [
     openingLabel: postponed("12/26のオープンを目標・正式な日は後日発表"),
     url: "https://saku-parada.jp/ski/",
     tags: ["キッズパーク", "初心者ゲレンデ"],
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
   }),
   more({
     id: "yachiho",
