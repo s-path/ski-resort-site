@@ -349,6 +349,289 @@ export const STAY_GUIDES: StayGuide[] = [
     ],
     checkedAt: "2026-12-21",
   },
+  {
+    resortId: "happo",
+    titleTail: "宿の探し方・無料シャトル・温泉",
+    summary:
+      "白馬八方尾根は、スキー場の公式サイトに宿泊施設の案内があり、白馬村内の宿から無料のシャトルバスで通えます。公式サイトでは白馬八方温泉も案内されています。",
+    sections: [
+      {
+        kind: "lodging",
+        points: [
+          {
+            title: "公式サイトの宿泊施設案内",
+            text: "スキー場の公式サイトに、ホテルやペンションなどの宿泊施設の案内ページがあります。宿の名前から、それぞれの宿のページへ進めます。",
+            source: {
+              label: "白馬八方尾根スキー場 公式サイト（宿泊施設案内）",
+              url: "https://www.happo-one.jp/association/accommodation/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "access",
+        points: [
+          {
+            title: "白馬村内を走る無料シャトルバス",
+            text: "八方・岩岳・栂池を結ぶ無料のシャトルバスが、白馬村内を走っています（今季は2026年12月18日〜2027年3月28日。スキー場を利用する人が対象）。土日祝は第3駐車場と八方バスターミナルからも乗れます。",
+            source: {
+              label: "白馬八方尾根スキー場 公式サイト（シャトルバス）",
+              url: "https://www.happo-one.jp/access/shuttle-bus/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "onsen",
+        points: [
+          {
+            title: "白馬八方温泉",
+            text: "スキー場の公式サイトから、白馬八方温泉の公式サイトが案内されています。入れる施設と場所は、白馬八方温泉のサイトで確かめてください。",
+            source: {
+              label: "白馬八方尾根スキー場 公式サイト",
+              url: "https://www.happo-one.jp/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "food",
+        points: [
+          {
+            title: "ゲレンデのレストランと周辺の飲食店",
+            text: "ゲレンデのレストラン・ショップと、周辺の飲食店の紹介ページが公式サイトにあります。",
+            source: {
+              label: "白馬八方尾根スキー場 公式サイト（飲食店紹介）",
+              url: "https://www.happo-one.jp/diner",
+            },
+          },
+        ],
+      },
+    ],
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "kusatsu",
+    titleTail: "温泉街の宿・無料シャトル・ゴンドラ",
+    summary:
+      "草津温泉スキー場は、草津温泉の温泉街に泊まって、バスターミナルからの無料シャトルバスで通えます。ゴンドラやジップラインなど、滑らない人が楽しめるアクティビティもあります。",
+    sections: [
+      {
+        kind: "lodging",
+        points: [
+          {
+            title: "草津温泉の宿",
+            text: "スキー場の公式サイトから、草津温泉の宿泊情報のサイトが案内されています。温泉街の宿を探すときの入口になります。",
+            source: {
+              label: "草津温泉スキー場 公式サイト",
+              url: "https://www.932-onsen.com/winter/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "access",
+        points: [
+          {
+            title: "草津温泉バスターミナルから無料シャトルバス",
+            text: "草津温泉バスターミナルとスキー場のあいだを、無料のシャトルバスが走っています（今季は2026年12月18日〜2027年4月4日）。温泉街に泊まれば、車を出さずに通えます。",
+            source: {
+              label:
+                "草津温泉スキー場 公式サイト（無料シャトルバスのお知らせ）",
+              url: "https://www.932-onsen.com/winter/news/310.php",
+            },
+          },
+        ],
+      },
+      {
+        kind: "activity",
+        points: [
+          {
+            title: "ゴンドラ・ジップライン・空中ブランコ",
+            text: "山頂まで上がる「パルスゴンドラ天狗」、ワイヤーで滑空する「バンジップ天狗」、「SKY SWING」、子ども向けのキッズパークが公式で案内されています。ゴンドラの山頂からは草津の温泉街を見渡せます。",
+            source: {
+              label: "草津温泉スキー場 公式サイト（アクティビティ情報）",
+              url: "https://www.932-onsen.com/winter/activity/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "food",
+        points: [
+          {
+            title: "スキー場のレストラン",
+            text: "スキー場の中のレストランは、公式サイトのグルメのページで確かめられます。",
+            source: {
+              label: "草津温泉スキー場 公式サイト（グルメ）",
+              url: "https://www.932-onsen.com/winter/restaurant/",
+            },
+          },
+        ],
+      },
+    ],
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "manza",
+    titleTail: "ゲレンデ直結のホテル・にごり湯の温泉",
+    summary:
+      "万座温泉は、ゲレンデに直結する万座プリンスホテルと、4種類の源泉がある万座高原ホテルに泊まれます。標高1,800mの乳白色の温泉が、泊まりで行くいちばんの理由になります。",
+    sections: [
+      {
+        kind: "lodging",
+        points: [
+          {
+            title: "万座プリンスホテル（ゲレンデ直結）",
+            text: "スキー場の公式サイトで「ゲレンデまで徒歩0分！ゲレンデ直結！」と案内されているホテルです。部屋を出てすぐ滑れます。",
+            source: {
+              label: "万座温泉スキー場 公式サイト",
+              url: "https://www.princehotels.co.jp/ski/manza/winter/",
+            },
+          },
+          {
+            title: "万座高原ホテル",
+            text: "泉質も湯の色も違う4種類の源泉を使った露天風呂があるホテルです。スキー場の公式サイトで、万座プリンスホテルと並んで案内されています。",
+            source: {
+              label: "万座高原ホテル 公式サイト",
+              url: "https://www.princehotels.co.jp/manza-kogen/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "onsen",
+        points: [
+          {
+            title: "標高1,800mの乳白色の温泉",
+            text: "万座プリンスホテルには、乳白色の温泉と、景色のよい露天風呂、貸切温泉があります。万座プリンスホテルに泊まる人は、万座高原ホテルの温泉にも無料で入れます。万座高原ホテルは、8つの湯船に4つの源泉を使っています。",
+            source: {
+              label: "万座プリンスホテル 公式サイト",
+              url: "https://www.princehotels.co.jp/manza/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "activity",
+        points: [
+          {
+            title: "星空観賞会とキッズパーク",
+            text: "万座高原ホテルでは、泊まる人を対象にした星空観賞会が案内されています。スキー場にはキッズパークがあります。",
+            source: {
+              label: "万座高原ホテル 公式サイト",
+              url: "https://www.princehotels.co.jp/manza-kogen/",
+            },
+          },
+        ],
+      },
+    ],
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "karuizawa-prince",
+    titleTail: "徒歩圏内のホテル・温泉・ショッピングプラザ",
+    summary:
+      "軽井沢プリンスホテルスキー場は、ゲレンデまで歩ける範囲にプリンスのホテルがあります。同じ敷地に軽井沢・プリンスショッピングプラザがあり、滑る日と買い物の日を分ける泊まり方ができます。",
+    sections: [
+      {
+        kind: "lodging",
+        points: [
+          {
+            title: "ゲレンデまで徒歩圏内のホテル",
+            text: "スキー場の公式サイトで、プリンスグランドリゾート軽井沢のホテルが「ゲレンデまでは徒歩圏内」と案内されています。軽井沢プリンスホテルなど、同じリゾートの中のホテルに泊まれます。",
+            source: {
+              label: "軽井沢プリンスホテルスキー場 公式サイト",
+              url: "https://www.princehotels.co.jp/ski/karuizawa/winter/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "onsen",
+        points: [
+          {
+            title: "軽井沢千ヶ滝温泉と、温泉めぐりの入浴チケット",
+            text: "スキー場の公式サイトから、軽井沢千ヶ滝温泉が案内されています。リゾートの公式サイトには、軽井沢エリアの温泉をめぐれる入浴チケットが付くプランの案内があります。",
+            source: {
+              label: "プリンスグランドリゾート軽井沢 公式サイト",
+              url: "https://www.princehotels.co.jp/karuizawa-area/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "activity",
+        points: [
+          {
+            title: "軽井沢・プリンスショッピングプラザ",
+            text: "同じリゾートの中に、軽井沢・プリンスショッピングプラザがあります。滑らない家族がいるときや、滑らない日の過ごし方になります。",
+            source: {
+              label: "プリンスグランドリゾート軽井沢 公式サイト",
+              url: "https://www.princehotels.co.jp/karuizawa-area/",
+            },
+          },
+        ],
+      },
+    ],
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "kagura",
+    titleTail: "山の上の和田小屋・みつまたの宿・苗場からのバス",
+    summary:
+      "かぐらは、ゲレンデの中にある和田小屋、ふもとのみつまた周辺の宿、苗場プリンスホテルの3つから泊まる場所を選べます。苗場プリンスホテルからは路線バスと急行バスで行き来できます。",
+    sections: [
+      {
+        kind: "lodging",
+        points: [
+          {
+            title: "和田小屋（ゲレンデの中の山小屋）",
+            text: "スキー場の公式サイトに、和田小屋の宿泊の案内があります。冬期の宿泊は予約制です。山の上に泊まるので、朝いちばんから滑れます。",
+            source: {
+              label: "かぐらスキー場 公式サイト（宿泊施設）",
+              url: "https://www.princehotels.co.jp/ski/kagura/winter/stay/",
+            },
+          },
+          {
+            title: "みつまた周辺の宿",
+            text: "「スキー場近隣の宿泊施設」として、かぐら・みつまた観光協会と、みつまた旅館組合が公式サイトで案内されています。みつまたステーションの近くで宿を探すときの入口になります。",
+            source: {
+              label: "かぐらスキー場 公式サイト（宿泊施設）",
+              url: "https://www.princehotels.co.jp/ski/kagura/winter/stay/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "access",
+        points: [
+          {
+            title: "苗場プリンスホテルからバスで行き来",
+            text: "公式サイトで「苗場プリンスホテルからは、路線バス・急行バスで行き来が可能」と案内されています。苗場に泊まって、かぐらを滑る日を作れます。",
+            source: {
+              label: "かぐらスキー場 公式サイト（宿泊施設）",
+              url: "https://www.princehotels.co.jp/ski/kagura/winter/stay/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "onsen",
+        points: [
+          {
+            title: "道の駅みつまたの隣の温浴施設",
+            text: "スキー場の公式サイトで、国道17号の道の駅みつまたと、その隣の温浴施設が案内されています。みつまたステーションから帰る前に立ち寄れます。",
+            source: {
+              label: "かぐらスキー場 公式サイト",
+              url: "https://www.princehotels.co.jp/ski/kagura/winter/",
+            },
+          },
+        ],
+      },
+    ],
+    checkedAt: "2026-12-21",
+  },
 ];
 
 export function stayGuideFor(resortId: string): StayGuide | undefined {
