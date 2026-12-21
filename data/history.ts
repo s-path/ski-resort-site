@@ -10,6 +10,12 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-22
+  {
+    date: "2026-12-22",
+    resortId: "naeba",
+    text: "12/22（火）にオープン（滑れるのは「J1 筍平ゲレンデ」の1コースだけ）",
+  },
   // 2026-12-21（夜の臨時確認）
   {
     date: "2026-12-21",
