@@ -43,7 +43,7 @@ export const MORE_YUZAWA: Resort[] = [
     stats: [{ label: "コース数", value: "11" }],
     tags: ["駅から無料バス"],
     url: "https://www.park-resort.com/ski/",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "naspa",
@@ -123,7 +123,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingDate: "2026-12-25",
     tags: ["ソリ専用ゲレンデ"],
     url: "https://hakkai36.com/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "okutadami",

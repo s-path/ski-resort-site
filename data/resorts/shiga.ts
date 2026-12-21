@@ -116,7 +116,7 @@ export const SHIGA_RESORTS: Resort[] = [
     url: "https://okushigakogenresort.com/winter/ski/",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 okushigakogenresort.com 2026-12-08 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-21",
     openingLabel: POSTPONED_TBD,
   }),
   shiga({
