@@ -450,7 +450,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "苗場",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/22（火）から「J1 筍平ゲレンデ」の1コースでオープン。積雪が少なくブッシュが出ている場所あり
+    // （公式 https://www.princehotels.co.jp/ski/naeba/informations/today/corse/26-27now 12/21現在。2026-12-22 朝に確認）
+    openingDate: "2026-12-22",
     stats: [
       SNOW,
       { label: "コース数", value: "24" },
@@ -459,7 +461,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "ナイター", "キッズパーク"],
     url: "https://www.princehotels.co.jp/ski/naeba/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
   },
   {
     id: "kandatsu",
