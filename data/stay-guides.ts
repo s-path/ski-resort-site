@@ -354,3 +354,30 @@ export const STAY_GUIDES: StayGuide[] = [
 export function stayGuideFor(resortId: string): StayGuide | undefined {
   return STAY_GUIDES.find((g) => g.resortId === resortId);
 }
+
+const FEATURE_LABEL: Partial<Record<StaySectionKind, string>> = {
+  lodging: "ゲレンデ近くの宿",
+  plan: "宿泊者向けリフト券",
+  access: "バスで行ける",
+  pre: "仮眠スペース",
+  onsen: "温泉",
+  activity: "滑る以外の楽しみ",
+};
+
+/** 一覧に出す、そのスキー場の泊まり方の特徴（載せている区分から作る） */
+export function stayFeatures(g: StayGuide): string[] {
+  return g.sections.flatMap((s) => FEATURE_LABEL[s.kind] ?? []);
+}
+
+/** ほかのスキー場の宿泊ガイド（同じ県のものを先に） */
+export function otherStayGuides(
+  resortId: string,
+  prefOf: (id: string) => string | undefined,
+): StayGuide[] {
+  const pref = prefOf(resortId);
+  const rest = STAY_GUIDES.filter((g) => g.resortId !== resortId);
+  return [
+    ...rest.filter((g) => prefOf(g.resortId) === pref),
+    ...rest.filter((g) => prefOf(g.resortId) !== pref),
+  ];
+}
