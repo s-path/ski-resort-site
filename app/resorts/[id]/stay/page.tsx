@@ -19,8 +19,8 @@ export function generateStaticParams() {
 
 type Params = { params: Promise<{ id: string }> };
 
-const titleOf = (name: string) =>
-  `${name}の宿泊ガイド【2026-27】ゲレンデ前の宿・温泉・送迎バス`;
+const titleOf = (name: string, tail: string) =>
+  `${name}の宿泊ガイド【2026-27】${tail}`;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!r || !g) return {};
   return pageMetadata(
     `/resorts/${id}/stay`,
-    titleOf(r.name),
+    titleOf(r.name, g.titleTail),
     `${r.name}に泊まりで行く人向けに、ゲレンデの近くの宿、宿泊者向けのリフト券、宿までの行き方、温泉、滑る以外の楽しみを公式サイトで確かめてまとめました。${g.summary}`,
   );
 }
@@ -42,7 +42,7 @@ export default async function StayGuidePage({ params }: Params) {
   return (
     <GuidePage
       path={`/resorts/${id}/stay`}
-      title={titleOf(r.name)}
+      title={titleOf(r.name, g.titleTail)}
       lead={g.summary}
       items={[r]}
       crumbs={[{ label: r.name, href: `/resorts/${id}` }]}
