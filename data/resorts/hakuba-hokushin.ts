@@ -191,7 +191,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
       { label: "リフト数", value: "6" },
       { label: "標高", value: "770〜1,200 m" },
     ],
-    tags: ["ペット同伴OK"],
+    tags: ["ペット同伴OK", "キッズパーク"],
   }),
   more({
     id: "togakushi",
