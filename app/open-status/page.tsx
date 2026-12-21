@@ -7,6 +7,7 @@ import { Icon, type IconName } from "@/components/Icons";
 import { OpenStatus } from "@/components/OpenStatus";
 import { OpenStayAreas } from "@/components/OpenStayAreas";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
+import { isLowPriority } from "@/data/resorts";
 import { byOpening } from "@/lib/guides";
 import {
   isPostponed,
@@ -109,7 +110,12 @@ export default function OpenStatusPage() {
   const today = todayInTokyo();
   const weekEnd = addDays(today, 7);
   const all = byOpening(resorts);
-  const open = all.filter((r) => r.status === "open");
+  const openAll = all.filter((r) => r.status === "open");
+  // 営業中の一覧は、山梨・静岡・埼玉を最後にまとめる（それぞれの中はオープンが早かった順）
+  const open = [
+    ...openAll.filter((r) => !isLowPriority(r)),
+    ...openAll.filter(isLowPriority),
+  ];
   const paused = all.filter((r) => r.status === "paused");
   const planned = all.filter((r) => r.status === "planned");
   const thisWeek = planned.filter(
@@ -213,7 +219,7 @@ export default function OpenStatusPage() {
         id="open-now"
         icon="open"
         title="いま営業中"
-        note="オープンが早かった順。営業中でも、滑れるコースが一部だけのことがあります"
+        note="オープンが早かった順（山梨・静岡・埼玉は最後）。営業中でも、滑れるコースが一部だけのことがあります"
         items={open}
         empty="いま営業中のスキー場はありません。"
       />
