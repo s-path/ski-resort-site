@@ -377,7 +377,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingDate: "2026-12-24",
     // 12/12予定から延期し12/19（土）（公式 sunmeadows.co.jp/winter/。2026-12-10 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-22",
     stats: [
       SNOW,
       { label: "山頂標高", value: "1,900 m" },
