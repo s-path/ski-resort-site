@@ -373,4 +373,54 @@ export const LIVE_CAMS: LiveCam[] = [
     label: "ゲレンデのライブカメラ",
     checkedAt: STREAMS_CHECKED,
   },
+  // ここから下は 2026-12-21 に公式サイトで確かめて追加した分
+  {
+    resortId: "shiga-yokoteyama",
+    url: "https://yokoteyama2307.com/live_camera/",
+    label: "横手山山頂エリアのライブカメラ",
+    streams: [{ label: "横手山山頂エリア", videoId: "rFGTX7GovC0" }],
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "shiga-yakebitaiyama",
+    url: "https://www.princehotels.co.jp/ski/shiga/livecamera/",
+    label: "ゲレンデのライブカメラ（サウスコース）",
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "shiga-takamagahara",
+    url: "https://shigakogen.co.jp/livecam/",
+    label: "志賀高原 中央エリアのライブカメラ",
+    note: "高天ヶ原マンモススキー場のカメラ（東館山山頂から）があります",
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "shiga-ichinose-family",
+    url: "https://shigakogen.co.jp/livecam/",
+    label: "志賀高原 中央エリアのライブカメラ",
+    note: "一の瀬ファミリースキー場のカメラ（山の駅から西館山・東館山方面）があります",
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "naspa",
+    url: "https://www.naspa.co.jp/ski/",
+    label: "公式ライブカメラ（YouTube）",
+    // 公式ページの「LIVE CAM」から案内されている配信
+    streams: [{ label: "NASPAスキーガーデン", videoId: "GTyeQlFvWME" }],
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "sanosaka",
+    url: "https://sanosaka.jp/",
+    label: "白馬さのさかのライブカメラ",
+    // 公式トップに埋め込まれている配信（白馬村ライブチャンネル）
+    streams: [{ label: "白馬さのさか", videoId: "XuxdWTzEn8s" }],
+    checkedAt: "2026-12-21",
+  },
+  {
+    resortId: "listel",
+    url: "https://www.listel-inawashiro.jp/stay/camera.php",
+    label: "ゲレンデ正面・猪苗代湖のライブカメラ",
+    checkedAt: "2026-12-21",
+  },
 ];
