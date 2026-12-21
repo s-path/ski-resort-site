@@ -12,7 +12,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/12予定の営業開始は積雪不足で延期、新しい日は未定（公式 lottehotel.com/arai-resort/ja のお知らせ https://www.lottehotel.com/arai-resort/ja/promotion/notice/20261113-1 の追記。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-21",
     openingLabel: POSTPONED_TBD,
     url: "https://www.lottehotel.com/arai-resort/ja",
     tags: ["非圧雪パウダー", "ゴンドラ", "春スキー"],
@@ -40,7 +40,7 @@ export const MORE_MYOKO: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://akr-ski.com/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     tags: ["春スキー"],
     newsUrl: "https://akr-ski.com/news/",
   }),
@@ -81,7 +81,7 @@ export const MORE_MYOKO: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://charmant-hiuchi.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     tags: ["非圧雪パウダー", "春スキー"],
   }),
   more({
@@ -92,7 +92,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/19予定だったが、暖冬による雪不足の見込みで12/26(土)に変更。営業期間は12/26〜2027/3/22（公式 https://www.qkamura.or.jp/myoukou/ski/index.asp 2026-12-12 告知。2026-12-13 確認）
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-21",
     openingDate: "2026-12-26",
     tags: ["初心者ゲレンデ"],
     url: "https://www.qkamura.or.jp/myoukou/ski/index.asp",

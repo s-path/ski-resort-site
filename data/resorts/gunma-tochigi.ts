@@ -71,7 +71,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["ロープウェイ", "非圧雪パウダー"],
     url: "https://tanigawadake-joch.com/mt-t/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "oguna-hotaka",
@@ -88,7 +88,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["キッズパーク", "スノーパーク", "非圧雪パウダー"],
     url: "https://k-hotaka.jp/ogna/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     newsUrl: "https://k-hotaka.jp/ogna/news/",
   }),
   more({
@@ -106,7 +106,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["スノーパーク"],
     url: "https://ozetokura.co.jp/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   }),
   more({
     id: "palcall",
@@ -116,7 +116,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaLabel: "嬬恋",
     status: "planned",
     // 12/5予定のオープンは延期、新しい日は未定。ホテルのみ営業（公式 palcallresort.com。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-21",
     openingLabel: POSTPONED_TBD,
     url: "https://palcallresort.com/",
     tags: ["ゴンドラ"],
@@ -136,6 +136,6 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["温泉", "キッズパーク", "初心者ゲレンデ"],
     url: "https://nikkoyumoto-ski.com/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   }),
 ];

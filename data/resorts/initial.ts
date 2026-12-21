@@ -131,7 +131,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["スキーヤー専用", "ファミリー向け"],
     url: "https://www.katashinakogen.co.jp/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
   },
   {
     id: "kawaba",
@@ -272,7 +272,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingDate: "2026-12-24",
     // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     stats: [
       SNOW,
       { label: "標高", value: "1,300 m" },
@@ -339,7 +339,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "unknown",
     // 12/19 オープン予定だったが、公式の「今日のコンディション」「滑走可能コース」が 12/19 は調整中で、営業を確かめられない（公式 edelsnow.com。2026-12-19 確認）
     openingLabel: checking("12/19は公式のゲレンデ情報が調整中"),
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-21",
     stats: [
       SNOW,
       { label: "コース数", value: "10" },
@@ -398,7 +398,7 @@ export const INITIAL_RESORTS: Resort[] = [
     openingLabel: "12月下旬",
     url: "https://www.fujiten.net/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     stats: [
       SNOW,
       { label: "標高", value: "1,285–1,485 m" },
@@ -469,7 +469,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "越後湯沢",
     status: "planned",
     // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-21",
     openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
@@ -614,7 +614,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingLabel: POSTPONED_TBD,
     // 12/12予定からオープン延期で12/19（土）（公式 fujimipanorama.com/snow/ 2026-12-08 のお知らせ。2026-12-09 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     stats: [
       SNOW,
       { label: "コース数", value: "7" },
@@ -634,7 +634,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingLabel: POSTPONED_TBD,
     // 12/12予定から積雪状況により延期し12/19（土）（公式 winter.kurumayama-skypark.com。2026-12-12 確認）
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     stats: [
       SNOW,
       { label: "標高", value: "1,560–1,925 m" },
@@ -660,7 +660,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ナイター", "キッズパーク"],
     url: "https://nobeyama.chateraiseski.jp/",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-21",
     newsUrl: "https://nobeyama.chateraiseski.jp/news/",
   },
   {
