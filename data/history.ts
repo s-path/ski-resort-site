@@ -10,6 +10,12 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-21（夜の臨時確認）
+  {
+    date: "2026-12-21",
+    resortId: "muika",
+    text: "12/24（木）予定のオープンを延期（積雪不足。新しい日は未定）",
+  },
   // 2026-12-21（夕方の臨時確認）
   {
     date: "2026-12-21",
