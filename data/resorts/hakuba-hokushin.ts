@@ -1,8 +1,4 @@
-import {
-  POSTPONED_TBD,
-  postponed,
-  sightseeingOnly,
-} from "@/lib/opening-labels";
+import { POSTPONED_TBD, sightseeingOnly } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -87,9 +83,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
-    // 12/11予定のオープンは延期、新しい日は確認できず（公式 jiigatake.com 2026-12-08 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-14",
-    openingLabel: POSTPONED_TBD,
+    // 12/23（水）から営業開始。初日は第1ペアリフト・エコーゲレンデ（一部）
+    // （公式 https://jiigatake.com/news/26-27-open/ 2026-12-21付。2026-12-21 午後に確認）
+    updatedAt: "2026-12-21",
+    openingDate: "2026-12-23",
     url: "https://jiigatake.com/",
   }),
   more({
@@ -113,9 +110,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "斑尾",
     status: "planned",
-    openingLabel: postponed("12/21まで見合わせ・22日以降は21日午前に発表"),
+    openingDate: "2026-12-22",
     url: "https://www.tangram.jp/",
-    // 2026-12-20 公式サイトで確認：積雪不足で12/21（月）までオープンを見合わせ。22日以降の営業は21日午前中を目途に更新。
+    // 2026-12-21 午後に公式サイトで確認：「12月22日（火）より一部オープンいたします」。
     // キッズパーク・観光リフトは営業中
     updatedAt: "2026-12-21",
     tags: ["キッズパーク"],
@@ -202,9 +199,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "togakushi",
     areaLabel: "戸隠",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
-    // 12/12予定から積雪不足で延期し12/19（土）（公式 togakusi.com 12/11更新「オープン日延期のお知らせ」。2026-12-12 確認）
-    updatedAt: "2026-12-17",
+    openingDate: "2026-12-22",
+    // 12/22（火）から営業開始。初日の運行は越水第二ペアリフトのみ
+    // （公式 https://www.togakusi.com/ski/information/2026/open2026/ 12/21更新「オープン日決定のお知らせ」。2026-12-21 午後に確認）
+    updatedAt: "2026-12-21",
     stats: [{ label: "コース数", value: "19" }],
     tags: ["キッズパーク", "非圧雪パウダー"],
     url: "https://www.togakusi.com/ski/",

@@ -121,7 +121,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "minakami",
     areaLabel: "尾瀬",
     status: "planned",
-    openingDate: "2026-12-24",
+    // 12/24予定から12/26（土）に変更（公式 katashinakogen.co.jp 2026-12-21付「オープン日変更のお知らせ」。2026-12-21 午後に確認）
+    openingDate: "2026-12-26",
     stats: [
       SNOW,
       { label: "コース数", value: "11" },

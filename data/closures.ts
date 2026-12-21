@@ -21,12 +21,12 @@ export const CLOSURES: Closure[] = [
     resortId: "kagura",
     from: "2026-12-07",
     reason:
-      "高温と降雨による融雪で営業を休止中。12月19日（土）・20日（日）もかぐらエリアの営業を見合わせ、19日に予定していた田代エリアのオープンも延期されています。21日（月）以降の営業は、降雪とゲレンデの状況を見て発表されます。",
+      "高温と降雨による融雪で営業を休止中。12月23日（水）から、かぐらエリアの営業を再開すると発表されています。田代エリアは12月26日（土）以降の営業開始予定です。",
     source: {
-      label: "かぐらスキー場 公式サイト（今後の営業につきまして・12月16日）",
-      url: "https://www.princehotels.co.jp/ski/kagura/informations/2026winter_notice/",
+      label: "かぐらスキー場 公式サイト（12月23日より営業再開のご案内）",
+      url: "https://www.princehotels.co.jp/ski/kagura/winter/",
     },
-    checkedAt: "2026-12-19T18:55",
+    checkedAt: "2026-12-21T15:00",
   },
   {
     resortId: "kawaba",
@@ -38,7 +38,7 @@ export const CLOSURES: Closure[] = [
       label: "川場スキー場 公式サイト（営業再開のお知らせ・12月19日）",
       url: "https://www.kawaba.co.jp/topics/9970/",
     },
-    checkedAt: "2026-12-19T18:55",
+    checkedAt: "2026-12-21T15:00",
   },
   {
     resortId: "okutadami",

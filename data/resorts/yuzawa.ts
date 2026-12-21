@@ -52,12 +52,11 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "湯沢",
     status: "planned",
-    // 12/24（木）オープン予定のまま。営業開始の可否は12/21（月）に公式で発表
-    // （公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-18付。2026-12-20 確認）
-    openingDate: "2026-12-24",
+    // 12/24（木）のオープンは少雪で延期。新しい日は未定（整い次第、公式サイト・SNSで案内）
+    // （公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-21付。2026-12-21 午後に確認）
+    openingLabel: POSTPONED_TBD,
     url: "https://www.naspa.co.jp/ski/",
-    // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-21",
     tags: ["初心者ゲレンデ", "ナイター"],
   }),
   more({
@@ -67,11 +66,11 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    // 少雪のため12/22（火）までオープンを見合わせ。12/23（水）以降は降雪状況を見て案内
-    // （公式 https://jkokusai.co.jp/ski/news/20261210/ 12/20 8:00現在。2026-12-20 夕方に確認）
-    openingLabel: postponed("12/22まで見合わせ・23日以降は後日発表"),
+    // 少雪のため12/23（水）までオープンを見合わせ。12/24（木）以降は降雪状況を見て案内
+    // （公式 https://jkokusai.co.jp/ski/news/20261210/ 12/21 8:00現在。2026-12-21 午後に確認）
+    openingLabel: postponed("12/23まで見合わせ・24日以降は後日発表"),
     url: "https://jkokusai.co.jp/ski/",
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-21",
     tags: ["キッズパーク", "ナイター", "駅直結"],
   }),
   more({
