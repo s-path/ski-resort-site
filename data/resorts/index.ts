@@ -12,8 +12,15 @@ import { MORE_YUZAWA } from "./yuzawa";
 // 積雪や当日の営業状況はまだ取得していないので、表示は「—」になる。
 // データソースが決まったら（Linear APP-8）、積雪・営業状況を実データの取得に置き換える。
 
-/** 全スキー場（この順が一覧の既定の並び順） */
-export const RESORT_DATA: Resort[] = [
+/** 一覧で後ろに並べる県（スキー場が少なく、サイトの中心ではないため） */
+export const LOW_PRIORITY_PREFS: readonly string[] = ["山梨", "静岡", "埼玉"];
+
+/** 後ろに並べる県のスキー場か */
+export function isLowPriority(r: Resort): boolean {
+  return LOW_PRIORITY_PREFS.includes(r.prefecture);
+}
+
+const ALL: Resort[] = [
   ...INITIAL_RESORTS,
   ...MORE_GUNMA_TOCHIGI,
   ...MORE_YUZAWA,
@@ -21,4 +28,10 @@ export const RESORT_DATA: Resort[] = [
   ...MORE_HAKUBA_HOKUSHIN,
   ...MORE_TOSHIN,
   ...MORE_FUKUSHIMA,
+];
+
+/** 全スキー場（この順が一覧の既定の並び順。山梨・静岡・埼玉は、元の順のまま最後にまとめる） */
+export const RESORT_DATA: Resort[] = [
+  ...ALL.filter((r) => !isLowPriority(r)),
+  ...ALL.filter(isLowPriority),
 ];
