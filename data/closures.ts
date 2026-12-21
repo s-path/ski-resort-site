@@ -43,19 +43,6 @@ export const CLOSURES: Closure[] = [
     checkedAt: "2026-12-21T17:40",
   },
   {
-    resortId: "ryuo",
-    from: "2026-12-07",
-    until: "2026-12-19",
-    reason:
-      "積雪とコースの回復が十分でないため臨時運休中。12月20日（日）10時から営業を再開すると発表されています（山頂エリアのAコース・Crystalコースの2コース。草やブッシュが出ている所があります）。",
-    source: {
-      label:
-        "竜王スキーパーク 公式サイト（【営業再開のお知らせ】12月20日（日）10時より営業を再開！・12月19日）",
-      url: "https://ryuoo.com/post-12076/",
-    },
-    checkedAt: "2026-12-19T18:55",
-  },
-  {
     resortId: "yachiho",
     from: "2026-12-10",
     until: "2026-12-19",
