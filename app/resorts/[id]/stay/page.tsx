@@ -5,7 +5,13 @@ import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { NearbyHotels } from "@/components/NearbyHotels";
 import { BulletList, Panel } from "@/components/Panel";
-import { STAY_GUIDES, STAY_SECTIONS, stayGuideFor } from "@/data/stay-guides";
+import {
+  otherStayGuides,
+  STAY_GUIDES,
+  STAY_SECTIONS,
+  stayFeatures,
+  stayGuideFor,
+} from "@/data/stay-guides";
 import { getResort } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
 import { formatJaDate } from "@/lib/site";
@@ -19,8 +25,8 @@ export function generateStaticParams() {
 
 type Params = { params: Promise<{ id: string }> };
 
-const titleOf = (name: string) =>
-  `${name}の宿泊ガイド【2026-27】ゲレンデ前の宿・温泉・送迎バス`;
+const titleOf = (name: string, tail: string) =>
+  `${name}の宿泊ガイド【2026-27】${tail}`;
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { id } = await params;
@@ -29,7 +35,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!r || !g) return {};
   return pageMetadata(
     `/resorts/${id}/stay`,
-    titleOf(r.name),
+    titleOf(r.name, g.titleTail),
     `${r.name}に泊まりで行く人向けに、ゲレンデの近くの宿、宿泊者向けのリフト券、宿までの行き方、温泉、滑る以外の楽しみを公式サイトで確かめてまとめました。${g.summary}`,
   );
 }
@@ -39,10 +45,11 @@ export default async function StayGuidePage({ params }: Params) {
   const r = getResort(id);
   const g = stayGuideFor(id);
   if (!r || !g) notFound();
+  const others = otherStayGuides(id, (x) => getResort(x)?.prefecture);
   return (
     <GuidePage
       path={`/resorts/${id}/stay`}
-      title={titleOf(r.name)}
+      title={titleOf(r.name, g.titleTail)}
       lead={g.summary}
       items={[r]}
       crumbs={[{ label: r.name, href: `/resorts/${id}` }]}
@@ -85,6 +92,36 @@ export default async function StayGuidePage({ params }: Params) {
       })}
 
       <NearbyHotels resort={r} />
+
+      {others.length > 0 && (
+        <section className="flex flex-col gap-4">
+          <IconHeading icon="hotel">ほかのスキー場の宿泊ガイド</IconHeading>
+          <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-xl border border-line bg-white">
+            {others.map((o) => {
+              const or = getResort(o.resortId);
+              if (!or) return null;
+              return (
+                <li key={o.resortId}>
+                  <Link
+                    href={`/resorts/${o.resortId}/stay`}
+                    className="flex flex-col gap-0.5 px-5 py-3.5 hover:bg-mist"
+                  >
+                    <span className="text-sm font-bold text-navy-950">
+                      {or.name}（{or.prefecture}）
+                    </span>
+                    <span className="text-xs text-sub">
+                      {stayFeatures(o).join("・")}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href="/stay" className="tlink self-start text-sm font-semibold">
+            泊まりで行きやすいスキー場の一覧を見る
+          </Link>
+        </section>
+      )}
 
       <Panel icon="list" title="泊まりで行く前に" tone="mist">
         <BulletList>
