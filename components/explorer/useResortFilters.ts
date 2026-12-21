@@ -158,7 +158,16 @@ export function useResortFilters(resorts: Resort[], init: InitialFilters) {
   const featureButtons = FEATURES.map((f) => ({
     ...f,
     count: scoped.filter(f.test).length,
-  })).filter((f) => f.count > 0 || features.has(f.key));
+  }))
+    // 「営業中」は一番上の専用のボタンで切り替えるので、設備の列には出さない
+    .filter((f) => f.key !== "open")
+    .filter((f) => f.count > 0 || features.has(f.key));
+
+  /** 営業状況のボタンに出す件数（選んでいる県・エリアの中） */
+  const statusCounts = {
+    open: scoped.filter((r) => r.status === "open").length,
+    all: scoped.length,
+  };
 
   /** スマホの「エリア・設備で絞り込む」に出す、使っている条件の数 */
   const activeCount =
@@ -184,6 +193,7 @@ export function useResortFilters(resorts: Resort[], init: InitialFilters) {
     prefButtons,
     areaButtons,
     featureButtons,
+    statusCounts,
     activeCount,
     filterKey,
   };

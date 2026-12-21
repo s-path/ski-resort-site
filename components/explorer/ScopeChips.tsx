@@ -8,9 +8,37 @@ import type { ResortFilters } from "./useResortFilters";
 export function ScopeChips({ f, total }: { f: ResortFilters; total: number }) {
   const { pref, area, features } = f.state;
   const { choosePref, setArea, toggleFeature } = f.actions;
+  const openOnly = features.has("open");
   return (
     <>
-      <ChipRow legend="県で絞り込む" first style={{ animationDelay: "0.12s" }}>
+      <ChipRow
+        legend="営業状況で絞り込む"
+        first
+        style={{ animationDelay: "0.12s" }}
+      >
+        <Chip
+          size="md"
+          on={openOnly}
+          onClick={() => !openOnly && toggleFeature("open")}
+          count={f.statusCounts.open}
+        >
+          <span
+            aria-hidden="true"
+            className="size-2 rounded-full bg-[#16A34A]"
+          />
+          営業中のみ
+        </Chip>
+        <Chip
+          size="md"
+          on={!openOnly}
+          onClick={() => openOnly && toggleFeature("open")}
+          count={f.statusCounts.all}
+        >
+          すべての状況
+        </Chip>
+      </ChipRow>
+
+      <ChipRow legend="県で絞り込む">
         {[...f.prefButtons, { key: "すべて", count: total }].map((b) => {
           const value = b.key === "すべて" ? "all" : b.key;
           return (
