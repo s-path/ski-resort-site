@@ -272,7 +272,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingDate: "2026-12-24",
     // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     stats: [
       SNOW,
       { label: "標高", value: "1,300 m" },
@@ -674,7 +674,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingLabel: postponed("12/23前後を予定・12/21ごろ発表"),
     // 12/15予定からオープン延期で12/19（土）予定（公式 koumi.chateraiseski.jp 12/7更新。2026-12-09 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     stats: [
       SNOW,
       { label: "最長滑走", value: "2,500 m" },

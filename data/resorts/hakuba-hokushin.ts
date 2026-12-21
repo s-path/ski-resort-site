@@ -85,7 +85,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/23（水）から営業開始。初日は第1ペアリフト・エコーゲレンデ（一部）
     // （公式 https://jiigatake.com/news/26-27-open/ 2026-12-21付。2026-12-21 午後に確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     openingDate: "2026-12-23",
     url: "https://jiigatake.com/",
   }),
@@ -178,7 +178,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
   }),
   more({
     id: "kurohime",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     name: "黒姫高原スノーパーク",
     prefecture: "長野",
     areaKey: "togakushi",

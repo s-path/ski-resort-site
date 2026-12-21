@@ -88,7 +88,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["キッズパーク", "スノーパーク", "非圧雪パウダー"],
     url: "https://k-hotaka.jp/ogna/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     newsUrl: "https://k-hotaka.jp/ogna/news/",
   }),
   more({
@@ -106,7 +106,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["スノーパーク"],
     url: "https://ozetokura.co.jp/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
   }),
   more({
     id: "palcall",
@@ -136,6 +136,6 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["温泉", "キッズパーク", "初心者ゲレンデ"],
     url: "https://nikkoyumoto-ski.com/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
   }),
 ];

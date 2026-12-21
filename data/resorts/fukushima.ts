@@ -106,7 +106,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     openingDate: "2026-12-25",
     // 12/19 オープン予定（公式 listel-inawashiro.jp/snow_season/。2026-12-12 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     url: "https://www.listel-inawashiro.jp/",
   }),
   more({
