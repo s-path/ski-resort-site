@@ -145,7 +145,7 @@ export default async function ResortPage({ params }: Props) {
               href={`/resorts/${r.id}/stay`}
               className="tlink self-start text-sm font-semibold"
             >
-              {r.name}の宿泊ガイド（ゲレンデ前の宿・温泉・送迎バス）を見る
+              {r.name}の宿泊ガイド（{stayGuideFor(r.id)?.titleTail}）を見る
             </Link>
           )}
           <NearbyHotels resort={r} />
