@@ -431,6 +431,18 @@ export const LIFT_HOURS: LiftHours[] = [
     checkedAt: CHECKED,
   },
   {
+    resortId: "kurohime",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    note: "第1リフトの時間。平日は16:00まで。ほかのリフトは9:00から（平日の第2リフトは9:30から）で、終わりも少し早い",
+    source: src(
+      "黒姫高原スノーパーク 営業時間",
+      "https://kurohime-kogen.co.jp/winter/business-hours/",
+    ),
+    checkedAt: "2026-12-21",
+  },
+  {
     resortId: "shiga-maruike",
     holidayStart: "8:30",
     weekdayStart: "8:30",
