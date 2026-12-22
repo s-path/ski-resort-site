@@ -4,8 +4,11 @@ import { RotatingPlace } from "@/components/RotatingPlace";
 import { Snowfall } from "@/components/Snowfall";
 import { resorts } from "@/lib/resorts";
 
-const QUICK: { key: string; label: string; icon: IconName }[] = [
+/** href があるものはそのページへ、ないものは「スキー場を探す」の絞り込みへ送る */
+const QUICK: { key: string; label: string; icon: IconName; href?: string }[] = [
   { key: "open", label: "営業中", icon: "open" },
+  // リフトの営業開始が早い順の一覧（時間つき）へ
+  { key: "early", label: "早朝OPEN", icon: "clock", href: "/early-morning" },
   { key: "night", label: "ナイターあり", icon: "moon" },
   { key: "spring", label: "春スキー", icon: "sun" },
   { key: "shinkansen", label: "新幹線で行ける", icon: "train" },
@@ -124,7 +127,7 @@ export function HomeHero() {
             {QUICK.map((q) => (
               <Link
                 key={q.key}
-                href={`/resorts?f=${q.key}`}
+                href={q.href ?? `/resorts?f=${q.key}`}
                 className="chip inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-field bg-white px-3 py-2 text-xs text-ink"
               >
                 <Icon name={q.icon} size={12} className="text-navy-700" />
