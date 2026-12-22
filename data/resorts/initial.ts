@@ -337,9 +337,10 @@ export const INITIAL_RESORTS: Resort[] = [
     prefecture: "栃木",
     areaKey: "nasu",
     areaLabel: "日光",
-    status: "unknown",
-    // 12/19 オープン予定だったが、公式の「今日のコンディション」「滑走可能コース」が 12/19 は調整中で、営業を確かめられない（公式 edelsnow.com。2026-12-19 確認）
-    openingLabel: checking("12/19は公式のゲレンデ情報が調整中"),
+    status: "planned",
+    // 12/25（金）から営業。オープンコースはプロムナードコース（約1,400m）、運行は第1クワッドリフト。コース幅が狭くブッシュあり
+    // （公式 https://edelsnow.com/topics/ 2026-12-22付「2026年12月25日(金曜日)営業のご案内」。2026-12-22 夜に確認）
+    openingDate: "2026-12-25",
     updatedAt: "2026-12-22",
     stats: [
       SNOW,

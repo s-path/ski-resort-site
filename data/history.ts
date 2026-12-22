@@ -13,6 +13,11 @@ export const HISTORY: HistoryEntry[] = [
   // 2026-12-22（夜の確認）
   {
     date: "2026-12-22",
+    resortId: "edelweiss",
+    text: "12/25（金）から営業と発表（プロムナードコース・第1クワッドリフト）",
+  },
+  {
+    date: "2026-12-22",
     resortId: "kurumayama",
     text: "オープン日が決定：12/23（水）（オープン時はファミリーコース）",
   },
