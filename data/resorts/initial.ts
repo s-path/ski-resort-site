@@ -1,5 +1,4 @@
 import {
-  checking,
   POSTPONED_TBD,
   postponed,
   sightseeingOnly,
