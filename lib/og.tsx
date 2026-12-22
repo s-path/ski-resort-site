@@ -51,9 +51,9 @@ export async function renderOg({ eyebrow, title, lines }: OgProps) {
         height="260"
         viewBox="0 0 1200 260"
         style={{ position: "absolute", left: 0, bottom: 0 }}
-        role="img"
+        // 飾りの山。<title> を入れると画像の中に文字として描かれてしまうので付けない
+        aria-hidden="true"
       >
-        <title>雪山</title>
         <path
           d="M0 260 L0 170 L180 70 L300 150 L470 20 L640 140 L760 90 L930 190 L1060 110 L1200 170 L1200 260 Z"
           fill="#e8eef8"
