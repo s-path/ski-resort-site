@@ -254,4 +254,30 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
     },
     checkedAt: "2026-12-22T08:13",
   },
+  {
+    resortId: "kusatsu",
+    // 12/22 からファミリーゲレンデ（初級450m）だけオープン。ほかのコースは公式の表示に日付がないため入れない
+    courses: {
+      ファミリーゲレンデ: "open",
+    },
+    source: {
+      label:
+        "草津温泉スキー場 公式サイト（ファミリーゲレンデ オープンのお知らせ）",
+      url: "https://www.932-onsen.com/winter/news/845.php",
+    },
+    checkedAt: "2026-12-22T09:05",
+  },
+  {
+    resortId: "shiga-yakebitaiyama",
+    // 公式の「2026年12月22日 7:45A.M. 現在」の案内「E1サウスコース（970m）で滑走可能」
+    courses: {
+      サウスコース: "open",
+    },
+    source: {
+      label: "志賀高原 焼額山スキー場 公式サイト",
+      url: "https://www.princehotels.co.jp/ski/shiga/winter/",
+    },
+    observedAt: "2026-12-22T07:45",
+    checkedAt: "2026-12-22T08:56",
+  },
 ];
