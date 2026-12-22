@@ -38,12 +38,14 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "shiga-yakebitaiyama",
-    depth: 40,
+    top: 40,
+    base: 40,
+    observedAt: "2026-12-22T07:45",
     source: {
-      label: "志賀高原索道協会 リフト運行情報（焼額山）",
-      url: "https://shigakogen-ski.or.jp/lift/index.php",
+      label: "志賀高原 焼額山スキー場 公式サイト（積雪情報）",
+      url: "https://www.princehotels.co.jp/ski/shiga/winter/",
     },
-    checkedAt: "2026-12-22T07:58",
+    checkedAt: "2026-12-22T08:56",
   },
   {
     resortId: "sugadaira",
@@ -103,13 +105,14 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "nekoma",
-    base: 25,
-    observedAt: "2026-12-12T16:39",
+    top: 60,
+    base: 44,
+    observedAt: "2026-12-21T17:51",
     source: {
-      label: "星野リゾート ネコマ マウンテン 公式サイト（山麓の積雪）",
+      label: "星野リゾート ネコマ マウンテン 公式サイト（北エリアの積雪）",
       url: "https://www.nekoma.co.jp/",
     },
-    checkedAt: "2026-12-13T07:02",
+    checkedAt: "2026-12-22T09:05",
   },
   {
     resortId: "grandeco",

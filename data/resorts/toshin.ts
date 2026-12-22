@@ -24,7 +24,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "菅平",
     // 12/12・12/19予定から雪不足で再延期し、新しいオープン予定日は12/26（土）（公式 minenoharakogen.com「【オープン再延期のお詫び】」2026-12-16 のお知らせ。2026-12-19 確認）
     // 土日祝と12/28〜1/5、一部の平日のみ営業（公式 minenoharakogen.com/news26110102/）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     status: "planned",
     openingDate: "2026-12-26",
     url: "https://minenoharakogen.com/",
@@ -105,9 +105,10 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "白樺湖",
     status: "planned",
-    // 12/12予定のオープンは雪作りができず延期、新しい日は未定（公式 whitebirch.co.jp 2026-12-08 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-21",
-    openingLabel: POSTPONED_TBD,
+    // 12/26（土）をオープン予定日に設定（メインコース1本・クワッドリフト1本から）。正式な決定は 12/24（木）ごろ
+    // （公式 whitebirch.co.jp「白樺高原国際スキー場のオープンについて」2026-12-21付。2026-12-22 確認）
+    updatedAt: "2026-12-22",
+    openingDate: "2026-12-26",
     url: "https://whitebirch.co.jp/winter-season/kokusai/",
   }),
   more({
@@ -118,7 +119,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "白樺湖",
     status: "planned",
     // 12/12のオープンを雪不足で延期、安全に滑れる積雪がそろい次第オープン（新しい日は未定）（公式 https://royalhill.co.jp/ 。2026-12-14 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     openingLabel: POSTPONED_TBD,
     url: "https://royalhill.co.jp/",
   }),
@@ -130,8 +131,8 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "長和",
     status: "planned",
     openingDate: "2026-12-26",
-    // 12/12予定から高温・降雨で延期し、12/19（土）のオープンを目指す（公式 blanche-ski.com/winter/ 2026-12-07 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-21",
+    // 12/19予定から積雪不足で 12/26（土）に再延期（公式 blanche-ski.com/winter/ 2026-12-16「オープン再延期のお知らせ」。2026-12-22 確認）
+    updatedAt: "2026-12-22",
     url: "https://blanche-ski.com/winter/",
   }),
   more({
@@ -153,9 +154,10 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "蓼科",
     status: "planned",
     openingDate: "2026-12-25",
+    // 12/25 にオープンできるかは 12/23（水）に判断（公式 https://www.tateshina-tokyu.com/ski/info/info-230/ 2026-12-21付。2026-12-22 確認）
     tags: ["キッズパーク", "初心者ゲレンデ"],
     url: "https://www.tateshina-tokyu.com/ski/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     newsUrl: "https://www.tateshina-tokyu.com/ski/info/",
   }),
 ];
