@@ -32,7 +32,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/18 予定の営業開始は積雪状況により延期。オープン日は降雪とゲレンデの状況を見て発表（レストランなど一部施設は 12/19 から営業）
     // （公式 sanosaka.jp「スキー場営業延期のお知らせ」「12月19日からの営業について」2026-12-18。2026-12-19 確認）
-    openingLabel: POSTPONED_TBD,
+    // 12/23（水）から限定オープン。第2クワッドリフト 9:00〜15:30、滑れるのはパラダイス〜パラダイスダウンヒルだけ。積雪が少なくブッシュ・石の露出あり（公式 sanosaka.jp 2026-12-22付「12月23日（水）からの限定オープン営業について」。2026-12-22 夜に確認）
+    openingDate: "2026-12-23",
     tags: ["ナイター"],
     url: "https://sanosaka.jp/",
     updatedAt: "2026-12-22",
@@ -153,7 +154,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "北志賀",
     status: "planned",
     // 12/23予定のオープンは積雪がないため延期、12/26（土）予定に（公式 2026-12-19付「オープン延期のお知らせ」。2026-12-20 確認）
-    openingDate: "2026-12-26",
+    // 12/26予定のオープンを再延期、新しい日は未定（公式 x-jam.jp 2026-12-22付「オープン再延期」。2026-12-22 夜に確認）
+    openingLabel: POSTPONED_TBD,
     tags: ["スノーパーク", "キッズパーク"],
     url: "https://x-jam.jp/",
     updatedAt: "2026-12-22",
@@ -166,7 +168,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "北志賀",
     status: "planned",
     // 12/23予定のオープンは積雪がないため延期、12/26（土）予定に（公式 2026-12-19付「オープン延期のお知らせ」。2026-12-20 確認）
-    openingDate: "2026-12-26",
+    // 12/26予定のオープンを再延期、新しい日は未定（公式 x-jam.jp 2026-12-22付「オープン再延期」。2026-12-22 夜に確認）
+    openingLabel: POSTPONED_TBD,
     tags: ["温泉"],
     url: "https://x-jam.jp/",
     updatedAt: "2026-12-22",

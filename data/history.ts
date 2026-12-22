@@ -10,6 +10,62 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-22（夜の確認）
+  {
+    date: "2026-12-22",
+    resortId: "kurumayama",
+    text: "オープン日が決定：12/23（水）（オープン時はファミリーコース）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "palcall",
+    text: "オープン日が決定：12/23（水）から営業開始",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "sanosaka",
+    text: "12/23（水）から限定オープン（滑れるのはパラダイス〜パラダイスダウンヒルだけ）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "houdaigi",
+    text: "オープン日が決定：12/25（金）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "fujimi-panorama",
+    text: "オープン日が決定：12/26（土）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "akakura-kanko",
+    text: "12/26（土）オープン予定と発表",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "x-jam",
+    text: "12/26予定のオープンを再延期（日程未定）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "yomase",
+    text: "12/26予定のオープンを再延期（日程未定）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "listel",
+    text: "12/25のオープンを延期（12/28に向けて準備中）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "joetsu-kokusai",
+    text: "オープン延期の見込みを更新（12/24まで見合わせ・25日以降は降雪を見て案内）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "karuizawa-snowpark",
+    text: "12/24はキッズパークとちびっこゲレンデだけ営業、リフトとエッグコースは12/26からの予定",
+  },
   // 2026-12-22
   {
     date: "2026-12-22",
