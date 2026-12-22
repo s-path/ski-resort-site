@@ -270,6 +270,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "kusatsu",
     areaLabel: "北軽井沢",
     status: "planned",
+    // 12/24（木）はキッズパークとちびっこゲレンデだけ営業。第3ペアリフト・エッグコースは12/26（土）からの予定（公式 karuizawa-snowpark.com「2026年12月24日スキー場OPENについて」。2026-12-22 夜に確認）
     openingDate: "2026-12-24",
     // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
     updatedAt: "2026-12-22",
@@ -614,7 +615,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "富士見",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/26（土）オープン（公式 fujimipanorama.com/snow/ 2026-12-22付「12/26(土)オープン！」。2026-12-22 夜に確認）
+    openingDate: "2026-12-26",
     // 12/12予定からオープン延期で12/19（土）（公式 fujimipanorama.com/snow/ 2026-12-08 のお知らせ。2026-12-09 確認）
     updatedAt: "2026-12-22",
     stats: [
@@ -634,7 +636,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "車山",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/23（水）オープン決定。オープン時の滑走コースはファミリーコース（公式 winter.kurumayama-skypark.com トップ。2026-12-22 夜に確認）
+    openingDate: "2026-12-23",
     // 12/12予定から積雪状況により延期し12/19（土）（公式 winter.kurumayama-skypark.com。2026-12-12 確認）
     updatedAt: "2026-12-22",
     stats: [
