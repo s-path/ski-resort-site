@@ -32,7 +32,7 @@ export type LiveCam = {
 
 const CHECKED = "2026-12-15";
 /** YouTube の配信を確かめた日 */
-const STREAMS_CHECKED = "2026-12-20";
+const STREAMS_CHECKED = "2026-12-23";
 
 export const LIVE_CAMS: LiveCam[] = [
   {
@@ -47,7 +47,6 @@ export const LIVE_CAMS: LiveCam[] = [
         label: "国体女子沢・リーゼン・エキスパートコース",
         videoId: "Isvsz0lBjrk",
       },
-      { label: "ロマンス・チャンピオンAコース", videoId: "eoXmqr4-uGg" },
       { label: "西山ゲレンデ レストランホルン前", videoId: "yLmHCuy4Wlg" },
     ],
     checkedAt: STREAMS_CHECKED,
