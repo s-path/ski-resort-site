@@ -1,5 +1,6 @@
 import { StatusBadge } from "@/components/Badges";
 import { IconHeading } from "@/components/IconHeading";
+import type { LiftHours } from "@/lib/lift-hours";
 import type { Closure, Resort } from "@/lib/resorts";
 import { openingAnswer, openingQuestion } from "@/lib/seo";
 import { formatJaDate } from "@/lib/site";
@@ -20,15 +21,18 @@ function openingValue(r: Resort): string {
   return r.openingLabel ?? "確認中";
 }
 
-const cell = "-mb-px border-b border-line p-5 sm:border-r sm:border-b-0";
+const cell = "bg-white p-5";
 
 /** 今季の営業状況・オープン日・大人1日券 */
 export function SeasonSection({
   resort: r,
   tickets,
+  hours,
 }: {
   resort: Resort;
   tickets: TicketInfo | undefined;
+  /** リフトの営業時間（公式で確かめたスキー場だけ） */
+  hours?: LiftHours;
 }) {
   // 何シーズンも休業が続いているスキー場は、今季の営業・料金の欄を出さず、休業中とだけ伝える
   if (r.longClosed)
@@ -49,7 +53,11 @@ export function SeasonSection({
   return (
     <section className="flex flex-col gap-4">
       <IconHeading icon="calendar">2026-27シーズンの営業</IconHeading>
-      <dl className={`${card} grid grid-cols-1 overflow-hidden sm:grid-cols-3`}>
+      <dl
+        className={`grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line ${
+          hours ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"
+        }`}
+      >
         <div className={cell}>
           <dt className="text-xs text-sub">営業状況</dt>
           <dd className="mt-1.5 text-lg font-bold">
@@ -62,12 +70,27 @@ export function SeasonSection({
             {openingValue(r)}
           </dd>
         </div>
-        <div className="p-5">
+        <div className={cell}>
           <dt className="text-xs text-sub">大人1日券</dt>
           <dd className="mt-1.5 text-lg font-bold tabular-nums text-navy-950">
             {tickets ? adultPriceLabel(tickets) : "確認中"}
           </dd>
         </div>
+        {hours && (
+          <div className={cell}>
+            <dt className="text-xs text-sub">リフトの運行時間</dt>
+            <dd className="mt-1.5 text-lg font-bold tabular-nums text-navy-950">
+              {hours.holidayStart}〜{hours.end}
+            </dd>
+            <dd className="mt-1 text-xs text-sub">
+              {hours.weekdayStart !== hours.holidayStart &&
+                `平日は${hours.weekdayStart}から。`}
+              <a href="#hours-heading" className="underline underline-offset-2">
+                くわしく
+              </a>
+            </dd>
+          </div>
+        )}
       </dl>
       {r.closure && <ClosureNotice closure={r.closure} />}
       {r.status === "closed" ? (
