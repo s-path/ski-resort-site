@@ -431,6 +431,14 @@ export const LIFT_HOURS: LiftHours[] = [
     checkedAt: CHECKED,
   },
   {
+    resortId: "yunomaru",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    source: src("湯の丸スキー場 公式サイト", "https://yunomaru.co.jp/"),
+    checkedAt: "2026-12-22",
+  },
+  {
     resortId: "kurohime",
     holidayStart: "8:30",
     weekdayStart: "8:30",

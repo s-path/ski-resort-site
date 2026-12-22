@@ -111,7 +111,12 @@ export default async function ResortPage({ params }: Props) {
           className="reveal flex min-w-0 flex-[999_1_560px] flex-col gap-8"
           style={{ animationDelay: "0.15s" }}
         >
-          <SeasonSection resort={r} tickets={tickets} />
+          <SeasonSection
+            resort={r}
+            tickets={tickets}
+            hours={liftHoursFor(r.id)}
+          />
+          <LiftHoursSection hours={liftHoursFor(r.id)} />
           <OpenNearbySection resort={r} />
           <HistorySection resortId={r.id} />
           <AdSlot place="resortMid" client={adsenseClient()} />
@@ -124,7 +129,6 @@ export default async function ResortPage({ params }: Props) {
             resortName={r.name}
           />
           <SeasonEndSection season={seasonEndFor(r.id)} />
-          <LiftHoursSection hours={liftHoursFor(r.id)} />
           <CourseSection
             data={coursesFor(r.id)}
             status={courseStatusFor(r.id, todayInTokyo())}
