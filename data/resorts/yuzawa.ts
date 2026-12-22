@@ -68,7 +68,8 @@ export const MORE_YUZAWA: Resort[] = [
     status: "planned",
     // 少雪のため12/23（水）までオープンを見合わせ。12/24（木）以降は降雪状況を見て案内
     // （公式 https://jkokusai.co.jp/ski/news/20261210/ 12/21 8:00現在。2026-12-21 午後に確認）
-    openingLabel: postponed("12/23まで見合わせ・24日以降は後日発表"),
+    // 少雪のため12/24（木）までオープンを見合わせ。12/25（金）以降は降雪状況を見て案内（公式 https://jkokusai.co.jp/ski/news/20261210/ 12/22 8:00現在。2026-12-22 夜に確認）
+    openingLabel: postponed("12/24まで見合わせ・25日以降は後日発表"),
     url: "https://jkokusai.co.jp/ski/",
     updatedAt: "2026-12-22",
     tags: ["キッズパーク", "ナイター", "駅直結"],
@@ -134,7 +135,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingDate: "2026-11-28",
     url: "https://www.okutadami.co.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-22",
     tags: ["春スキー"],
   }),
 ];

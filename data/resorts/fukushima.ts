@@ -104,7 +104,8 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "猪苗代",
     status: "planned",
-    openingDate: "2026-12-25",
+    // 雪不足でオープンを延期。12/28（月）のオープンに向けて準備中（公式 listel-inawashiro.jp トップ。2026-12-22 夜に確認）
+    openingLabel: postponed("12/28のオープンに向けて準備中"),
     // 12/19 オープン予定（公式 listel-inawashiro.jp/snow_season/。2026-12-12 確認）
     updatedAt: "2026-12-22",
     url: "https://www.listel-inawashiro.jp/",
@@ -157,7 +158,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 12/26（土）オープン予定。リフト2基・ゲレンデ3つ（公式 tohoku-safaripark.co.jp/ski/ 2026-12-01 のお知らせ。2026-12-12 確認）
     openingDate: "2026-12-26",
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-22",
     // 今シーズンは第1ペアリフトのみ運行（公式 tohoku-safaripark.co.jp/ski/time/。2026-12-13 確認）
     stats: [{ label: "リフト数", value: "1（今季）" }],
     url: "http://tohoku-safaripark.co.jp/ski/",

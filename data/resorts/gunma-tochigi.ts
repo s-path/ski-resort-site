@@ -52,7 +52,8 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaLabel: "水上",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 hodaigi.jp 2026-12-10「オープン延期」のお知らせ https://hodaigi.jp/news-event/2158/ 。2026-12-14 確認）
-    openingLabel: POSTPONED_TBD,
+    // 12/25（金）オープン（公式 hodaigi.jp トップ「12月25日(金)～オープンいたします」。2026-12-22 夜に確認）
+    openingDate: "2026-12-25",
     url: "https://hodaigi.jp/",
     updatedAt: "2026-12-22",
     stats: [
@@ -117,7 +118,8 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     status: "planned",
     // 12/5予定のオープンは延期、新しい日は未定。ホテルのみ営業（公式 palcallresort.com。2026-12-14 確認）
     updatedAt: "2026-12-22",
-    openingLabel: POSTPONED_TBD,
+    // 12/23（水）から営業開始（公式 palcallresort.com「26‐27シーズンオープンについて」。2026-12-22 夜に確認）
+    openingDate: "2026-12-23",
     url: "https://palcallresort.com/",
     tags: ["ゴンドラ"],
   }),
