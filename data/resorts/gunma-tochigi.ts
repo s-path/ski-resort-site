@@ -17,7 +17,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     stats: [{ label: "コース数", value: "12" }],
     tags: ["キッズパーク"],
     url: "https://www.minakami-ski.jp/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
   }),
   more({
     id: "fujiwara",
@@ -29,7 +29,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["キッズパーク", "温泉"],
     url: "https://fujiwaraski.com/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
   }),
   more({
     id: "norn",
@@ -40,7 +40,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     status: "planned",
     // 12/18予定のオープンは延期、新しい日は未定（公式 norn.co.jp 2026-12-15「オープン延期」のお知らせ https://norn.co.jp/winter/news/post-10168/ 。2026-12-16 確認）
     openingLabel: POSTPONED_TBD,
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     tags: ["ナイター", "駅から無料バス", "キッズパーク"],
     url: "https://www.norn.co.jp/",
   }),
@@ -54,7 +54,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 hodaigi.jp 2026-12-10「オープン延期」のお知らせ https://hodaigi.jp/news-event/2158/ 。2026-12-14 確認）
     openingLabel: POSTPONED_TBD,
     url: "https://hodaigi.jp/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     stats: [
       { label: "コース数", value: "16" },
       { label: "リフト数", value: "7" },
@@ -71,7 +71,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["ロープウェイ", "非圧雪パウダー"],
     url: "https://tanigawadake-joch.com/mt-t/",
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
   }),
   more({
     id: "oguna-hotaka",
@@ -116,7 +116,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaLabel: "嬬恋",
     status: "planned",
     // 12/5予定のオープンは延期、新しい日は未定。ホテルのみ営業（公式 palcallresort.com。2026-12-14 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     openingLabel: POSTPONED_TBD,
     url: "https://palcallresort.com/",
     tags: ["ゴンドラ"],

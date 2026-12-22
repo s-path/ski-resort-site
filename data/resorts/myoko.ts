@@ -12,7 +12,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/12予定の営業開始は積雪不足で延期、新しい日は未定（公式 lottehotel.com/arai-resort/ja のお知らせ https://www.lottehotel.com/arai-resort/ja/promotion/notice/20261113-1 の追記。2026-12-14 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     openingLabel: POSTPONED_TBD,
     url: "https://www.lottehotel.com/arai-resort/ja",
     tags: ["非圧雪パウダー", "ゴンドラ", "春スキー"],
@@ -25,7 +25,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 akakura-ski.com「本日の営業」2026-12-11 13:00更新。2026-12-14 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     openingLabel: POSTPONED_TBD,
     tags: ["温泉"],
     url: "https://akakura-ski.com/",
@@ -40,7 +40,7 @@ export const MORE_MYOKO: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://akr-ski.com/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     tags: ["春スキー"],
     newsUrl: "https://akr-ski.com/news/",
   }),
@@ -51,7 +51,7 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     // 積雪が十分でないため 12/19（土）の営業開始を見送り。最短で 12/20（日）のオープンを目指すが確定ではない（公式 alpenblick-resort.com/ski/26-27open 2026-12-15 更新。2026-12-19 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     status: "planned",
     // 積雪が足りず営業開始日は未定（公式 https://alpenblick-resort.com/ski/26-27open 12/18更新。2026-12-20 確認）
     openingLabel: POSTPONED_TBD,
@@ -81,7 +81,7 @@ export const MORE_MYOKO: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://charmant-hiuchi.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     tags: ["非圧雪パウダー", "春スキー"],
   }),
   more({
@@ -92,7 +92,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/19予定だったが、暖冬による雪不足の見込みで12/26(土)に変更。営業期間は12/26〜2027/3/22（公式 https://www.qkamura.or.jp/myoukou/ski/index.asp 2026-12-12 告知。2026-12-13 確認）
-    updatedAt: "2026-12-21",
+    updatedAt: "2026-12-22",
     openingDate: "2026-12-26",
     tags: ["初心者ゲレンデ"],
     url: "https://www.qkamura.or.jp/myoukou/ski/index.asp",

@@ -13,6 +13,21 @@ export const HISTORY: HistoryEntry[] = [
   // 2026-12-22
   {
     date: "2026-12-22",
+    resortId: "kusatsu",
+    text: "12/22（火）に一部オープン（滑れるのは天狗山のファミリーゲレンデだけ）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "shirakaba-kokusai",
+    text: "オープン予定日を12/26（土）に設定（メインコース1本から。正式な決定は12/24ごろ）",
+  },
+  {
+    date: "2026-12-22",
+    resortId: "cortina",
+    text: "オープン延期の見込みを更新（休場を12/25まで延長）",
+  },
+  {
+    date: "2026-12-22",
     resortId: "kawaba",
     text: "一時休業から営業再開（滑れるのは桜川コース。桜川エクスプレスを運行）",
   },
