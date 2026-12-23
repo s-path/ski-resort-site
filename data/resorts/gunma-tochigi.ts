@@ -13,11 +13,15 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     status: "planned",
     // オープン延期の第2報：12/23（水）〜25（金）もクローズ。12/26（土）以降は追って案内
     // （公式 https://www.minakami-ski.jp/ 2026-12-20 確認）
-    openingLabel: postponed("12/25までクローズ・26日以降は後日発表"),
+    // オープン延期の第3報：12/26（土）までゲレンデはクローズ。2つのキッズパークだけ12/25（金）から営業開始予定
+    // （公式 https://www.minakami-ski.jp/ 12/23 5:00現在。2026-12-23 夕方に確認）
+    openingLabel: postponed(
+      "12/26までゲレンデはクローズ・キッズパークのみ12/25から",
+    ),
     stats: [{ label: "コース数", value: "12" }],
     tags: ["キッズパーク"],
     url: "https://www.minakami-ski.jp/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "fujiwara",
@@ -29,7 +33,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["キッズパーク", "温泉"],
     url: "https://fujiwaraski.com/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "norn",
@@ -39,8 +43,9 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaLabel: "水上",
     status: "planned",
     // 12/18予定のオープンは延期、新しい日は未定（公式 norn.co.jp 2026-12-15「オープン延期」のお知らせ https://norn.co.jp/winter/news/post-10168/ 。2026-12-16 確認）
-    openingLabel: POSTPONED_TBD,
-    updatedAt: "2026-12-22",
+    // 12/24（木）オープン決定（公式 https://norn.co.jp/winter/ 「本日のノルン」12/23 14:00更新「12月24日（木）オープン決定！」。2026-12-23 夕方に確認）
+    openingDate: "2026-12-24",
+    updatedAt: "2026-12-23",
     tags: ["ナイター", "駅から無料バス", "キッズパーク"],
     url: "https://www.norn.co.jp/",
   }),
@@ -55,7 +60,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     // 12/25（金）オープン（公式 hodaigi.jp トップ「12月25日(金)～オープンいたします」。2026-12-22 夜に確認）
     openingDate: "2026-12-25",
     url: "https://hodaigi.jp/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     stats: [
       { label: "コース数", value: "16" },
       { label: "リフト数", value: "7" },
@@ -72,7 +77,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["ロープウェイ", "非圧雪パウダー"],
     url: "https://tanigawadake-joch.com/mt-t/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "oguna-hotaka",
@@ -81,7 +86,9 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "minakami",
     areaLabel: "尾瀬",
     status: "planned",
-    openingDate: "2026-12-25",
+    // 12/25（金）予定のオープンは積雪不足で延期、新しい日は未定（目途が立ち次第、公式サイト・SNSで案内）
+    // （公式 https://k-hotaka.jp/ogna/news/3124/ 2026-12-23付「オープン日延期のお知らせ」。2026-12-23 夕方に確認）
+    openingLabel: POSTPONED_TBD,
     stats: [
       { label: "コース数", value: "13" },
       { label: "リフト数", value: "6" },
@@ -89,7 +96,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["キッズパーク", "スノーパーク", "非圧雪パウダー"],
     url: "https://k-hotaka.jp/ogna/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     newsUrl: "https://k-hotaka.jp/ogna/news/",
   }),
   more({
@@ -107,7 +114,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["スノーパーク"],
     url: "https://ozetokura.co.jp/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "palcall",
@@ -139,6 +146,6 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["温泉", "キッズパーク", "初心者ゲレンデ"],
     url: "https://nikkoyumoto-ski.com/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
 ];

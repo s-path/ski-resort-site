@@ -49,7 +49,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingLabel: sightseeingOnly("12/18"),
     url: "https://iwatake-mountain-resort.com/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     stats: [{ label: "コース数", value: "26" }],
     tags: ["ゴンドラ", "スノーパーク"],
   }),
@@ -63,7 +63,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     // 12/12予定のオープンは延期、新しい日は確認できず（公式 hakunori.com/news/ 2026-12-09「2027スキー場OPEN延期のお知らせ」。2026-12-14 確認）
     openingLabel: POSTPONED_TBD,
     url: "https://www.hakunori.com/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     // 2026-27から白馬コルチナと「HAKUBA NORTH」として連携。リフト券は共通
     group: "HAKUBA NORTH",
     tags: ["温泉"],
@@ -75,9 +75,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "大町",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/24（木）から営業開始。一部エリア限定（第2ペア・第6クワッド。下山コースはクローズ）
+    // （公式 https://www.kashimayari.net/snow/topics/1854/ 2026-12-22付「12月24日（木）オープンのお知らせ」。2026-12-23 夕方に確認）
+    openingDate: "2026-12-24",
     // 12/12予定から積雪不足で延期し12/19（土）予定（公式 kashimayari.net/snow/ 2026-12-08 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     url: "https://www.kashimayari.net/snow/",
     tags: ["キッズパーク"],
     newsUrl: "https://www.kashimayari.net/snow/topics/",
@@ -104,7 +106,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "斑尾",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 madarao.jp/14324 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     openingLabel: POSTPONED_TBD,
     stats: [{ label: "コース数", value: "32" }],
     tags: ["非圧雪パウダー", "ナイター", "キッズパーク"],
@@ -132,7 +134,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "木島平",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-14 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     openingLabel: POSTPONED_TBD,
     url: "https://kijimadaira-ski.com/",
   }),
@@ -146,7 +148,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["ナイター", "温泉"],
     url: "https://togari.jp/winter/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "x-jam",
@@ -160,7 +162,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["スノーパーク", "キッズパーク"],
     url: "https://x-jam.jp/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "yomase",
@@ -174,7 +176,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingLabel: POSTPONED_TBD,
     tags: ["温泉"],
     url: "https://x-jam.jp/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "komaruyama",
@@ -187,7 +189,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
   }),
   more({
     id: "kurohime",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     name: "黒姫高原スノーパーク",
     prefecture: "長野",
     areaKey: "togakushi",
@@ -229,6 +231,6 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingLabel: POSTPONED_TBD,
     stats: [{ label: "コース数", value: "12" }],
     url: "https://iizunaresort.com/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
 ];

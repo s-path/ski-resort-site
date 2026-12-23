@@ -59,7 +59,7 @@ function shiga(o: {
 const CENTRAL_LATER = {
   status: "planned",
   openingLabel: POSTPONED_TBD,
-  updatedAt: "2026-12-22",
+  updatedAt: "2026-12-23",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -116,7 +116,7 @@ export const SHIGA_RESORTS: Resort[] = [
     url: "https://okushigakogenresort.com/winter/ski/",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 okushigakogenresort.com 2026-12-08 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     openingLabel: POSTPONED_TBD,
   }),
   shiga({

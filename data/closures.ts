@@ -16,7 +16,7 @@ export const CLOSURES: Closure[] = [
         "野沢温泉スキー場 公式サイト（今後の営業予定について・12月21日現在）",
       url: "https://nozawaski.com/report/41783/",
     },
-    checkedAt: "2026-12-22T08:00",
+    checkedAt: "2026-12-23T17:50",
   },
   {
     resortId: "kagura",
