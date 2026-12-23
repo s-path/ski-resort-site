@@ -156,10 +156,10 @@ export function CourseSection({
               >
                 <th
                   scope="row"
-                  className="min-w-[9.4em] py-1 pr-1 pl-1.5 text-left font-semibold leading-tight sm:min-w-0 sm:px-4"
+                  className="min-w-[9.4em] py-1 pr-1 pl-1.5 text-left text-[13.5px] font-semibold leading-tight sm:min-w-0 sm:px-4"
                 >
                   {/* スマホでは今日の滑走状況を、名前の左上に小さな印で出す（文字の札を名前の下に出すと行が高くなるため） */}
-                  <span className="flex items-start gap-1.5">
+                  <span className="flex items-center gap-1.5">
                     {hasStatus && <StatusMark value={status.courses[c.name]} />}
                     {/* 行の高さをそろえるため、名前は2行まで。3行以上になる名前は「…」で切る（全文は title に入れる） */}
                     <span className="line-clamp-2 min-w-0" title={c.name}>
@@ -361,7 +361,7 @@ function StatusMark({
   const st = value ? STATUS[value] : undefined;
   return (
     <span
-      className={`mt-px inline-flex size-[18px] shrink-0 items-center justify-center rounded text-[11px] font-bold leading-none ${decorative ? "" : "sm:hidden"} ${st ? st.className : "border border-line text-sub"}`}
+      className={`inline-flex size-[18px] shrink-0 items-center justify-center rounded text-[11px] font-bold leading-none ${decorative ? "" : "sm:hidden"} ${st ? st.className : "border border-line text-sub"}`}
     >
       <span aria-hidden="true">{st ? st.mark : "—"}</span>
       {!decorative && (
