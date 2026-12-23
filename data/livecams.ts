@@ -377,8 +377,9 @@ export const LIVE_CAMS: LiveCam[] = [
     resortId: "shiga-yokoteyama",
     url: "https://yokoteyama2307.com/live_camera/",
     label: "横手山山頂エリアのライブカメラ",
-    streams: [{ label: "横手山山頂エリア", videoId: "rFGTX7GovC0" }],
-    checkedAt: "2026-12-21",
+    // 2026-12-23：公式ページの埋め込み（rFGTX7GovC0）が公式ページ上でも再生できない（YouTube のエラー150）ため、
+    // ページ内の再生は外してリンクだけにしている。公式の埋め込みが直ったら streams を戻す
+    checkedAt: "2026-12-23",
   },
   {
     resortId: "shiga-yakebitaiyama",
