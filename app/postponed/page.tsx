@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
+import { OpenNowPanel } from "@/components/OpenNowPanel";
 import { postponedGroups } from "@/lib/guides";
 import type { Closure, Resort } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
@@ -70,6 +71,7 @@ export default function PostponedPage() {
       lead={`雨や雪不足で、オープンの延期や一時休業が出ています。いま一時休業中のスキー場は${paused.length}か所、オープンを延期して新しい日がまだ出ていないスキー場は${postponed.length}か所です。再開日は降雪しだいで変わるので、出かける前に各スキー場の公式サイト・SNSで確かめてください。`}
       items={items}
       prefFilter
+      top={<OpenNowPanel />}
     >
       <section className="flex flex-col gap-4">
         <IconHeading icon="clock">
