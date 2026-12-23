@@ -117,6 +117,8 @@ type Props = {
   prefInitialFirst?: boolean;
   /** 「営業中だけ」の切り替えを足し、最初はいま営業中のスキー場だけを見せる。県と組み合わせて絞り込める（営業中が0か所なら足さない） */
   prefOpenFirst?: boolean;
+  /** 見出しのすぐ下、県の切り替えより前に出す内容（絞り込みの対象にしない案内） */
+  top?: ReactNode;
   /** リード下の注意書き（スキー場ではないページ用）。省略時は更新日とスキー場の公式確認のお願い */
   note?: ReactNode;
   /** トップと現在のページのあいだに入れるパンくず（例：県のページ） */
@@ -136,6 +138,7 @@ export function GuidePage({
   prefItems,
   prefInitialFirst = false,
   prefOpenFirst = false,
+  top,
   note,
   crumbs = [],
   icon,
@@ -235,6 +238,8 @@ export function GuidePage({
           <ShareButton title={title} />
         </div>
       </header>
+
+      {top}
 
       {prefFilter ? (
         <PrefFilter
