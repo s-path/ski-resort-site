@@ -174,7 +174,8 @@ export function TicketSection({
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-sub">
-          {TICKETS_CHECKED_AT.replaceAll("-", "/")} 時点・出典：
+          {(t.checkedAt ?? TICKETS_CHECKED_AT).replaceAll("-", "/")}{" "}
+          時点・出典：
           <a
             href={t.source.url}
             target="_blank"

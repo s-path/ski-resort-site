@@ -33,6 +33,8 @@ export type TicketInfo = {
   deals: Deal[];
   buy?: { label: string; url: string };
   source: { label: string; url: string };
+  /** このスキー場だけ別の日に確かめたときの日付（YYYY-MM-DD）。なければ TICKETS_CHECKED_AT */
+  checkedAt?: string;
 };
 
 export const TICKETS_CHECKED_AT = "2026-11-26";
@@ -272,6 +274,37 @@ export const tickets: Record<string, TicketInfo> = {
       label: "公式の事前購入フォーム",
       url: "https://katashinakogen.co.jp/payment-lift-ticket/",
     },
+  },
+  palcall: {
+    // 2026-12-23 公式（https://palcallresort.com/lifttickets/）で確認
+    season: "current",
+    adultMin: 6000,
+    adultMax: 6800,
+    ageNote: "大人＝中学生以上、こども＝小学生以下（6〜12歳）。未就学児は無料",
+    rows: [
+      { label: "通常価格（現地）", adult: "6,800円", child: "3,500円" },
+      { label: "シーズン中Web割", adult: "6,000円", child: "2,500円" },
+    ],
+    notes: [
+      "リフト・ゴンドラ乗り放題。通常価格はICカード発行手数料込み（登録済みのICカードを持参すると500円引き）",
+      "サンライズゴンドラ（早朝・6:30〜8:00）は別料金で、大人3,500円・こども2,500円",
+    ],
+    deals: [
+      {
+        title: "Web割（公式）",
+        detail: "シーズン中もWebで買うと、現地の通常価格より大人800円安い",
+        url: "https://palcallresort.com/lifttickets/",
+      },
+    ],
+    buy: {
+      label: "公式サイト",
+      url: "https://palcallresort.com/lifttickets/",
+    },
+    source: {
+      label: "パルコール嬬恋リゾート 公式サイト（リフト券・シーズン券）",
+      url: "https://palcallresort.com/lifttickets/",
+    },
+    checkedAt: "2026-12-23",
   },
   kawaba: {
     season: "current",
