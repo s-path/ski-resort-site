@@ -54,7 +54,7 @@ const formatSlope = (deg: number) =>
 const levelsOf = (c: Course): CourseLevel[] =>
   c.level === undefined ? [] : Array.isArray(c.level) ? c.level : [c.level];
 
-/** コース一覧：コース名・レベル・滑走距離・最大斜度（公式に載っている項目だけ列を出す） */
+/** コース一覧：コース名・レベル・「長さ / 最大斜度」（公式に載っている項目だけ出す） */
 export function CourseSection({
   data,
   status,
@@ -117,20 +117,17 @@ export function CourseSection({
                   レベル
                 </th>
               )}
-              {hasLength && (
-                <th
-                  scope="col"
-                  className="whitespace-nowrap px-2 py-2.5 text-right font-medium sm:px-3"
-                >
-                  長さ
-                </th>
-              )}
-              {hasSlope && (
+              {/* 長さと最大斜度は1つの列にまとめて幅を詰め、コース名の列を広く取る */}
+              {(hasLength || hasSlope) && (
                 <th
                   scope="col"
                   className="whitespace-nowrap py-2.5 pr-3 pl-2 text-right font-medium sm:px-4"
                 >
-                  最大斜度
+                  {hasLength && hasSlope
+                    ? "長さ / 最大斜度"
+                    : hasLength
+                      ? "長さ"
+                      : "最大斜度"}
                 </th>
               )}
             </tr>
@@ -163,18 +160,32 @@ export function CourseSection({
                     <LevelPills levels={levelsOf(c)} />
                   </td>
                 )}
-                {hasLength && (
-                  <td className="whitespace-nowrap px-2 py-2.5 text-right tabular-nums sm:px-3">
-                    {c.length !== undefined
-                      ? `${c.length.toLocaleString("ja-JP")} m`
-                      : "—"}
-                  </td>
-                )}
-                {hasSlope && (
+                {(hasLength || hasSlope) && (
                   <td className="whitespace-nowrap py-2.5 pr-3 pl-2 text-right tabular-nums sm:px-4">
-                    {c.maxSlope !== undefined
-                      ? `${formatSlope(c.maxSlope)}°`
-                      : "—"}
+                    {hasLength &&
+                      (c.length !== undefined
+                        ? `${c.length.toLocaleString("ja-JP")}m`
+                        : "—")}
+                    {hasLength && hasSlope && (
+                      <span aria-hidden="true" className="mx-1 text-muted">
+                        /
+                      </span>
+                    )}
+                    {hasSlope && (
+                      // 斜度の桁が違っても「/」の位置がそろうように幅を決める
+                      <span
+                        className={
+                          hasLength ? "inline-block min-w-[2.2em]" : undefined
+                        }
+                      >
+                        {hasLength && (
+                          <span className="sr-only">、最大斜度</span>
+                        )}
+                        {c.maxSlope !== undefined
+                          ? `${formatSlope(c.maxSlope)}°`
+                          : "—"}
+                      </span>
+                    )}
                   </td>
                 )}
               </tr>
