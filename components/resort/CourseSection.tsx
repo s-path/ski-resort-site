@@ -113,7 +113,10 @@ export function CourseSection({
                 </th>
               )}
               {hasLevel && (
-                <th scope="col" className="px-2 py-2.5 font-medium sm:px-3">
+                <th
+                  scope="col"
+                  className="w-px whitespace-nowrap py-2.5 pr-1 pl-2 font-medium sm:px-3"
+                >
                   レベル
                 </th>
               )}
@@ -121,7 +124,7 @@ export function CourseSection({
               {(hasLength || hasSlope) && (
                 <th
                   scope="col"
-                  className="whitespace-nowrap py-2.5 pr-3 pl-2 text-right font-medium sm:px-4"
+                  className="w-px whitespace-nowrap py-2.5 pr-3 pl-1 text-right font-medium sm:px-4"
                 >
                   {hasLength && hasSlope
                     ? "長さ / 最大斜度"
@@ -156,12 +159,12 @@ export function CourseSection({
                   </td>
                 )}
                 {hasLevel && (
-                  <td className="px-2 py-2.5 sm:px-3">
+                  <td className="w-px py-2.5 pr-1 pl-2 sm:px-3">
                     <LevelPills levels={levelsOf(c)} />
                   </td>
                 )}
                 {(hasLength || hasSlope) && (
-                  <td className="whitespace-nowrap py-2.5 pr-3 pl-2 text-right tabular-nums sm:px-4">
+                  <td className="w-px whitespace-nowrap py-2.5 pr-3 pl-1 text-right tabular-nums sm:px-4">
                     {hasLength &&
                       (c.length !== undefined
                         ? `${c.length.toLocaleString("ja-JP")}m`
@@ -172,19 +175,14 @@ export function CourseSection({
                       </span>
                     )}
                     {hasSlope && (
-                      // 斜度の桁が違っても「/」の位置がそろうように幅を決める
-                      <span
-                        className={
-                          hasLength ? "inline-block min-w-[2.2em]" : undefined
-                        }
-                      >
+                      <>
                         {hasLength && (
                           <span className="sr-only">、最大斜度</span>
                         )}
                         {c.maxSlope !== undefined
                           ? `${formatSlope(c.maxSlope)}°`
                           : "—"}
-                      </span>
+                      </>
                     )}
                   </td>
                 )}
