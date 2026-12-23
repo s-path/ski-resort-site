@@ -102,7 +102,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "尾瀬",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 oze-iwakura.co.jp 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
@@ -130,7 +130,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["スキーヤー専用", "ファミリー向け"],
     url: "https://www.katashinakogen.co.jp/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   },
   {
     id: "kawaba",
@@ -177,7 +177,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "水上",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 okutone.jp「本日の営業」2026-12-10 17:30更新。2026-12-14 確認）
     status: "planned",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
@@ -272,7 +272,7 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/24（木）はキッズパークとちびっこゲレンデだけ営業。第3ペアリフト・エッグコースは12/26（土）からの予定（公式 karuizawa-snowpark.com「2026年12月24日スキー場OPENについて」。2026-12-22 夜に確認）
     openingDate: "2026-12-24",
     // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     stats: [
       SNOW,
       { label: "標高", value: "1,300 m" },
@@ -290,7 +290,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "越後湯沢",
     // 12/18はロープウェイの冬季観光営業のみ開始。スキー営業の開始は降雪・ゲレンデの状況を見て告知（公式 https://www.yuzawakogen.com/topics/winter-info-topics/ 2026-12-11 17:00更新。2026-12-12 確認）
     status: "planned",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     openingLabel: sightseeingOnly("12/18"),
     stats: [
       SNOW,
@@ -340,7 +340,7 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/25（金）から営業。オープンコースはプロムナードコース（約1,400m）、運行は第1クワッドリフト。コース幅が狭くブッシュあり
     // （公式 https://edelsnow.com/topics/ 2026-12-22付「2026年12月25日(金曜日)営業のご案内」。2026-12-22 夜に確認）
     openingDate: "2026-12-25",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     stats: [
       SNOW,
       { label: "コース数", value: "10" },
@@ -378,7 +378,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingDate: "2026-12-24",
     // 12/12予定から延期し12/19（土）（公式 sunmeadows.co.jp/winter/。2026-12-10 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     stats: [
       SNOW,
       { label: "山頂標高", value: "1,900 m" },
@@ -396,10 +396,11 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "fuji",
     areaLabel: "富士山麓",
     status: "planned",
-    openingLabel: "12月下旬",
+    // 12/24（木）オープン決定。スラロームコース・クワッドリフトで営業（公式 https://www.fujiten.net/ 2026-12-23付。2026-12-23 夕方に確認）
+    openingDate: "2026-12-24",
     url: "https://www.fujiten.net/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     stats: [
       SNOW,
       { label: "標高", value: "1,285–1,485 m" },
@@ -472,7 +473,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "越後湯沢",
     status: "planned",
     // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
@@ -491,7 +492,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "石打",
     // 12/18予定のオープンは降雪の見込みが立たず見合わせ、準備が整い次第オープン（観光ゴンドラは12/18から営業）（公式 https://ishiuchi.or.jp/winter/event-all/ 2026-12-11 08:00更新。2026-12-14 確認）
     status: "planned",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
@@ -518,7 +519,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "春スキー", "新幹線で行ける"],
     url: "https://gala.co.jp/winter/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   },
   {
     id: "maiko",
@@ -536,7 +537,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "ナイター", "キッズパーク"],
     url: "https://www.maiko-resort.com/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     newsUrl: "https://www.maiko-resort.com/news/",
   },
   {
@@ -618,7 +619,7 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/26（土）オープン（公式 fujimipanorama.com/snow/ 2026-12-22付「12/26(土)オープン！」。2026-12-22 夜に確認）
     openingDate: "2026-12-26",
     // 12/12予定からオープン延期で12/19（土）（公式 fujimipanorama.com/snow/ 2026-12-08 のお知らせ。2026-12-09 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     stats: [
       SNOW,
       { label: "コース数", value: "7" },
@@ -666,7 +667,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ナイター", "キッズパーク"],
     url: "https://nobeyama.chateraiseski.jp/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     newsUrl: "https://nobeyama.chateraiseski.jp/news/",
   },
   {
@@ -678,7 +679,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     openingLabel: postponed("12/23前後を予定・12/21ごろ発表"),
     // 12/15予定からオープン延期で12/19（土）予定（公式 koumi.chateraiseski.jp 12/7更新。2026-12-09 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     stats: [
       SNOW,
       { label: "最長滑走", value: "2,500 m" },
