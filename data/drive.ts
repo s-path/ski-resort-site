@@ -644,7 +644,8 @@ export const DESTINATIONS: Record<string, Destination> = {
   ),
   yunomaru: d(36.42, 138.42, [["tobu-yunomaru", 25, 15]], true),
   takamine: d(36.42, 138.48, [["komoro", 35, 20]], true),
-  parada: d(36.27, 138.49, [["saku", 5, 2]]),
+  // 公式のアクセス案内「佐久IC→南パラダ 約5.5km 約11分」（2026-12-23 確認）
+  parada: d(36.27, 138.49, [["saku", 11, 5.5]]),
   yachiho: d(36.13, 138.37, [["yachiho", 16, 12]], true),
   // 長野（白樺湖・蓼科・八ヶ岳）
   "shirakaba-2in1": d(
