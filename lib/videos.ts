@@ -36,6 +36,7 @@ import gondola20261230 from "@/content/videos/2026-12-30-gondola.json";
 import naebaStay20261231 from "@/content/videos/2026-12-31-naeba-stay.json";
 import park20270101 from "@/content/videos/2027-01-01-park.json";
 import nearIc20270102 from "@/content/videos/2027-01-02-near-ic.json";
+import testRide20270103 from "@/content/videos/2027-01-03-test-ride.json";
 import { historyFor } from "@/lib/history";
 import { getResort, type Resort } from "@/lib/resorts";
 import { todayInTokyo } from "@/lib/site";
@@ -131,6 +132,7 @@ const SPECS: VideoSpec[] = [
   naebaStay20261231,
   park20270101,
   nearIc20270102,
+  testRide20270103,
 ];
 
 // 新しい順。同じ公開日なら、あとから SPECS に足したものを先にする

@@ -46,6 +46,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/rental", label: "レンタル料金の比較", icon: "rental" },
   { href: "/shops", label: "スノーボードショップ特集", icon: "shop" },
   { href: "/shops/kanda", label: "神田のスノボショップ", icon: "shop" },
+  { href: "/test-ride", label: "スノーボード試乗会の日程", icon: "calendar" },
   { href: "/gear", label: "持っていく小物リスト", icon: "gear" },
   { href: "/night", label: "ナイター営業のスキー場", icon: "moon" },
   { href: "/kids", label: "子連れ・ファミリー向け", icon: "kids" },

@@ -46,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/rental",
       "/shops",
       "/shops/kanda",
+      "/test-ride",
       "/gear",
       "/tricks",
       "/night",
