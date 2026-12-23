@@ -639,7 +639,8 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/23（水）オープン決定。オープン時の滑走コースはファミリーコース（公式 winter.kurumayama-skypark.com トップ。2026-12-22 夜に確認）
     openingDate: "2026-12-23",
     // 12/12予定から積雪状況により延期し12/19（土）（公式 winter.kurumayama-skypark.com。2026-12-12 確認）
-    updatedAt: "2026-12-22",
+    // 2026-12-23 朝、公式トップで営業を確認（8:00現在「スキー場オープン！」。オープンコースはファミリーコース）
+    updatedAt: "2026-12-23",
     stats: [
       SNOW,
       { label: "標高", value: "1,560–1,925 m" },

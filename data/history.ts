@@ -10,6 +10,27 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-23
+  {
+    date: "2026-12-23",
+    resortId: "kurumayama",
+    text: "12/23（水）にオープン（ファミリーコース）",
+  },
+  {
+    date: "2026-12-23",
+    resortId: "palcall",
+    text: "12/23（水）にオープン（滑走可能コースは D2・D3・D4）",
+  },
+  {
+    date: "2026-12-23",
+    resortId: "jigatake",
+    text: "12/23（水）にオープン（一部滑走可）",
+  },
+  {
+    date: "2026-12-23",
+    resortId: "sanosaka",
+    text: "12/23（水）に限定オープン（パラダイス〜パラダイスダウンヒル）",
+  },
   // 2026-12-22（夜の確認）
   {
     date: "2026-12-22",

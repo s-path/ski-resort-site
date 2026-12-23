@@ -117,7 +117,8 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaLabel: "嬬恋",
     status: "planned",
     // 12/5予定のオープンは延期、新しい日は未定。ホテルのみ営業（公式 palcallresort.com。2026-12-14 確認）
-    updatedAt: "2026-12-22",
+    // 2026-12-23 朝、公式（営業時間・コースマップ）で営業開始を確認。滑走可能コースは D2・D3・D4
+    updatedAt: "2026-12-23",
     // 12/23（水）から営業開始（公式 palcallresort.com「26‐27シーズンオープンについて」。2026-12-22 夜に確認）
     openingDate: "2026-12-23",
     url: "https://palcallresort.com/",

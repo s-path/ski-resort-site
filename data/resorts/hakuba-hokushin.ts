@@ -36,7 +36,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     openingDate: "2026-12-23",
     tags: ["ナイター"],
     url: "https://sanosaka.jp/",
-    updatedAt: "2026-12-22",
+    // 2026-12-23 朝、公式トップのリフト運行情報で営業を確認（パラダイス・パラダイスダウンヒルが営業中、積雪15cm）
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "iwatake",
@@ -90,7 +91,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/23（水）から営業開始。初日は第1ペアリフト・エコーゲレンデ（一部）
     // （公式 https://jiigatake.com/news/26-27-open/ 2026-12-21付。2026-12-21 午後に確認）
-    updatedAt: "2026-12-22",
+    // 2026-12-23 朝、公式トップで営業を確認（7:37更新「一部滑走可」）
+    updatedAt: "2026-12-23",
     openingDate: "2026-12-23",
     url: "https://jiigatake.com/",
   }),
