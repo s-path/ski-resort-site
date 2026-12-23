@@ -524,29 +524,31 @@ h3 {
 }
 
 /*
- * スキー場ページの上の方：セクションを「背景なし → 色付き → 背景なし → 色付き」と交互にして区切る。
- * 2つ目と4つ目のセクションに淡い水色を敷く（5つ目からは背景なし）。
+ * スキー場ページ：セクションを「背景なし → 色付き → 背景なし → 色付き…」と交互にして区切る。
+ * 偶数番目のセクションに、ごく淡い水色を敷く。
  * 出ていないセクションは数えないので、データの少ないスキー場でも交互になる。
  * スマホでは画面の端まで色を伸ばす。
  */
-.resort-main > section:nth-of-type(2),
-.resort-main > section:nth-of-type(4) {
-  background: var(--color-mist);
+.resort-main {
+  --band: color-mix(in srgb, var(--color-mist) 50%, #fff);
+}
+.resort-main > section:nth-of-type(even) {
+  background: var(--band);
+}
+/* 枠のないセクションは、帯として左右と上下に余白を取る */
+.resort-main > section:nth-of-type(even):not(.border) {
   margin-inline: -1rem;
   padding: 1.75rem 1rem;
 }
 @media (min-width: 640px) {
-  .resort-main > section:nth-of-type(2),
-  .resort-main > section:nth-of-type(4) {
+  .resort-main > section:nth-of-type(even):not(.border) {
     margin-inline: 0;
     padding: 1.75rem 1.5rem;
     border-radius: 1rem;
   }
 }
 /* 色付きの帯の中では、カードと見出しのアイコンの地を白にして浮かせる */
-.resort-main > section:nth-of-type(2) .rounded-xl.border,
-.resort-main > section:nth-of-type(4) .rounded-xl.border,
-.resort-main > section:nth-of-type(2) h2 > span:first-child,
-.resort-main > section:nth-of-type(4) h2 > span:first-child {
+.resort-main > section:nth-of-type(even):not(.border) .rounded-xl.border,
+.resort-main > section:nth-of-type(even) h2 > span:first-child {
   background-color: #fff;
 }
