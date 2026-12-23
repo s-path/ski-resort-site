@@ -59,7 +59,7 @@ const GROUPS: { title: string; hrefs: string[] }[] = [
   },
   {
     title: "道具・ショップ",
-    hrefs: ["/gear", "/shops", "/shops/kanda"],
+    hrefs: ["/gear", "/shops", "/shops/kanda", "/test-ride"],
   },
 ];
 

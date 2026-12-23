@@ -1,3 +1,4 @@
+import { TEST_RIDES_CHECKED_AT } from "@/data/test-rides";
 import { GEAR_CHECKED_AT } from "./gear";
 import { RENTAL_CHECKED_AT } from "./rentals";
 import { courseStatusFor } from "./resort-courses";
@@ -55,6 +56,7 @@ const PAGE_UPDATED: Record<string, string> = {
   "/rental": RENTAL_CHECKED_AT,
   "/shops": SHOPS_CHECKED_AT,
   "/gear": GEAR_CHECKED_AT,
+  "/test-ride": TEST_RIDES_CHECKED_AT,
   "/tricks": TRICKS_CHECKED_AT,
   "/privacy": "2026-12-06",
 };
