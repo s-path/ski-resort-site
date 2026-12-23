@@ -191,7 +191,7 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
   },
   {
     resortId: "hunter",
-    // 公式の運行情報「コース情報」（2026/12/22 表示）。OPEN を滑走可、COMING_SOON（準備中）を滑走不可とした
+    // 公式の運行情報「コース情報」（2026/12/23 表示）。OPEN を滑走可、COMING_SOON（準備中）を滑走不可とした
     // マディソン・アベニューは12/22からオープン。エフ・ディー・アールは公式の「FDR上部」「FDR下部」がどちらも準備中
     courses: {
       ブロードウェイ: "open",
@@ -211,7 +211,7 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "ハンターマウンテン塩原 公式サイト（運行情報）",
       url: "https://www.hunter.co.jp/winter/gelande/",
     },
-    checkedAt: "2026-12-22T08:11",
+    checkedAt: "2026-12-23T13:20",
   },
   {
     resortId: "tambara",
