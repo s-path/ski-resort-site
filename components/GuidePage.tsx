@@ -74,6 +74,11 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
     label: "関東から日帰り（東京から近い順）",
     icon: "car",
   },
+  {
+    href: "/near-ic",
+    label: "高速ICから近いスキー場（雪道が短い）",
+    icon: "car",
+  },
   ...FROM_ROUTES.map((r) => ({
     href: fromRoutePath(r),
     label: fromRouteLabel(r),

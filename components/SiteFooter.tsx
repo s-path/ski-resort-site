@@ -50,6 +50,7 @@ const GROUPS: { title: string; hrefs: string[] }[] = [
     title: "アクセス",
     hrefs: [
       "/near-tokyo",
+      "/near-ic",
       ...FROM_ROUTES.map(fromRoutePath),
       "/train",
       "/shuttle",

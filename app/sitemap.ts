@@ -67,6 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/livecam",
       "/spring",
       "/near-tokyo",
+      "/near-ic",
       ...FROM_ROUTES.map(fromRoutePath),
       "/cost",
       "/videos",

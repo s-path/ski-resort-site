@@ -194,6 +194,9 @@ export type DriveEstimate = {
     km: number;
     /** 降りるIC */
     exit: string;
+    /** 降りたICからスキー場までの一般道の目安（分・km） */
+    exitMinutes: number;
+    exitKm: number;
     /** ETC・普通車・平日 */
     toll: number;
     /** ETC・普通車・土日祝（休日割引） */
@@ -245,6 +248,8 @@ function estimate(s: Station, dest: Destination): DriveEstimate {
         alongMinutes: entry.minutes + (p.km / 45) * 60 + exit.minutes,
         km: entry.km + p.km + exit.km,
         exit: IC_NAMES[exit.ic] ?? exit.ic,
+        exitMinutes: exit.minutes,
+        exitKm: exit.km,
         toll: nexcoToll(nexcoKm) + extra,
         tollWeekend: nexcoTollWeekend(p.nexcoUrbanKm, p.nexcoRuralKm) + extra,
       };
@@ -264,6 +269,8 @@ function estimate(s: Station, dest: Destination): DriveEstimate {
             minutes: roundMinutes(best.minutes),
             km: roundKm(best.km),
             exit: best.exit,
+            exitMinutes: best.exitMinutes,
+            exitKm: best.exitKm,
             toll: best.toll,
             tollWeekend: best.tollWeekend,
           }
