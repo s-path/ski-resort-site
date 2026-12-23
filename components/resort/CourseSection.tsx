@@ -54,7 +54,7 @@ const formatSlope = (deg: number) =>
 const levelsOf = (c: Course): CourseLevel[] =>
   c.level === undefined ? [] : Array.isArray(c.level) ? c.level : [c.level];
 
-/** コース一覧：コース名・レベル・滑走距離・最大斜度（公式に載っている項目だけ列を出す） */
+/** コース一覧：コース名・レベル・「長さ / 最大斜度」（公式に載っている項目だけ出す） */
 export function CourseSection({
   data,
   status,
@@ -76,6 +76,15 @@ export function CourseSection({
   const hasLength = courses.some((c) => c.length !== undefined);
   const hasSlope = courses.some((c) => c.maxSlope !== undefined);
   const folded = courses.length > SHOWN + 2;
+  // 斜度の欄の幅（文字数ぶん）。数字は等幅なので、いちばん長い値に合わせる
+  const slopeWidth = `${Math.max(
+    1,
+    ...courses.map((c) =>
+      c.maxSlope !== undefined ? formatSlope(c.maxSlope).length : 1,
+    ),
+  )}.6ch`;
+  // 行の高さは一律（コース名2行ぶん）
+  const rowHeight = "h-[46px]";
   return (
     <section className="flex flex-col gap-4" aria-labelledby="course-heading">
       <IconHeading
@@ -97,10 +106,13 @@ export function CourseSection({
       <div
         className={`${card} overflow-x-auto ${folded ? "[&_.more]:hidden peer-checked:[&_.more]:table-row" : ""}`}
       >
-        <table className="w-full text-sm">
+        <table className="w-full text-sm [font-feature-settings:'palt']">
           <thead className="bg-[#F8FAFC] text-left text-xs text-sub">
             <tr>
-              <th scope="col" className="py-2.5 pr-2 pl-3 font-medium sm:px-4">
+              <th
+                scope="col"
+                className="py-2.5 pr-1 pl-1.5 font-medium sm:px-4"
+              >
                 コース名
               </th>
               {/* スマホではコース名の下に出し、列は sm 以上だけ（列が増えてコース名が細くならないように） */}
@@ -113,24 +125,24 @@ export function CourseSection({
                 </th>
               )}
               {hasLevel && (
-                <th scope="col" className="px-2 py-2.5 font-medium sm:px-3">
+                <th
+                  scope="col"
+                  className="w-px whitespace-nowrap py-2.5 pr-0.5 pl-1 font-medium sm:px-3"
+                >
                   レベル
                 </th>
               )}
-              {hasLength && (
+              {/* 長さと最大斜度は1つの列にまとめて幅を詰め、コース名の列を広く取る */}
+              {(hasLength || hasSlope) && (
                 <th
                   scope="col"
-                  className="whitespace-nowrap px-2 py-2.5 text-right font-medium sm:px-3"
+                  className="w-px whitespace-nowrap py-2.5 pr-1.5 pl-0.5 text-right font-medium sm:px-4"
                 >
-                  長さ
-                </th>
-              )}
-              {hasSlope && (
-                <th
-                  scope="col"
-                  className="whitespace-nowrap py-2.5 pr-3 pl-2 text-right font-medium sm:px-4"
-                >
-                  最大斜度
+                  {hasLength && hasSlope
+                    ? "長さ / 最大斜度"
+                    : hasLength
+                      ? "長さ"
+                      : "最大斜度"}
                 </th>
               )}
             </tr>
@@ -140,41 +152,54 @@ export function CourseSection({
               <tr
                 // コース名は1つのスキー場の中で重ならないようにデータを書く（上部・下部などは名前に含める）
                 key={c.name}
-                className={`border-t border-line ${folded && i >= SHOWN ? "more" : ""}`}
+                className={`border-t border-line ${rowHeight} ${folded && i >= SHOWN ? "more" : ""}`}
               >
                 <th
                   scope="row"
-                  className="min-w-[9.4em] py-2.5 pr-2 pl-3 text-left font-semibold sm:min-w-0 sm:px-4"
+                  className="min-w-[9.4em] py-1 pr-1 pl-1.5 text-left text-[13.5px] font-semibold leading-tight sm:min-w-0 sm:px-4"
                 >
-                  <CourseName name={c.name} />
-                  {hasStatus && (
-                    <span className="mt-1 block sm:hidden">
-                      <StatusPill value={status.courses[c.name]} hideEmpty />
+                  {/* スマホでは今日の滑走状況を、名前の左上に小さな印で出す（文字の札を名前の下に出すと行が高くなるため） */}
+                  <span className="flex items-center gap-1.5">
+                    {hasStatus && <StatusMark value={status.courses[c.name]} />}
+                    {/* 行の高さをそろえるため、名前は2行まで。3行以上になる名前は「…」で切る（全文は title に入れる） */}
+                    <span className="line-clamp-2 min-w-0" title={c.name}>
+                      <CourseName name={c.name} />
                     </span>
-                  )}
+                  </span>
                 </th>
                 {hasStatus && (
-                  <td className="hidden px-3 py-2.5 sm:table-cell">
+                  <td className="hidden px-3 py-1 sm:table-cell">
                     <StatusPill value={status.courses[c.name]} />
                   </td>
                 )}
                 {hasLevel && (
-                  <td className="px-2 py-2.5 sm:px-3">
+                  <td className="w-px py-1 pr-0.5 pl-1 sm:px-3">
                     <LevelPills levels={levelsOf(c)} />
                   </td>
                 )}
-                {hasLength && (
-                  <td className="whitespace-nowrap px-2 py-2.5 text-right tabular-nums sm:px-3">
-                    {c.length !== undefined
-                      ? `${c.length.toLocaleString("ja-JP")} m`
-                      : "—"}
-                  </td>
-                )}
-                {hasSlope && (
-                  <td className="whitespace-nowrap py-2.5 pr-3 pl-2 text-right tabular-nums sm:px-4">
-                    {c.maxSlope !== undefined
-                      ? `${formatSlope(c.maxSlope)}°`
-                      : "—"}
+                {(hasLength || hasSlope) && (
+                  <td className="w-px whitespace-nowrap py-1 pr-1.5 pl-0.5 text-right tabular-nums sm:px-4">
+                    {hasLength &&
+                      (c.length !== undefined ? `${c.length}m` : "—")}
+                    {hasLength && hasSlope && (
+                      <span aria-hidden="true" className="mx-1 text-muted">
+                        /
+                      </span>
+                    )}
+                    {hasSlope && (
+                      // 斜度が1桁でも2桁でも「/」の位置がずれないよう、いちばん長い斜度の幅にそろえて左に詰める
+                      <span
+                        className={hasLength ? "inline-block text-left" : ""}
+                        style={hasLength ? { minWidth: slopeWidth } : undefined}
+                      >
+                        {hasLength && (
+                          <span className="sr-only">、最大斜度</span>
+                        )}
+                        {c.maxSlope !== undefined
+                          ? `${formatSlope(c.maxSlope)}°`
+                          : "—"}
+                      </span>
+                    )}
                   </td>
                 )}
               </tr>
@@ -210,6 +235,21 @@ export function CourseSection({
           ) : (
             "最新の状況は公式のゲレンデ情報で確かめてください。"
           )}
+        </p>
+      )}
+      {status && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-sub sm:hidden">
+          <span>コース名の左の印：</span>
+          {(Object.keys(STATUS) as CourseStatus[]).map((k) => (
+            <span key={k} className="inline-flex items-center gap-1">
+              <StatusMark value={k} decorative />
+              {STATUS[k].label}
+            </span>
+          ))}
+          <span className="inline-flex items-center gap-1">
+            <StatusMark decorative />
+            公式に記載なし
+          </span>
         </p>
       )}
       {status && (
@@ -250,7 +290,7 @@ export function CourseSection({
 function LevelPills({ levels }: { levels: CourseLevel[] }) {
   if (levels.length === 0) return <span className="text-sub">—</span>;
   return (
-    <span className="flex flex-wrap gap-1">
+    <span className="flex flex-wrap gap-x-1 gap-y-0.5">
       {levels.map((l) => (
         <span
           key={l}
@@ -309,15 +349,33 @@ function CourseName({ name }: { name: string }) {
   );
 }
 
-function StatusPill({
+/** スマホ用の小さな印（○ △ ×）。色だけに頼らないよう記号を入れ、読み上げには言葉を渡す */
+function StatusMark({
   value,
-  hideEmpty = false,
+  decorative = false,
 }: {
   value?: CourseStatus;
-  /** 公式に載っていないコースは何も出さない（スマホでコース名の下に出すとき） */
-  hideEmpty?: boolean;
+  /** 凡例の中など、隣に言葉があるとき（読み上げで二重にならないようにする） */
+  decorative?: boolean;
 }) {
-  if (!value) return hideEmpty ? null : <span className="text-sub">—</span>;
+  const st = value ? STATUS[value] : undefined;
+  return (
+    <span
+      className={`inline-flex size-[18px] shrink-0 items-center justify-center rounded text-[11px] font-bold leading-none ${decorative ? "" : "sm:hidden"} ${st ? st.className : "border border-line text-sub"}`}
+    >
+      <span aria-hidden="true">{st ? st.mark : "—"}</span>
+      {!decorative && (
+        <span className="sr-only">
+          {st ? `今日は${st.label}` : "今日の状況は公式に記載なし"}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** パソコン幅の「今日」の列に出す札（記号＋言葉） */
+function StatusPill({ value }: { value?: CourseStatus }) {
+  if (!value) return <span className="text-sub">—</span>;
   const st = STATUS[value];
   return (
     <span

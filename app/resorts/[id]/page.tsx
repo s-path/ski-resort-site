@@ -110,7 +110,7 @@ export default async function ResortPage({ params }: Props) {
 
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-8 px-4 pb-16 pt-8 sm:px-6 sm:pb-[88px] sm:pt-10">
         <div
-          className="reveal flex min-w-0 flex-[999_1_560px] flex-col gap-8"
+          className="resort-main reveal flex min-w-0 flex-[999_1_560px] flex-col gap-8"
           style={{ animationDelay: "0.15s" }}
         >
           <SeasonSection
