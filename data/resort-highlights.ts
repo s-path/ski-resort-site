@@ -18,6 +18,28 @@ export type ResortHighlights = {
 
 export const RESORT_HIGHLIGHTS: ResortHighlights[] = [
   {
+    resortId: "palcall",
+    points: [
+      {
+        title: "朝日と滑れる「サンライズゴンドラ」（水・土日祝）",
+        text: "水曜日と土日祝日は、早朝からゴンドラが動く「サンライズゴンドラ」の営業日です。この日はセンターハウスも6:00から開きます（ふだんは7:15から）。ゴンドラの動き出す時間は時期で変わるので、行く前に公式の営業時間を確かめてください。",
+        source: {
+          label: "パルコール嬬恋リゾート 公式サイト（営業時間・コースマップ）",
+          url: "https://palcallresort.com/course-guide/",
+        },
+      },
+      {
+        title: "関東最長 3,193m のゴンドラで標高2,100mへ",
+        text: "ホテル横の山麓駅から、全長3,193mのゴンドラで山頂まで上がれます。嬬恋エリアは初級・中級向けの斜面が約3.5km続くロングコース、バラギエリアは幅の広いゆるやかなコースが中心です。第3リフト（バラギエリア）は水曜日と土日祝日だけ動きます。",
+        source: {
+          label: "パルコール嬬恋リゾート 公式サイト（営業時間・コースマップ）",
+          url: "https://palcallresort.com/course-guide/",
+        },
+      },
+    ],
+    checkedAt: "2026-12-23",
+  },
+  {
     resortId: "kurohime",
     points: [
       {
