@@ -83,8 +83,8 @@ export function CourseSection({
       c.maxSlope !== undefined ? formatSlope(c.maxSlope).length : 1,
     ),
   )}.6ch`;
-  // 行の高さは一律（コース名2行ぶん）。スマホで今日の滑走状況を名前の下に出すときは、そのぶん高くする
-  const rowHeight = hasStatus ? "h-[70px] sm:h-[46px]" : "h-[46px]";
+  // 行の高さは一律（コース名2行ぶん）
+  const rowHeight = "h-[46px]";
   return (
     <section className="flex flex-col gap-4" aria-labelledby="course-heading">
       <IconHeading
@@ -155,15 +155,14 @@ export function CourseSection({
                   scope="row"
                   className="min-w-[9.4em] py-1 pr-2 pl-3 text-left font-semibold leading-tight sm:min-w-0 sm:px-4"
                 >
-                  {/* 行の高さをそろえるため、名前は2行まで。3行以上になる名前は「…」で切る（全文は title に入れる） */}
-                  <span className="line-clamp-2" title={c.name}>
-                    <CourseName name={c.name} />
-                  </span>
-                  {hasStatus && (
-                    <span className="mt-1 block sm:hidden">
-                      <StatusPill value={status.courses[c.name]} hideEmpty />
+                  {/* スマホでは今日の滑走状況を、名前の左上に小さな印で出す（文字の札を名前の下に出すと行が高くなるため） */}
+                  <span className="flex items-start gap-1.5">
+                    {hasStatus && <StatusMark value={status.courses[c.name]} />}
+                    {/* 行の高さをそろえるため、名前は2行まで。3行以上になる名前は「…」で切る（全文は title に入れる） */}
+                    <span className="line-clamp-2 min-w-0" title={c.name}>
+                      <CourseName name={c.name} />
                     </span>
-                  )}
+                  </span>
                 </th>
                 {hasStatus && (
                   <td className="hidden px-3 py-1 sm:table-cell">
@@ -235,6 +234,21 @@ export function CourseSection({
           ) : (
             "最新の状況は公式のゲレンデ情報で確かめてください。"
           )}
+        </p>
+      )}
+      {status && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-sub sm:hidden">
+          <span>コース名の左の印：</span>
+          {(Object.keys(STATUS) as CourseStatus[]).map((k) => (
+            <span key={k} className="inline-flex items-center gap-1">
+              <StatusMark value={k} decorative />
+              {STATUS[k].label}
+            </span>
+          ))}
+          <span className="inline-flex items-center gap-1">
+            <StatusMark decorative />
+            公式に記載なし
+          </span>
         </p>
       )}
       {status && (
@@ -334,15 +348,33 @@ function CourseName({ name }: { name: string }) {
   );
 }
 
-function StatusPill({
+/** スマホ用の小さな印（○ △ ×）。色だけに頼らないよう記号を入れ、読み上げには言葉を渡す */
+function StatusMark({
   value,
-  hideEmpty = false,
+  decorative = false,
 }: {
   value?: CourseStatus;
-  /** 公式に載っていないコースは何も出さない（スマホでコース名の下に出すとき） */
-  hideEmpty?: boolean;
+  /** 凡例の中など、隣に言葉があるとき（読み上げで二重にならないようにする） */
+  decorative?: boolean;
 }) {
-  if (!value) return hideEmpty ? null : <span className="text-sub">—</span>;
+  const st = value ? STATUS[value] : undefined;
+  return (
+    <span
+      className={`mt-px inline-flex size-[18px] shrink-0 items-center justify-center rounded text-[11px] font-bold leading-none ${decorative ? "" : "sm:hidden"} ${st ? st.className : "border border-line text-sub"}`}
+    >
+      <span aria-hidden="true">{st ? st.mark : "—"}</span>
+      {!decorative && (
+        <span className="sr-only">
+          {st ? `今日は${st.label}` : "今日の状況は公式に記載なし"}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** パソコン幅の「今日」の列に出す札（記号＋言葉） */
+function StatusPill({ value }: { value?: CourseStatus }) {
+  if (!value) return <span className="text-sub">—</span>;
   const st = STATUS[value];
   return (
     <span
