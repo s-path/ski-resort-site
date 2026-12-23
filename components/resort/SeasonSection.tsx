@@ -21,7 +21,8 @@ function openingValue(r: Resort): string {
   return r.openingLabel ?? "確認中";
 }
 
-const cell = "bg-white p-5";
+// いちばん先に見てほしい欄なので、ブランドの青で塗って目立たせる
+const cell = "bg-navy-700 p-5 text-white";
 
 /** 今季の営業状況・オープン日・大人1日券 */
 export function SeasonSection({
@@ -54,35 +55,39 @@ export function SeasonSection({
     <section className="flex flex-col gap-4">
       <IconHeading icon="calendar">2026-27シーズンの営業</IconHeading>
       <dl
-        className={`grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line ${
+        className={`grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-navy-700 bg-white/30 shadow-[0_6px_20px_rgba(10,116,218,0.18)] ${
           hours ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"
         }`}
       >
         <div className={cell}>
-          <dt className="text-xs text-sub">営業状況</dt>
+          <dt className="text-xs font-semibold text-white/80">営業状況</dt>
           <dd className="mt-1.5 text-lg font-bold">
             <StatusBadge resort={r} />
           </dd>
         </div>
         <div className={cell}>
-          <dt className="text-xs text-sub">{OPENING_LABEL[r.status]}</dt>
-          <dd className="mt-1.5 text-lg font-bold tabular-nums text-navy-950">
+          <dt className="text-xs font-semibold text-white/80">
+            {OPENING_LABEL[r.status]}
+          </dt>
+          <dd className="mt-1.5 text-[22px] font-bold leading-tight tabular-nums text-white">
             {openingValue(r)}
           </dd>
         </div>
         <div className={cell}>
-          <dt className="text-xs text-sub">大人1日券</dt>
-          <dd className="mt-1.5 text-lg font-bold tabular-nums text-navy-950">
+          <dt className="text-xs font-semibold text-white/80">大人1日券</dt>
+          <dd className="mt-1.5 text-[22px] font-bold leading-tight tabular-nums text-white">
             {tickets ? adultPriceLabel(tickets) : "確認中"}
           </dd>
         </div>
         {hours && (
           <div className={cell}>
-            <dt className="text-xs text-sub">リフトの運行時間</dt>
-            <dd className="mt-1.5 text-lg font-bold tabular-nums text-navy-950">
+            <dt className="text-xs font-semibold text-white/80">
+              リフトの運行時間
+            </dt>
+            <dd className="mt-1.5 text-[22px] font-bold leading-tight tabular-nums text-white">
               {hours.holidayStart}〜{hours.end}
             </dd>
-            <dd className="mt-1 text-xs text-sub">
+            <dd className="mt-1 text-xs text-white/85">
               {hours.weekdayStart !== hours.holidayStart &&
                 `平日は${hours.weekdayStart}から。`}
               <a href="#hours-heading" className="underline underline-offset-2">

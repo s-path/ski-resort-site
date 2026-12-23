@@ -20,6 +20,7 @@ import { ResortSidebar } from "@/components/resort/ResortSidebar";
 import { SchoolSection } from "@/components/resort/SchoolSection";
 import { SeasonEndSection } from "@/components/resort/SeasonEndSection";
 import { SeasonSection } from "@/components/resort/SeasonSection";
+import { GroupNav, SectionGroup } from "@/components/resort/SectionGroup";
 import { ShuttleSection } from "@/components/resort/ShuttleSection";
 import { SpecsSection } from "@/components/resort/SpecsSection";
 import { TicketAffiliateSection } from "@/components/resort/TicketAffiliateSection";
@@ -113,60 +114,75 @@ export default async function ResortPage({ params }: Props) {
           className="reveal flex min-w-0 flex-[999_1_560px] flex-col gap-8"
           style={{ animationDelay: "0.15s" }}
         >
-          <SeasonSection
-            resort={r}
-            tickets={tickets}
-            hours={liftHoursFor(r.id)}
-          />
-          <LiftHoursSection hours={liftHoursFor(r.id)} />
-          <OpenNearbySection resort={r} />
-          <HistorySection resortId={r.id} />
-          <AdSlot place="resortMid" client={adsenseClient()} />
-          <LiveCamSection cams={liveCamsFor(r.id)} resortName={r.name} />
-          <GelandeSnowSection snow={r.snow} />
-          <SnowNearResort report={snow} areaKey={r.areaKey} />
-          <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
-          <HighlightsSection
-            highlights={highlightsFor(r.id)}
-            resortName={r.name}
-          />
-          <SeasonEndSection season={seasonEndFor(r.id)} />
-          <CourseSection
-            data={coursesFor(r.id)}
-            status={courseStatusFor(r.id, todayInTokyo())}
-            openToday={r.status === "open"}
-            statusSource={courseStatusSource(r.id)}
-          />
-          {!r.longClosed && (
-            <TicketSection
+          <GroupNav />
+          <SectionGroup id="g-now" en="NOW" label="いまの状況">
+            <SeasonSection
+              resort={r}
               tickets={tickets}
-              officialUrl={r.url}
+              hours={liftHoursFor(r.id)}
+            />
+            <LiftHoursSection hours={liftHoursFor(r.id)} />
+            <OpenNearbySection resort={r} />
+            <HistorySection resortId={r.id} />
+            <AdSlot place="resortMid" client={adsenseClient()} />
+            <LiveCamSection cams={liveCamsFor(r.id)} resortName={r.name} />
+            <GelandeSnowSection snow={r.snow} />
+            <SnowNearResort report={snow} areaKey={r.areaKey} />
+          </SectionGroup>
+          <SectionGroup id="g-course" en="SLOPE" label="ゲレンデ・コース">
+            <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
+            <HighlightsSection
+              highlights={highlightsFor(r.id)}
               resortName={r.name}
             />
-          )}
-          {!r.longClosed && (
-            <TicketAffiliateSection
-              affiliate={ticketAffiliateFor(r.id)}
-              resortName={r.name}
+            <SeasonEndSection season={seasonEndFor(r.id)} />
+            <CourseSection
+              data={coursesFor(r.id)}
+              status={courseStatusFor(r.id, todayInTokyo())}
+              openToday={r.status === "open"}
+              statusSource={courseStatusSource(r.id)}
             />
-          )}
-          <RentalSection rental={getRental(r.id)} />
-          <SchoolSection lessons={schoolLessonsFor(r.id)} />
-          <ResortMap resort={r} />
-          <TrainSection routes={trainRoutesFor(r.id)} resortName={r.name} />
-          <ShuttleSection shuttles={shuttlesFor(r.id)} />
-          <DriveSection resort={r} estimates={drive} />
-          <ParkingSection parking={parkingFor(r.id)} />
-          <GroupSection resort={r} />
-          {stayGuideFor(r.id) && (
-            <Link
-              href={`/resorts/${r.id}/stay`}
-              className="tlink self-start text-sm font-semibold"
-            >
-              {r.name}の宿泊ガイド（{stayGuideFor(r.id)?.titleTail}）を見る
-            </Link>
-          )}
-          <NearbyHotels resort={r} />
+          </SectionGroup>
+          <SectionGroup
+            id="g-price"
+            en="PRICE"
+            label="料金・レンタル・スクール"
+          >
+            {!r.longClosed && (
+              <TicketSection
+                tickets={tickets}
+                officialUrl={r.url}
+                resortName={r.name}
+              />
+            )}
+            {!r.longClosed && (
+              <TicketAffiliateSection
+                affiliate={ticketAffiliateFor(r.id)}
+                resortName={r.name}
+              />
+            )}
+            <RentalSection rental={getRental(r.id)} />
+            <SchoolSection lessons={schoolLessonsFor(r.id)} />
+          </SectionGroup>
+          <SectionGroup id="g-access" en="ACCESS" label="行き方">
+            <ResortMap resort={r} />
+            <TrainSection routes={trainRoutesFor(r.id)} resortName={r.name} />
+            <ShuttleSection shuttles={shuttlesFor(r.id)} />
+            <DriveSection resort={r} estimates={drive} />
+            <ParkingSection parking={parkingFor(r.id)} />
+          </SectionGroup>
+          <SectionGroup id="g-stay" en="STAY" label="泊まる">
+            <GroupSection resort={r} />
+            {stayGuideFor(r.id) && (
+              <Link
+                href={`/resorts/${r.id}/stay`}
+                className="tlink self-start text-sm font-semibold"
+              >
+                {r.name}の宿泊ガイド（{stayGuideFor(r.id)?.titleTail}）を見る
+              </Link>
+            )}
+            <NearbyHotels resort={r} />
+          </SectionGroup>
           <AdSlot place="resortBottom" client={adsenseClient()} />
           <FaqSection
             faqs={resortFaqs(r, tickets, todayInTokyo())}

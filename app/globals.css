@@ -522,3 +522,11 @@ h3 {
     background: rgb(255 255 255 / 0.92);
   }
 }
+
+/* スキー場ページのまとまり：中身が見出しだけのときは出さない。まとまりの間は広めに空ける */
+.sec-group:not(:has(> :not(.sec-label))) {
+  display: none;
+}
+.sec-group + .sec-group {
+  margin-top: 1.5rem;
+}
