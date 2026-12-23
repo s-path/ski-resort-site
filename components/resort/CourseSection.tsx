@@ -76,6 +76,15 @@ export function CourseSection({
   const hasLength = courses.some((c) => c.length !== undefined);
   const hasSlope = courses.some((c) => c.maxSlope !== undefined);
   const folded = courses.length > SHOWN + 2;
+  // 斜度の欄の幅（文字数ぶん）。数字は等幅なので、いちばん長い値に合わせる
+  const slopeWidth = `${Math.max(
+    1,
+    ...courses.map((c) =>
+      c.maxSlope !== undefined ? formatSlope(c.maxSlope).length : 1,
+    ),
+  )}.6ch`;
+  // 行の高さは一律（コース名2行ぶん）。スマホで今日の滑走状況を名前の下に出すときは、そのぶん高くする
+  const rowHeight = hasStatus ? "h-[70px] sm:h-[46px]" : "h-[46px]";
   return (
     <section className="flex flex-col gap-4" aria-labelledby="course-heading">
       <IconHeading
@@ -140,13 +149,16 @@ export function CourseSection({
               <tr
                 // コース名は1つのスキー場の中で重ならないようにデータを書く（上部・下部などは名前に含める）
                 key={c.name}
-                className={`border-t border-line ${folded && i >= SHOWN ? "more" : ""}`}
+                className={`border-t border-line ${rowHeight} ${folded && i >= SHOWN ? "more" : ""}`}
               >
                 <th
                   scope="row"
-                  className="min-w-[9.4em] py-2.5 pr-2 pl-3 text-left font-semibold sm:min-w-0 sm:px-4"
+                  className="min-w-[9.4em] py-1 pr-2 pl-3 text-left font-semibold leading-tight sm:min-w-0 sm:px-4"
                 >
-                  <CourseName name={c.name} />
+                  {/* 行の高さをそろえるため、名前は2行まで。3行以上になる名前は「…」で切る（全文は title に入れる） */}
+                  <span className="line-clamp-2" title={c.name}>
+                    <CourseName name={c.name} />
+                  </span>
                   {hasStatus && (
                     <span className="mt-1 block sm:hidden">
                       <StatusPill value={status.courses[c.name]} hideEmpty />
@@ -154,17 +166,17 @@ export function CourseSection({
                   )}
                 </th>
                 {hasStatus && (
-                  <td className="hidden px-3 py-2.5 sm:table-cell">
+                  <td className="hidden px-3 py-1 sm:table-cell">
                     <StatusPill value={status.courses[c.name]} />
                   </td>
                 )}
                 {hasLevel && (
-                  <td className="w-px py-2.5 pr-1 pl-2 sm:px-3">
+                  <td className="w-px py-1 pr-1 pl-2 sm:px-3">
                     <LevelPills levels={levelsOf(c)} />
                   </td>
                 )}
                 {(hasLength || hasSlope) && (
-                  <td className="w-px whitespace-nowrap py-2.5 pr-3 pl-1 text-right tabular-nums sm:px-4">
+                  <td className="w-px whitespace-nowrap py-1 pr-3 pl-1 text-right tabular-nums sm:px-4">
                     {hasLength &&
                       (c.length !== undefined
                         ? `${c.length.toLocaleString("ja-JP")}m`
@@ -175,14 +187,18 @@ export function CourseSection({
                       </span>
                     )}
                     {hasSlope && (
-                      <>
+                      // 斜度が1桁でも2桁でも「/」の位置がずれないよう、いちばん長い斜度の幅にそろえて左に詰める
+                      <span
+                        className={hasLength ? "inline-block text-left" : ""}
+                        style={hasLength ? { minWidth: slopeWidth } : undefined}
+                      >
                         {hasLength && (
                           <span className="sr-only">、最大斜度</span>
                         )}
                         {c.maxSlope !== undefined
                           ? `${formatSlope(c.maxSlope)}°`
                           : "—"}
-                      </>
+                      </span>
                     )}
                   </td>
                 )}
@@ -259,7 +275,7 @@ export function CourseSection({
 function LevelPills({ levels }: { levels: CourseLevel[] }) {
   if (levels.length === 0) return <span className="text-sub">—</span>;
   return (
-    <span className="flex flex-wrap gap-1">
+    <span className="flex flex-wrap gap-x-1 gap-y-0.5">
       {levels.map((l) => (
         <span
           key={l}
