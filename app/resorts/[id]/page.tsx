@@ -22,6 +22,7 @@ import { SeasonEndSection } from "@/components/resort/SeasonEndSection";
 import { SeasonSection } from "@/components/resort/SeasonSection";
 import { ShuttleSection } from "@/components/resort/ShuttleSection";
 import { SpecsSection } from "@/components/resort/SpecsSection";
+import { TicketAffiliateSection } from "@/components/resort/TicketAffiliateSection";
 import { TrainSection } from "@/components/resort/TrainSection";
 import { GelandeSnowSection, SnowNearResort } from "@/components/SnowReport";
 import { TicketSection } from "@/components/TicketSection";
@@ -51,6 +52,7 @@ import {
 } from "@/lib/seo";
 import { shuttlesFor } from "@/lib/shuttles";
 import { adsenseClient, todayInTokyo } from "@/lib/site";
+import { ticketAffiliateFor } from "@/lib/ticket-affiliates";
 import { getTickets } from "@/lib/tickets";
 import { trainRoutesFor } from "@/lib/trains";
 import { resortUpdatedAt } from "@/lib/updated";
@@ -139,6 +141,12 @@ export default async function ResortPage({ params }: Props) {
             <TicketSection
               tickets={tickets}
               officialUrl={r.url}
+              resortName={r.name}
+            />
+          )}
+          {!r.longClosed && (
+            <TicketAffiliateSection
+              affiliate={ticketAffiliateFor(r.id)}
               resortName={r.name}
             />
           )}
