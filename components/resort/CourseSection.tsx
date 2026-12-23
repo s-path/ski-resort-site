@@ -106,10 +106,13 @@ export function CourseSection({
       <div
         className={`${card} overflow-x-auto ${folded ? "[&_.more]:hidden peer-checked:[&_.more]:table-row" : ""}`}
       >
-        <table className="w-full text-sm">
+        <table className="w-full text-sm [font-feature-settings:'palt']">
           <thead className="bg-[#F8FAFC] text-left text-xs text-sub">
             <tr>
-              <th scope="col" className="py-2.5 pr-2 pl-3 font-medium sm:px-4">
+              <th
+                scope="col"
+                className="py-2.5 pr-1 pl-1.5 font-medium sm:px-4"
+              >
                 コース名
               </th>
               {/* スマホではコース名の下に出し、列は sm 以上だけ（列が増えてコース名が細くならないように） */}
@@ -124,7 +127,7 @@ export function CourseSection({
               {hasLevel && (
                 <th
                   scope="col"
-                  className="w-px whitespace-nowrap py-2.5 pr-1 pl-2 font-medium sm:px-3"
+                  className="w-px whitespace-nowrap py-2.5 pr-0.5 pl-1 font-medium sm:px-3"
                 >
                   レベル
                 </th>
@@ -133,7 +136,7 @@ export function CourseSection({
               {(hasLength || hasSlope) && (
                 <th
                   scope="col"
-                  className="w-px whitespace-nowrap py-2.5 pr-3 pl-1 text-right font-medium sm:px-4"
+                  className="w-px whitespace-nowrap py-2.5 pr-1.5 pl-0.5 text-right font-medium sm:px-4"
                 >
                   {hasLength && hasSlope
                     ? "長さ / 最大斜度"
@@ -153,7 +156,7 @@ export function CourseSection({
               >
                 <th
                   scope="row"
-                  className="min-w-[9.4em] py-1 pr-2 pl-3 text-left font-semibold leading-tight sm:min-w-0 sm:px-4"
+                  className="min-w-[9.4em] py-1 pr-1 pl-1.5 text-left font-semibold leading-tight sm:min-w-0 sm:px-4"
                 >
                   {/* スマホでは今日の滑走状況を、名前の左上に小さな印で出す（文字の札を名前の下に出すと行が高くなるため） */}
                   <span className="flex items-start gap-1.5">
@@ -170,16 +173,14 @@ export function CourseSection({
                   </td>
                 )}
                 {hasLevel && (
-                  <td className="w-px py-1 pr-1 pl-2 sm:px-3">
+                  <td className="w-px py-1 pr-0.5 pl-1 sm:px-3">
                     <LevelPills levels={levelsOf(c)} />
                   </td>
                 )}
                 {(hasLength || hasSlope) && (
-                  <td className="w-px whitespace-nowrap py-1 pr-3 pl-1 text-right tabular-nums sm:px-4">
+                  <td className="w-px whitespace-nowrap py-1 pr-1.5 pl-0.5 text-right tabular-nums sm:px-4">
                     {hasLength &&
-                      (c.length !== undefined
-                        ? `${c.length.toLocaleString("ja-JP")}m`
-                        : "—")}
+                      (c.length !== undefined ? `${c.length}m` : "—")}
                     {hasLength && hasSlope && (
                       <span aria-hidden="true" className="mx-1 text-muted">
                         /
