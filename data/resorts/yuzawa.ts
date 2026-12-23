@@ -14,7 +14,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://iwa-ppara.com/",
     tags: ["キッズパーク", "ナイター", "駅から無料バス"],
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "yuzawa-nakazato",
@@ -26,7 +26,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://www.yuzawa-nakazato.com/winter/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     tags: ["キッズパーク", "新幹線で行ける"],
   }),
   more({
@@ -43,7 +43,7 @@ export const MORE_YUZAWA: Resort[] = [
     stats: [{ label: "コース数", value: "11" }],
     tags: ["駅から無料バス"],
     url: "https://www.park-resort.com/ski/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "naspa",
@@ -56,7 +56,7 @@ export const MORE_YUZAWA: Resort[] = [
     // （公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-21付。2026-12-21 午後に確認）
     openingLabel: POSTPONED_TBD,
     url: "https://www.naspa.co.jp/ski/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     tags: ["初心者ゲレンデ", "ナイター"],
   }),
   more({
@@ -69,9 +69,10 @@ export const MORE_YUZAWA: Resort[] = [
     // 少雪のため12/23（水）までオープンを見合わせ。12/24（木）以降は降雪状況を見て案内
     // （公式 https://jkokusai.co.jp/ski/news/20261210/ 12/21 8:00現在。2026-12-21 午後に確認）
     // 少雪のため12/24（木）までオープンを見合わせ。12/25（金）以降は降雪状況を見て案内（公式 https://jkokusai.co.jp/ski/news/20261210/ 12/22 8:00現在。2026-12-22 夜に確認）
-    openingLabel: postponed("12/24まで見合わせ・25日以降は後日発表"),
+    // 少雪のため12/25（金）までオープンを見合わせ。12/26（土）以降は降雪状況を見て案内（公式 https://jkokusai.co.jp/ski/ 「スキー場営業予定（12月23日）」12/23 8:00現在。2026-12-23 夕方に確認）
+    openingLabel: postponed("12/25まで見合わせ・26日以降は後日発表"),
     url: "https://jkokusai.co.jp/ski/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     tags: ["キッズパーク", "ナイター", "駅直結"],
   }),
   more({
@@ -84,7 +85,7 @@ export const MORE_YUZAWA: Resort[] = [
     // 積雪不足でスキー場の営業を延期、営業日は未定（公式トップ 2026-12-19付のお知らせ。2026-12-20 確認）
     openingLabel: POSTPONED_TBD,
     url: "https://chateau-shiozawa.jp/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "muika",
@@ -98,7 +99,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingLabel: POSTPONED_TBD,
     url: "https://www.muikamachi.com/ski/",
     tags: ["キッズ向け緩斜面"],
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "muikamachi-hakkaisan",
@@ -111,7 +112,7 @@ export const MORE_YUZAWA: Resort[] = [
     stats: [{ label: "コース数", value: "11" }],
     tags: ["ロープウェイ"],
     url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "hakkaisan-sanroku",
@@ -120,10 +121,12 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    openingDate: "2026-12-25",
+    // 12/25（金）予定のオープンは積雪不足で延期、新しい日は未定（滑走環境が整い次第、公式サイトで案内）
+    // （公式 https://hakkai36.com/ 2026-12-23付「2026-27シーズン オープン延期のお知らせ」。2026-12-23 夕方に確認）
+    openingLabel: POSTPONED_TBD,
     tags: ["ソリ専用ゲレンデ"],
     url: "https://hakkai36.com/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
   }),
   more({
     id: "okutadami",
