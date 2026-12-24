@@ -535,7 +535,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "舞子",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/28（月）の営業開始を目指して準備中。降雪状況で変わる場合あり（公式 https://www.maiko-resort.com/news/20261224popup.html 2026-12-24付。2026-12-24 夕方に確認）
+    openingLabel: postponed("12/28の営業開始を目指して準備中"),
     stats: [
       SNOW,
       { label: "コース数", value: "26" },
