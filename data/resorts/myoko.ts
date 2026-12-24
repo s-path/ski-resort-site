@@ -39,6 +39,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/26（土）オープン予定（公式 akr-ski.com トップ「延期しておりましたスキー場の営業は12/26（土）オープンを予定」。2026-12-22 夜に確認）
+    // 12/26の予定は変わらず。積雪が不足していて、最終判断が当日になる可能性あり（公式 https://akr-ski.com/ 12/24更新。2026-12-24 夕方に確認）
     openingDate: "2026-12-26",
     url: "https://akr-ski.com/",
     // オープン日は公式サイトで確認（2026-12-09）
@@ -67,7 +68,8 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    openingDate: "2026-12-26",
+    // 12/26（土）予定のオープンを再延期、営業開始予定は12/27（日）（公式 https://www.princehotels.co.jp/ski/myoko/winter/ 2026-12-24付「オープン日再延期のお知らせ」。2026-12-24 夕方に確認）
+    openingDate: "2026-12-27",
     stats: [{ label: "最長滑走", value: "8.5 km" }],
     tags: ["ゴンドラ", "小学生リフト無料"],
     url: "https://www.princehotels.co.jp/ski/myoko/winter/",

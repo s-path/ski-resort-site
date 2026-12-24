@@ -79,7 +79,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     // （公式 https://www.kashimayari.net/snow/topics/1854/ 2026-12-22付「12月24日（木）オープンのお知らせ」。2026-12-23 夕方に確認）
     openingDate: "2026-12-24",
     // 12/12予定から積雪不足で延期し12/19（土）予定（公式 kashimayari.net/snow/ 2026-12-08 のお知らせ。2026-12-10 確認）
-    updatedAt: "2026-12-23",
+    // 2026-12-24 夕方、公式で営業開始を確認（第2ペア・第6クワッドが運行。https://www.kashimayari.net/snow/fields/ リフト運行情報 12/24 14:20更新）
+    updatedAt: "2026-12-24",
     url: "https://www.kashimayari.net/snow/",
     tags: ["キッズパーク"],
     newsUrl: "https://www.kashimayari.net/snow/topics/",
@@ -145,7 +146,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "飯山",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/28（月）のオープンを目指して準備中。可否は12/27（日）のゲレンデ状況などで最終判断（公式 https://togari.jp/winter/1363/ 。2026-12-24 夕方に確認）
+    openingLabel: postponed("12/28のオープンを目標・可否は12/27に判断"),
     tags: ["ナイター", "温泉"],
     url: "https://togari.jp/winter/",
     updatedAt: "2026-12-24",
