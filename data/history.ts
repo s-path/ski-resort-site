@@ -10,6 +10,32 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-25（朝の確認）
+  {
+    date: "2026-12-25",
+    resortId: "oze-iwakura",
+    text: "オープン日が決定：12/26（土）。はじめはファミリーコースのみ",
+  },
+  {
+    date: "2026-12-25",
+    resortId: "houdaigi",
+    text: "オープン：12/25（金）から営業開始",
+  },
+  {
+    date: "2026-12-25",
+    resortId: "akakura-onsen",
+    text: "オープン：12/25（金）からプレオープン（パノラマコースのみ）",
+  },
+  {
+    date: "2026-12-25",
+    resortId: "suginohara",
+    text: "今季のリフト券・レンタルの料金に更新（1日券9,000円）",
+  },
+  {
+    date: "2026-12-25",
+    resortId: "katashina",
+    text: "今季のリフト券の料金に更新（平日4,200円・土日祝5,400円）",
+  },
   // 2026-12-24（夕方の確認）
   {
     date: "2026-12-24",

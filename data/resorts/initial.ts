@@ -102,8 +102,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "尾瀬",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 oze-iwakura.co.jp 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-24",
-    openingLabel: POSTPONED_TBD,
+    // 12/26（土）オープン。ファミリーコースのみ・第2ロマンスリフト 8:45〜15:45（公式 2026-12-24付「スキー場オープンのお知らせ」。2026-12-25 朝に確認）
+    updatedAt: "2026-12-25",
+    openingDate: "2026-12-26",
     stats: [
       SNOW,
       { label: "コース数", value: NO_VALUE },

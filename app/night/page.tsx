@@ -43,7 +43,7 @@ export default function NightPage() {
       <Panel icon="sparkle" title="ナイターを楽しむコツ" tone="mist">
         <BulletList>
           <li>
-            夜は昼より5度ほど冷えます。ネックウォーマーやインナーを1枚多めに。
+            夜は昼より冷え込みます。ネックウォーマーやインナーを1枚多めに。
           </li>
           <li>
             ゴーグルは暗い場所でも見やすい、明るい色（イエローやクリア）のレンズがおすすめです。

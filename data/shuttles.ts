@@ -556,8 +556,8 @@ export const SHUTTLES: Shuttle[] = [
     note: "スキー場の利用者に限る。運賃は公式サイトで確認（「無料」と「1回1,000円」の両方の記載がある）",
     season: "current",
     source: src(
-      "白馬岩岳 公式サイト（2026-2027 シャトルバスのご案内）",
-      "https://iwatake-mountain-resort.com/2026/12/11/",
+      "白馬岩岳 公式サイト（アクセス・シャトルバスのご案内）",
+      "https://iwatake-mountain-resort.com/access",
     ),
     checkedAt: CHECKED,
   },

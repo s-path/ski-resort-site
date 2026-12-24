@@ -25,7 +25,7 @@ export function trickAnchor(categoryId: string, index: number): string {
 }
 
 /** 最後に内容を見直した日 */
-export const TRICKS_CHECKED_AT = "2026-12-11";
+export const TRICKS_CHECKED_AT = "2026-12-25";
 
 /** 技の名前によく出てくる言葉 */
 export const TRICK_TERMS: { term: string; desc: string }[] = [
@@ -39,7 +39,7 @@ export const TRICK_TERMS: { term: string; desc: string }[] = [
   },
   {
     term: "フロントサイド / バックサイド",
-    desc: "回転の向き。お腹側（つま先側）へ回るのがフロントサイド、背中側（かかと側）へ回るのがバックサイド。",
+    desc: "回転の向き。回り始めに、お腹が進む方向を向くのがフロントサイド、背中が進む方向を向くのがバックサイド。",
   },
   {
     term: "180・360・540…",

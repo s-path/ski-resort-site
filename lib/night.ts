@@ -66,14 +66,17 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "yeti",
-    days: "金・土・日・祝",
+    days: "ほぼ毎日（ナイターのない日は公式の営業カレンダーで）",
     period: "シーズン中",
-    hours: "〜22:00",
+    hours: "17:00〜22:00",
     closesAt: 22,
     price: { adult: "3,200円", child: "2,700円" },
-    note: "ナイター営業日は1日券も22時まで使える",
+    note: "料金は金・土・日・祝のもの。月〜木は大人2,900円・こども2,400円。ナイター営業日は1日券も22時まで使える",
     season: "current",
-    source: { label: "公式サイト", url: "https://www.yeti-resort.com/" },
+    source: {
+      label: "公式サイト",
+      url: "https://www.yeti-resort.com/service/",
+    },
   },
   {
     id: "fujiten",
@@ -150,7 +153,7 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "ishiuchi",
-    days: "12/26〜2/27は毎日、3月は金・土・祝",
+    days: "12/26〜2/27は毎日、3月は金・土・祝前日の予定",
     period: "12/26〜3月",
     hours: "16:00〜20:00",
     closesAt: 20,
@@ -160,7 +163,7 @@ export const NIGHT: NightInfo[] = [
     season: "current",
     source: {
       label: "公式サイト",
-      url: "https://ishiuchi.or.jp/",
+      url: "https://ishiuchi.or.jp/winter/ski/night-ski/",
     },
   },
   {
@@ -181,16 +184,16 @@ export const NIGHT: NightInfo[] = [
   },
   {
     id: "oze-iwakura",
-    days: "特定日（12/31・1/2と1〜2月の金・土の一部）",
+    days: "全11日間（12/31、1/2〜2/27の土曜、1/10）",
     period: "12/31〜2/27",
     hours: "16:30〜20:00",
     closesAt: 20,
     price: { adult: "2,500円", child: "1,600円" },
-    area: "ロマンス・エキスパート・ファミリー",
+    area: "ロマンス・エキスパート下部・ファミリー",
     season: "current",
     source: {
       label: "公式サイト",
-      url: "https://www.oze-iwakura.co.jp/",
+      url: "https://www.oze-iwakura.co.jp/ski/price/hours/",
     },
   },
   {

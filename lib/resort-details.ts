@@ -36,7 +36,7 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
 
   gala: {
     description:
-      "北エリア6・中央エリア5・南エリア4の3つのエリアと下山コースを合わせて16コース。ゲレンデ面積は70haで、初級35%・中級45%・上級20%とバランスのよい構成です。最長2,500m、最大斜度33°のコースがあります。",
+      "北エリア6・中央エリア5・南エリア4の3つのエリアと下山コースを合わせて16コース。ゲレンデ面積は70haで、初級35%・中級45%・上級20%とバランスのよい構成です。最長2,500m、最大斜度33°のコースがあります。今季（2026-27）は南エリアが休みで、滑れるのは中央・北エリアと下山コースです。",
     specs: [
       { label: "標高", value: "358–1,181 m" },
       { label: "標高差", value: "823 m" },
@@ -48,7 +48,7 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
     lifts: [{ label: "リフト", count: 11 }],
     source: {
       label: "GALA湯沢スキー場 公式サイト",
-      url: "https://gala.co.jp/winter/?p=7",
+      url: "https://gala.co.jp/winter/gelande/",
     },
     checkedAt: "2026-12-06",
   },
@@ -254,7 +254,7 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
       {
         label: "シャトル",
         value:
-          "道の駅 川場田園プラザ（第4駐車場）から無料シャトルバス（2026年3月22日まで）",
+          "道の駅 川場田園プラザ（第4駐車場）から無料シャトルバス（2027年3月22日まで）",
       },
     ],
     source: {
@@ -391,7 +391,7 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
     ],
     source: {
       label: "北日光高畑スキー場 公式サイト",
-      url: "https://www.takahata-ski.net/gelande/",
+      url: "https://www.takahata-ski.net/",
     },
     checkedAt: "2026-12-13",
   },

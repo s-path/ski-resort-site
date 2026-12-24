@@ -71,12 +71,12 @@ export const LIFT_HOURS: LiftHours[] = [
     weekdayStart: "8:30",
     end: "16:00",
     period: "TOPシーズン（12/12〜4/4）",
-    note: "8:00からの特定日は土日祝と12/30〜1/3",
+    note: "8:00からの特定日は土日祝と12/28〜31",
     source: src(
-      "たんばらスキーパーク よくある質問",
-      "https://www.tambara.co.jp/winter/faq/",
+      "たんばらスキーパーク リフトチケット",
+      "https://www.tambara.co.jp/winter/ticket/",
     ),
-    checkedAt: CHECKED,
+    checkedAt: "2026-12-25",
   },
   {
     resortId: "hunter",
