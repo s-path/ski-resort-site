@@ -97,7 +97,7 @@ export const TRICK_CATEGORIES: TrickCategory[] = [
         name: "ショービット",
         en: "Shove-it",
         level: "中級",
-        desc: "体はほぼ前を向いたまま、板だけを180度回して着地する。",
+        desc: "上体は前に残し、腰から下をひねって板を180度回して着地する。",
       },
       {
         name: "360（スリーシックスティ）",
