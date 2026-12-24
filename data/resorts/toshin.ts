@@ -1,4 +1,4 @@
-import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
+import { postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -24,7 +24,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "菅平",
     // 12/12・12/19予定から雪不足で再延期し、新しいオープン予定日は12/26（土）（公式 minenoharakogen.com「【オープン再延期のお詫び】」2026-12-16 のお知らせ。2026-12-19 確認）
     // 土日祝と12/28〜1/5、一部の平日のみ営業（公式 minenoharakogen.com/news26110102/）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     status: "planned",
     openingDate: "2026-12-26",
     url: "https://minenoharakogen.com/",
@@ -67,7 +67,7 @@ export const MORE_TOSHIN: Resort[] = [
     openingLabel: postponed("12/26のオープンを目標・正式な日は後日発表"),
     url: "https://saku-parada.jp/ski/",
     tags: ["キッズパーク", "初心者ゲレンデ"],
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
   }),
   more({
     id: "yachiho",
@@ -107,7 +107,7 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     // 12/26（土）をオープン予定日に設定（メインコース1本・クワッドリフト1本から）。正式な決定は 12/24（木）ごろ
     // （公式 whitebirch.co.jp「白樺高原国際スキー場のオープンについて」2026-12-21付。2026-12-22 確認）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     openingDate: "2026-12-26",
     url: "https://whitebirch.co.jp/winter-season/kokusai/",
   }),
@@ -119,8 +119,9 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "白樺湖",
     status: "planned",
     // 12/12のオープンを雪不足で延期、安全に滑れる積雪がそろい次第オープン（新しい日は未定）（公式 https://royalhill.co.jp/ 。2026-12-14 確認）
-    updatedAt: "2026-12-23",
-    openingLabel: POSTPONED_TBD,
+    // 12/25（金）プレオープン予定。アルペンコース・第1クワッドのみ（公式 https://royalhill.co.jp/ 2026-12-23 08:50更新。2026-12-24 朝に確認）
+    updatedAt: "2026-12-24",
+    openingDate: "2026-12-25",
     url: "https://royalhill.co.jp/",
   }),
   more({
@@ -132,7 +133,7 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     openingDate: "2026-12-26",
     // 12/19予定から積雪不足で 12/26（土）に再延期（公式 blanche-ski.com/winter/ 2026-12-16「オープン再延期のお知らせ」。2026-12-22 確認）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     url: "https://blanche-ski.com/winter/",
   }),
   more({
@@ -153,11 +154,12 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "蓼科",
     status: "planned",
-    openingDate: "2026-12-25",
+    openingLabel: postponed("12/27のオープン可否を12/26に判断"),
     // 12/25 にオープンできるかは 12/23（水）に判断（公式 https://www.tateshina-tokyu.com/ski/info/info-230/ 2026-12-21付。2026-12-22 確認）
     tags: ["キッズパーク", "初心者ゲレンデ"],
     url: "https://www.tateshina-tokyu.com/ski/",
-    updatedAt: "2026-12-23",
+    // 12/25予定から再延期。12/27（日）にオープンできるかは12/26（土）に判断（公式 https://www.tateshina-tokyu.com/ski/info/info-239/ 2026-12-23付。2026-12-24 朝に確認）
+    updatedAt: "2026-12-24",
     newsUrl: "https://www.tateshina-tokyu.com/ski/info/",
   }),
 ];

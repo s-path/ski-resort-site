@@ -1,4 +1,4 @@
-import { checking, POSTPONED_TBD, postponed } from "@/lib/opening-labels";
+import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -53,7 +53,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     openingLabel: postponed("12/30までの営業開始を予定"),
     // 営業予定 2026/12/18〜2027/3/22。ナイトゲレンデは 12/19〜3/13 の土曜と指定日（公式 inawashiro-ski.com/information/113/。2026-12-12 確認）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     stats: [
       { label: "コース数", value: "18" },
       { label: "最大斜度", value: "42°" },
@@ -72,7 +72,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 3コース・リフト3基・最長1,400m（公式 urabandai-ski.jp/business/。2026-12-12 確認）
     // 12/18予定の営業開始は積雪不足で延期（公式 urabandai-ski.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）
     openingLabel: postponed("新しい日程は確認中"),
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     stats: [
       { label: "コース数", value: "3" },
       { label: "リフト数", value: "3" },
@@ -107,7 +107,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 雪不足でオープンを延期。12/28（月）のオープンに向けて準備中（公式 listel-inawashiro.jp トップ。2026-12-22 夜に確認）
     openingLabel: postponed("12/28のオープンに向けて準備中"),
     // 12/19 オープン予定（公式 listel-inawashiro.jp/snow_season/。2026-12-12 確認）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     url: "https://www.listel-inawashiro.jp/",
   }),
   more({
@@ -119,7 +119,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 12/10 予定のオープンは延期、新しい日は未定（公式 inawashiro-minowa.com/information/10/ 2026-12-08 のお知らせ。2026-12-14 確認）
     openingLabel: POSTPONED_TBD,
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     stats: [
       { label: "コース数", value: "8" },
       { label: "リフト数", value: "2" },
@@ -141,7 +141,8 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 5コース・リフト3基（公式 adatara-resort.com/ski/。2026-12-12 確認）
     // 12/24（木）にオープン（営業開始は9時予定）（公式 https://www.adatara-resort.com/ski/ 2026-12-23更新「スキー場オープンのお知らせ」。2026-12-23 夕方に確認）
     openingDate: "2026-12-24",
-    updatedAt: "2026-12-23",
+    // 2026-12-24 朝、公式で営業開始を確認（ブルーラインとペガサスの一部。https://www.adatara-resort.com/ski/ ）
+    updatedAt: "2026-12-24",
     stats: [
       { label: "コース数", value: "5" },
       { label: "リフト数", value: "3" },
@@ -159,7 +160,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 12/26（土）オープン予定。リフト2基・ゲレンデ3つ（公式 tohoku-safaripark.co.jp/ski/ 2026-12-01 のお知らせ。2026-12-12 確認）
     openingDate: "2026-12-26",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-24",
     // 今シーズンは第1ペアリフトのみ運行（公式 tohoku-safaripark.co.jp/ski/time/。2026-12-13 確認）
     stats: [{ label: "リフト数", value: "1（今季）" }],
     url: "http://tohoku-safaripark.co.jp/ski/",
@@ -175,7 +176,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 12/18予定の営業開始は延期（公式 takatsue.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）。旧称「会津高原たかつえスキー場」
     openingLabel: postponed("新しい日程は確認中"),
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     // リフトはトップページの稼働状況に8基（2026-12-13 確認）
     stats: [{ label: "リフト数", value: "8" }],
     tags: ["ハーフパイプ", "パウダー"],
@@ -190,7 +191,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     openingLabel: POSTPONED_TBD,
     // 今シーズンの営業 12/19〜3/22、水・木定休（祝日と 1/1〜1/12 は営業）。全10コース（公式 takahata-ski.net。2026-12-12 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-24",
     stats: [
       { label: "コース数", value: "10" },
       { label: "最長滑走", value: "3.5 km" },
@@ -207,7 +208,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     openingLabel: POSTPONED_TBD,
     // 12コース・リフト6基（公式 daikura.net）。今季のオープン日は公式サイトに見当たらない（2026-12-12 確認）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "6" },
@@ -224,7 +225,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     openingLabel: POSTPONED_TBD,
     // 12コース・ペアリフト3基・最長3,000m（公式 nango-ski.com/management/）。
     // 同じページの開場期間「12月20日〜3月22日」は年の記載がなく今季の値か分からないため入れていない（2026-12-12 確認）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "3" },
@@ -243,7 +244,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     openingLabel: POSTPONED_TBD,
     // 2026/12/19〜2027/3/22（予定）、土日祝・冬休みのみ営業。2コースの上級者向け（公式 oze-info.jp/ozh_shop/ski/。2026-12-12 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-24",
     stats: [{ label: "コース数", value: "2" }],
     url: "https://www.oze-info.jp/ozh_shop/ski/",
   }),
@@ -255,10 +256,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     prefecture: "福島",
     areaKey: "okuaizu",
     areaLabel: "只見",
-    status: "unknown",
+    status: "planned",
     // 公式は「ゲレンデオープンは 12/19（土）を予定」のままで、当日オープンしたかは出ていない（公式 tadamikousya.sakura.ne.jp/ski/。2026-12-19 確認）
-    openingLabel: checking("公式は「12/19オープン予定」のまま"),
-    updatedAt: "2026-12-22",
+    openingLabel: POSTPONED_TBD,
+    // 雪不足のためゲレンデ閉鎖中。積雪がありゲレンデ整備が整い次第オープン（公式 https://tadamikousya.sakura.ne.jp/ski/ 。2026-12-24 朝に確認）
+    updatedAt: "2026-12-24",
     url: "https://tadamikousya.sakura.ne.jp/ski/",
   }),
   more({
@@ -271,7 +273,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 12/19 オープン予定だったが、ゲレンデに十分な積雪がなくオープン延期。今季のリフト運行は第2リフトのみ（公式 sites.google.com/view/sannokura-area/。2026-12-19 確認）
     // ナイター営業あり（喜多方市 city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html。2026-12-12 確認）
     openingLabel: POSTPONED_TBD,
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-24",
     tags: ["ナイター"],
     url: "https://sites.google.com/view/sannokura-area/",
     mapQuery: "三ノ倉スキー場 喜多方",
