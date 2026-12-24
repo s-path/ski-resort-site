@@ -140,7 +140,9 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "nasu",
     areaLabel: "日光",
     status: "planned",
-    openingDate: "2026-12-25",
+    // 12/25（金）予定のオープンは積雪不足で延期。当日はオープン式典のみ行い、リフトは運休。新しい日は出ていない
+    // （公式 https://nikkoyumoto-ski.com/ トップの 2026-12-24付のお知らせ。2026-12-24 15:35 に確認）
+    openingLabel: POSTPONED_TBD,
     stats: [
       { label: "コース数", value: "4" },
       { label: "リフト数", value: "3" },

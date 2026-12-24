@@ -13,6 +13,11 @@ export const HISTORY: HistoryEntry[] = [
   // 2026-12-24
   {
     date: "2026-12-24",
+    resortId: "nikko-yumoto",
+    text: "12/25（金）予定のオープンを延期（積雪不足。25日は式典のみでリフトは運休。新しい日は未定）",
+  },
+  {
+    date: "2026-12-24",
     resortId: "norn",
     text: "オープン：12/24（木）から営業開始（Eコース・第2リフト）",
   },
