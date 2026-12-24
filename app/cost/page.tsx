@@ -193,7 +193,7 @@ export default function CostPage() {
         <p className="text-xs leading-[1.7] text-sub">
           リフト券は各スキー場の公式サイトに載っている大人1日券のいちばん安い料金です（期間・曜日・購入方法で高くなる日があります。「昨季」は今季の料金が未発表のもの）。高速代は東京駅からの地図をもとにした概算（
           {formatJaDate(DRIVE_MADE_AT)}
-          作成、ETC・普通車・首都高を含む・土日祝の休日割引あり）です。レンタルは大人1日のセット＋ウェアで、公式サイトで確認（
+          作成、ETC・普通車・首都高を含む・土日祝の休日割引あり。12/26〜1/11と3/20〜22の土日祝は割引がなく、これより高くなります）です。レンタルは大人1日のセット＋ウェアで、公式サイトで確認（
           {formatJaDate(RENTAL_CHECKED_AT)}
           ）。志賀高原など共通券のスキー場は1行にまとめています。
         </p>
@@ -250,7 +250,7 @@ export default function CostPage() {
             </li>
           ))}
         </ul>
-        <p className="text-xs text-sub">2026年12月10日にNEXCOの発表で確認</p>
+        <p className="text-xs text-sub">2026年12月25日にNEXCOの発表で確認</p>
       </Panel>
     </GuidePage>
   );

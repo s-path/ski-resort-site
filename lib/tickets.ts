@@ -1,5 +1,6 @@
 import { resorts } from "./resorts";
 import type { DataSeason } from "./season";
+import { todayInTokyo } from "./site";
 // リフト券の料金・お得な買い方・購入ページ。
 // 2026-11-22 に公式サイト・プレスリリース・チケット販売サイトで確認した値。
 // 今季の料金が見つからなかったスキー場は、昨季の料金や公式掲載の料金を載せ、そのことを seasonNote に書く。
@@ -9,6 +10,8 @@ export type TicketRow = {
   label: string;
   adult: string;
   child?: string;
+  /** 初滑り料金など、期間が終わる料金の最終日（YYYY-MM-DD）。この日を過ぎたら表示しない */
+  until?: string;
 };
 
 export type Deal = {
@@ -102,7 +105,12 @@ export const tickets: Record<string, TicketInfo> = {
     adultMax: 13000,
     ageNote: "こども＝小学生まで",
     rows: [
-      { label: "初滑り（〜12/18）", adult: "8,000円", child: "無料" },
+      {
+        label: "初滑り（〜12/18）",
+        adult: "8,000円",
+        child: "無料",
+        until: "2026-12-18",
+      },
       { label: "シーズン", adult: "10,000円", child: "無料" },
       {
         label: "トップシーズン（1月の週末など）",
@@ -176,11 +184,11 @@ export const tickets: Record<string, TicketInfo> = {
     season: "current",
     adultMin: 6000,
     adultMax: 7500,
-    ageNote: "大人＝中学生以上",
+    ageNote: "大人＝中学生以上、こども＝小学生",
     rows: [
       { label: "平日", adult: "6,000円（Web 5,000円）", child: "無料" },
-      { label: "休日", adult: "6,500円（Web 5,800円）" },
-      { label: "特定日", adult: "7,500円（Web 6,800円）" },
+      { label: "休日", adult: "6,500円（Web 5,800円）", child: "5,500円" },
+      { label: "特定日", adult: "7,500円（Web 6,800円）", child: "6,000円" },
     ],
     notes: ["小学生以下は平日無料、未就学児は全日無料"],
     deals: [
@@ -209,10 +217,14 @@ export const tickets: Record<string, TicketInfo> = {
     season: "current",
     adultMin: 5300,
     adultMax: 7000,
-    ageNote: "大人＝中学生以上",
+    ageNote: "大人＝中学生以上、こども＝小学生",
     rows: [
-      { label: "通常（日により3区分）", adult: "5,500 / 6,300 / 7,000円" },
-      { label: "春料金", adult: "5,300円" },
+      {
+        label: "通常（日により3区分）",
+        adult: "5,500 / 6,300 / 7,000円",
+        child: "無料 / 3,900 / 4,000円",
+      },
+      { label: "春料金", adult: "5,300円", child: "無料 / 3,700円" },
     ],
     notes: ["小学生以下は平日無料（年末年始などの特定日を除く）"],
     deals: [
@@ -228,14 +240,18 @@ export const tickets: Record<string, TicketInfo> = {
     },
   },
   "oze-iwakura": {
-    season: "previous",
+    season: "current",
     adultMin: 5800,
     adultMax: 7000,
     ageNote: "こども＝小学生",
     rows: [
       { label: "平日", adult: "5,800円", child: "3,800円" },
       { label: "土日祝", adult: "6,500円", child: "4,500円" },
-      { label: "特定日", adult: "7,000円", child: "5,000円" },
+      {
+        label: "特定日（12/29〜1/2、1/9・10、1〜2月の土曜の一部）",
+        adult: "7,000円",
+        child: "5,000円",
+      },
     ],
     notes: ["未就学児は無料（保証金500円）"],
     deals: [
@@ -251,13 +267,14 @@ export const tickets: Record<string, TicketInfo> = {
     },
   },
   katashina: {
-    season: "unverified",
-    adultMin: 3500,
-    adultMax: 5100,
+    season: "current",
+    adultMin: 3700,
+    adultMax: 5400,
     ageNote: "こども＝小学生",
     rows: [
-      { label: "平日", adult: "3,500円", child: "2,800円" },
-      { label: "土日祝", adult: "5,100円", child: "3,600円" },
+      { label: "平日（12〜2月）", adult: "4,200円", child: "3,000円" },
+      { label: "平日（3月）", adult: "3,700円", child: "2,600円" },
+      { label: "土日祝", adult: "5,400円", child: "3,800円" },
     ],
     deals: [
       {
@@ -271,9 +288,10 @@ export const tickets: Record<string, TicketInfo> = {
       url: "https://katashinakogen.co.jp/payment-lift-ticket/",
     },
     source: {
-      label: "公式の事前購入フォーム",
-      url: "https://katashinakogen.co.jp/payment-lift-ticket/",
+      label: "公式サイト",
+      url: "https://katashinakogen.co.jp/price/",
     },
+    checkedAt: "2026-12-25",
   },
   palcall: {
     // 2026-12-23 公式（https://palcallresort.com/lifttickets/）で確認
@@ -335,14 +353,24 @@ export const tickets: Record<string, TicketInfo> = {
   },
   marunuma: {
     season: "current",
-    adultMin: 5200,
+    adultMin: 5300,
     adultMax: 7000,
     ageNote: "大人＝高校生以上、こども＝小・中学生",
     rows: [
-      { label: "初滑り（〜12/18）", adult: "5,200円", child: "2,500円" },
+      {
+        label: "初滑り（〜12/18）",
+        adult: "5,200円",
+        child: "2,500円",
+        until: "2026-12-18",
+      },
       { label: "平日", adult: "6,000円", child: "3,000円" },
       { label: "土日祝", adult: "6,700円", child: "3,000円" },
       { label: "特定日", adult: "7,000円", child: "3,000円" },
+      {
+        label: "春シーズン（開始日はゲレンデの状況しだい）",
+        adult: "平日5,300円・土日祝6,000円",
+        child: "2,500円",
+      },
     ],
     deals: [
       {
@@ -399,6 +427,7 @@ export const tickets: Record<string, TicketInfo> = {
         label: "オープニング（12/18〜25）",
         adult: "3,500円",
         child: "1,500円",
+        until: "2026-12-25",
       },
       { label: "シーズン", adult: "6,000円", child: "2,000円" },
       { label: "春スキー（3/23〜）", adult: "3,500円", child: "1,500円" },
@@ -477,7 +506,12 @@ export const tickets: Record<string, TicketInfo> = {
     adultMax: 7500,
     ageNote: "こども＝小学生",
     rows: [
-      { label: "初滑り（12/18）", adult: "4,200円", child: "2,500円" },
+      {
+        label: "初滑り（12/18）",
+        adult: "4,200円",
+        child: "2,500円",
+        until: "2026-12-18",
+      },
       { label: "シーズン", adult: "7,500円", child: "3,500円" },
       { label: "春スキー（3/29〜）", adult: "4,200円", child: "2,500円" },
     ],
@@ -520,7 +554,12 @@ export const tickets: Record<string, TicketInfo> = {
     adultMax: 9800,
     ageNote: "大人＝18〜64歳、こども＝6〜17歳",
     rows: [
-      { label: "シーズンイン（12/1〜18）", adult: "6,400円", child: "3,200円" },
+      {
+        label: "シーズンイン（12/1〜18）",
+        adult: "6,400円",
+        child: "3,200円",
+        until: "2026-12-18",
+      },
       { label: "ハイシーズン（12/19〜3/22）", adult: "9,800円" },
       { label: "スプリング（3/23〜）", adult: "6,400円", child: "3,200円" },
     ],
@@ -543,9 +582,10 @@ export const tickets: Record<string, TicketInfo> = {
     ageNote: "こども＝小学生",
     rows: [
       {
-        label: "オープニング（12/12・13）",
+        label: "オープニング（12/24・25）",
         adult: "5,000円",
         child: "4,000円",
+        until: "2026-12-25",
       },
       { label: "シーズン", adult: "6,900円", child: "5,500円" },
       { label: "春スキー（3/29〜）", adult: "5,000円", child: "4,000円" },
@@ -563,8 +603,9 @@ export const tickets: Record<string, TicketInfo> = {
     },
     source: {
       label: "公式サイト",
-      url: "https://www.sunmeadows.co.jp/winter/ticket/lift/",
+      url: "https://www.sunmeadows.co.jp/winter/ticket/",
     },
+    checkedAt: "2026-12-25",
   },
   fujiten: {
     season: "current",
@@ -648,7 +689,7 @@ export const tickets: Record<string, TicketInfo> = {
   },
   kandatsu: {
     season: "current",
-    adultMin: 5800,
+    adultMin: 4400,
     adultMax: 6800,
     ageNote: "こども＝小学生、未就学児は無料",
     rows: [
@@ -827,6 +868,7 @@ export const tickets: Record<string, TicketInfo> = {
         label: "オープニング1日券（12/18〜20）",
         adult: "3,800円",
         child: "2,300円",
+        until: "2026-12-20",
       },
     ],
     deals: [],
@@ -963,6 +1005,7 @@ export const tickets: Record<string, TicketInfo> = {
         label: "シーズンイン割引1日券（12/18〜25）",
         adult: "5,500円",
         child: "2,800円",
+        until: "2026-12-25",
       },
     ],
     notes: ["シニア7,100円", "ICカード保証金1,000円（返却で返金）"],
@@ -1039,7 +1082,7 @@ export const tickets: Record<string, TicketInfo> = {
   },
   yunomaru: {
     season: "current",
-    adultMin: 5600,
+    adultMin: 4500,
     adultMax: 5600,
     ageNote:
       "こども＝小学生以下（3歳以下は無料）、シニア（60歳以上）・中高生4,600円",
@@ -1056,23 +1099,29 @@ export const tickets: Record<string, TicketInfo> = {
     },
   },
   suginohara: {
-    season: "previous",
-    adultMin: 8000,
-    adultMax: 8000,
+    season: "current",
+    adultMin: 9000,
+    adultMax: 9000,
     ageNote: "小学生まではリフト券無料",
     rows: [
       {
         label: "リフト・ゴンドラ1日券",
+        adult: "9,000円",
+        child: "無料（小学生まで）",
+      },
+      {
+        label: "4時間券（10時から使える）",
         adult: "8,000円",
         child: "無料（小学生まで）",
       },
     ],
-    notes: ["シニア（55歳以上）・中高生は7,400円"],
+    notes: ["シニア（55歳以上）・中高生の1日券は8,400円"],
     deals: [],
     source: {
       label: "公式サイト",
       url: "https://www.princehotels.co.jp/ski/myoko/winter/lift/",
     },
+    checkedAt: "2026-12-25",
   },
   "akakura-kanko": {
     season: "current",
@@ -1136,11 +1185,16 @@ export const tickets: Record<string, TicketInfo> = {
   },
   nozawa: {
     season: "current",
-    adultMin: 5600,
+    adultMin: 6100,
     adultMax: 7800,
     ageNote: "こども＝中学生以下、未就学児は大人1人につき1人無料",
     rows: [
-      { label: "初滑り（〜12/18）", adult: "5,600円", child: "3,400円" },
+      {
+        label: "初滑り（〜12/18）",
+        adult: "5,600円",
+        child: "3,400円",
+        until: "2026-12-18",
+      },
       { label: "通常（12/19〜3/28）", adult: "7,800円", child: "4,700円" },
       { label: "春山（3/29〜）", adult: "6,100円", child: "3,600円" },
     ],
@@ -1200,10 +1254,13 @@ export const tickets: Record<string, TicketInfo> = {
   },
   "chateraise-nobeyama": {
     season: "current",
-    adultMin: 5300,
+    adultMin: 3300,
     adultMax: 5300,
     ageNote: "大人＝高校生〜59歳、こども＝小中学生、シニア（60歳以上）4,300円",
-    rows: [{ label: "1日券", adult: "5,300円", child: "3,800円" }],
+    rows: [
+      { label: "1日券", adult: "5,300円（Web 5,200円）", child: "3,800円" },
+      { label: "春スキー（3/23〜）", adult: "3,300円", child: "2,300円" },
+    ],
     deals: [
       {
         title: "早割リフト1日券（野辺山・小海共通）",
@@ -1218,8 +1275,9 @@ export const tickets: Record<string, TicketInfo> = {
     },
     source: {
       label: "公式サイト",
-      url: "https://nobeyama.chateraiseski.jp/news/2851.html",
+      url: "https://nobeyama.chateraiseski.jp/fee/lift/",
     },
+    checkedAt: "2026-12-25",
   },
   "chateraise-koumi": {
     season: "current",
@@ -1227,8 +1285,14 @@ export const tickets: Record<string, TicketInfo> = {
     adultMax: 5300,
     ageNote: "大人＝高校生〜59歳、こども＝小中学生、シニア（60歳以上）4,300円",
     rows: [
-      { label: "初滑り（〜12/25）", adult: "3,300円", child: "2,300円" },
+      {
+        label: "初滑り（〜12/25）",
+        adult: "3,300円",
+        child: "2,300円",
+        until: "2026-12-25",
+      },
       { label: "1日券", adult: "5,300円（Web 5,200円）", child: "3,800円" },
+      { label: "春スキー（3/15〜）", adult: "3,300円", child: "2,300円" },
     ],
     notes: [
       "平日は住んでいる都県ごとの曜日に500円引き（東京・千葉は水曜、神奈川・埼玉は火曜）",
@@ -1652,7 +1716,12 @@ export const tickets: Record<string, TicketInfo> = {
         adult: "5,100円",
         child: "3,000円",
       },
-      { label: "初滑り1日券（〜12/11）", adult: "4,200円", child: "2,000円" },
+      {
+        label: "初滑り1日券（〜12/11）",
+        adult: "4,200円",
+        child: "2,000円",
+        until: "2026-12-11",
+      },
     ],
     notes: [
       "パインビークエリアとは別料金（乗り換え不可）",
@@ -1701,7 +1770,7 @@ export const tickets: Record<string, TicketInfo> = {
   },
   sanosaka: {
     season: "current",
-    adultMin: 5300,
+    adultMin: 5700,
     adultMax: 5700,
     ageNote:
       "大人＝中学生以上、こども＝小学生、未就学児は無料（リフト券は必要）",
@@ -1723,7 +1792,11 @@ export const tickets: Record<string, TicketInfo> = {
 };
 
 export function getTickets(id: string): TicketInfo | undefined {
-  return tickets[id];
+  const t = tickets[id];
+  if (!t) return undefined;
+  // 期間の終わった初滑り料金などは出さない
+  const today = todayInTokyo();
+  return { ...t, rows: t.rows.filter((r) => !r.until || r.until >= today) };
 }
 
 export const SEASON_NOTE: Record<TicketInfo["season"], string | null> = {
