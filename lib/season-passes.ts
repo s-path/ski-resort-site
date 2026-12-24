@@ -108,16 +108,17 @@ export const SEASON_PASSES: SeasonPass[] = [
     id: "mt3",
     name: "Mt.3パス（焼額山・奥志賀高原・斑尾全山共通シーズン券）",
     summary:
-      "志賀高原の焼額山・奥志賀高原と斑尾高原の3つで使えるシーズン券。パウダーやツリーランが好きな人向けです。",
+      "志賀高原の焼額山・奥志賀高原と、斑尾全山（斑尾高原・タングラム）で使えるシーズン券。パウダーやツリーランが好きな人向けです。",
     status: "on-sale",
-    statusLabel: "1/31まで販売",
+    statusLabel: "販売中",
     prices: [
       { label: "おとな", price: "95,000円" },
       { label: "中高生・シニア", price: "85,000円" },
       { label: "こども（小学生）", price: "45,000円" },
     ],
     points: [
-      "通常料金の販売は12/1〜1/31（11/30までの早割は終了）",
+      "いまは通常料金（11/30までの早割は終了）",
+      "シニアは60歳以上、中高生は13〜18歳",
       "中高生・シニアは引換えのときに年齢の確認があります",
     ],
     targets: [
@@ -132,11 +133,12 @@ export const SEASON_PASSES: SeasonPass[] = [
         pref: "長野",
       },
       { name: "斑尾高原スキー場", resortId: "madarao", pref: "長野" },
+      { name: "タングラムスキーサーカス", resortId: "tangram", pref: "長野" },
     ],
     unlimitedYen: 95000,
     source: {
-      label: "公式サイト（志賀高原プリンスホテル「Mt.3パス 販売開始」）",
-      url: "https://www.princehotels.co.jp/ski/shiga/informations/mt3pass_251001bk",
+      label: "公式サイト（志賀高原 焼額山スキー場「Mt.3 PASS」）",
+      url: "https://www.princehotels.co.jp/ski/shiga/winter/mt-3pass/",
     },
     buy: {
       label: "公式サイトで見る",

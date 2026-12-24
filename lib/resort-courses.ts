@@ -2516,7 +2516,7 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     ],
     source: {
       label: "あだたら高原スキー場 公式サイト",
-      url: "https://www.adatara-resort.com/ski/gelande.html",
+      url: "https://www.adatara-resort.com/ski/guide/index.html",
     },
     checkedAt: "2026-12-13",
   },

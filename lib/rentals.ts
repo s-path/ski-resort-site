@@ -2,7 +2,7 @@
  * スキー場の現地レンタル料金（大人・こどもの1日、スキーまたはスノーボードのセット）。
  * 公式サイトで確認できたスキー場だけを載せる。2025-26の料金のままのものは season で区別する。
  */
-export const RENTAL_CHECKED_AT = "2026-12-10";
+export const RENTAL_CHECKED_AT = "2026-12-25";
 
 export type RentalSeason = "current" | "previous";
 
@@ -13,6 +13,8 @@ export type Rental = {
   childSet?: number;
   /** ウェア上下（大人1日） */
   wear?: number;
+  /** セットとウェアをまとめた割安のセットの料金（大人1日） */
+  bundle?: number;
   /** セットにウェアが含まれる */
   wearIncluded?: boolean;
   /** 「〜」付きの料金（いちばん安いプランの料金） */
@@ -25,44 +27,48 @@ export type Rental = {
 export const RENTALS: Rental[] = [
   {
     resortId: "karuizawa-prince",
-    adultSet: 7000,
-    childSet: 6000,
-    wear: 5000,
-    note: "事前Web決済なら500円引き（セット6,500円・ウェア4,500円）",
+    adultSet: 7500,
+    childSet: 6500,
+    wear: 5500,
+    note: "事前Web決済なら300円引き（セット7,200円・ウェア5,200円）。グローブ・ゴーグル・帽子の貸し出しなし",
     season: "current",
     source: "https://www.princehotels.co.jp/ski/karuizawa/winter/info/",
   },
   {
     resortId: "naeba",
-    adultSet: 6500,
-    childSet: 5000,
-    note: "5時間・16時以降の料金もあり",
-    season: "previous",
+    adultSet: 7500,
+    childSet: 6000,
+    wear: 5500,
+    note: "5時間・16時以降の料金もあり。グローブ・帽子・ゴーグルの貸し出しなし",
+    season: "current",
     source: "https://www.princehotels.co.jp/ski/naeba/winter/info/",
   },
   {
     resortId: "kagura",
-    adultSet: 10000,
-    childSet: 6000,
-    wearIncluded: true,
-    note: "ウェア上下込みのセット。グローブ・ゴーグル・帽子の貸し出しなし",
-    season: "previous",
+    adultSet: 7000,
+    childSet: 5000,
+    wear: 6000,
+    bundle: 12000,
+    note: "ウェア込みのセットは大人12,000円・こども8,000円。グローブ・ゴーグル・帽子の貸し出しなし",
+    season: "current",
     source: "https://www.princehotels.co.jp/ski/kagura/winter/info/",
   },
   {
     resortId: "suginohara",
-    adultSet: 5500,
-    childSet: 4000,
-    note: "4時間4,500円。こども料金はシニア（55歳以上）と同じ",
-    season: "previous",
+    adultSet: 7700,
+    childSet: 5000,
+    wear: 6000,
+    note: "半日は大人6,200円・こども4,000円。ゴーグル・グローブは販売のみ",
+    season: "current",
     source: "https://www.princehotels.co.jp/ski/myoko/winter/info/",
   },
   {
     resortId: "muikamachi-hakkaisan",
     adultSet: 5500,
     childSet: 4000,
+    wear: 5500,
     note: "ゴーグル・手袋の貸し出しなし（販売あり）",
-    season: "previous",
+    season: "current",
     source: "https://www.princehotels.co.jp/ski/hakkaisan/winter/info/",
   },
   {
@@ -88,6 +94,7 @@ export const RENTALS: Rental[] = [
     adultSet: 5500,
     childSet: 3500,
     wear: 5200,
+    bundle: 9700,
     note: "ウェア付きセットは大人9,700円・こども6,000円",
     season: "current",
     source: "https://www.yuzawakogen.com/winter/rental/",
@@ -118,9 +125,10 @@ export const rentalYenOrDash = (n: number | undefined, from?: boolean) =>
 export const wearPriceText = (r: Rental) =>
   r.wearIncluded ? "込み" : rentalYenOrDash(r.wear, r.from);
 
-/** 「セット＋ウェア」を両方借りたときの大人1日の合計 */
+/** 「セット＋ウェア」を両方借りたときの大人1日の合計（まとめたセットがあればその料金） */
 export function fullSetPrice(r: Rental) {
   if (r.wearIncluded) return r.adultSet;
+  if (r.bundle !== undefined) return r.bundle;
   if (r.wear === undefined) return undefined;
   return r.adultSet + r.wear;
 }

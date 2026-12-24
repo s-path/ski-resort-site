@@ -150,7 +150,7 @@ export default function RentalPage() {
         </table>
       </div>
       <p className="-mt-4 text-xs leading-relaxed text-sub">
-        セット＝スキー（板・ブーツ・ストック）またはスノーボード（板・ブーツ）の大人1日料金。「昨季」は2025-26シーズンの料金で、今季の料金が出たら更新します。
+        セット＝スキー（板・ブーツ・ストック）またはスノーボード（板・ブーツ）の大人1日料金（今季の料金）。
         {formatShortDate(RENTAL_CHECKED_AT)}
         確認。出典：
         {rows.map(({ resort: r, rental: x }, i) => (

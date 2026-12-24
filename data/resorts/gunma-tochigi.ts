@@ -61,7 +61,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     // 12/25（金）オープン（公式 hodaigi.jp トップ「12月25日(金)～オープンいたします」。2026-12-22 夜に確認）
     openingDate: "2026-12-25",
     url: "https://hodaigi.jp/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-25",
     stats: [
       { label: "コース数", value: "16" },
       { label: "リフト数", value: "7" },

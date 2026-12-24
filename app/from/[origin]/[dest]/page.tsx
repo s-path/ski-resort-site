@@ -221,7 +221,7 @@ export default async function FromRoutePage({ params }: Params) {
             </li>
           ))}
         </ul>
-        <p className="text-xs text-sub">2026年12月10日にNEXCOの発表で確認</p>
+        <p className="text-xs text-sub">2026年12月25日にNEXCOの発表で確認</p>
       </Panel>
 
       <Panel icon="train" title="車がないときは">
