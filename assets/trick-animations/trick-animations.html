@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技のアニメーション</title>
+<style>
+  :root { --navy:#0f2347; --sub:#5b6b86; --line:#e3e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color:var(--navy); background:#f7f9fc; }
+  main { max-width:1000px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  .lead { font-size:13px; color:var(--sub); margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .stage { background:#fff; border-bottom:1px solid var(--line); cursor:pointer; position:relative; }
+  .stage svg { display:block; width:100%; height:auto; }
+  .paused::after { content:"一時停止中（タップで再生）"; position:absolute; right:8px; top:8px; font-size:10px; background:#0f2347cc; color:#fff; padding:2px 8px; border-radius:99px; }
+  .body { padding:12px 14px 14px; }
+  .name { font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; }
+  .lv { font-size:10px; font-weight:700; padding:1px 7px; border-radius:99px; background:#dcfce7; color:#14532d; }
+  .lv.mid { background:#fef9c3; color:#713f12; }
+  .en { font-size:11px; color:var(--sub); margin-top:2px; }
+  .desc { font-size:13px; line-height:1.6; margin:8px 0 0; }
+  h2 { font-size:16px; margin:28px 0 2px; }
+  .legend { font-size:12px; color:var(--sub); margin-top:18px; line-height:1.7; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:-1px; margin-right:3px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>技のアニメーション</h1>
+  <p class="lead">グラブの点線の丸は、手でつかむ場所。絵をタップすると止まります。</p>
+  <div class="grid"><div class="card"><div class="stage" data-trick="fs180" data-style="shell" data-name="フロントサイド180" data-box="-132 -158 264 176"></div><div class="body"><div class="name">フロントサイド180 <span class="lv">初級</span></div><div class="en">Frontside 180</div><p class="desc">お腹側へ半回転して、逆向き（スイッチ）で着地する。</p></div></div><div class="card"><div class="stage" data-trick="nosepress" data-style="shell" data-name="ノーズプレス" data-box="-132 -158 264 176"></div><div class="body"><div class="name">ノーズプレス <span class="lv">初級</span></div><div class="en">Nose press</div><p class="desc">体重を前足に乗せてテールを浮かせ、ノーズだけで滑る。</p></div></div><div class="card"><div class="stage" data-trick="indy" data-style="shell" data-name="インディ" data-box="-132 -158 264 176"></div><div class="body"><div class="name">インディ <span class="lv">初級</span></div><div class="en">Indy</div><p class="desc">後ろの手で、両足の間のつま先側のエッジをつかむ。</p></div></div><div class="card"><div class="stage" data-trick="mute" data-style="shell" data-name="ミュート" data-box="-132 -158 264 176"></div><div class="body"><div class="name">ミュート <span class="lv">初級</span></div><div class="en">Mute</div><p class="desc">前の手で、両足の間のつま先側のエッジをつかむ。</p></div></div><div class="card"><div class="stage" data-trick="nosegrab" data-style="shell" data-name="ノーズグラブ" data-box="-132 -158 264 176"></div><div class="body"><div class="name">ノーズグラブ <span class="lv mid">中級</span></div><div class="en">Nose grab</div><p class="desc">前の手でノーズをつかむ。</p></div></div><div class="card"><div class="stage" data-trick="tailgrab" data-style="shell" data-name="テールグラブ" data-box="-132 -158 264 176"></div><div class="body"><div class="name">テールグラブ <span class="lv mid">中級</span></div><div class="en">Tail grab</div><p class="desc">後ろの手でテールをつかむ。</p></div></div></div>
+</main>
+<script>
+(() => {
+  const P = Math.PI / 180;
+
+  // 立った姿勢（ボード基準の座標。x=ノーズ方向、y=上、z=お腹・つま先側）
+  const STAND = {
+    tw:[0,0,0], // 上半身：[ひねり, 右肩の下げ, -]。1 で右肩が前へ入る／下がる
+    footF:[22,0,0], footB:[-22,0,0], kneeF:[20,26,7], kneeB:[-18,26,7], hip:[0,50,0],
+    neck:[2,84,0], head:[3,98,1], elbowF:[27,63,4], handF:[33.5,45,10], elbowB:[-23,63,4], handB:[-29.5,45,10],
+  };
+  const CROUCH = {
+    kneeF:[24,22,13], kneeB:[-20,22,13], hip:[0,38,0], neck:[8,70,5], head:[10,83,6],
+    elbowF:[30,58,6], handF:[40,46,7], elbowB:[-18,58,6], handB:[-30,46,7],
+  };
+  const SPREAD = { // 空中：ひじから引き上げる。手はひじより下（万歳はしない）
+    elbowF:[32,77,5], handF:[37,63,13], elbowB:[-28,77,5], handB:[-33,63,13],
+  };
+  const WIND = { // 180の踏み切り前：かがんで、左腕を体の真ん中へ寄せてためる
+    ...CROUCH, elbowF:[27,57,9], handF:[27,46,12],
+  };
+  const SPIN_ARMS = { // 180：左ひじは左後ろへ引き上げる。右ひじは抑えめ
+    elbowF:[23,76,-17], handF:[29,64,-14], elbowB:[-26,69,5], handB:[-31,55,12], tw:[0.6,0,0],
+  };
+  const TUCK = { // インディ：ひざを引きつけて後ろの手でつま先側をつかむ
+    kneeF:[26,32,18], kneeB:[-14,32,18], hip:[0,30,-2], neck:[2,60,7], head:[5,73,9],
+    elbowF:[32,72,6], handF:[37,58,14], elbowB:[-12,20,16], handB:[-4,2,13], tw:[1,1,0],
+  };
+  const PRESS = { // ノーズプレス（ボードの傾きと合わせて前に乗る）
+    kneeF:[26,24,9], kneeB:[-14,30,5], hip:[8,48,0], neck:[14,82,1], head:[16,95,2],
+    elbowF:[30,70,6], handF:[42,64,8], elbowB:[-4,72,8], handB:[-15,64,9], tw:[1,0,0],
+  };
+  const pose = (o) => ({ ...STAND, ...o });
+
+  // キーフレーム: t(秒), 姿勢, ボード {air:高さ, spin:回転(度), press:傾き(度)}
+  const TRICKS = {
+    fs180: { dur: 4.8, mark: null, keys: [
+      [0.0, STAND, {air:0, spin:0}],
+      [0.35, pose({...WIND, tw:[-0.55,0,0]}), {air:0, spin:0}], // かがむ：左肩を少し閉じてためる
+      [0.47, pose({...WIND, tw:[0.15,0,0]}), {air:1, spin:6, press:15}],
+      [0.57, pose({tw:[0.9,0,0]}), {air:13, spin:22, press:12}], // 跳ぶ瞬間：肩を回る向きへ少し開く
+      [0.95, pose(SPIN_ARMS), {air:38, spin:100}],
+      [1.35, pose(SPIN_ARMS), {air:12, spin:170}],
+      [1.5, pose(CROUCH), {air:0, spin:180}],
+      [1.9, STAND, {air:0, spin:180}],
+      [2.4, STAND, {air:0, spin:180}],
+      [2.75, pose({...WIND, tw:[-0.55,0,0]}), {air:0, spin:180}],
+      [2.87, pose({...WIND, tw:[0.15,0,0]}), {air:1, spin:186, press:-15}],
+      [2.97, pose({tw:[0.9,0,0]}), {air:13, spin:202, press:-12}],
+      [3.35, pose(SPIN_ARMS), {air:38, spin:280}],
+      [3.75, pose(SPIN_ARMS), {air:12, spin:350}],
+      [3.9, pose(CROUCH), {air:0, spin:360}],
+      [4.3, STAND, {air:0, spin:360}],
+      [4.8, STAND, {air:0, spin:360}],
+    ]},
+    nosepress: { dur: 4.3, mark: null, keys: [
+      [0.0, STAND, {press:0}],
+      [0.5, STAND, {press:0}],
+      [1.0, pose(PRESS), {press:-13}],
+      [2.2, pose(PRESS), {press:-13}],
+      [2.4, pose(PRESS), {press:-18}],                       // ノーズに乗り込んで、しならせる
+      [2.52, pose({...PRESS, tw:[0.5,0,0]}), {air:5, press:-12}],  // ノーズを弾いて浮く
+      [2.72, pose({tw:[0,0,0], elbowF:[30,68,6], handF:[35,53,11], elbowB:[-26,68,6], handB:[-31,53,11]}), {air:12, press:-3}],
+      [2.95, STAND, {air:4, press:0}],
+      [3.05, pose(CROUCH), {air:0, press:0}],                // フラットに着地
+      [3.5, STAND, {press:0}],
+      [4.3, STAND, {press:0}],
+    ]},
+    indy: { dur: 3.2, mark: [-4,0,13], keys: [
+      [0.0, STAND, {air:0}],
+      [0.35, pose(CROUCH), {air:0}],
+      [0.47, pose(CROUCH), {air:1, press:15}],
+      [0.58, pose(SPREAD), {air:16, press:12}],
+      [0.85, pose(TUCK), {air:40}],
+      [1.45, pose(TUCK), {air:42}],
+      [1.75, pose(SPREAD), {air:16}],
+      [1.95, pose(CROUCH), {air:0}],
+      [2.4, STAND, {air:0}],
+      [3.2, STAND, {air:0}],
+    ]},
+  };
+
+  // グラブ：インディと同じ「オーリー→ひざを引きつける→つかむ→着地」。つかむ手・場所・見る向きだけ変える
+  const FREE_B = { elbowB:[-28,72,6], handB:[-33,58,14] }; // つかまない右腕
+  const grab = ({ tuck, mark, hand, view = 0, airPress = 0 }) => {
+    const T = pose({ ...TUCK, ...tuck }), sp = { spin: view };
+    return { dur: 3.2, mark, hand, keys: [
+      [0.0, STAND, { air: 0, ...sp }],
+      [0.35, pose(CROUCH), { air: 0, ...sp }],
+      [0.47, pose(CROUCH), { air: 1, press: 15, ...sp }],
+      [0.58, pose(SPREAD), { air: 16, press: 12, ...sp }],
+      [0.85, T, { air: 40, press: airPress, ...sp }],
+      [1.45, T, { air: 42, press: airPress, ...sp }],
+      [1.75, pose(SPREAD), { air: 16, ...sp }],
+      [1.95, pose(CROUCH), { air: 0, ...sp }],
+      [2.4, STAND, { air: 0, ...sp }],
+      [3.2, STAND, { air: 0, ...sp }],
+    ] };
+  };
+  Object.assign(TRICKS, {
+    // ミュート：前の手で、両足の間のつま先側
+    mute: grab({ hand: "F", mark: [4, 0, 13], tuck: { kneeB:[-22,32,18], neck:[4,60,7], head:[6,73,9], elbowF:[14,20,16], handF:[4,2,13], ...FREE_B, tw:[-1,-1,0] } }),
+    // メランコリー：前の手で、両足の間のかかと側（背中側から見る）
+    melan: grab({ hand: "F", mark: [4, 0, -13], view: 180, tuck: { kneeB:[-22,32,18], hip:[0,31,-3], neck:[4,62,2], head:[6,75,4], elbowF:[17,24,-13], handF:[4,2,-13], ...FREE_B, tw:[0.5,-1,0] } }),
+    // ステールフィッシュ：後ろの手を足の後ろから回して、両足の間のかかと側（背中側から見る）
+    stalefish: grab({ hand: "B", mark: [-4, 0, -13], view: 180, tuck: { kneeB:[-22,32,18], hip:[0,31,-3], neck:[0,62,2], head:[3,75,4], elbowB:[-17,24,-13], handB:[-4,2,-13], tw:[-0.5,1,0] } }),
+    // ノーズグラブ：前の手でノーズ。後ろ足を伸ばして、板を大きく斜めにする（ノーズが上）
+    nosegrab: grab({ hand: "F", mark: [57, 0, 2], airPress: 24, tuck: { hip:[12,37,0], kneeF:[35,31,16], kneeB:[-6,20,5], neck:[19,65,7], head:[22,78,9], elbowF:[43,33,10], handF:[56,5,3], ...FREE_B, tw:[-0.7,-0.8,0] } }),
+    // テールグラブ：後ろの手でテール。前足を伸ばして、板を大きく斜めにする（テールが上）
+    tailgrab: grab({ hand: "B", mark: [-57, 0, 2], airPress: -24, tuck: { hip:[-12,37,0], kneeF:[6,20,5], kneeB:[-35,31,16], neck:[-17,65,7], head:[-14,78,9], elbowB:[-43,33,10], handB:[-56,5,3], tw:[0.7,0.8,0] } }),
+  });
+
+  const ease = (u) => u * u * (3 - 2 * u);
+  const lerp = (a, b, u) => a + (b - a) * u;
+  const lerp3 = (a, b, u) => [lerp(a[0],b[0],u), lerp(a[1],b[1],u), lerp(a[2],b[2],u)];
+
+  function sample(tr, t) {
+    const k = tr.keys;
+    let i = 0;
+    while (i < k.length - 2 && t > k[i + 1][0]) i++;
+    const [t0, p0, b0] = k[i], [t1, p1, b1] = k[i + 1];
+    const u = ease(Math.min(1, Math.max(0, (t - t0) / (t1 - t0 || 1))));
+    const joints = {};
+    for (const j in STAND) joints[j] = lerp3(p0[j], p1[j], u);
+    const g = (o, key) => o[key] ?? 0;
+    return { joints, air: lerp(g(b0,"air"), g(b1,"air"), u), spin: lerp(g(b0,"spin"), g(b1,"spin"), u), press: lerp(g(b0,"press"), g(b1,"press"), u) };
+  }
+
+  // ボード基準 → 世界 → 画面
+  function makeXf(s, PITCH, dx = 0, scale = 1) {
+    const a = s.press * P, c = Math.cos(a), sn = Math.sin(a);
+    const r = s.spin * P, cr = Math.cos(r), sr = Math.sin(r);
+    return ([x, y, z]) => {
+      // ノーズ（x=60）を支点に傾ける
+      const pv = s.press > 0 ? -30 : 30;
+      let X = pv + (x - pv) * c - y * sn, Y = (x - pv) * sn + y * c, Z = z;
+      // 縦の軸で回す（お腹側＝+z がノーズ側へ向かう向き＝フロントサイド）
+      const X2 = X * cr + Z * sr, Z2 = -X * sr + Z * cr;
+      Y += s.air;
+      return { x: (X2 + dx) * scale, y: (-Y * Math.cos(PITCH) + Z2 * Math.sin(PITCH)) * scale, d: Z2 * Math.cos(PITCH) + Y * Math.sin(PITCH), z: Z2 };
+    };
+  }
+
+  function boardOutline() {
+    const pts = [];
+    for (let i = 1; i < 12; i++) pts.push([-48 + i * 8, 0, -12]);
+    for (let i = 0; i <= 8; i++) { const a = (-90 + i * 22.5) * P; pts.push([48 + 12 * Math.cos(a), 0, 12 * Math.sin(a)]); }
+    for (let i = 1; i < 12; i++) pts.push([48 - i * 8, 0, 12]);
+    for (let i = 0; i <= 8; i++) { const a = (90 + i * 22.5) * P; pts.push([-48 + 12 * Math.cos(a), 0, 12 * Math.sin(a)]); }
+    return pts;
+  }
+  const BOARD = boardOutline();
+  const NOSE = BOARD.slice(13, 18);
+
+  const SEG = [
+    ["footF","kneeF"],["kneeF","hip"],["footB","kneeB"],["kneeB","hip"],["hip","neck"],
+    ["neck","elbowF"],["elbowF","handF"],["neck","elbowB"],["elbowB","handB"],
+  ];
+
+  const STYLES = {
+    line:  { pitch: 24, label: "線画" },
+    picto: { pitch: 12, label: "ピクトグラム" },
+    ghost: { pitch: 20, label: "残像" },
+    top:   { pitch: 90, label: "真上から" },
+    solid: { pitch: 16, label: "塗りの人型" },
+    human: { pitch: 16, label: "人に近い形" },
+    wear: { pitch: 16, label: "ウエア" },
+    shell: { pitch: 16, label: "シェル" },
+  };
+  const G = "#6b7280", G2 = "#c3c8d0", G3 = "#374151";
+
+  // 太さのある塗りの人型。重なるところは白い隙間で区切る
+  function solidFigure(tr, t, o) {
+    const s = sample(tr, t);
+    const xf = makeXf(s, STYLES.solid.pitch * P, o.dx || 0, 1);
+    const J = {}; for (const j in s.joints) J[j] = xf(s.joints[j]);
+    const C = "#6b7280", hipD = J.hip.d;
+    const cap = (a, b, w) => `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke-width="${w}" stroke-linecap="round"/>`;
+    // 部品：[奥行き, svg(色を差し込む)]
+    const items = [];
+    const limb = (a, b, c, w1, w2) => {
+      const d = (J[a].d + J[b].d + J[c].d) / 3;
+      items.push([d, (col, extra) => cap(J[a], J[b], w1 + extra).replace("<line", `<line stroke="${col}"`) + cap(J[b], J[c], w2 + extra).replace("<line", `<line stroke="${col}"`)]);
+    };
+    limb("footF", "kneeF", "hip", 15, 17);
+    limb("footB", "kneeB", "hip", 15, 17);
+    limb("neck", "elbowF", "handF", 11, 10);
+    limb("neck", "elbowB", "handB", 11, 10);
+    // 胴（ジャケット）：首から腰へ、すそを少し広げる
+    const n = J.neck, hp = J.hip;
+    const vx = hp.x - n.x, vy = hp.y - n.y, L = Math.hypot(vx, vy) || 1, px = -vy / L, py = vx / L;
+    const pt = (base, k, w) => `${(base.x + vx * k + px * w).toFixed(1)},${(base.y + vy * k + py * w).toFixed(1)}`;
+    const torso = [pt(n, 0.0, -11), pt(n, 0.0, 11), pt(n, 0.12, 15), pt(n, 0.7, 12), pt(n, 1.12, 15), pt(n, 1.12, -15), pt(n, 0.7, -12), pt(n, 0.12, -15)].join(" ");
+    items.push([hipD, (col, extra) => `<polygon points="${torso}" fill="${col}" stroke="${col}" stroke-width="${6 + extra}" stroke-linejoin="round"/>`]);
+    // 奥から順に。白い太線→色の線 の順で描くと、手前の部品の周りに隙間ができる
+    items.sort((a, b) => a[0] - b[0]);
+    let h = `<g opacity="${o.opacity ?? 1}">`;
+    // ボード
+    const bp = BOARD.map(xf).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    h += `<polygon points="${bp}" fill="${C}" stroke="${C}" stroke-width="7" stroke-linejoin="round"/>`;
+    const np = NOSE.map(xf).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    h += `<polyline points="${np}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+    // ブーツ
+    for (const f of ["footF", "footB"]) {
+      const p = J[f], q = xf(s.joints[f].map((v, i) => v + [0, 0, 9][i])), r = xf(s.joints[f].map((v, i) => v + [0, 0, -7][i]));
+      h += `<line x1="${r.x}" y1="${r.y - 3}" x2="${q.x}" y2="${q.y - 3}" stroke="#fff" stroke-width="15" stroke-linecap="round"/>`;
+      h += `<line x1="${r.x}" y1="${r.y - 3}" x2="${q.x}" y2="${q.y - 3}" stroke="${C}" stroke-width="11" stroke-linecap="round"/>`;
+    }
+    for (const [, f] of items) h += f("#fff", 5) + f(C, 0);
+    if (tr.mark) { const m = xf(tr.mark); const on = Math.hypot(J.handB.x - m.x, J.handB.y - m.y) < 8; if (!on) h += `<circle cx="${m.x}" cy="${m.y}" r="7" fill="none" stroke="${C}" stroke-width="2.5" stroke-dasharray="3"/>`; }
+    // 頭（首とは離して描く）
+    const hd = J.head, dx = hd.x - n.x, dy = hd.y - n.y, dl = Math.hypot(dx, dy) || 1;
+    const hx = hd.x + dx / dl * 5, hy = hd.y + dy / dl * 5;
+    h += `<circle cx="${hx}" cy="${hy}" r="13" fill="${C}" stroke="#fff" stroke-width="4" paint-order="stroke"/>`;
+    // ゴーグル：お腹側を向いているときだけ
+    const f = xf(s.joints.head.map((v, i) => v + [4, 6, 11][i]));
+    if (f.d > J.head.d + 3) h += `<line x1="${f.x - 5}" y1="${f.y}" x2="${f.x + 5}" y2="${f.y}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`;
+    return h + "</g>";
+  }
+
+  // 人の体に近い塗りの人型：肩幅・腰幅があり、手足は付け根が太く先が細い。頭・首・胴はひとつながり
+  function humanFigure(tr, t) {
+    const s = sample(tr, t), jt = s.joints;
+    const xf = makeXf(s, STYLES.human.pitch * P, 0, 1);
+    const C = "#6b7280";
+    const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const norm = (v) => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+    const up = norm(sub(jt.neck, jt.hip));
+    const dot = up[0];
+    const ax = norm([1 - up[0] * dot, -up[1] * dot, -up[2] * dot]); // 肩の線（ボードの向きに沿う）
+    const P3 = {
+      shF: add(add(jt.neck, up, -4), ax, 12), shB: add(add(jt.neck, up, -4), ax, -12),
+      hpF: add(add(jt.hip, up, 3), ax, 8), hpB: add(add(jt.hip, up, 3), ax, -8),
+      wF: add(add(jt.hip, up, 14), ax, 9.5), wB: add(add(jt.hip, up, 14), ax, -9.5),
+      anF: add(jt.footF, norm(sub(jt.kneeF, jt.footF)), 12), anB: add(jt.footB, norm(sub(jt.kneeB, jt.footB)), 12),
+      headC: add(jt.neck, norm(sub(jt.head, jt.neck)), 16),
+    };
+    for (const f of ["F", "B"]) {
+      const ft = jt["foot" + f];
+      P3["top" + f] = add(ft, [0, 5, 0]); P3["heel" + f] = add(ft, [0, 4, -6]); P3["toe" + f] = add(ft, [0, 3.5, 10]);
+    }
+    const J = {}; for (const j in jt) J[j] = xf(jt[j]); for (const j in P3) J[j] = xf(P3[j]);
+    // 部品の形
+    const circ = (p, r) => ({ k: "c", p, r });
+    const taper = (a, b, ra, rb) => {
+      const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+      return [circ(a, ra), circ(b, rb), { k: "p", pts: [[a.x + nx * ra, a.y + ny * ra], [b.x + nx * rb, b.y + ny * rb], [b.x - nx * rb, b.y - ny * rb], [a.x - nx * ra, a.y - ny * ra]], r: 0 }];
+    };
+    const poly = (ps, r) => ({ k: "p", pts: ps.map((p) => [p.x, p.y]), r });
+    const paint = (prims, col, extra) => prims.map((q) => q.k === "c"
+      ? `<circle cx="${q.p.x.toFixed(1)}" cy="${q.p.y.toFixed(1)}" r="${q.r + extra}" fill="${col}"/>`
+      : `<polygon points="${q.pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="${col}" stroke="${col}" stroke-width="${2 * (q.r + extra)}" stroke-linejoin="round"/>`).join("");
+    const leg = (f) => [
+      ...taper(J["hp" + f], J["knee" + f], 9.5, 8), ...taper(J["knee" + f], J["an" + f], 8, 6.5),
+      ...taper(J["an" + f], J["top" + f], 7, 7.5), ...taper(J["heel" + f], J["toe" + f], 5.5, 6),
+    ];
+    const arm = (f) => [
+      ...taper(J["sh" + f], J["elbow" + f], 6.5, 5.5), ...taper(J["elbow" + f], J["hand" + f], 5.5, 4.5), circ(J["hand" + f], 5.5),
+    ];
+    const body = [
+      poly([J.shF, J.shB, J.wB, J.hpB, J.hpF, J.wF], 6.5),
+      ...taper(J.neck, J.headC, 5, 5), circ(J.headC, 10.5),
+    ];
+    const zOf = (...k) => k.reduce((a, n) => a + J[n].z, 0) / k.length;
+    const legs = [[zOf("hpF", "kneeF", "footF"), leg("F")], [zOf("hpB", "kneeB", "footB"), leg("B")]].sort((a, b) => a[0] - b[0]);
+    const upper = [[zOf("neck", "hip"), body], [zOf("shF", "elbowF", "handF"), arm("F")], [zOf("shB", "elbowB", "handB"), arm("B")]].sort((a, b) => a[0] - b[0]);
+    let h = "";
+    const bp = BOARD.map(xf).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    h += `<polygon points="${bp}" fill="${C}" stroke="${C}" stroke-width="6" stroke-linejoin="round"/>`;
+    const np = NOSE.map(xf).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    h += `<polyline points="${np}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+    for (const [, prims] of [...legs, ...upper]) h += paint(prims, "#fff", 2.2) + paint(prims, C, 0);
+    if (tr.mark) { const m = xf(tr.mark), gh = J["hand" + (tr.hand || "B")]; if (Math.hypot(gh.x - m.x, gh.y - m.y) >= 9) h += `<circle cx="${m.x}" cy="${m.y}" r="7" fill="none" stroke="${C}" stroke-width="2.5" stroke-dasharray="3"/>`; }
+    // ゴーグル：顔がこちらを向いているときだけ
+    const g1 = xf(add(P3.headC, [-4, 2, 9.5])), g2 = xf(add(P3.headC, [7, 2, 8]));
+    if ((g1.z + g2.z) / 2 > J.headC.z + 2) h += `<line x1="${g1.x}" y1="${g1.y}" x2="${g2.x}" y2="${g2.y}" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>`;
+    return h;
+  }
+
+  // 人の体に近い塗りの人型：肩幅・腰幅があり、手足は付け根が太く先が細い。頭・首・胴はひとつながり
+  function wearFigure(tr, t) {
+    const s = sample(tr, t), jt = s.joints;
+    const xf = makeXf(s, STYLES.wear.pitch * P, 0, 1);
+    const C = "#6b7280", PANTS = "#6b7280", DARK = "#4b5563";
+    const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const norm = (v) => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+    const up = norm(sub(jt.neck, jt.hip));
+    const dot = up[0];
+    const ax = norm([1 - up[0] * dot, -up[1] * dot, -up[2] * dot]); // 肩の線（ボードの向きに沿う）
+    const P3 = {
+      shF: add(add(jt.neck, up, -6), ax, 12), shB: add(add(jt.neck, up, -6), ax, -12),
+      hpF: add(add(jt.hip, up, 3), ax, 8), hpB: add(add(jt.hip, up, 3), ax, -8),
+      hemF: add(add(jt.hip, up, -9), ax, 13.5), hemB: add(add(jt.hip, up, -9), ax, -13.5),
+      colF: add(add(add(jt.neck, up, 1), ax, 4.5), [0, 0, 3]), colB: add(add(add(jt.neck, up, 1), ax, -4.5), [0, 0, 3]),
+      armF: add(add(jt.neck, up, -8.5), ax, 13), armB: add(add(jt.neck, up, -8.5), ax, -13),
+      chest: add(jt.neck, up, -13),
+      col: add(jt.neck, up, 1), zipT: add(add(jt.neck, up, 6.5), [0, 0, 8.5]), zipB: add(add(jt.hip, up, -13), [0, 0, 7]), mid: add(jt.hip, up, 15),
+      wF: add(add(jt.hip, up, 10), ax, 12.5), wB: add(add(jt.hip, up, 10), ax, -12.5),
+      anF: add(jt.footF, norm(sub(jt.kneeF, jt.footF)), 12), anB: add(jt.footB, norm(sub(jt.kneeB, jt.footB)), 12),
+      headC: add(jt.neck, norm(sub(jt.head, jt.neck)), 18),
+    };
+    for (const f of ["F", "B"]) {
+      const ft = jt["foot" + f];
+      P3["top" + f] = add(ft, [0, 5, 0]); P3["heel" + f] = add(ft, [0, 4, -6]); P3["toe" + f] = add(ft, [0, 3.5, 10]);
+    }
+    const J = {}; for (const j in jt) J[j] = xf(jt[j]); for (const j in P3) J[j] = xf(P3[j]);
+    // 部品の形
+    const circ = (p, r, c) => ({ k: "c", p, r, c });
+    const tint = (prims, c) => prims.map((q) => ({ ...q, c }));
+    const taper = (a, b, ra, rb) => {
+      const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+      return [circ(a, ra), circ(b, rb), { k: "p", pts: [[a.x + nx * ra, a.y + ny * ra], [b.x + nx * rb, b.y + ny * rb], [b.x - nx * rb, b.y - ny * rb], [a.x - nx * ra, a.y - ny * ra]], r: 0 }];
+    };
+    const poly = (ps, r) => ({ k: "p", pts: ps.map((p) => [p.x, p.y]), r });
+    // mode "out"：部品のふち（上着はグレーの線、ほかは白い隙間）／ "fill"：中の色（上着は白）
+    const paint = (prims, mode) => prims.map((q) => {
+      const jk = q.c === "jk";
+      const col = mode === "out" ? (jk ? C : "#fff") : (jk ? "#fff" : q.c || C);
+      const r = q.r + (mode === "out" ? (jk ? 1.5 : 2) : 0);
+      return q.k === "c"
+        ? `<circle cx="${q.p.x.toFixed(1)}" cy="${q.p.y.toFixed(1)}" r="${r}" fill="${col}"/>`
+        : `<polygon points="${q.pts.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="${col}" stroke="${col}" stroke-width="${2 * r}" stroke-linejoin="round"/>`;
+    }).join("");
+    const boot = (f) => tint([...taper(J["an" + f], J["top" + f], 7.5, 8), ...taper(J["heel" + f], J["toe" + f], 6, 6.5)], DARK);
+    const leg = (f) => tint([...taper(J["hp" + f], J["knee" + f], 11, 10.5), ...taper(J["knee" + f], J["an" + f], 10.5, 10)], PANTS);
+    // 上着は胴・そで・えり・フードをまとめてひとつの形にし、外側のふちだけをグレーの線にする。
+    // 体の前に来た腕だけ、二の腕の途中から先に線を足す（肩には線を入れない）
+    const armPts = (f) => {
+      const sh = J["arm" + f], el = J["elbow" + f], hd = J["hand" + f];
+      return { sh, el, hd, m: { x: sh.x + (el.x - sh.x) * 0.62, y: sh.y + (el.y - sh.y) * 0.62 } };
+    };
+    const sleeve = (f) => { const { sh, el, hd } = armPts(f); return tint([...taper(sh, el, 8, 7.5), ...taper(el, hd, 7.5, 7)], "jk"); };
+    const sleeveLower = (f) => { const { m, el, hd } = armPts(f); return tint([...taper(m, el, 7.7, 7.5), ...taper(el, hd, 7.5, 7)], "jk"); };
+    const sleeveUpper = (f) => { const { sh, el } = armPts(f); return tint(taper(sh, el, 8, 7.5), "jk"); };
+    const mitt = (f) => { const { el, hd } = armPts(f); const l = Math.hypot(hd.x - el.x, hd.y - el.y) || 1; return [circ({ x: hd.x + (hd.x - el.x) / l * 5, y: hd.y + (hd.y - el.y) / l * 5 }, 6.5, DARK)]; };
+    const hood = circ(xf(add(add(jt.neck, up, 4), [0, 0, -5])), 10.5, "jk");
+    const chin = tint(taper(J.colF, J.colB, 6.5, 6.5), "jk");
+    const head = [circ(J.headC, 11.5, DARK)];
+    const torso = { ...poly([J.shF, J.shB, J.wB, J.hemB, J.hemF, J.wF], 7), c: "jk" };
+    const zOf = (...k) => k.reduce((a, n) => a + J[n].z, 0) / k.length;
+    const bodyZ = zOf("neck", "hip"), facing = J.zipT.z > J.mid.z;
+    const armsFront = ["F", "B"].filter((f) => zOf("arm" + f, "elbow" + f, "hand" + f) > bodyZ);
+    const armsBack = ["F", "B"].filter((f) => !armsFront.includes(f));
+    const both = (prims) => paint(prims, "out") + paint(prims, "fill");
+    const legs = [boot("F"), boot("B"), ...[[zOf("hpF", "kneeF", "footF"), leg("F")], [zOf("hpB", "kneeB", "footB"), leg("B")]].sort((a, b) => a[0] - b[0]).map((x) => x[1])];
+    let h = "";
+    const bp = BOARD.map(xf).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    h += `<polygon points="${bp}" fill="${C}" stroke="${C}" stroke-width="6" stroke-linejoin="round"/>`;
+    const np = NOSE.map(xf).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    h += `<polyline points="${np}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+    for (const prims of legs) h += both(prims);
+    if (!facing) h += both(head);
+    h += both(facing ? [torso, hood, ...chin, ...sleeve("F"), ...sleeve("B")] : [torso, ...sleeve("F"), ...sleeve("B")]);
+    // 後ろ向き：背中に下りたフード。えりから肩甲骨のあたりまで垂れ、かぶり口の折り返しの線を入れる
+    if (J.zipT.z < J.mid.z - 2) {
+      const B = (k, u) => xf(add(add(add(jt.neck, up, u), ax, k), [0, 0, -8.5]));
+      const shape = [[-9, 7], [9, 7], [11.5, 0], [10, -8], [5.5, -14.5], [0, -16], [-5.5, -14.5], [-10, -8], [-11.5, 0]].map(([k, u]) => B(k, u));
+      h += both([{ ...poly(shape, 2.5), c: "jk" }]);
+      const f1 = B(-7.5, 5), f2 = B(0, -9), f3 = B(7.5, 5);
+      h += `<path d="M${f1.x.toFixed(1)} ${f1.y.toFixed(1)} Q${f2.x.toFixed(1)} ${f2.y.toFixed(1)} ${f3.x.toFixed(1)} ${f3.y.toFixed(1)}" fill="none" stroke="${C}" stroke-width="1.4" stroke-linecap="round"/>`;
+    }
+    if (facing) h += both(head) + paint(chin, "fill");
+    if (J.zipT.z > J.mid.z + 4) h += `<line x1="${J.zipT.x}" y1="${J.zipT.y}" x2="${J.zipB.x}" y2="${J.zipB.y}" stroke="${DARK}" stroke-width="2.2" stroke-linecap="round"/>`;
+    for (const f of armsBack) h += both(mitt(f));
+    for (const f of armsFront) h += both(sleeveLower(f)) + paint(sleeveUpper(f), "fill") + both(mitt(f));
+    if (tr.mark) { const m = xf(tr.mark), gh = J["hand" + (tr.hand || "B")]; if (Math.hypot(gh.x - m.x, gh.y - m.y) >= 9) h += `<circle cx="${m.x}" cy="${m.y}" r="7" fill="none" stroke="${C}" stroke-width="2.5" stroke-dasharray="3"/>`; }
+    // ゴーグル：顔を横に包む幅広の一枚レンズ。下の真ん中に鼻のくぼみ、後ろはバンド
+    const R = 11.9, lens = [];
+    const onHead = (x, y) => xf(add(P3.headC, [x, y, Math.sqrt(Math.max(0, R * R - x * x - y * y))]));
+    for (let k = 0; k <= 10; k++) { const x = -10.5 + k * 2.1; lens.push(onHead(x, 5.6 - Math.abs(x) * 0.07)); }           // 上のふち
+    lens.push(onHead(11.2, 3), onHead(11.2, 0), onHead(9.5, -3.2));                                                      // 右の丸み
+    for (const [x, y] of [[6, -4], [3.2, -3.6], [1.6, -1.6], [0, -0.9], [-1.6, -1.6], [-3.2, -3.6], [-6, -4]]) lens.push(onHead(x, y)); // 下のふちと鼻のくぼみ
+    lens.push(onHead(-9.5, -3.2), onHead(-11.2, 0), onHead(-11.2, 3));                                                   // 左の丸み
+    const front = onHead(0, 1.5);
+    if (front.z > J.headC.z + 1.5) {
+      const vis = lens.filter((p) => p.z > J.headC.z - 0.5);
+      const pts = vis.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      if (vis.length > 2) h += `<polygon points="${pts}" fill="#fff" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><polygon points="${pts}" fill="#d1d5db" stroke="#d1d5db" stroke-width="0.6" stroke-linejoin="round"/>`;
+    } else {
+      const b1 = xf(add(P3.headC, [-11, 1.5, 0])), b2 = xf(add(P3.headC, [11, 1.5, 0]));
+      h += `<line x1="${b1.x}" y1="${b1.y}" x2="${b2.x}" y2="${b2.y}" stroke="#fff" stroke-width="2.6"/>`;
+    }
+    return h;
+  }
+
+  // シェルジャケットを着た人型。ジャケットは体の断面（だ円）から輪郭を計算し、1本のなめらかな線で描く
+  function shellFigure(tr, t) {
+    const s = sample(tr, t), jt = s.joints;
+    const xf = makeXf(s, STYLES.shell.pitch * P, 0, 1);
+    const C = "#6b7280", PANTS = "#6b7280", DARK = "#4b5563";
+    const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+    const norm = (v) => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+    const L = Math.hypot(...sub(jt.neck, jt.hip)), up = norm(sub(jt.neck, jt.hip));
+    const ax = norm([1 - up[0] * up[0], -up[1] * up[0], -up[2] * up[0]]);
+    let fz = [ax[1] * up[2] - ax[2] * up[1], ax[2] * up[0] - ax[0] * up[2], ax[0] * up[1] - ax[1] * up[0]];
+    if (fz[2] < 0) fz = fz.map((v) => -v);
+    {
+      // グラブのときは右肩（後ろ側の肩）を前へ入れる
+      const th = jt.tw[0] * 24 * P, c = Math.cos(th), sn = Math.sin(th), a0 = ax.slice(), f0 = fz.slice();
+      for (let i = 0; i < 3; i++) { ax[i] = a0[i] * c - f0[i] * sn; fz[i] = f0[i] * c + a0[i] * sn; }
+      // つかむときは右肩を下げる（肩の線を傾ける）
+      const dr = jt.tw[1] * 16 * P, cd = Math.cos(dr), sd = Math.sin(dr);
+      for (let i = 0; i < 3; i++) ax[i] = ax[i] * cd + up[i] * sd;
+    }
+    const at = (u, k = 0, f = 0) => add(add(add(jt.hip, up, u), ax, k), fz, f); // 腰からの高さ・横・前後
+    const S = (u, k = 0, f = 0) => xf(at(u, k, f));
+    const f2 = (v) => v.toFixed(1);
+    // なめらかな曲線（Catmull-Rom）
+    const cr = (pts, closed) => {
+      let d = "";
+      const n = pts.length, g = (i) => closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+      for (let i = 0; i < (closed ? n : n - 1); i++) {
+        const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+        d += `C${f2(p1.x + (p2.x - p0.x) / 6)} ${f2(p1.y + (p2.y - p0.y) / 6)} ${f2(p2.x - (p3.x - p1.x) / 6)} ${f2(p2.y - (p3.y - p1.y) / 6)} ${f2(p2.x)} ${f2(p2.y)}`;
+      }
+      return d;
+    };
+    const moveTo = (p) => `M${f2(p.x)} ${f2(p.y)}`, lineTo = (p) => `L${f2(p.x)} ${f2(p.y)}`;
+    // 胴の断面：[高さ, 横の半径, 前後の半径]
+    const lift = Math.min(1, s.air / 30); // 跳んでいる度合い
+    const sq = Math.max(0, Math.min(1, (50 - jt.hip[1]) / 12)); // かがみ具合（0〜1）
+    const LV0 = [[L + 7.5, 5.5, 5.5], [L + 1.5, 7, 6.5], [L - 4.5, 15.5, 8], [L - 12, 17, 9.8], [10, 19.5, 11.5], [-6 + lift * 2, 23 + lift * 2.5, 13.5 + lift * 1.5], [-10 + lift * 3, 23.5 + lift * 3.5, 14 + lift * 2]];
+    const LV = LV0.map(([u, a, b], i) => i === 4 ? [u, a + 2.2 * sq, b + 2 * sq] : i >= 5 ? [u + 3.5 * sq, a + 1.5 * sq, b + 1.5 * sq] : [u, a, b]);
+    const top = S(L), bot = S(0), tl = Math.hypot(top.x - bot.x, top.y - bot.y) || 1;
+    const n = { x: -(top.y - bot.y) / tl, y: (top.x - bot.x) / tl };
+    const side = LV.map(([u, a, b]) => {
+      const c = S(u), pa = S(u, a), pb = S(u, 0, b);
+      const e = Math.hypot((pa.x - c.x) * n.x + (pa.y - c.y) * n.y, (pb.x - c.x) * n.x + (pb.y - c.y) * n.y);
+      return { l: { x: c.x - n.x * e, y: c.y - n.y * e }, r: { x: c.x + n.x * e, y: c.y + n.y * e } };
+    });
+    const outline = (lv) => { const l = lv.map((q) => q.l), r = lv.map((q) => q.r).reverse(); return moveTo(l[0]) + cr(l) + lineTo(r[0]) + cr(r) + "Z"; };
+    // すそは、だ円のふちのうち見えている側をなぞる曲線にする。かがむと真ん中がももの上へ持ち上がる
+    const hemEdge = (() => {
+      const [uh, ah, bh] = LV[LV.length - 1], c = S(uh), down = { x: (bot.x - top.x) / tl, y: (bot.y - top.y) / tl };
+      const ring = []; for (let k = 0; k < 24; k++) { const p = S(uh, ah * Math.sin(k * 15 * P), bh * Math.cos(k * 15 * P)); ring.push({ p, t: (p.x - c.x) * n.x + (p.y - c.y) * n.y, a: (p.x - c.x) * down.x + (p.y - c.y) * down.y }); }
+      let i0 = 0, i1 = 0; ring.forEach((q, i) => { if (q.t < ring[i0].t) i0 = i; if (q.t > ring[i1].t) i1 = i; });
+      const walk = (st) => { const out = []; for (let i = i0; ; i = (i + st + 24) % 24) { out.push(ring[i]); if (i === i1) break; } return out; };
+      const A = walk(1), Bc = walk(-1), mean = (q) => q.reduce((m, v) => m + v.a, 0) / q.length;
+      const ch = mean(A) > mean(Bc) ? A : Bc, eL = Math.max(1, -ring[i0].t), eR = Math.max(1, ring[i1].t);
+      // 両端（左右のいちばん外）も含めて返す。胴の横の線とは、この端でつなぐ
+      return ch.map((q) => { const e = q.t < 0 ? eL : eR, k = sq * 6 * Math.max(0, 1 - (q.t / e) * (q.t / e)); return { x: q.p.x - down.x * k, y: q.p.y - down.y * k }; });
+    })();
+    const torsoD = (() => { const l = side.map((q) => q.l), r = side.map((q) => q.r).reverse(), all = [...l.slice(0, -1), ...hemEdge, ...r.slice(1)]; return moveTo(all[0]) + cr(all) + "Z"; })();
+    const collarD = outline(side.slice(0, 3));
+    // そで：肩→ひじ→そで口。そで口は広め
+    const sleeve = (f, from = 0) => {
+      const sg = f === "F" ? 1 : -1;
+      const sh0 = S(L - 8.5, 14 * sg), el = J[`elbow${f}`], hd = J[`hand${f}`];
+      const sh = { x: sh0.x + (el.x - sh0.x) * from, y: sh0.y + (el.y - sh0.y) * from };
+      const nrm = (a, b) => { const l = Math.hypot(b.x - a.x, b.y - a.y) || 1; return { x: -(b.y - a.y) / l, y: (b.x - a.x) / l }; };
+      const n1 = nrm(sh0, el), n2 = nrm(el, hd), nm = { x: (n1.x + n2.x) / 2, y: (n1.y + n2.y) / 2 };
+      const mid = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
+      const fl = Math.hypot(hd.x - el.x, hd.y - el.y) || 1, end = mid(el, hd, 1 + 4.5 / fl); // そで口は手の途中までかぶさる
+      const pts = [[sh, n1, 9 - from], [mid(sh, el, 0.5), n1, 8.6], [el, nm, 8.4], [mid(el, hd, 0.5), n2, 8.2], [end, n2, 8.7]];
+      // わき側（内側）は、二の腕のところだけ少し細くして、線が体の内へ寄りすぎないようにする
+      const ch0 = S(L - 12), lIn = (ch0.x - sh0.x) * n1.x + (ch0.y - sh0.y) * n1.y > 0, slim = [0.8, 0.86, 0.95, 1, 1];
+      const l = pts.map(([p, q, r], i) => { const k = r * (lIn ? slim[i] : 1); return { x: p.x + q.x * k, y: p.y + q.y * k }; }), r = pts.map(([p, q, r], i) => { const k = r * (lIn ? 1 : slim[i]); return { x: p.x - q.x * k, y: p.y - q.y * k }; }).reverse();
+      const c = mid(el, hd, 1 + 1.5 / fl);
+      // 体の前に重なるときの線：内側（わき側）はわきの下から、外側は肩から。胸の上に線が伸びないようにする
+      const ro = r.slice().reverse(), chest = S(L - 12), dd = (p) => Math.hypot(p.x - chest.x, p.y - chest.y);
+      const [inn, out] = dd(l[2]) < dd(ro[2]) ? [l, ro] : [ro, l];
+      const st = { x: inn[0].x + (inn[1].x - inn[0].x) * 0.75, y: inn[0].y + (inn[1].y - inn[0].y) * 0.75 };
+      const innP = [st, ...inn.slice(1)], outP2 = out.slice().reverse();
+      return { d: moveTo(l[0]) + cr(l) + lineTo(r[0]) + cr(r) + "Z", open: moveTo(innP[0]) + cr(innP) + lineTo(outP2[0]) + cr(outP2), sh: sh0, cuff: [{ x: c.x + n2.x * 8.4, y: c.y + n2.y * 8.4 }, { x: c.x - n2.x * 8.4, y: c.y - n2.y * 8.4 }], hd, dir: (() => { const l = Math.hypot(hd.x - el.x, hd.y - el.y) || 1; return { x: (hd.x - el.x) / l, y: (hd.y - el.y) / l }; })(), n2 };
+    };
+    const J = {}; for (const j in jt) J[j] = xf(jt[j]);
+    const headC3 = add(jt.neck, norm(sub(jt.head, jt.neck)), 18); J.headC = xf(headC3);
+    // 描く部品
+    const outP = (d) => `<path d="${d}" fill="${C}" stroke="${C}" stroke-width="3" stroke-linejoin="round"/>`;
+    const fillP = (d) => `<path d="${d}" fill="#fff" stroke="#fff" stroke-width="0.4" stroke-linejoin="round"/>`;
+    const outC = (p, r) => `<circle cx="${f2(p.x)}" cy="${f2(p.y)}" r="${r + 1.5}" fill="${C}"/>`;
+    const fillC = (p, r) => `<circle cx="${f2(p.x)}" cy="${f2(p.y)}" r="${r}" fill="#fff"/>`;
+    const cap = (a, b, ra, rb, col) => { // 先が細くなる太い線（白い隙間つき）
+      const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+      const one = (c, e) => `<circle cx="${f2(a.x)}" cy="${f2(a.y)}" r="${ra + e}" fill="${c}"/><circle cx="${f2(b.x)}" cy="${f2(b.y)}" r="${rb + e}" fill="${c}"/><polygon points="${[[a.x + nx * ra, a.y + ny * ra], [b.x + nx * rb, b.y + ny * rb], [b.x - nx * rb, b.y - ny * rb], [a.x - nx * ra, a.y - ny * ra]].map((p) => f2(p[0]) + "," + f2(p[1])).join(" ")}" fill="${c}" stroke="${c}" stroke-width="${2 * e}" stroke-linejoin="round"/>`;
+      return col === "W" ? [one(C, 1.5), one("#fff", 0)] : [one("#fff", 2), one(col, 0)]; // "W" は白地にグレーの線
+    };
+    const dot = (p, r, col) => `<circle cx="${f2(p.x)}" cy="${f2(p.y)}" r="${r + 2}" fill="#fff"/><circle cx="${f2(p.x)}" cy="${f2(p.y)}" r="${r}" fill="${col}"/>`;
+    // ミトン：指をまとめた丸い本体と、少しだけ出た親指
+    const mitten = (q) => {
+      const { hd, dir } = q, n = q.n2.y < 0 ? q.n2 : { x: -q.n2.x, y: -q.n2.y };
+      const pt = (along, out) => ({ x: hd.x + dir.x * along + n.x * out, y: hd.y + dir.y * along + n.y * out });
+      const body = cap(pt(0, 0), pt(10.5, 0), 6.2, 5.8, "W"), thumb = cap(pt(6.5, 4), pt(8, 6.3), 2.7, 2.5, "W"); // 親指は少しだけ
+      return thumb[0] + body[0] + thumb[1] + body[1];
+    };
+    const mid3 = S(L / 2), frontness = (S(L / 2, 0, 10).z - mid3.z) / 10, facing = frontness > 0;
+    const line = (pts, col, w) => `<path d="${moveTo(pts[0]) + cr(pts)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    let h = "";
+    // ボード
+    // 板のしなり：プレスでは乗っている側が雪面に沿って曲がり、跳ぶ・着地のときは両端が遅れてしなる
+    const pressA = Math.tan(Math.abs(s.press) * P), pressSide = s.press < 0 ? 1 : -1;
+    const tipLag = 0; // 着地のときは板をしならせない（フラットで降りる）
+    const loaded = Math.max(0, 1 - s.air / 9); // 板が雪面に押し付けられている度合い
+    const flex = ([x, y, z]) => {
+      const k = Math.max(0, x * pressSide - 26), e = Math.max(0, (Math.abs(x) - 20) / 40);
+      return [x, y + pressA * loaded * (k * k / (k + 10)) - tipLag * e * e, z];
+    };
+    const bxf = (p) => xf(flex(p));
+    h += `<polygon points="${BOARD.map(bxf).map((p) => f2(p.x) + "," + f2(p.y)).join(" ")}" fill="${C}" stroke="${C}" stroke-width="7.5" stroke-linejoin="round"/>`;
+    h += `<polygon points="${BOARD.map(bxf).map((p) => f2(p.x) + "," + f2(p.y)).join(" ")}" fill="#fff" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>`;
+    h += `<polyline points="${NOSE.map(bxf).map((p) => f2(p.x) + "," + f2(p.y)).join(" ")}" fill="none" stroke="${C}" stroke-width="2.2" stroke-linecap="round"/>`;
+    // ブーツとパンツ
+    const legParts = ["F", "B"].map((f) => {
+      const kin = Math.max(0, Math.min(1, (jt.kneeB[0] + 18) / 4)); // 右ひざが内へ入っている度合い（グラブのとき1）
+      const toe = f === "B" ? Math.sin((15 + 10 * kin) * P) : 0; // 滑り手の右足（後ろ足）だけ、つま先を内へ15〜25度
+      const ft = jt["foot" + f], an = xf(add(ft, norm(sub(jt["knee" + f], ft)), 12)), hp = S(3, f === "F" ? 8 : -8), kn = f === "B" ? xf(add(jt.kneeB, [3.5, 0, 1.5])) : J.kneeF; // 右ひざも少し内へ
+      const boot = [...cap(an, xf(add(ft, [0, 5, 0])), 7.5, 8, "W"), ...cap(xf(add(ft, [-6 * toe, 4, -6 * Math.cos(Math.asin(toe))])), xf(add(ft, [10 * toe, 3.5, 10 * Math.cos(Math.asin(toe))])), 6, 6.5, "W")];
+      const a = cap(hp, kn, 11, 10.5, "W"), b = cap(kn, an, 10.5, 10, "W");
+      return { z: (hp.z + kn.z + J["foot" + f].z) / 3, boot: boot[0] + boot[2] + boot[1] + boot[3], leg: a[0] + b[0] + a[1] + b[1] };
+    }).sort((p, q) => p.z - q.z);
+    for (const q of legParts) h += q.boot;
+    for (const q of legParts) h += q.leg;
+    const crease = Math.max(0, Math.min(1, s.air / 22 + (34 - L) / 9));
+    if (crease > 0.05) {
+      let ks = "";
+      for (const f of ["F", "B"]) {
+        const kn = f === "B" ? xf(add(jt.kneeB, [3.5, 0, 1.5])) : J.kneeF, hp = S(3, f === "F" ? 8 : -8), l = Math.hypot(kn.x - hp.x, kn.y - hp.y) || 1;
+        const d = { x: (kn.x - hp.x) / l, y: (kn.y - hp.y) / l }, nn = { x: -d.y, y: d.x };
+        const pt = (al, ac) => ({ x: kn.x + d.x * al + nn.x * ac, y: kn.y + d.y * al + nn.y * ac });
+        ks += line([pt(-3.5, -6), pt(-2, -1.5), pt(-3, 3)], C, 1) + line([pt(1.5, -4.5), pt(2.8, -0.5), pt(2, 2.5)], C, 1);
+      }
+      h += `<g opacity="${(crease * 0.8).toFixed(2)}">${ks}</g>`;
+    }
+    // 頭（後ろ向きのときはジャケットより先に描く）
+    const headSvg = `<circle cx="${f2(J.headC.x)}" cy="${f2(J.headC.y)}" r="13" fill="${C}"/><circle cx="${f2(J.headC.x)}" cy="${f2(J.headC.y)}" r="11.5" fill="#fff"/>`;
+    if (!facing) h += headSvg;
+    // ジャケット：胴と両そでをまとめて、外側だけに線
+    const sl = { F: sleeve("F"), B: sleeve("B") };
+    const lump = S(L + 2, 0, -6); // 前から見たとき、えりの後ろにのぞくフード
+    const armZ = (f) => (S(L - 8.5, f === "F" ? 14 : -14).z + J["elbow" + f].z + J["hand" + f].z) / 3;
+    const frontArms = ["F", "B"].filter((f) => armZ(f) > mid3.z + 6 || (frontness > 0.3 && J["hand" + f].z > mid3.z + 5)), backArms = ["F", "B"].filter((f) => !frontArms.includes(f));
+    // 後ろの腕を先に描き、その上に胴を重ねる（わき腹の線が切れないように）。肩のつなぎ目の線だけ消す
+    for (const f of backArms) h += mitten(sl[f]);
+    for (const f of backArms) h += outP(sl[f].d) + outC(sl[f].sh, 9);
+    for (const f of backArms) h += fillP(sl[f].d) + fillC(sl[f].sh, 9);
+    h += (facing ? outC(lump, 10.5) : "") + outP(torsoD) + frontArms.map((f) => outP(sl[f].d) + outC(sl[f].sh, 9)).join("");
+    h += (facing ? fillC(lump, 10.5) : "") + fillP(torsoD) + frontArms.map((f) => fillP(sl[f].d) + fillC(sl[f].sh, 9)).join("");
+    for (const f of backArms) h += fillC(sl[f].sh, 8.2);
+    if (frontness < -0.25) {
+      // 背中に下りたフード：首のまわりで丸まったふちと、そこから肩甲骨の間へ垂れるやわらかい布
+      const B = (k, u, f = -12) => S(u, k, f);
+      const closed = (pts) => moveTo(pts[0]) + cr(pts, true) + "Z";
+      const drape = [[-11, L + 2, -10], [11, L + 2, -10], [9.5, L - 5, -12], [5, L - 13, -13.5], [0, L - 17, -14], [-5, L - 13, -13.5], [-9.5, L - 5, -12]];
+      const dDrape = closed(drape.map(([k, u, f]) => B(k, u, f)));
+      const dShadow = closed(drape.map(([k, u, f]) => B(k, u - 2.6, f)));
+      const roll = [[-12.5, L + 11.5], [-6, L + 10], [0, L + 9.5], [6, L + 10], [12.5, L + 11.5], [13.5, L + 3], [6.5, L - 1.2], [0, L - 2.2], [-6.5, L - 1.2], [-13.5, L + 3]]; // 首が長く見えないよう、ふちを頭のすぐ下まで上げる
+      const dRoll = closed(roll.map(([k, u]) => B(k, u, -13.5)));
+      h += `<path d="${dShadow}" fill="#eceef1"/>` + outP(dDrape) + fillP(dDrape);
+      // 垂れた布の折れ目（左右でそろえない）
+      h += line([B(-5.5, L - 3, -13), B(-3.8, L - 8, -13.5), B(-1.2, L - 13, -14)], "#b6bcc6", 1.1) + line([B(4.5, L - 3.5, -13), B(3.6, L - 6.5, -13.5), B(2.2, L - 9.5, -14)], "#b6bcc6", 1.1);
+      h += outP(dRoll) + fillP(dRoll);
+    }
+    if (facing) {
+      h += headSvg + fillP(collarD);
+      if (frontness > 0.25) h += line(LV.map(([u, a, b]) => S(u, 0, b)), C, 1.8); // ファスナー：首元からすそまで
+    }
+    // 体の前に来た腕は、二の腕の途中から先に線を足す
+    // シワ：跳んだとき・かがんだときに、わき腹と背中に寄る
+    if (crease > 0.05 && Math.abs(frontness) > 0.25) {
+      const sg = facing ? 1 : -1;
+      let cs = "";
+      // わきの下から斜め下へ流れる折れ目と、わき腹のふちから内側へ入る短い折れ目（左右で少し変える）
+      const P2 = (u, an, side) => S(u, side * 20 * Math.sin(an * P), sg * 11.6 * Math.cos(an * P));
+      for (const side of [1, -1]) {
+        const o = side > 0 ? 0 : 1.5;
+        const folds = [
+          [[L - 15, 66], [L - 18.5 - o, 58], [L - 21 - o, 47]],           // わきの下から
+          [[17 - o, 82], [15.6 - o, 70], [13.6 - o, 60 + o * 2]],         // わき腹・上
+          [[9.5 + o, 84], [8.6 + o, 74], [7.4 + o, 67]],                  // わき腹・下（短め）
+        ];
+        for (const f of folds) cs += line(f.map(([u, an]) => P2(u, an, side)), C, 1);
+      }
+      h += `<g opacity="${crease.toFixed(2)}">${cs}</g>`;
+    }
+    // 体の前に来た腕は、二の腕の付け根近くから先に線を足す
+    for (const f of frontArms) h += mitten(sl[f]) + `<path d="${sl[f].open}" fill="none" stroke="${C}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` + fillP(sl[f].d);
+    if (frontness > 0.25) {
+      // 胸の切り替え線と縦のポケット
+      const yoke = []; for (let a = -77; a <= 77; a += 14) yoke.push(S(L - 13, 17 * Math.sin(a * P), 9.7 * Math.cos(a * P))); // 左右のふち近くまで
+      h += line(yoke, C, 1.2);
+      h += line([S(L - 16, 16.5 * Math.sin(30 * P), 9.7 * Math.cos(30 * P)), S(L - 26, 16.4 * Math.sin(30 * P), 9.7 * Math.cos(30 * P))], C, 1.5);
+    }
+    if (crease > 0.05) for (const f of ["F", "B"]) {
+      const el = J["elbow" + f], sh = sl[f].sh, hd = J["hand" + f];
+      const d1 = { x: (sh.x - el.x) * 0.22, y: (sh.y - el.y) * 0.22 }, d2 = { x: (hd.x - el.x) * 0.25, y: (hd.y - el.y) * 0.25 };
+      h += `<g opacity="${crease.toFixed(2)}">${line([{ x: el.x + d1.x, y: el.y + d1.y }, { x: el.x + (d1.x + d2.x) * 0.25, y: el.y + (d1.y + d2.y) * 0.25 }, { x: el.x + d2.x, y: el.y + d2.y }], C, 1.1)}</g>`;
+    }
+    for (const f of ["F", "B"]) {
+      h += `<line x1="${f2(sl[f].cuff[0].x)}" y1="${f2(sl[f].cuff[0].y)}" x2="${f2(sl[f].cuff[1].x)}" y2="${f2(sl[f].cuff[1].y)}" stroke="${C}" stroke-width="1.2"/>`;
+    }
+    if (tr.mark) { const m = xf(tr.mark), gh = J["hand" + (tr.hand || "B")]; if (Math.hypot(gh.x - m.x, gh.y - m.y) >= 9) h += `<circle cx="${m.x}" cy="${m.y}" r="7" fill="none" stroke="${C}" stroke-width="2.5" stroke-dasharray="3"/>`; }
+    // ゴーグル（幅広の一枚レンズ）と後ろのバンド
+    const R = 11.9, lens = [];
+    const yaw = 28 * P * Math.cos(s.spin * P), cy = Math.cos(yaw), sy = Math.sin(yaw); // 逆向きのときは反対へ回して、いつも進む向きを見る
+    const onHead = (x, y) => { const z = Math.sqrt(Math.max(0, R * R - x * x - y * y)); return xf(add(headC3, [x * cy + z * sy, y, -x * sy + z * cy])); };
+    for (let k = 0; k <= 10; k++) { const x = -10.5 + k * 2.1; lens.push(onHead(x, 5.6 - Math.abs(x) * 0.07)); }
+    lens.push(onHead(11.2, 3), onHead(11.2, 0), onHead(9.5, -3.2));
+    for (const [x, y] of [[6, -4], [3.2, -3.6], [1.6, -1.6], [0, -0.9], [-1.6, -1.6], [-3.2, -3.6], [-6, -4]]) lens.push(onHead(x, y));
+    lens.push(onHead(-9.5, -3.2), onHead(-11.2, 0), onHead(-11.2, 3));
+    if (onHead(0, 1.5).z > J.headC.z + 1.5) {
+      const vis = lens.filter((p) => p.z > J.headC.z - 0.5), pts = vis.map((p) => f2(p.x) + "," + f2(p.y)).join(" ");
+      if (vis.length > 2) h += `<polygon points="${pts}" fill="#d1d5db" stroke="${C}" stroke-width="1.4" stroke-linejoin="round"/>`;
+    } else {
+      // 後ろ：ゴーグルのバンド。頭を横切る水平の帯にする
+      const by = J.headC.y - 1.5, bw = 11.1;
+      h += `<line x1="${f2(J.headC.x - bw)}" y1="${f2(by)}" x2="${f2(J.headC.x + bw)}" y2="${f2(by)}" stroke="${C}" stroke-width="3.6"/>`;
+    }
+    return h;
+  }
+
+  function figure(tr, t, st, o) {
+    const s = sample(tr, t);
+    const top = st === "top";
+    const xf = makeXf(s, STYLES[st].pitch * P, o.dx || 0, top ? 0.72 * (1 + s.air / 110) : 1);
+    const J = {}; for (const j in s.joints) J[j] = xf(s.joints[j]);
+    const hipD = J.hip.d, op = o.opacity ?? 1;
+    const picto = st === "picto";
+    const w = picto ? 13 : 7;
+    let h = `<g opacity="${op}">`;
+    const bp = BOARD.map(xf).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    h += picto ? `<polygon points="${bp}" fill="${G}" stroke="${G}" stroke-width="2" stroke-linejoin="round"/>`
+               : `<polygon points="${bp}" fill="${top ? "#f3f4f6" : "none"}" stroke="${G}" stroke-width="3"/>`;
+    const np = NOSE.map(xf).map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+    if (!o.faint) h += `<polyline points="${np}" fill="none" stroke="${picto ? "#fff" : G3}" stroke-width="${picto ? 3 : 5}" stroke-linecap="round"/>`;
+    if (!picto) for (const f of ["footF","footB"]) { const p = J[f]; h += `<circle cx="${p.x}" cy="${p.y}" r="${top ? 7 : 4.5}" fill="${G}"/>`; }
+    if (tr.mark && !o.faint) { const m = xf(tr.mark); const on = Math.hypot(J.handB.x - m.x, J.handB.y - m.y) < 8; h += `<circle cx="${m.x}" cy="${m.y}" r="${on ? 9 : 6}" fill="none" stroke="${picto ? G3 : G}" stroke-width="2.5" stroke-dasharray="${on ? 0 : 3}"/>`; }
+    const segs = SEG.map(([a, b]) => ({ a: J[a], b: J[b], d: (J[a].d + J[b].d) / 2 })).sort((p, q) => p.d - q.d);
+    for (const g of segs) {
+      if (top && !(tr.mark && (g.b === J.handB || g.b === J.elbowB))) continue;
+      const col = picto ? G : (g.d < hipD - 2 ? G2 : G);
+      h += `<line x1="${g.a.x}" y1="${g.a.y}" x2="${g.b.x}" y2="${g.b.y}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+    }
+    const hd = J.head;
+    if (top) {
+      // 真上からは肩の線と頭。お腹側に向きの印
+      const sF = xf([s.joints.neck[0] + 2, s.joints.neck[1], s.joints.neck[2] - 16]);
+      const sB = xf([s.joints.neck[0] + 2, s.joints.neck[1], s.joints.neck[2] + 16]);
+      h += `<line x1="${sF.x}" y1="${sF.y}" x2="${sB.x}" y2="${sB.y}" stroke="${G}" stroke-width="7" stroke-linecap="round"/>`;
+    }
+    h += picto ? `<circle cx="${hd.x}" cy="${hd.y}" r="13" fill="${G}"/>`
+               : `<circle cx="${hd.x}" cy="${hd.y}" r="11" fill="#fff" stroke="${G}" stroke-width="4"/>`;
+    const facing = xf(s.joints.head.map((v, i) => v + [3, 0, 10][i]));
+    if (!picto && !o.faint && (top || facing.d > hd.d + 2)) {
+      if (top) { const f2 = xf(s.joints.head.map((v, i) => v + [0, 0, 16][i])); h += `<path d="M${hd.x} ${hd.y} L${f2.x} ${f2.y}" stroke="${G3}" stroke-width="3" stroke-linecap="round"/>`; }
+      else h += `<circle cx="${facing.x}" cy="${facing.y}" r="2.6" fill="${G}"/>`;
+    }
+    return { svg: h + "</g>", s };
+  }
+
+  function draw(svg, tr, t, groundShift, st) {
+    let h = "";
+    const s0 = sample(tr, t);
+    if (st !== "top") {
+      h += `<line x1="-120" y1="0" x2="120" y2="0" stroke="#d1d5db" stroke-width="2"/>`;
+      if (st !== "ghost") h += `<line x1="-140" y1="4" x2="140" y2="4" stroke="#e5e7eb" stroke-width="2" stroke-dasharray="14 18" stroke-dashoffset="${groundShift}"/>`;
+      const sh = Math.max(0.35, 1 - s0.air / 70);
+      h += `<ellipse cx="0" cy="2" rx="${62 * sh}" ry="${6 * sh}" fill="#6b728014"/>`;
+    } else {
+      // 真上から：回る向きの矢印
+      if (tr.keys.some(k => k[2].spin)) h += `<path d="M 80 -48 A 90 60 0 0 0 -80 -48" fill="none" stroke="#d1d5db" stroke-width="3" marker-end="url(#ah)"/>`;
+    }
+    if (st === "ghost") {
+      for (let k = 4; k >= 1; k--) {
+        const tt = (t - k * 0.13 + tr.dur) % tr.dur;
+        h += figure(tr, tt, st, { dx: -k * 22, opacity: 0.12 + (4 - k) * 0.07, faint: true }).svg;
+      }
+    }
+    h += st === "shell" ? shellFigure(tr, t) : st === "wear" ? wearFigure(tr, t) : st === "human" ? humanFigure(tr, t) : st === "solid" ? solidFigure(tr, t, {}) : figure(tr, t, st, {}).svg;
+    svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d1d5db"/></marker></defs>` + h;
+  }
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".stage").forEach((el) => {
+    const tr = TRICKS[el.dataset.trick], st = el.dataset.style || "line";
+    el.innerHTML = `<svg viewBox="${st === "top" ? "-120 -80 240 160" : (st === "human" || st === "wear" || st === "shell") ? "-132 -158 264 176" : "-120 -140 240 160"}" role="img" aria-label="${el.dataset.name}の動き"></svg>`;
+    const svg = el.firstChild;
+    let paused = reduce, t = reduce ? (tr.keys[Math.floor(tr.keys.length / 2)][0]) : 0, last = null, shift = 0;
+    if (reduce) el.classList.add("paused");
+    el.addEventListener("click", () => { paused = !paused; el.classList.toggle("paused", paused); last = null; });
+    const loop = (now) => {
+      if (!paused) {
+        if (last != null) { const dt = (now - last) / 1000; t = (t + dt) % tr.dur; shift = (shift + dt * 60) % 32; }
+        last = now;
+      }
+      draw(svg, tr, t, shift, st);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
