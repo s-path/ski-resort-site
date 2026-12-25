@@ -8,8 +8,12 @@ export type LiftHours = {
   holidayStart: string;
   /** 平日の営業開始 */
   weekdayStart: string;
-  /** 営業終了（例："16:00"）。平日と違うときは note に書く */
+  /** 営業終了（例："16:00"）。平日と違うときは weekdayEnd にも書く */
   end: string;
+  /** 平日の営業終了（土日祝と違うときだけ） */
+  weekdayEnd?: string;
+  /** シーズンのはじめだけ時間が違うとき。until（YYYY-MM-DD）まではこの時間（曜日に関係なく同じ） */
+  early?: { until: string; start: string; end: string };
   /** その時間が当てはまる期間（例：「トップシーズン（12/19〜3/28）」） */
   period?: string;
   note?: string;
@@ -95,7 +99,8 @@ export const LIFT_HOURS: LiftHours[] = [
     holidayStart: "8:00",
     weekdayStart: "8:30",
     end: "15:30",
-    note: "舞子ゴンドラの時間（平日は15:00まで）。リフトによって時間が違う",
+    weekdayEnd: "15:00",
+    note: "舞子ゴンドラの時間。リフトによって時間が違う",
     source: src(
       "舞子スノーリゾート リフト営業時間",
       "https://www.maiko-resort.com/winter/lift.html",
@@ -174,7 +179,8 @@ export const LIFT_HOURS: LiftHours[] = [
     holidayStart: "8:30",
     weekdayStart: "9:00",
     end: "16:30",
-    note: "平日は16:20まで。一部のリフトは営業時間が違う",
+    weekdayEnd: "16:20",
+    note: "一部のリフトは営業時間が違う",
     source: src(
       "軽井沢スノーパーク エリアガイド",
       "https://karuizawa-snowpark.com/areaguide/",
@@ -287,7 +293,8 @@ export const LIFT_HOURS: LiftHours[] = [
     holidayStart: "8:30",
     weekdayStart: "9:00",
     end: "16:30",
-    note: "平日は9:00〜16:00。年末年始（12/30〜1/5）は土日祝と同じ",
+    weekdayEnd: "16:00",
+    note: "年末年始（12/30〜1/5）は土日祝と同じ",
     source: src(
       "あだたら高原スキー場 公式サイト",
       "https://www.adatara-resort.com/ski/",
@@ -535,7 +542,8 @@ export const LIFT_HOURS: LiftHours[] = [
     holidayStart: "8:30",
     weekdayStart: "8:30",
     end: "16:30",
-    note: "第1リフトの時間。平日は16:00まで。ほかのリフトは9:00から（平日の第2リフトは9:30から）で、終わりも少し早い",
+    weekdayEnd: "16:00",
+    note: "第1リフトの時間。ほかのリフトは9:00から（平日の第2リフトは9:30から）で、終わりも少し早い",
     source: src(
       "黒姫高原スノーパーク 営業時間",
       "https://kurohime-kogen.co.jp/winter/business-hours/",
@@ -549,5 +557,159 @@ export const LIFT_HOURS: LiftHours[] = [
     end: "16:30",
     source: SHIGA_CENTRAL,
     checkedAt: CHECKED,
+  },
+  {
+    resortId: "manza",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    note: "土曜と年末年始は17:00まで",
+    source: src(
+      "万座温泉スキー場 リフト料金",
+      "https://www.princehotels.co.jp/ski/manza/winter/lift/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "norn",
+    holidayStart: "7:00",
+    weekdayStart: "8:30",
+    end: "22:00",
+    weekdayEnd: "16:30",
+    early: { until: "2027-01-07", start: "8:30", end: "16:30" },
+    period: "1/8〜3/21（1/7までは毎日8:30〜16:30）",
+    note: "土日は22:00までナイター。金曜も22:00まで、祝日は16:30まで",
+    source: src(
+      "ノルンみなかみスキー場 営業時間・料金",
+      "https://norn.co.jp/winter/lift/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "oze-tokura",
+    holidayStart: "9:00",
+    weekdayStart: "9:00",
+    end: "16:00",
+    note: "12/25の営業案内の時間。滑れるリフトが増えると変わることがある",
+    source: src("スノーパーク尾瀬戸倉 公式サイト", "https://ozetokura.co.jp/"),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "okutadami",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "15:00",
+    note: "山頂リフトの時間。第1リフトの上りは14:30まで",
+    source: src(
+      "奥只見丸山スキー場 公式サイト",
+      "https://www.okutadami.co.jp/ski/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "akakura-onsen",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    note: "くまどー第1クワッドは17:00まで",
+    source: src(
+      "赤倉温泉スキー場 ゲレンデ",
+      "https://akakura-ski.com/gelande/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "jigatake",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:00",
+    note: "第1ペアリフトの時間",
+    source: src(
+      "爺ガ岳スキー場 ゲレンデ情報",
+      "https://jiigatake.com/gelande/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "ryuo",
+    holidayStart: "8:15",
+    weekdayStart: "8:15",
+    end: "17:00",
+    note: "ナイターは17:00〜20:00。山頂エリアだけ営業する日は9:00から",
+    source: src(
+      "竜王スキーパーク 営業時間・料金",
+      "https://ryuoo.com/winter/price_w/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "sugadaira",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+
+    source: src(
+      "菅平高原スノーリゾート 公式サイト",
+      "https://sugadaira-snowresort.com/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "yachiho",
+    holidayStart: "8:30",
+    weekdayStart: "8:45",
+    end: "16:30",
+    weekdayEnd: "16:15",
+    note: "ファミリーリフトの時間。リフトによって少し違う",
+    source: src(
+      "八千穂高原スキー場 営業期間・時間",
+      "https://yachiho-kogen.com/ski/open.html",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "shiga-yokoteyama",
+    holidayStart: "8:45",
+    weekdayStart: "8:45",
+    end: "16:00",
+    note: "第1スカイリフト・第4ペアリフトの時間",
+    source: src(
+      "志賀高原 横手山・渋峠スキー場 公式サイト",
+      "https://yokoteyama2307.com/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "shiga-yakebitaiyama",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:00",
+    note: "第2高速リフト・第4ロマンスリフトの時間",
+    source: src(
+      "焼額山スキー場 ゲレンデ・コース",
+      "https://www.princehotels.co.jp/ski/shiga/winter/coursemap/",
+    ),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "sayama",
+    holidayStart: "10:00",
+    weekdayStart: "10:00",
+    end: "21:00",
+    note: "1日券（ワンデー）が使える時間",
+    source: src("狭山スキー場 各種料金", "https://sayamaski.jp/price/"),
+    checkedAt: "2026-12-25",
+  },
+  {
+    resortId: "sunmeadows",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    note: "フラワーリフトの時間",
+    source: src(
+      "サンメドウズ清里スキー場 公式サイト",
+      "https://www.sunmeadows.co.jp/winter/",
+    ),
+    checkedAt: "2026-12-25",
   },
 ];

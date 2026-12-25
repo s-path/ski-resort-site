@@ -83,8 +83,10 @@ export function SeasonSection({
               {hours.holidayStart}〜{hours.end}
             </dd>
             <dd className="mt-1 text-xs text-sub">
-              {hours.weekdayStart !== hours.holidayStart &&
-                `平日は${hours.weekdayStart}から。`}
+              {hours.weekdayEnd
+                ? `平日は${hours.weekdayStart}〜${hours.weekdayEnd}。`
+                : hours.weekdayStart !== hours.holidayStart &&
+                  `平日は${hours.weekdayStart}から。`}
               <a href="#hours-heading" className="underline underline-offset-2">
                 くわしく
               </a>

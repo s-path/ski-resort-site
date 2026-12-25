@@ -1805,7 +1805,7 @@ export const SEASON_NOTE: Record<TicketInfo["season"], string | null> = {
   unverified: "公式に載っている料金です（今季分かは未確認）",
 };
 
-const yen = (n: number) => n.toLocaleString("ja-JP");
+export const yen = (n: number) => n.toLocaleString("ja-JP");
 
 /** カード用の短い表示。例：「6,000〜7,500円」 */
 export function adultPriceLabel(t: TicketInfo) {
