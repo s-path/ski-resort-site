@@ -24,10 +24,9 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "妙高",
     status: "planned",
-    // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 akakura-ski.com「本日の営業」2026-12-11 13:00更新。2026-12-14 確認）
+    // 12/25（金）予定のプレオープンは積雪不足で延期、新しい日は未定（公式 https://akakura-ski.com/ 「プレオープン延期のお知らせ」2026-12-25 7:50更新。2026-12-25 昼に確認）
     updatedAt: "2026-12-25",
-    // 12/25（金）にプレオープン予定。ほかのゲレンデは積雪に応じて順次オープン（公式 https://akakura-ski.com/ 12/23 9:40更新「12月25日（金）プレオープンのお知らせ」。2026-12-23 夕方に確認）
-    openingDate: "2026-12-25",
+    openingLabel: POSTPONED_TBD,
     tags: ["温泉"],
     url: "https://akakura-ski.com/",
   }),
@@ -53,11 +52,10 @@ export const MORE_MYOKO: Resort[] = [
     prefecture: "新潟",
     areaKey: "myoko",
     areaLabel: "妙高",
-    // 積雪が十分でないため 12/19（土）の営業開始を見送り。最短で 12/20（日）のオープンを目指すが確定ではない（公式 alpenblick-resort.com/ski/26-27open 2026-12-15 更新。2026-12-19 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-25",
     status: "planned",
-    // 積雪が足りず営業開始日は未定（公式 https://alpenblick-resort.com/ski/26-27open 12/18更新。2026-12-20 確認）
-    openingLabel: POSTPONED_TBD,
+    // 12/26（土）プレオープン予定。リフト3本・3コースの予定で、天候や積雪で変わる場合あり（公式 https://alpenblick-resort.com/eventcampaign/26-27preopen 2026-12-24のお知らせ。2026-12-25 昼に確認）
+    openingDate: "2026-12-26",
     tags: ["キッズパーク", "温泉"],
     url: "https://alpenblick-resort.com/",
   }),
