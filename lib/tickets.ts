@@ -1,3 +1,9 @@
+import {
+  SHIGA_TICKET_DAYS,
+  TICKET_DAYS,
+  type TicketDays,
+} from "@/data/ticket-days";
+import { dayOfWeek, isHoliday } from "./holidays";
 import { resorts } from "./resorts";
 import type { DataSeason } from "./season";
 import { todayInTokyo } from "./site";
@@ -51,7 +57,11 @@ const SHIGA_TICKET: TicketInfo = {
   rows: [
     { label: "共通1日券（窓口）", adult: "9,500円", child: "4,000円" },
     { label: "共通1日券（オンライン）", adult: "8,500円", child: "3,500円" },
-    { label: "初すべり・春スキー", adult: "7,500円", child: "3,000円" },
+    {
+      label: "初すべり（〜12/18）・春スキー（4/1〜）",
+      adult: "7,500円",
+      child: "3,000円",
+    },
   ],
   deals: [
     {
@@ -1806,6 +1816,46 @@ export const SEASON_NOTE: Record<TicketInfo["season"], string | null> = {
 };
 
 export const yen = (n: number) => n.toLocaleString("ja-JP");
+
+function ticketDaysOf(id: string): TicketDays[] {
+  return tickets[id] === SHIGA_TICKET
+    ? SHIGA_TICKET_DAYS
+    : (TICKET_DAYS[id] ?? []);
+}
+
+/** data/ticket-days.ts の金額が料金表にない（書き間違い・片方だけの更新）ときは build を止める */
+(function assertTicketDays() {
+  const bad = [...Object.keys(TICKET_DAYS), ...Object.keys(tickets)].filter(
+    (id) => {
+      const t = tickets[id];
+      if (!t) return true;
+      const text = [...t.rows.map((r) => r.adult), ...(t.notes ?? [])].join();
+      const listed = new Set(text.match(/\d[\d,]*(?=円| \/)/g));
+      return ticketDaysOf(id).some((d) =>
+        [d.weekday, d.holiday, d.saturday].some(
+          (n) => n !== undefined && !listed.has(yen(n)),
+        ),
+      );
+    },
+  );
+  if (bad.length > 0) {
+    throw new Error(`data/ticket-days.ts の誤り：${bad.join(", ")}`);
+  }
+})();
+
+/** その日の大人1日券（窓口）。期間・平日と土日祝で変わる所は、その日にあたる料金を返す */
+export function adultPriceOn(id: string, day: string): number | undefined {
+  const t = tickets[id];
+  if (!t) return undefined;
+  const d = ticketDaysOf(id).find(
+    (x) => (!x.from || x.from <= day) && (!x.until || day <= x.until),
+  );
+  if (!d) return t.adultMin;
+  if (d.saturday !== undefined && dayOfWeek(day) === 6) return d.saturday;
+  const p = d.holidayPeriod;
+  const holiday = isHoliday(day) || (p && p.from <= day && day <= p.until);
+  return holiday ? (d.holiday ?? d.weekday) : d.weekday;
+}
 
 /** カード用の短い表示。例：「6,000〜7,500円」 */
 export function adultPriceLabel(t: TicketInfo) {
