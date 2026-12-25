@@ -10,6 +10,12 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-25（夕方の確認）
+  {
+    date: "2026-12-25",
+    resortId: "okutone",
+    text: "12/25（金）予定のプレオープンを延期（積雪不足。新しい日は未定）",
+  },
   // 2026-12-25（昼の確認）
   {
     date: "2026-12-25",
