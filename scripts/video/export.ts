@@ -1,11 +1,13 @@
 /**
  * 動画づくりの下準備：content/videos/<id>.json を読み、スキー場の名前・県・エリアを足した
- * JSON を書き出す（make.py はこの JSON だけを見て動画を作る）。
+ * JSON を書き出す（render.js はこの JSON だけを見て動画を作る）。
  *   使い方: pnpm video <id>
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { getResort } from "../../lib/resorts";
 import type { VideoSpec } from "../../lib/videos";
+
+type StorySpot = { resortId?: string; name?: string; sub?: string };
 
 const id = process.argv[2];
 if (!id)
@@ -15,25 +17,16 @@ if (!id)
 const spec: VideoSpec = JSON.parse(
   readFileSync(`content/videos/${id}.json`, "utf8"),
 );
-const sections = spec.sections.map((s) => ({
-  ...s,
-  items: s.items.map((item) => {
-    if (!item.resortId) {
-      if (!item.name) throw new Error("resortId か name のどちらかが必要です");
-      return { ...item, name: item.name, pref: null, area: item.sub ?? "" };
-    }
-    const r = getResort(item.resortId);
-    if (!r) throw new Error(`スキー場が見つかりません: ${item.resortId}`);
-    // 説明（note）がない行は、スキー場の特徴タグを代わりに出す
-    return {
-      ...item,
-      name: r.name,
-      pref: r.prefecture,
-      area: r.areaLabel,
-      tags: r.tags.slice(0, 4),
-    };
-  }),
-}));
+// 台本（video.story）のスポットに、スキー場の名前と「県・エリア」を足す
+const story = spec.video.story as { spots?: StorySpot[] } | undefined;
+const spots = story?.spots?.map((spot) => {
+  if (!spot.resortId) return { ...spot, sub: spot.sub ?? "" };
+  const r = getResort(spot.resortId);
+  if (!r) throw new Error(`スキー場が見つかりません: ${spot.resortId}`);
+  const sub = spot.sub ?? `${r.prefecture}・${r.areaLabel}`;
+  return { ...spot, name: r.name, sub };
+});
+const video = { ...spec.video, story: story && { ...story, spots } };
 const out = `/tmp/video-${id}.json`;
-writeFileSync(out, JSON.stringify({ ...spec, sections }, null, 2));
+writeFileSync(out, JSON.stringify({ ...spec, video }, null, 2));
 console.log(out);

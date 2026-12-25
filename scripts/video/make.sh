@@ -4,5 +4,6 @@
 #   stills を付けると確認用の静止画だけ作る: pnpm video <id> stills guide
 set -eu
 ID="$1"; shift
+pnpm --dir scripts/video install --ignore-workspace --frozen-lockfile --loglevel=warn
 pnpm dlx tsx scripts/video/export.ts "$ID" >/dev/null
-python3 scripts/video/make.py "$ID" "$@"
+node scripts/video/render.js "$ID" "$@"
