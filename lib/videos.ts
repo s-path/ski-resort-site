@@ -66,7 +66,7 @@ export type VideoSection = {
 
 export type VideoSpec = {
   id: string;
-  /** 動画のテンプレート（scripts/video/make.py が使う） */
+  /** 動画の作り。"story" = 雪だるまが案内する作り（scripts/video）。"list" は以前の作りで、動画は作り直せない */
   template: string;
   title: string;
   /** 公開日（YYYY-MM-DD） */
@@ -79,7 +79,7 @@ export type VideoSpec = {
   description: string;
   /** 記事ページの導入文 */
   intro: string;
-  /** 動画だけで使う表記（タイトル画面の文字など） */
+  /** 動画だけで使う台本（story）。書き方は scripts/video/README.md */
   video: Record<string, unknown>;
   sections: VideoSection[];
   stat?: { label: string; value: number; unit: string; caption?: string };

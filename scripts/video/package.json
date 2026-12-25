@@ -1,0 +1,9 @@
+{
+  "name": "snowline-video",
+  "private": true,
+  "description": "動画まとめの動画づくり（サイト本体の依存とは分けて入れる）",
+  "dependencies": {
+    "@expo-google-fonts/line-seed-jp": "^0.4.3",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
