@@ -57,7 +57,7 @@ pnpm build
 
 - 特集ページ（`GuidePage` を使うページ）を作るときは、動画も1本作る
 - `content/videos/<日付>-<名前>.json` を書き、`related` で特集ページを紐付ける
-- `pnpm video <id>` で `public/videos/` に mp4 とサムネイルを作る（Python 3 + Pillow、ffmpeg、Noto Sans CJK フォントが必要）
+- `pnpm video <id>` で `public/videos/` に mp4 とサムネイルを作る（ffmpeg が必要。描画の部品とフォントは `scripts/video/package.json` から自動で入る）
 
 ## 定期的な作業（Claude の定期タスク）
 
