@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Chevron } from "@/components/Chevron";
-import { hoursRows, liftHoursFor } from "@/lib/lift-hours";
+import { hoursOn, liftHoursFor } from "@/lib/lift-hours";
 import { prefColor } from "@/lib/prefectures";
 import {
   AREA_GROUPS,
@@ -13,7 +13,7 @@ import {
 } from "@/lib/resorts";
 import { SEASON_LABEL } from "@/lib/season";
 import { todayInTokyo } from "@/lib/site";
-import { adultPriceLabel, getTickets } from "@/lib/tickets";
+import { getTickets, yen } from "@/lib/tickets";
 import { type DayTab, DayTabs } from "./DayTabs";
 import { type ResortTip, ResortTips } from "./ResortTips";
 
@@ -139,13 +139,13 @@ const HEADS: Record<
   },
 };
 
-/** チップにマウスを乗せたときに出す箱の中身（リフトの時間と大人1日券） */
+/** チップにマウスを乗せたときに出す箱の中身（その日のリフトの時間と、大人1日券のいちばん安い料金） */
 function tipOf(r: Resort, day: string): ResortTip {
   const h = liftHoursFor(r.id);
   const t = getTickets(r.id);
   return {
-    hours: h ? hoursRows(h, day) : [],
-    price: t ? adultPriceLabel(t) : undefined,
+    hours: h ? hoursOn(h, day) : undefined,
+    price: t ? `${yen(t.adultMin)}円〜` : undefined,
     priceNote: t ? (SEASON_LABEL[t.season].info ?? undefined) : undefined,
   };
 }
@@ -205,7 +205,7 @@ function Cards({
                   >
                     <Link
                       href={`/resorts/${r.id}`}
-                      data-tip={r.id}
+                      data-tip={`${weekOf}:${r.id}`}
                       className="group relative flex h-full items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none"
                     >
                       {fresh && (
@@ -312,10 +312,16 @@ export function WeekendSection() {
     },
   ];
   const tips = Object.fromEntries(
-    [...new Set([...todayList, ...tomorrowList, ...weekendList])].map((r) => [
-      r.id,
-      tipOf(r, today),
-    ]),
+    // 時間は平日と土日祝で違うことがあるので、タブの日ごとに作る（Cards の weekOf と同じ日）
+    (
+      [
+        [today, todayList],
+        [tomorrow, tomorrowList],
+        [sat, weekendList],
+      ] as const
+    ).flatMap(([day, list]) =>
+      list.map((r) => [`${day}:${r.id}`, tipOf(r, day)] as const),
+    ),
   );
   return (
     <section

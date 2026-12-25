@@ -12,9 +12,9 @@ import {
 import { createPortal } from "react-dom";
 
 export type ResortTip = {
-  /** リフトの時間（平日と土日祝が違えば2行）。公式で確かめていなければ空 */
-  hours: { label?: string; time: string }[];
-  /** 大人1日券（「6,000〜7,500円」） */
+  /** その日のリフトの時間（「8:30-16:30」）。公式で確かめていなければ空 */
+  hours?: string;
+  /** 大人1日券のいちばん安い料金（「6,000円〜」） */
   price?: string;
   /** 昨季・未確認の料金のときの断り */
   priceNote?: string;
@@ -28,7 +28,7 @@ const GAP = 8;
 const HEADER = 72;
 
 /**
- * 中にある [data-tip="スキー場のid"] のリンクにマウスを乗せる（またはキーボードで選ぶ）と、
+ * 中にある [data-tip="tips のキー"] のリンクにマウスを乗せる（またはキーボードで選ぶ）と、
  * リフトの時間とリフト券の料金の小さな箱をふわっと出す。
  * スマホは押すとそのままスキー場のページへ進むので、箱は出さない
  */
@@ -128,36 +128,20 @@ export function ResortTips({
             style={{ left: pos.left, top: pos.top }}
           >
             {t && (
-              <dl className="flex items-start gap-4 whitespace-nowrap text-[13px] leading-snug">
-                {(t.hours.length > 0
-                  ? t.hours
-                  : [{ label: undefined, time: undefined }]
-                ).map((h) => (
-                  <div key={h.time ?? "none"}>
-                    <dt className="text-[11px] text-sub">
-                      リフト{h.label && `（${h.label}）`}
-                    </dt>
-                    <dd
-                      className={
-                        h.time ? "font-bold tabular-nums" : "text-[12px]"
-                      }
-                    >
-                      {h.time ?? "公式で確認"}
-                    </dd>
-                  </div>
-                ))}
-                <div className="border-l border-line pl-4">
-                  <dt className="text-[11px] text-sub">
-                    大人1日券{t.priceNote && `（${t.priceNote}）`}
-                  </dt>
-                  <dd
-                    className={
-                      t.price ? "font-bold tabular-nums" : "text-[12px]"
-                    }
-                  >
-                    {t.price ?? "公式で確認"}
-                  </dd>
-                </div>
+              <dl className="grid grid-cols-[auto_auto] items-baseline gap-x-3 gap-y-0.5 whitespace-nowrap text-[13px] leading-snug">
+                <dt className="text-[12px] text-sub">リフト</dt>
+                <dd className="font-bold tabular-nums">
+                  {t.hours ?? "公式で確認"}
+                </dd>
+                <dt className="text-[12px] text-sub">大人1日券</dt>
+                <dd className="font-bold tabular-nums">
+                  {t.price ?? "公式で確認"}
+                  {t.priceNote && (
+                    <span className="text-[11px] font-normal text-sub">
+                      （{t.priceNote}）
+                    </span>
+                  )}
+                </dd>
               </dl>
             )}
           </div>,
