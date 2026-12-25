@@ -8,6 +8,21 @@ export type NightInfo = {
   days: string;
   /** 営業期間（例：「12/18〜3/27」） */
   period: string;
+  /**
+   * 今季のナイターの初日・最終日（YYYY-MM-DD）。「営業中」「これから」の分け方に使う。
+   * 日程を公式で確かめていないものは start を入れない
+   */
+  start?: string;
+  end?: string;
+  /**
+   * スキー場は営業中でも、ナイターが始まったと公式で確かめられないとき（使うゲレンデが開いていないなど）の説明。
+   * 始まったと確かめたら消す
+   */
+  hold?: {
+    text: string;
+    source: { label: string; url: string };
+    checkedAt: string;
+  };
   /** 営業時間（例：「18:00〜翌2:00」） */
   hours: string;
   /** 閉まる時刻（並べ替え用、24時を超える場合は 26 のように書く） */
@@ -27,6 +42,8 @@ export const NIGHT: NightInfo[] = [
     id: "kandatsu",
     days: "金・土・休前日（12/29〜1/2は5夜連続）",
     period: "12/18〜3/27",
+    start: "2026-12-18",
+    end: "2027-03-27",
     hours: "18:00〜翌2:00",
     closesAt: 26,
     price: { adult: "4,900円", child: "3,500円" },
@@ -39,6 +56,8 @@ export const NIGHT: NightInfo[] = [
     id: "okutone",
     days: "日曜以外（祝日の扱いは公式で確認を）",
     period: "12/26〜3/13",
+    start: "2026-12-26",
+    end: "2027-03-13",
     hours: "16:00〜21:00（金・土・祝前日は〜23:00）",
     closesAt: 23,
     price: { adult: "3,500円" },
@@ -54,6 +73,8 @@ export const NIGHT: NightInfo[] = [
     id: "norn",
     days: "金・土・日",
     period: "1/8〜3/21",
+    start: "2027-01-08",
+    end: "2027-03-21",
     hours: "〜22:00",
     closesAt: 22,
     price: { adult: "3,000円", child: "2,200円" },
@@ -68,6 +89,8 @@ export const NIGHT: NightInfo[] = [
     id: "yeti",
     days: "ほぼ毎日（ナイターのない日は公式の営業カレンダーで）",
     period: "シーズン中",
+    start: "2026-10-23",
+    end: "2027-03-28",
     hours: "17:00〜22:00",
     closesAt: 22,
     price: { adult: "3,200円", child: "2,700円" },
@@ -82,10 +105,13 @@ export const NIGHT: NightInfo[] = [
     id: "fujiten",
     days: "土・日・祝と年末年始（12/31・1/1を除く）",
     period: "12/26〜3/7",
+    // 12/26・27のナイターは中止（公式 12/24のお知らせ）なので、12/28からにする
+    start: "2026-12-28",
+    end: "2027-03-07",
     hours: "16:00〜21:00",
     closesAt: 21,
     price: { adult: "3,000円", child: "3,000円" },
-    note: "ナイター営業日は1日券にプラス1,000円でナイターも滑れる",
+    note: "12/26・27のナイターは中止。ナイター営業日は1日券にプラス1,000円でナイターも滑れる",
     season: "current",
     source: {
       label: "公式サイト",
@@ -96,6 +122,8 @@ export const NIGHT: NightInfo[] = [
     id: "joetsu-kokusai",
     days: "毎日",
     period: "12/19〜3/22",
+    start: "2026-12-19",
+    end: "2027-03-22",
     hours: "17:00〜21:00",
     closesAt: 21,
     area: "長峰ゲレンデ・ホテル前ゲレンデ",
@@ -126,11 +154,13 @@ export const NIGHT: NightInfo[] = [
     id: "goryu",
     days: "毎日",
     period: "12/19〜3月下旬",
+    start: "2026-12-19",
+    end: "2027-03-31",
     hours: "18:00〜21:30",
     closesAt: 21.5,
     price: { adult: "6,500円", child: "3,000円（6〜12歳）" },
     area: "とおみゲレンデ・いいもりゲレンデ（約1,000m）",
-    note: "ナイター前に毎日圧雪。13〜22歳はユース4,000円。3/3は貸切で利用不可",
+    note: "12/19の開始時は、とおみ第1ペアリフトだけの営業でコースの幅が狭い（公式 12/18のお知らせ）。ナイター前に毎日圧雪。13〜22歳はユース4,000円。3/3は貸切で利用不可",
     season: "current",
     source: {
       label: "公式サイト",
@@ -141,11 +171,21 @@ export const NIGHT: NightInfo[] = [
     id: "naeba",
     days: "毎日",
     period: "12/18〜3/21",
+    start: "2026-12-18",
+    end: "2027-03-21",
     hours: "17:00〜20:30",
     closesAt: 20.5,
     area: "第4・第5ゲレンデ（苗場プリンスホテル前）",
     note: "小学生以下はリフト無料。ナイター券の今季料金は未発表",
     season: "current",
+    hold: {
+      text: "いま滑れるのは筍平ゲレンデだけで、ナイターで使う第4・第5ゲレンデは開いていない",
+      source: {
+        label: "苗場スキー場 公式サイト",
+        url: "https://www.princehotels.co.jp/ski/naeba/winter/",
+      },
+      checkedAt: "2026-12-25",
+    },
     source: {
       label: "公式サイト",
       url: "https://www.princehotels.co.jp/ski/naeba/",
@@ -155,6 +195,8 @@ export const NIGHT: NightInfo[] = [
     id: "ishiuchi",
     days: "12/26〜2/27は毎日、3月は金・土・祝前日の予定",
     period: "12/26〜3月",
+    start: "2026-12-26",
+    end: "2027-03-31",
     hours: "16:00〜20:00",
     closesAt: 20,
     price: { adult: "3,800円", child: "2,000円" },
@@ -170,6 +212,8 @@ export const NIGHT: NightInfo[] = [
     id: "maiko",
     days: "12/29〜1/1と、1/2〜3/13の土・日",
     period: "12/29〜3/13",
+    start: "2026-12-29",
+    end: "2027-03-13",
     hours: "15:30〜20:00（日曜と12/29〜1/1は〜19:00）",
     closesAt: 20,
     price: { adult: "2,300円", child: "1,200円（小学生）" },
@@ -186,6 +230,8 @@ export const NIGHT: NightInfo[] = [
     id: "oze-iwakura",
     days: "全11日間（12/31、1/2〜2/27の土曜、1/10）",
     period: "12/31〜2/27",
+    start: "2026-12-31",
+    end: "2027-02-27",
     hours: "16:30〜20:00",
     closesAt: 20,
     price: { adult: "2,500円", child: "1,600円" },
@@ -200,6 +246,8 @@ export const NIGHT: NightInfo[] = [
     id: "nozawa",
     days: "12/26〜1/2と、1/9〜3/20の毎週土曜、1/10・3/21",
     period: "12/26〜3/21",
+    start: "2026-12-26",
+    end: "2027-03-21",
     hours: "16:30〜20:00",
     closesAt: 20,
     price: { adult: "2,850円", child: "1,700円" },
@@ -215,11 +263,21 @@ export const NIGHT: NightInfo[] = [
     id: "ryuo",
     days: "火〜土（日・月・連休最終日は休み。12/22〜1/3は毎日）",
     period: "12/22〜3/21",
+    start: "2026-12-22",
+    end: "2027-03-21",
     hours: "17:00〜20:00",
     closesAt: 20,
     price: { adult: "2,600円", child: "1,600円" },
     area: "Baseゲレンデ（土曜はMidゲレンデも）",
     season: "current",
+    hold: {
+      text: "ナイターで使うBASEゲレンデは12/27（日）オープン予定",
+      source: {
+        label: "竜王スキーパーク 公式サイト（12/24のお知らせ）",
+        url: "https://ryuoo.com/post-12109/",
+      },
+      checkedAt: "2026-12-25",
+    },
     source: {
       label: "公式サイト",
       url: "https://ryuoo.com/winter/price_w/",
@@ -229,12 +287,14 @@ export const NIGHT: NightInfo[] = [
     id: "shiga-yakebitaiyama",
     days: "12/26〜3/20の毎週土曜と、12/30〜1/1・1/10・3/21",
     period: "12/26〜3/21",
+    start: "2026-12-26",
+    end: "2027-03-21",
     hours: "18:00〜20:00",
     closesAt: 20,
     price: { adult: "3,000円", child: "無料（小学生以下）" },
-    area: "D2イーストコース（D第3高速リフト）",
+    area: "E1サウスコース（E第4ロマンスリフト。雪不足のためコースを変更）",
     note: "中高生・シニアも3,000円（事前Web購入は2,800円）。小学生以下は焼額山エリアの無料シーズン券が必要",
-    // 2026-27シーズンの情報（公式 2026-10-26 のお知らせ。2026-12-10 確認）
+    // 2026-27シーズンの情報（公式 2026-12-24 のお知らせ。2026-12-25 確認）
     season: "current",
     source: {
       label: "公式サイト",
@@ -245,6 +305,8 @@ export const NIGHT: NightInfo[] = [
     id: "chateraise-nobeyama",
     days: "1/2〜3/6の土曜と12/29・12/30・1/10",
     period: "12/29〜3/6",
+    start: "2026-12-29",
+    end: "2027-03-06",
     hours: "15:00〜18:30",
     closesAt: 18.5,
     price: { adult: "2,500円", child: "1,500円" },
@@ -261,6 +323,8 @@ export const NIGHT: NightInfo[] = [
     id: "inawashiro",
     days: "土曜と指定日（12/30・31、1/1・10）。計17回",
     period: "12/19〜3/13",
+    start: "2026-12-19",
+    end: "2027-03-13",
     hours: "16:00〜22:00",
     closesAt: 22,
     price: { adult: "7,200円", child: "3,600円" },
@@ -277,6 +341,8 @@ export const NIGHT: NightInfo[] = [
     id: "nekoma",
     days: "指定日（1/9・10・16・23・30、2/6・13・20・27、3/6）",
     period: "1/9〜3/6",
+    start: "2027-01-09",
+    end: "2027-03-06",
     hours: "16:30〜20:00",
     closesAt: 20,
     price: { adult: "2,500円" },
