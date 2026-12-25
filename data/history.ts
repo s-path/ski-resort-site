@@ -13,6 +13,21 @@ export const HISTORY: HistoryEntry[] = [
   // 2026-12-25（夕方の確認）
   {
     date: "2026-12-25",
+    resortId: "nihonmatsu-shiozawa",
+    text: "12/26（土）予定のオープンを延期（積雪不足。新しい日は未定）",
+  },
+  {
+    date: "2026-12-25",
+    resortId: "royal-hill",
+    text: "12/25（金）にプレオープン（アルペンコース・第1クワッドリフト）",
+  },
+  {
+    date: "2026-12-25",
+    resortId: "edelweiss",
+    text: "12/25（金）から営業（プロムナードコース・第1クワッドリフト）",
+  },
+  {
+    date: "2026-12-25",
     resortId: "okutone",
     text: "12/25（金）予定のプレオープンを延期（積雪不足。新しい日は未定）",
   },
