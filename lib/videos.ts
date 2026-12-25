@@ -28,6 +28,7 @@ import longRun20261222 from "@/content/videos/2026-12-22-long-run.json";
 import steep20261223 from "@/content/videos/2026-12-23-steep.json";
 import courseCount20261224 from "@/content/videos/2026-12-24-course-count.json";
 import advanced20261225 from "@/content/videos/2026-12-25-advanced.json";
+import snowDepth20261225 from "@/content/videos/2026-12-25-snow-depth.json";
 import parking20261226 from "@/content/videos/2026-12-26-parking.json";
 import firstTricks20261227 from "@/content/videos/2026-12-27-first-tricks.json";
 import spring20261228 from "@/content/videos/2026-12-28-spring.json";
@@ -133,6 +134,7 @@ const SPECS: VideoSpec[] = [
   park20270101,
   nearIc20270102,
   testRide20270103,
+  snowDepth20261225,
 ];
 
 // 新しい順。同じ公開日なら、あとから SPECS に足したものを先にする
