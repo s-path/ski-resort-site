@@ -27,9 +27,42 @@ export type SnowPark = {
   source: { label: string; url: string };
   /** 公式サイトで確かめた日（YYYY-MM-DD） */
   checkedAt: string;
+  /**
+   * 今季のパークの滑走開始（公式のお知らせ・パークのブログで発表されたときだけ）。
+   * from は発表された日（YYYY-MM-DD）。その日のアイテムごとの営業は変わりやすいので入れない
+   */
+  opening?: {
+    from: string;
+    /** 発表の中身を短く（例：「グリーンコースのオープンとともにボックス・レールが滑走可能」） */
+    note?: string;
+    source: { label: string; url: string };
+    checkedAt: string;
+  };
 };
 
 export const SNOW_PARKS: SnowPark[] = [
+  {
+    resortId: "marunuma",
+    parks: ["スノーパーク"],
+    features:
+      "グリーンコース（第8リフト横）に設置。今季はボックスと4m丸ダブルレールから始め、アイテムを増やしていく予定",
+    rules: "原則上級者向け。こどもだけでは入らず、保護者と一緒に",
+    season: "current",
+    source: {
+      label: "丸沼高原 公式サイト（スノーパーク・2026-2027レイアウト予定）",
+      url: "https://www.marunuma.jp/winter/snow-park/",
+    },
+    checkedAt: "2026-12-25",
+    opening: {
+      from: "2026-12-26",
+      note: "12/25にボックスと4mダブルレールを設置。グリーンコースのオープンとともに滑走できる",
+      source: {
+        label: "丸沼高原 公式サイト（2026.12.25 スノーパーク情報）",
+        url: "https://www.marunuma.jp/winter/14634/",
+      },
+      checkedAt: "2026-12-25",
+    },
+  },
   {
     resortId: "fujiten",
     parks: ["メインパーク", "チャレンジパーク", "コソ練パーク"],

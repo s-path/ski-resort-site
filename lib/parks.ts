@@ -46,3 +46,20 @@ export const PARKS_CHECKED_AT =
   SNOW_PARKS.map((p) => p.checkedAt)
     .sort()
     .at(-1) ?? "";
+
+/** そのスキー場のパーク（公式で確かめたもの。なければ undefined） */
+export function parkFor(resortId: string): SnowPark | undefined {
+  return SNOW_PARKS.find((p) => p.resortId === resortId);
+}
+
+/**
+ * 今季の滑走開始の表示。開始日より前なら「12/26から滑走できる予定」、当日以降は「12/26から滑走できる」。
+ * 発表がなければ空にする
+ */
+export function parkOpeningText(p: SnowPark, today: string): string {
+  if (!p.opening) return "";
+  const [, m, d] = p.opening.from.split("-").map(Number);
+  return today < p.opening.from
+    ? `${m}/${d}から滑走できる予定`
+    : `${m}/${d}から滑走できる`;
+}
