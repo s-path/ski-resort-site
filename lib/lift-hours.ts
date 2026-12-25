@@ -1,4 +1,5 @@
 import { LIFT_HOURS, type LiftHours } from "@/data/lift-hours";
+import { isHoliday } from "./holidays";
 import { resorts } from "./resorts";
 
 /** データにないスキー場の id や、時刻の書き間違いがあれば build のときに止める */
@@ -32,18 +33,6 @@ export function liftHoursFor(resortId: string): LiftHours | undefined {
   return LIFT_HOURS.find((h) => h.resortId === resortId);
 }
 
-/** 2026-27シーズンの平日にあたる祝日（振替休日を含む） */
-const HOLIDAYS = new Set([
-  "2027-01-11",
-  "2027-02-11",
-  "2027-02-23",
-  "2027-03-22",
-  "2027-04-29",
-  "2027-05-03",
-  "2027-05-04",
-  "2027-05-05",
-]);
-
 /**
  * その日の営業時間（"8:30-16:30"）。平日と土日祝で違うときは、その日にあたるほうだけを返す。
  * 年末年始の平日は、土日祝と同じ時間にするかがスキー場によって違うので、両方を返す
@@ -53,8 +42,7 @@ export function hoursOn(h: LiftHours, day: string): string {
   const holiday = `${h.holidayStart}-${h.end}`;
   const weekday = `${h.weekdayStart}-${h.weekdayEnd ?? h.end}`;
   if (holiday === weekday) return holiday;
-  const dow = new Date(`${day}T00:00:00Z`).getUTCDay();
-  if (dow === 0 || dow === 6 || HOLIDAYS.has(day)) return holiday;
+  if (isHoliday(day)) return holiday;
   const md = day.slice(5);
   if (md >= "12-28" || md <= "01-05")
     return `平日${weekday} / 土日祝${holiday}`;

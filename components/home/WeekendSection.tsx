@@ -13,7 +13,7 @@ import {
 } from "@/lib/resorts";
 import { SEASON_LABEL } from "@/lib/season";
 import { todayInTokyo } from "@/lib/site";
-import { getTickets, yen } from "@/lib/tickets";
+import { adultPriceOn, getTickets, yen } from "@/lib/tickets";
 import { type DayTab, DayTabs } from "./DayTabs";
 import { type ResortTip, ResortTips } from "./ResortTips";
 
@@ -139,13 +139,16 @@ const HEADS: Record<
   },
 };
 
-/** チップにマウスを乗せたときに出す箱の中身（その日のリフトの時間と、大人1日券のいちばん安い料金） */
-function tipOf(r: Resort, day: string): ResortTip {
+/** チップにマウスを乗せたときに出す箱の中身（その日のリフトの時間と、大人1日券の料金）。days は1日か、週末の土・日 */
+function tipOf(r: Resort, days: string[]): ResortTip {
   const h = liftHoursFor(r.id);
   const t = getTickets(r.id);
+  // 週末は、土日のうち営業する日の安いほう（土曜だけ高い所があるため）
+  const open = days.filter((d) => statusOn(r, d) === "open");
+  const prices = open.flatMap((d) => adultPriceOn(r.id, d) ?? []);
   return {
-    hours: h ? hoursOn(h, day) : undefined,
-    price: t ? `${yen(t.adultMin)}円〜` : undefined,
+    hours: h ? hoursOn(h, open[0] ?? days[0]) : undefined,
+    price: prices.length > 0 ? `${yen(Math.min(...prices))}円〜` : undefined,
     priceNote: t ? (SEASON_LABEL[t.season].info ?? undefined) : undefined,
   };
 }
@@ -312,15 +315,15 @@ export function WeekendSection() {
     },
   ];
   const tips = Object.fromEntries(
-    // 時間は平日と土日祝で違うことがあるので、タブの日ごとに作る（Cards の weekOf と同じ日）
+    // 時間と料金は平日と土日祝で違うことがあるので、タブの日ごとに作る（Cards の weekOf と同じ日）
     (
       [
-        [today, todayList],
-        [tomorrow, tomorrowList],
-        [sat, weekendList],
+        [[today], todayList],
+        [[tomorrow], tomorrowList],
+        [[sat, sun], weekendList],
       ] as const
-    ).flatMap(([day, list]) =>
-      list.map((r) => [`${day}:${r.id}`, tipOf(r, day)] as const),
+    ).flatMap(([days, list]) =>
+      list.map((r) => [`${days[0]}:${r.id}`, tipOf(r, [...days])] as const),
     ),
   );
   return (
