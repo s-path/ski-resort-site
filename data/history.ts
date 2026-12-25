@@ -13,6 +13,11 @@ export const HISTORY: HistoryEntry[] = [
   // 2026-12-25（朝の確認）
   {
     date: "2026-12-25",
+    resortId: "sanosaka",
+    text: "12/25（金）は天候の悪化が見込まれるため終日クローズ。26日の営業は25日中に案内",
+  },
+  {
+    date: "2026-12-25",
     resortId: "oze-iwakura",
     text: "オープン日が決定：12/26（土）。はじめはファミリーコースのみ",
   },
