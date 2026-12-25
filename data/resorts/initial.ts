@@ -519,7 +519,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "越後湯沢",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/26（土）までは観光営業を継続。27日のオープン可否は26日14時に発表（公式「ゲレンデオープン延期について（最新情報）」12/25。2026-12-25 確認）
+    openingLabel: postponed("12/26まで観光営業・27日の可否は26日14時に発表"),
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
@@ -528,7 +529,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "春スキー", "新幹線で行ける"],
     url: "https://gala.co.jp/winter/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-25",
   },
   {
     id: "maiko",
