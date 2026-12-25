@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Chevron } from "@/components/Chevron";
+import { hoursRows, liftHoursFor } from "@/lib/lift-hours";
 import { prefColor } from "@/lib/prefectures";
 import {
   AREA_GROUPS,
@@ -10,8 +11,11 @@ import {
   statusOn,
   weekendDays,
 } from "@/lib/resorts";
+import { SEASON_LABEL } from "@/lib/season";
 import { todayInTokyo } from "@/lib/site";
+import { adultPriceLabel, getTickets } from "@/lib/tickets";
 import { type DayTab, DayTabs } from "./DayTabs";
+import { type ResortTip, ResortTips } from "./ResortTips";
 
 /** 名前の横に付けるラベル（土日とも営業中のものには付けない） */
 type Tag = { text: string; bg: string; fg: string };
@@ -135,6 +139,18 @@ const HEADS: Record<
   },
 };
 
+/** チップにマウスを乗せたときに出す箱の中身（リフトの時間と大人1日券） */
+function tipOf(r: Resort, day: string): ResortTip {
+  const h = liftHoursFor(r.id);
+  const t = getTickets(r.id);
+  return {
+    name: r.name,
+    hours: h ? hoursRows(h, day) : [],
+    price: t ? adultPriceLabel(t) : undefined,
+    priceNote: t ? (SEASON_LABEL[t.season].info ?? undefined) : undefined,
+  };
+}
+
 /** 県の色のカードに、スキー場のチップを並べる */
 function Cards({
   list,
@@ -190,6 +206,7 @@ function Cards({
                   >
                     <Link
                       href={`/resorts/${r.id}`}
+                      data-tip={r.id}
                       className="group relative flex h-full items-center gap-1.5 rounded-full border border-line px-2.5 py-1.5 text-[13px] font-semibold leading-snug text-navy-950 transition-opacity hover:opacity-60 motion-reduce:transition-none"
                     >
                       {fresh && (
@@ -295,47 +312,55 @@ export function WeekendSection() {
       ),
     },
   ];
+  const tips = Object.fromEntries(
+    [...new Set([...todayList, ...tomorrowList, ...weekendList])].map((r) => [
+      r.id,
+      tipOf(r, today),
+    ]),
+  );
   return (
     <section
       id="weekend"
       className="reveal mx-auto flex max-w-[1200px] scroll-mt-4 flex-col gap-5 px-4 pt-12 sm:px-6 sm:pt-14"
     >
-      <DayTabs
-        tabs={tabs}
-        initial={head.initial}
-        initialHead={{ eyebrow: head.eyebrow, title: head.title }}
-        legend={
-          <ul className="-mb-2 -mt-2 flex flex-wrap items-center gap-x-3 gap-y-px text-[11px] leading-[1.3] text-sub">
-            <li className="flex items-center gap-1">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 shrink-0 rounded-full"
-                style={{ background: NEW_DOT }}
-              />
-              <span className="font-bold text-navy-950">NEW</span>
-              今週から滑れるようになった所
-            </li>
-            <li className="flex items-center gap-1">
-              <span
-                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.3]"
-                style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
-              >
-                OPEN・再開
-              </span>
-              その日から滑れる所
-            </li>
-            <li className="flex items-center gap-1">
-              <span
-                className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.3]"
-                style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
-              >
-                のみ
-              </span>
-              週末のうちその日だけ滑れる所
-            </li>
-          </ul>
-        }
-      />
+      <ResortTips tips={tips}>
+        <DayTabs
+          tabs={tabs}
+          initial={head.initial}
+          initialHead={{ eyebrow: head.eyebrow, title: head.title }}
+          legend={
+            <ul className="-mb-2 -mt-2 flex flex-wrap items-center gap-x-3 gap-y-px text-[11px] leading-[1.3] text-sub">
+              <li className="flex items-center gap-1">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full"
+                  style={{ background: NEW_DOT }}
+                />
+                <span className="font-bold text-navy-950">NEW</span>
+                今週から滑れるようになった所
+              </li>
+              <li className="flex items-center gap-1">
+                <span
+                  className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.3]"
+                  style={{ background: NEW_TAG.bg, color: NEW_TAG.fg }}
+                >
+                  OPEN・再開
+                </span>
+                その日から滑れる所
+              </li>
+              <li className="flex items-center gap-1">
+                <span
+                  className="shrink-0 rounded-full px-1.5 text-[10px] font-bold leading-[1.3]"
+                  style={{ background: SUN_TAG.bg, color: SUN_TAG.fg }}
+                >
+                  のみ
+                </span>
+                週末のうちその日だけ滑れる所
+              </li>
+            </ul>
+          }
+        />
+      </ResortTips>
     </section>
   );
 }

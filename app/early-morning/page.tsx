@@ -87,7 +87,7 @@ export default function EarlyMorningPage() {
     <GuidePage
       path="/early-morning"
       title={title}
-      lead={`公式サイトでリフトの営業時間を確かめられた${LIFT_HOURS.length}か所のうち、土日祝に8時までに営業を始めるのは${early.length}か所です。${firstName && first ? `いちばん早いのは${firstName}（土日祝${first.holidayStart}から）。` : ""}${weekdayLater}か所は平日の営業開始が土日祝より30分〜1時間遅いので、平日に行くときは時間に気をつけてください。`}
+      lead={`公式サイトでリフトの営業時間を確かめられた${LIFT_HOURS.length}か所のうち、土日祝に8時までに営業を始めるのは${early.length}か所です。${firstName && first ? `いちばん早いのは${firstName}（土日祝${first.holidayStart}から）。` : ""}${weekdayLater}か所は平日の営業開始が土日祝より15分〜1時間半遅いので、平日に行くときは時間に気をつけてください。`}
       items={resortsOf(sorted)}
       prefFilter
     >
