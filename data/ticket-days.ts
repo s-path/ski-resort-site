@@ -37,6 +37,8 @@ export const TICKET_DAYS: Record<string, TicketDays[]> = {
     { weekday: 5800, holiday: 6500 },
   ],
   katashina: [
+    // 12/26（土）はリフト1本だけの運行で、平日料金（公式 https://katashinakogen.co.jp/2027season/ 2026-12-25付。同日夕方に確認）
+    { from: "2026-12-26", until: "2026-12-26", weekday: 4200 },
     { until: "2027-02-28", weekday: 4200, holiday: 5400 },
     { weekday: 3700, holiday: 5400 },
   ],

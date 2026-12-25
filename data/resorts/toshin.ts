@@ -121,7 +121,8 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     // 12/12のオープンを雪不足で延期、安全に滑れる積雪がそろい次第オープン（新しい日は未定）（公式 https://royalhill.co.jp/ 。2026-12-14 確認）
     // 12/25（金）プレオープン予定。アルペンコース・第1クワッドのみ（公式 https://royalhill.co.jp/ 2026-12-23 08:50更新。2026-12-24 朝に確認）
-    updatedAt: "2026-12-24",
+    // 予定どおり12/25（金）にプレオープン、一部滑走可（公式 https://royalhill.co.jp/ 2026-12-25 08:45更新。2026-12-25 夕方に確認）
+    updatedAt: "2026-12-25",
     openingDate: "2026-12-25",
     url: "https://royalhill.co.jp/",
   }),
