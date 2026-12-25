@@ -38,7 +38,7 @@ const {
 } = require("./props");
 const hooks = require("./hooks");
 const arts = require("./arts");
-const { ARTS, SEC, parseBig, segments, timeline } = require("./story");
+const { ARTS, SEC, lineOf, parseBig, segments, timeline } = require("./story");
 
 const IRIS = 0.62,
   LEAD = 0.1; // 切り替えの長さと、切り替えの秒より先に始める分
@@ -139,36 +139,42 @@ function spotScene(x, t, spot, i, { start, end }) {
     each = (d - a) / (n - 1),
     b = a + each * (n - 2),
     art = ARTS[spot.art],
-    big = spot.big ? parseBig(spot.big) : null;
-  arts[spot.art](x, { t, u, a, b, d, spot, big });
-  // 数字は2行目と一緒に出し、はんこが出たら引っこめる（同じ場所に重ねない）
-  const stampAt = spot.stamp ? Math.max(b + 0.35, a + 1.5) : 99;
-  if (big && !art.ownBig)
-    bigNumber(x, u, a, stampAt - 0.05, big, {
-      dark: art.dark,
-      ...art.bigAt,
-      count: Math.min(1.1, d - a - 0.8),
-    });
-  if (spot.stamp)
-    stamp(
-      x,
-      u,
-      stampAt,
-      spot.stamp,
-      ...(art.stampAt ?? [500, 590]),
-      84,
-      -0.05,
-      C.pink,
-    );
+    lines = spot.lines.map(lineOf),
+    main = lines[1].big;
+  arts[spot.art](x, {
+    t,
+    u,
+    a,
+    b,
+    d,
+    spot,
+    main,
+    big: main ? parseBig(main) : null,
+  });
+  // 数字とはんこは、書かれた行の字幕と同じ間だけ出す（ほかの行の話と混ざらない）
+  lines.forEach((l, j) => {
+    const from = a + each * (j - 1);
+    const to = j === n - 1 ? 99 : from + each;
+    if (l.big && !(art.ownBig && j === 1))
+      bigNumber(x, u, from, to, parseBig(l.big), {
+        dark: art.dark,
+        ...art.bigAt,
+        count: Math.min(1, each * 0.55),
+      });
+    if (l.stamp) {
+      const [px, py] = art.stampAt ?? [500, 590];
+      stamp(x, u, from + 0.15, l.stamp, px, py, 84, -0.05, C.pink, "#fff", to);
+    }
+  });
   sign(x, t, start + 0.12, end + 0.25, i + 1, spot.name, spot.sub);
   const o = art.dark ? { dark: true, stroke: C.night } : { stroke: "#fff" };
-  spot.lines.forEach((l, j) => {
+  lines.forEach((l, j) => {
     caption(
       x,
       u,
       j ? a + each * (j - 1) : 0.2,
       j === n - 1 ? d + 0.3 : j ? a + each * j : a,
-      segments(l),
+      segments(l.text),
       o,
     );
   });
@@ -266,7 +272,7 @@ function ending(x, t, story, t0, note) {
   x.restore();
   snowfall(x, t, { n: 60, alpha: 0.8 });
   const k = spring(u, 0.4, 1, 7.5);
-  // スマホ：毎朝の営業状況（スキー場の名前は入れない見本）
+  // スマホ：営業状況（スキー場の名前は入れない見本）
   at(
     x,
     340,
@@ -292,7 +298,7 @@ function ending(x, t, story, t0, note) {
         0,
       );
       text(x, "SNOWLINE", -112, 96, 42, "#fff", { align: "left" });
-      text(x, "今朝の営業状況", -184, 188, 34, C.ink, { align: "left" });
+      text(x, "営業状況", -184, 188, 34, C.ink, { align: "left" });
       [
         [190, "営業中", "#19B870"],
         [140, "営業中", "#19B870"],
@@ -352,7 +358,7 @@ function ending(x, t, story, t0, note) {
         x.fillStyle = "rgba(8,35,80,.25)";
         x.fill(rr(-400, -62, 806, 146, 73));
         shape(x, rr(-403, -74, 806, 146, 73), C.lemon, 0);
-        text(x, "SNOWLINEで毎朝更新中", 0, 22, 64, C.ink, { max: 710 });
+        text(x, "スキー場さがしは SNOWLINE", 0, 22, 64, C.ink, { max: 710 });
       },
       spring(u, 0.95, 2.4, 8) * (1 + Math.sin(u * 6) * 0.012),
     );

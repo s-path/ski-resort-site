@@ -65,6 +65,67 @@ function parseBig(big) {
   };
 }
 
+/** lines の1行。文だけなら文字列、数字やはんこを付けるなら { text, big } か { text, stamp } */
+const lineOf = (l) => (typeof l === "string" ? { text: l } : (l ?? {}));
+
+/** 文に出てくる「数字＋単位」（"約3時間20分" はひとまとめ）→ [["時間", "3時間20分"], ...] */
+const amounts = (s) =>
+  [
+    ...(s ?? "")
+      .replaceAll(/[*,]/g, "")
+      .matchAll(
+        /(\d+時間(?:\d+分)?|\d+分)|(\d+(?:\.\d+)?)(cm|km|m|円|°|度|本|か所)/g,
+      ),
+  ].map((m) =>
+    m[1]
+      ? ["時間", m[1]]
+      : [m[3].replace("度", "°"), `${m[2]}${m[3]}`.replace("度", "°")],
+  );
+const TRAVEL = /(車|新幹線|バス)で|歩いて|徒歩|から.*((?<!駐)車|新幹線|バス)/;
+
+/** 1件の中で、字幕・数字・はんこ・まとめが食い違っていないか */
+function checkMatch(at, spot) {
+  const errors = [];
+  const lines = spot.lines.map(lineOf);
+  const shown = new Set(); // これまでの行に出た数字
+  const labeled = new Set(); // これまでに大きな数字・はんこで出した数字
+  for (const [j, l] of lines.entries()) {
+    const label = `${at}.lines[${j}]「${l.text}」`;
+    const inText = amounts(l.text);
+    const inLabel = amounts(l.big ?? l.stamp);
+    if (
+      TRAVEL.test(l.text.replaceAll("*", "")) &&
+      ![...inText, ...inLabel].some(([u]) => u === "時間")
+    )
+      errors.push(
+        `${label} は移動の話なのに、所要時間が一緒に出ません。big に時間を書くか、確かめられないときは言い方を変えてください`,
+      );
+    for (const [unit, v] of inLabel) {
+      const same = inText.filter(([u]) => u === unit);
+      if (same.length && !same.some(([, w]) => w === v))
+        errors.push(
+          `${label} の数字と、一緒に出る「${l.big ?? l.stamp}」が違います`,
+        );
+      if (labeled.has(v))
+        errors.push(
+          `${label} と一緒に出る「${l.big ?? l.stamp}」は、前の行で出した数字です。この行の内容に合うものにしてください`,
+        );
+      labeled.add(v);
+    }
+    for (const [, v] of [...inText, ...inLabel]) shown.add(v);
+  }
+  const { value, note } = spot.recap;
+  for (const [unit, v] of [
+    ...amounts(value),
+    ...amounts(note).filter(([u]) => u === "時間"),
+  ])
+    if (!shown.has(v))
+      errors.push(
+        `${at}.recap の「${v}」が、紹介の場面（lines）に出てきません（${unit}の数字は先に見せてください）`,
+      );
+  return errors;
+}
+
 /** 台本の間違いを、直し方がわかる文で返す（空なら問題なし） */
 function check(story) {
   if (!story)
@@ -102,20 +163,37 @@ function check(story) {
       errors.push(`${at} に resortId か name が必要です`);
     if (!Array.isArray(s.lines) || s.lines.length < 2 || s.lines.length > 4)
       errors.push(`${at}.lines は2〜4行にしてください`);
-    for (const [j, l] of (s.lines ?? []).entries())
-      text(`${at}.lines[${j}]`, l, 13);
-    if (s.big) text(`${at}.big`, s.big, 9);
-    if (ARTS[s.art]?.ownBig && !s.big)
-      errors.push(`${at}.big がありません（${s.art} の絵に出す文字）`);
+    const before = errors.length;
+    for (const [j, line] of (Array.isArray(s.lines) ? s.lines : []).entries()) {
+      const l = lineOf(line);
+      text(`${at}.lines[${j}]`, l.text, 13);
+      if (l.big) text(`${at}.lines[${j}].big`, l.big, 9);
+      if (l.stamp) text(`${at}.lines[${j}].stamp`, l.stamp, 9);
+      if (l.big && l.stamp)
+        errors.push(
+          `${at}.lines[${j}] は big か stamp のどちらか1つにしてください`,
+        );
+      if (j === 0 && (l.big || l.stamp))
+        errors.push(
+          `${at}.lines[0] は名前だけにしてください（big・stamp は2行目から）`,
+        );
+    }
+    if (s.big || s.stamp)
+      errors.push(
+        `${at} の big・stamp は、一緒に出す行（lines の中）に書いてください`,
+      );
+    const main = lineOf(s.lines?.[1]).big;
+    if (ARTS[s.art]?.ownBig && !main)
+      errors.push(`${at}.lines[1].big がありません（${s.art} の絵に出す文字）`);
     if (
       s.art === "steep" &&
-      !(parseBig(s.big ?? "").n > 0 && parseBig(s.big).n < 60)
+      !(main && parseBig(main).n > 0 && parseBig(main).n < 60)
     )
-      errors.push(`${at}.big に斜度（例: "46°"）を書いてください`);
-    if (s.stamp) text(`${at}.stamp`, s.stamp, 9);
+      errors.push(`${at}.lines[1].big に斜度（例: "46°"）を書いてください`);
     if (s.place) text(`${at}.place`, s.place, 10);
     text(`${at}.recap.value`, s.recap?.value, 10);
     text(`${at}.recap.note`, s.recap?.note, 17);
+    if (errors.length === before) errors.push(...checkMatch(at, s));
   }
   text("recapTitle", story.recapTitle, 12);
   text("ask", story.ask, 12);
@@ -152,4 +230,13 @@ function timeline(story) {
   };
 }
 
-module.exports = { ARTS, HOOKS, SEC, check, parseBig, segments, timeline };
+module.exports = {
+  ARTS,
+  HOOKS,
+  SEC,
+  check,
+  lineOf,
+  parseBig,
+  segments,
+  timeline,
+};

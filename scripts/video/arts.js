@@ -1,4 +1,4 @@
-// スポットの絵。c = { t 全体の秒, u この場面の秒, a 2行目が出る秒, b 最後の行が出る秒, d 長さ, spot 台本, big 数字 }
+// スポットの絵。c = { t 全体の秒, u この場面の秒, a 2行目が出る秒, b 最後の行が出る秒, d 長さ, spot 台本, main・big 2行目の数字 }
 const {
   W,
   H,
@@ -879,7 +879,7 @@ function park(x, c) {
 }
 /** 日めくりカレンダー */
 function calendar(x, c) {
-  const { t, u, a, spot } = c;
+  const { t, u, a } = c;
   daySky(x, t);
   for (const [px, h] of [
     [60, 280],
@@ -909,7 +909,7 @@ function calendar(x, c) {
     () => {
       x.fillStyle = "rgba(20,41,75,.16)";
       x.fill(rr(-272, 20, 568, 400, 26));
-      leaf(done || flip > n - 1 ? spot.big : "");
+      leaf(done || flip > n - 1 ? c.main : "");
       if (!done) {
         const f = flip % 1;
         if (flip < n - 1 || f > 0) {
