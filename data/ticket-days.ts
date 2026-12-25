@@ -1,0 +1,107 @@
+// 大人1日券（窓口）が、期間や曜日で変わるスキー場の「その日の料金」。
+// 金額は lib/tickets.ts の料金表（rows・notes）にあるものだけを使う（ないと build が失敗する）。
+// - 上から順に見て、最初に当てはまる期間の料金を使う。どれにも当てはまらない日は adultMin を使う
+// - 特定日など、日付を公式で確かめていない高い料金は入れない（画面では「〜」を付けて出す）
+
+export type TicketDays = {
+  /** この日から（YYYY-MM-DD）。なければシーズンの初めから */
+  from?: string;
+  /** この日まで（YYYY-MM-DD）。なければシーズンの終わりまで */
+  until?: string;
+  /** 平日（曜日で変わらなければ、これだけ書く） */
+  weekday: number;
+  /** 土日祝 */
+  holiday?: number;
+  /** 土曜だけ違うとき */
+  saturday?: number;
+  /** 平日でも土日祝の料金になる期間（年末年始など。公式に日付があるものだけ） */
+  holidayPeriod?: { from: string; until: string };
+};
+
+/** 志賀高原の共通券：春スキー料金は4/1から（2026-12-25に公式サイトで確認） */
+export const SHIGA_TICKET_DAYS: TicketDays[] = [
+  { until: "2027-03-31", weekday: 9500 },
+];
+
+const NEW_YEAR = { from: "2026-12-26", until: "2027-01-03" };
+
+export const TICKET_DAYS: Record<string, TicketDays[]> = {
+  "karuizawa-prince": [{ until: "2027-03-22", weekday: 10000 }],
+  yeti: [{ weekday: 4300, holiday: 5300 }],
+  hunter: [{ weekday: 6000, holiday: 6500 }],
+  // 春料金の開始日は公式で未確認なので、2月までにする
+  tambara: [{ until: "2027-02-28", weekday: 5500 }],
+  "oze-iwakura": [
+    { from: "2026-12-29", until: "2027-01-02", weekday: 7000 },
+    { from: "2027-01-09", until: "2027-01-10", weekday: 7000 },
+    { weekday: 5800, holiday: 6500 },
+  ],
+  katashina: [
+    { until: "2027-02-28", weekday: 4200, holiday: 5400 },
+    { weekday: 3700, holiday: 5400 },
+  ],
+  palcall: [{ weekday: 6800 }],
+  kawaba: [{ weekday: 7600, holiday: 7900 }],
+  // 春シーズンの開始日はゲレンデの状況しだいなので、2月までにする
+  marunuma: [
+    { until: "2027-02-28", weekday: 6000, holiday: 6700 },
+    { weekday: 5300, holiday: 6000 },
+  ],
+  kusatsu: [
+    { until: "2026-12-25", weekday: 3500 },
+    { until: "2027-03-22", weekday: 6000 },
+  ],
+  kazawa: [{ weekday: 4800, holiday: 5100 }],
+  "karuizawa-snowpark": [{ weekday: 4000, holiday: 5000 }],
+  "yuzawa-kogen": [{ until: "2027-03-28", weekday: 7500 }],
+  edelweiss: [{ weekday: 3500, holiday: 6000, holidayPeriod: NEW_YEAR }],
+  happo: [{ until: "2027-03-22", weekday: 9800 }],
+  sunmeadows: [
+    { until: "2026-12-25", weekday: 5000 },
+    { until: "2027-03-28", weekday: 6900 },
+  ],
+  fujiten: [{ weekday: 5800, holiday: 6800 }],
+  kandatsu: [
+    { from: "2027-01-12", until: "2027-01-15", weekday: 4400 },
+    { from: "2027-03-23", until: "2027-03-26", weekday: 4400 },
+    { weekday: 5800, saturday: 6800 },
+  ],
+  tsugaike: [{ until: "2027-03-22", weekday: 9800 }, { weekday: 8000 }],
+  "minakami-kogen": [
+    { until: "2026-12-25", weekday: 2500 },
+    { until: "2027-03-28", weekday: 5500 },
+    { weekday: 2500 },
+  ],
+  houdaigi: [{ weekday: 7100, holiday: 7400 }],
+  iwatake: [{ until: "2026-12-25", weekday: 5500 }, { weekday: 7500 }],
+  romance: [{ weekday: 5500, holiday: 6200 }],
+  yunomaru: [{ until: "2027-03-22", weekday: 5600 }],
+  ryuo: [
+    { until: "2027-03-22", weekday: 6000, holiday: 6200 },
+    { weekday: 4700, holiday: 4900 },
+  ],
+  nozawa: [{ until: "2027-03-28", weekday: 7800 }],
+  "chateraise-nobeyama": [{ until: "2027-03-22", weekday: 5300 }],
+  "chateraise-koumi": [
+    { until: "2026-12-25", weekday: 3300 },
+    { until: "2027-03-14", weekday: 5300 },
+  ],
+  grandeco: [{ weekday: 4300, holiday: 5500, holidayPeriod: NEW_YEAR }],
+  numajiri: [{ weekday: 2500, holiday: 4500, holidayPeriod: NEW_YEAR }],
+  adatara: [
+    {
+      weekday: 3600,
+      holiday: 4500,
+      holidayPeriod: { from: "2026-12-30", until: "2027-01-05" },
+    },
+  ],
+  tadami: [{ weekday: 1550, holiday: 2850 }],
+  kurohime: [
+    {
+      weekday: 5900,
+      holiday: 6400,
+      holidayPeriod: { from: "2026-12-29", until: "2027-01-03" },
+    },
+  ],
+  parada: [{ weekday: 5600, holiday: 5900 }],
+};

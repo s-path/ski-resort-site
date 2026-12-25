@@ -14,7 +14,7 @@ import { createPortal } from "react-dom";
 export type ResortTip = {
   /** その日のリフトの時間（「8:30-16:30」）。公式で確かめていなければ空 */
   hours?: string;
-  /** 大人1日券のいちばん安い料金（「6,000円〜」） */
+  /** その日の大人1日券の料金（「6,000円〜」） */
   price?: string;
   /** 昨季・未確認の料金のときの断り */
   priceNote?: string;
