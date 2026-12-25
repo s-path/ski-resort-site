@@ -237,7 +237,7 @@ function train(x, c) {
   x.restore();
   if (u >= wide + 0.25) {
     const v = u - wide - 0.25,
-      hop = Math.abs(Math.sin(v * 7.2)) * 86 * Math.max(0.3, 1 - v * 0.12);
+      hop = Math.abs(Math.sin(v * 7.2)) * 86 * Math.max(0.55, 1 - v * 0.12);
     mascot(x, lerp(300, 640, eo(prog(v, 0, 0.4))), G + 66 - hop, {
       h: 310,
       ...cheer(t),
@@ -324,9 +324,9 @@ function gondolaArt(x, c) {
   snowfall(x, t, { n: 60, wind: 80 });
 }
 /** 斜面の上を、カメラが並んで下る。deg は絵の傾き */
-function downhill(x, c, deg) {
+function downhill(x, c, deg, pose) {
   const { t, u } = c,
-    sp = u * 1150,
+    sp = u * (pose ? 620 : 1150),
     rad = (deg * Math.PI) / 180,
     loop = (v, n) => ((v % n) + n) % n;
   daySky(x, t, sp * 0.3);
@@ -359,29 +359,96 @@ function downhill(x, c, deg) {
     );
   const enter = eo(prog(u, 0.1, 0.8)),
     px = lerp(-1000, 0, enter) + pulse(t, 2.1, 40);
+  const p = pose?.(u) ?? {};
+  if (p.up) {
+    x.fillStyle = "rgba(42,91,150,.16)";
+    x.fill(circ(px, 48, 190 - p.up * 0.35, 16));
+  }
   const g = rng(8);
   x.fillStyle = "#fff";
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < (p.up ? 0 : 22); i++) {
     const k = (t * (1.5 + g()) + g()) % 1;
     x.globalAlpha = 1 - k;
     x.fill(circ(px - 150 - k * 380, 40 - k * 150 * g(), 12 + g() * 34));
   }
   x.globalAlpha = 1;
-  mascot(x, px, 46 + pulse(t, 9, 5), {
-    h: 350,
+  const body = {
+    h: pose ? 390 : 350,
     board: true,
     goggles: true,
     mouth: "open",
     armL: 30 + pulse(t, 5, 8),
     armR: -60 + pulse(t, 5, 8),
-    wind: 1.1,
+    wind: pose ? 0.6 : 1.1,
     rot: pulse(t, 2.1, 0.05),
-  });
+  };
+  if (pose) {
+    // 板のうしろ（テール）を軸に傾け、跳んでいる間は上へ持ち上げる
+    const tail = -150;
+    at(
+      x,
+      px + tail,
+      46 - (p.up ?? 0),
+      () =>
+        at(
+          x,
+          -tail,
+          0,
+          () => mascot(x, 0, 0, { ...body, ...p.body, rot: 0 }),
+          p.turn ?? 1,
+          0,
+          1,
+        ),
+      1,
+      p.rot ?? 0,
+    );
+  } else mascot(x, px, 46 + pulse(t, 9, 5), body);
   x.restore();
   fadeFoot(x);
-  snowfall(x, t, { n: 60, wind: 500 });
+  snowfall(x, t, { n: 60, wind: pose ? 200 : 500 });
 }
 const run = (x, c) => downhill(x, c, 13);
+/** 1.75秒ごとの「しゃがむ → 跳ぶ → 着地」。k = 跳んでいる間の 0〜1 */
+const hop = (u) => {
+  const q = ((u + 0.75) % 1.75) / 1.75;
+  return { q, k: clamp((q - 0.3) / 0.42) };
+};
+/** オーリー：テールを踏んで前を上げ、しなりで跳ぶ */
+const ollie = (x, c) =>
+  downhill(x, c, 5, (u) => {
+    const { q, k } = hop(u),
+      load = Math.sin(clamp(q / 0.3) * Math.PI);
+    return {
+      up: Math.sin(k * Math.PI) * 110,
+      rot:
+        q < 0.3
+          ? -0.3 * eio(clamp(q / 0.26))
+          : -0.3 * (1 - eio(clamp(k * 1.6))),
+      body: {
+        sq: q < 0.3 ? 1 - load * 0.08 : 1,
+        armL: 30 + Math.sin(k * Math.PI) * 40,
+        armR: -60 - Math.sin(k * Math.PI) * 60,
+      },
+    };
+  });
+/** プレス：うしろ足に乗り、前を浮かせたまま滑る */
+const press = (x, c) =>
+  downhill(x, c, 7, (u) => ({
+    rot: -0.34 * eio(prog(u, 0.5, 0.6)) + Math.sin(u * 5) * 0.025,
+    body: { armL: 60 + pulse(u, 6, 10), armR: -100 + pulse(u, 6, 10) },
+  }));
+/** 180：跳んで半回転し、逆向きで着地する */
+const spin = (x, c) =>
+  downhill(x, c, 5, (u) => {
+    const { k } = hop(u),
+      from = Math.floor((u + 0.75) / 1.75) % 2 ? -1 : 1,
+      turn = Math.cos(eio(k) * Math.PI) * from;
+    return {
+      up: Math.sin(k * Math.PI) * 120,
+      turn: Math.sign(turn || 1) * Math.max(0.55, Math.abs(turn)),
+      body: { armL: 30 + Math.sin(k * Math.PI) * 50, armR: -80 },
+    };
+  });
 /** 斜度を、その角度のまま描く */
 function steep(x, c) {
   const { t, u, a, big } = c,
@@ -848,7 +915,7 @@ function park(x, c) {
     rot = px < 120 ? 0 : -0.6 * clamp((px - 120) / 200);
   } else if (k < 0.84) {
     px = lerp(340, 860, up);
-    py = lerp(G - 262, G - 110, up) - Math.sin(up * Math.PI) * 150;
+    py = lerp(G - 262, G - 110, up) - Math.sin(up * Math.PI) * 70;
     rot = lerp(-0.6, 0.2 + Math.PI * 2 * (no % 2 ? -1 : 1), eio(up));
   } else {
     const q = (k - 0.84) / 0.16;
@@ -856,7 +923,7 @@ function park(x, c) {
     py = G - 96 + q * 40;
     rot = 0.16;
   }
-  const h = 300;
+  const h = 260;
   at(
     x,
     px,
@@ -1120,6 +1187,9 @@ module.exports = {
   hotel: hotelArt,
   kids,
   park,
+  ollie,
+  press,
+  spin,
   calendar,
   gear,
   shop,
