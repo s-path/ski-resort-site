@@ -15,6 +15,7 @@ import { LiftHoursSection } from "@/components/resort/LiftHoursSection";
 import { LiveCamSection } from "@/components/resort/LiveCamSection";
 import { OpenNearbySection } from "@/components/resort/OpenNearbySection";
 import { ParkingSection } from "@/components/resort/ParkingSection";
+import { ParkSection } from "@/components/resort/ParkSection";
 import { ResortHero } from "@/components/resort/ResortHero";
 import { ResortSidebar } from "@/components/resort/ResortSidebar";
 import { SchoolSection } from "@/components/resort/SchoolSection";
@@ -33,6 +34,7 @@ import { driveEstimates } from "@/lib/drive";
 import { liftHoursFor } from "@/lib/lift-hours";
 import { liveCamsFor } from "@/lib/livecams";
 import { parkingFor } from "@/lib/parking";
+import { parkFor } from "@/lib/parks";
 import { getRental } from "@/lib/rentals";
 import {
   courseStatusFor,
@@ -137,6 +139,7 @@ export default async function ResortPage({ params }: Props) {
             openToday={r.status === "open"}
             statusSource={courseStatusSource(r.id)}
           />
+          <ParkSection park={parkFor(r.id)} today={todayInTokyo()} />
           {!r.longClosed && (
             <TicketSection
               tickets={tickets}
