@@ -52,9 +52,10 @@ export const MORE_MYOKO: Resort[] = [
     prefecture: "新潟",
     areaKey: "myoko",
     areaLabel: "妙高",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
     status: "planned",
     // 12/26（土）プレオープン予定。リフト3本・3コースの予定で、天候や積雪で変わる場合あり（公式 https://alpenblick-resort.com/eventcampaign/26-27preopen 2026-12-24のお知らせ。2026-12-25 昼に確認）
+    // 2026-12-26 朝、公式で営業を確認（公式 https://alpenblick-resort.com/ski 「本日の営業 OPEN」8:30〜16:00）
     openingDate: "2026-12-26",
     tags: ["キッズパーク", "温泉"],
     url: "https://alpenblick-resort.com/",
@@ -80,10 +81,11 @@ export const MORE_MYOKO: Resort[] = [
     areaKey: "myoko",
     areaLabel: "糸魚川",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/27（日）オープン予定。状況により変わる場合あり（公式 https://charmant-hiuchi.jp/ 2026-12-24のお知らせ。2026-12-26 朝に確認）
+    openingDate: "2026-12-27",
     url: "https://charmant-hiuchi.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     tags: ["非圧雪パウダー", "春スキー"],
   }),
   more({

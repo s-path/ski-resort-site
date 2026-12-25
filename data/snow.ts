@@ -7,14 +7,14 @@ import type { GelandeSnow } from "@/lib/resort-types";
 export const GELANDE_SNOW: GelandeSnow[] = [
   {
     resortId: "goryu",
-    top: 60,
+    top: 80,
     base: 30,
     source: {
       label:
         "エイブル白馬五竜 公式サイト（マウンテンレポート：アルプス平・とおみ）",
       url: "https://www.hakubagoryu.jp/mountain-report-and-forecast/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T08:53",
   },
   {
     resortId: "tsugaike",
@@ -96,13 +96,13 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   {
     resortId: "happo",
     // 兎平（1,400m）の値
-    depth: 58,
-    observedAt: "2026-12-24T07:29",
+    depth: 89,
+    observedAt: "2026-12-26T08:16",
     source: {
       label: "白馬八方尾根スキー場 公式サイト（積雪：兎平 1,400m）",
       url: "https://www.happo-one.jp/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T08:53",
   },
   {
     resortId: "nekoma",
@@ -204,19 +204,19 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "hunter",
     depth: 50,
     source: {
-      label: "ハンターマウンテン塩原 公式サイト（運行情報・2026/12/24表示）",
-      url: "https://www.hunter.co.jp/winter/gelande/",
+      label: "ハンターマウンテン塩原 公式サイト（トップの運行情報・12/26表示）",
+      url: "https://www.hunter.co.jp/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T08:52",
   },
   {
     resortId: "tambara",
     depth: 50,
     source: {
-      label: "たんばらスキーパーク 公式サイト（運行情報・2026/12/24表示）",
-      url: "https://www.tambara.co.jp/winter/gelande/",
+      label: "たんばらスキーパーク 公式サイト（トップの運行情報・2026/12/26表示）",
+      url: "https://www.tambara.co.jp/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T08:52",
   },
   {
     resortId: "ryuo",
@@ -291,51 +291,139 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   },
   {
     resortId: "kurumayama",
-    depth: 30,
-    observedAt: "2026-12-24T08:00",
+    depth: 40,
+    observedAt: "2026-12-26T08:00",
     source: {
       label: "車山高原SKYPARKスキー場 公式サイト（今日の車山）",
       url: "https://winter.kurumayama-skypark.com/today",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T08:53",
   },
   {
     resortId: "norn",
     depth: 30,
-    observedAt: "2026-12-24T07:15",
+    observedAt: "2026-12-26T07:15",
     source: {
       label: "ノルンみなかみスキー場 公式サイト（本日のノルン）",
       url: "https://norn.co.jp/winter/gerande/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T08:53",
   },
   {
     resortId: "adatara",
     depth: 25,
     source: {
-      label: "あだたら高原スキー場 公式サイト（2026/12/24更新）",
+      label: "あだたら高原スキー場 公式サイト（2026/12/26更新）",
       url: "https://www.adatara-resort.com/ski/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T08:53",
   },
   {
     resortId: "sunmeadows",
     depth: 30,
+    observedAt: "2026-12-26T08:00",
     source: {
       label:
-        "サンメドウズ清里スキー場 公式サイト（本日のコンディション・2026/12/24表示）",
+        "サンメドウズ清里スキー場 公式サイト（本日のコンディション・12/26 8:00現在）",
       url: "https://www.sunmeadows.co.jp/winter/today/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T08:53",
   },
   {
     resortId: "kusatsu",
-    depth: 20,
-    observedAt: "2026-12-24T08:00",
+    depth: 30,
+    observedAt: "2026-12-26T07:00",
     source: {
       label: "草津温泉スキー場 公式サイト（本日のゲレンデ情報）",
       url: "https://www.932-onsen.com/winter/news/339.php",
     },
-    checkedAt: "2026-12-24T09:40",
+    checkedAt: "2026-12-26T08:52",
+  },
+  {
+    resortId: "minowa",
+    depth: 30,
+    source: {
+      label: "イナワシロ箕輪スキー場 公式サイト",
+      url: "https://www.inawashiro-minowa.com/",
+    },
+    checkedAt: "2026-12-26T08:50",
+  },
+  {
+    resortId: "minenohara",
+    depth: 40,
+    source: {
+      label: "峰の原高原スキー場 公式サイト（営業情報）",
+      url: "https://minenoharakogen.com/",
+    },
+    checkedAt: "2026-12-26T08:50",
+  },
+  {
+    resortId: "fujimi-panorama",
+    top: 20,
+    observedAt: "2026-12-26T08:24",
+    source: {
+      label: "富士見パノラマリゾート 公式サイト（ゲレンデ状況：山頂付近）",
+      url: "https://www.fujimipanorama.com/snow/",
+    },
+    checkedAt: "2026-12-26T08:50",
+  },
+  {
+    resortId: "ikenotaira",
+    depth: 35,
+    source: {
+      label: "池の平温泉アルペンブリックスキー場 公式サイト（本日の営業）",
+      url: "https://alpenblick-resort.com/ski",
+    },
+    checkedAt: "2026-12-26T08:50",
+  },
+  {
+    resortId: "katashina",
+    depth: 20,
+    source: {
+      label: "かたしな高原スキー場 公式サイト（本日のゲレンデ状況）",
+      url: "https://katashinakogen.co.jp/2027today/",
+    },
+    checkedAt: "2026-12-26T08:50",
+  },
+  {
+    resortId: "chateraise-koumi",
+    depth: 30,
+    observedAt: "2026-12-26T07:10",
+    source: {
+      label: "シャトレーゼスキーバレー小海 公式サイト（ゲレンデ情報）",
+      url: "https://koumi.chateraiseski.jp/news/4127.html",
+    },
+    checkedAt: "2026-12-26T08:50",
+  },
+  {
+    resortId: "nozawa",
+    top: 50,
+    base: 25,
+    observedAt: "2026-12-26T08:18",
+    source: {
+      label: "野沢温泉スキー場 公式サイト（やまびこD・長坂）",
+      url: "https://nozawaski.com/",
+    },
+    checkedAt: "2026-12-26T08:50",
+  },
+  {
+    resortId: "sanosaka",
+    depth: 30,
+    observedAt: "2026-12-26T08:45",
+    source: {
+      label: "White Resort 白馬さのさか 公式サイト",
+      url: "https://sanosaka.jp/",
+    },
+    checkedAt: "2026-12-26T08:50",
+  },
+  {
+    resortId: "blanche",
+    depth: 40,
+    observedAt: "2026-12-26T07:00",
+    source: {
+      label: "ブランシュたかやま 公式サイト",
+      url: "https://blanche-ski.com/winter/",
+    },
+    checkedAt: "2026-12-26T08:50",
   },
 ];

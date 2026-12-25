@@ -103,7 +103,8 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 oze-iwakura.co.jp 2026-12-09 のお知らせ。2026-12-14 確認）
     // 12/26（土）オープン。ファミリーコースのみ・第2ロマンスリフト 8:45〜15:45（公式 2026-12-24付「スキー場オープンのお知らせ」。2026-12-25 朝に確認）
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
+    // 2026-12-26 朝、公式で営業を確認。ファミリーコースのみ滑走可、第2ロマンスリフト 8:45〜15:45（公式 https://www.oze-iwakura.co.jp/ski/slopeguide/today/ 12/26 更新）
     openingDate: "2026-12-26",
     stats: [
       SNOW,
@@ -122,6 +123,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "尾瀬",
     status: "planned",
     // 12/24予定から12/26（土）に変更（公式 katashinakogen.co.jp 2026-12-21付「オープン日変更のお知らせ」。2026-12-21 午後に確認）
+    // 2026-12-26 朝、公式で営業を確認。あやめコース・第1リフトのみ（公式 https://katashinakogen.co.jp/2027today/ 2026-12-26付）
     openingDate: "2026-12-26",
     stats: [
       SNOW,
@@ -131,7 +133,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["スキーヤー専用", "ファミリー向け"],
     url: "https://www.katashinakogen.co.jp/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
   },
   {
     id: "kawaba",
@@ -482,8 +484,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "越後湯沢",
     status: "planned",
     // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-24",
-    openingLabel: POSTPONED_TBD,
+    updatedAt: "2026-12-26",
+    // 12/26（土）までクローズ。27日（日）にオープンできるかは26日15:00ごろに判断（公式 https://www.kandatsu.com/ 2026-12-25のお知らせ。2026-12-26 朝に確認）
+    openingLabel: postponed("27日のオープン可否は12/26 15時ごろに判断"),
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
@@ -529,7 +532,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "春スキー", "新幹線で行ける"],
     url: "https://gala.co.jp/winter/",
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
   },
   {
     id: "maiko",
@@ -610,6 +613,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "野沢温泉",
     status: "planned",
     openingDate: "2026-11-28",
+    // 12/6からの休止を終えて、12/26（土）から営業再開。やまびこDコースのみ（公式 https://nozawaski.com/report/41877/ 、トップの運行情報 12/26 8:18更新。2026-12-26 朝に確認）
+    updatedAt: "2026-12-26",
     stats: [
       SNOW,
       { label: "最長滑走", value: "10 km" },
@@ -628,9 +633,10 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "富士見",
     status: "planned",
     // 12/26（土）オープン（公式 fujimipanorama.com/snow/ 2026-12-22付「12/26(土)オープン！」。2026-12-22 夜に確認）
+    // 2026-12-26 朝、公式で営業を確認。ゴンドラを運行、滑れるのは山頂エリアの2コース（公式 https://www.fujimipanorama.com/snow/ 12/26 8:18更新）
     openingDate: "2026-12-26",
     // 12/12予定からオープン延期で12/19（土）（公式 fujimipanorama.com/snow/ 2026-12-08 のお知らせ。2026-12-09 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     stats: [
       SNOW,
       { label: "コース数", value: "7" },
@@ -669,7 +675,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "野辺山",
     status: "planned",
-    openingLabel: postponed("12/25ごろ〜年末の見込み"),
+    // 12/28（月）オープン予定に変更。はじめはバレー1コースのみ（公式 https://nobeyama.chateraiseski.jp/news/information/4159.html 2026-12-24付。2026-12-26 朝に確認）
+    openingDate: "2026-12-28",
     stats: [
       SNOW,
       { label: "コース数", value: "5" },
@@ -678,7 +685,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ナイター", "キッズパーク"],
     url: "https://nobeyama.chateraiseski.jp/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     newsUrl: "https://nobeyama.chateraiseski.jp/news/",
   },
   {
@@ -688,10 +695,10 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "小海",
     status: "planned",
-    openingLabel: postponed("12/23前後の予定から新しい発表なし"),
+    // 12/23（水）にオープン済み。滑れるのはEコース・第2ペアリフトのみ（公式 https://koumi.chateraiseski.jp/news/4120.html 、4127.html の12/26 7:10更新で運行中。2026-12-26 朝に確認）
+    openingDate: "2026-12-23",
     // 12/15予定からオープン延期で12/19（土）予定（公式 koumi.chateraiseski.jp 12/7更新。2026-12-09 確認）
-    // 公式の案内は12/15付「12/23前後を目指す」のまま。新しい発表は出ていない（https://koumi.chateraiseski.jp/news/4096.html 。2026-12-24 朝に確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     stats: [
       SNOW,
       { label: "最長滑走", value: "2,500 m" },

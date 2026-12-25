@@ -16,8 +16,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "小谷",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、休場は12/12〜25に延長（公式 hgp.co.jp/cortina/ski/。2026-12-22 確認）
-    updatedAt: "2026-12-22",
-    openingLabel: postponed("12/25まで休場"),
+    updatedAt: "2026-12-26",
+    // 12/26（土）オープン（公式 https://www.hgp.co.jp/cortina/ski/ 「【本日12/26（土）OPEN】決定！」。2026-12-26 朝に確認）
+    openingDate: "2026-12-26",
     // 2026-27から白馬乗鞍温泉と「HAKUBA NORTH」として連携。リフト券は共通（公式 nori-cor.com。2026-12-09 確認）
     url: "https://www.nori-cor.com/",
     group: "HAKUBA NORTH",
@@ -37,7 +38,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     tags: ["ナイター"],
     url: "https://sanosaka.jp/",
     // 2026-12-23 朝、公式トップのリフト運行情報で営業を確認（パラダイス・パラダイスダウンヒルが営業中、積雪15cm）
-    updatedAt: "2026-12-23",
+    // 12/25のクローズを終えて、12/26（土）から営業再開。第2クワッドリフトを運行（公式 https://sanosaka.jp/ 12/26 8:45現在。2026-12-26 朝に確認）
+    updatedAt: "2026-12-26",
   }),
   more({
     id: "iwatake",
@@ -61,7 +63,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "小谷",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は確認できず（公式 hakunori.com/news/ 2026-12-09「2027スキー場OPEN延期のお知らせ」。2026-12-14 確認）
-    openingLabel: POSTPONED_TBD,
+    // 12/26（土）からシーズン開始と発表（公式 https://www.nori-cor.com/news/ 2026-12-26付「HAKUBA NORTH シーズン開始！」。2026-12-26 朝に確認）
+    openingDate: "2026-12-26",
     url: "https://www.hakunori.com/",
     updatedAt: "2026-12-24",
     // 2026-27から白馬コルチナと「HAKUBA NORTH」として連携。リフト券は共通

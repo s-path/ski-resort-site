@@ -24,8 +24,9 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "菅平",
     // 12/12・12/19予定から雪不足で再延期し、新しいオープン予定日は12/26（土）（公式 minenoharakogen.com「【オープン再延期のお詫び】」2026-12-16 のお知らせ。2026-12-19 確認）
     // 土日祝と12/28〜1/5、一部の平日のみ営業（公式 minenoharakogen.com/news26110102/）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     status: "planned",
+    // 2026-12-26 朝、公式で営業を確認。リフト1基・1コース、8:30から予定どおり運行（公式 https://minenoharakogen.com/ 2026-12-26付「【営業情報】本日のリフト運行は8:30より予定通り」）
     openingDate: "2026-12-26",
     url: "https://minenoharakogen.com/",
   }),
@@ -108,7 +109,8 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     // 12/26（土）をオープン予定日に設定（メインコース1本・クワッドリフト1本から）。正式な決定は 12/24（木）ごろ
     // （公式 whitebirch.co.jp「白樺高原国際スキー場のオープンについて」2026-12-21付。2026-12-22 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
+    // 2026-12-26 朝、公式で営業を確認。クワッドリフト、メインコースの下部のみ（公式 https://whitebirch.co.jp/winter-season/kokusai/ ）
     openingDate: "2026-12-26",
     url: "https://whitebirch.co.jp/winter-season/kokusai/",
   }),
@@ -133,9 +135,10 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "長和",
     status: "planned",
+    // 2026-12-26 朝、公式で営業を確認。クワッドリフト1本、ロマンチック〜ファンタジー（公式 https://blanche-ski.com/winter/ 「【速報】12月26日 オープン決定！」）
     openingDate: "2026-12-26",
     // 12/19予定から積雪不足で 12/26（土）に再延期（公式 blanche-ski.com/winter/ 2026-12-16「オープン再延期のお知らせ」。2026-12-22 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     url: "https://blanche-ski.com/winter/",
   }),
   more({

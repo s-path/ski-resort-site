@@ -254,6 +254,14 @@ export const NIGHT: NightInfo[] = [
     area: "長坂ゲレンデ（長坂フォーリフト）",
     // 2026-27シーズンの情報（公式の営業時間ページ・リフト料金ページ。2026-12-10 確認）
     season: "current",
+    hold: {
+      text: "いま滑れるのは山頂側のやまびこDコースだけで、ナイターで使う長坂ゲレンデは開いていない",
+      source: {
+        label: "野沢温泉スキー場 公式サイト（営業再開のお知らせ）",
+        url: "https://nozawaski.com/report/41877/",
+      },
+      checkedAt: "2026-12-26",
+    },
     source: {
       label: "公式サイト",
       url: "https://nozawaski.com/winter/lift_price/lift_time/",
