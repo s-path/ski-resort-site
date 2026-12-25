@@ -10,6 +10,17 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-25（昼の確認）
+  {
+    date: "2026-12-25",
+    resortId: "akakura-onsen",
+    text: "12/25（金）予定のプレオープンを延期（積雪不足。新しい日は未定）",
+  },
+  {
+    date: "2026-12-25",
+    resortId: "ikenotaira",
+    text: "12/26（土）にプレオープン予定と発表（延期・日程未定から）",
+  },
   // 2026-12-25（朝の確認）
   {
     date: "2026-12-25",
@@ -25,11 +36,6 @@ export const HISTORY: HistoryEntry[] = [
     date: "2026-12-25",
     resortId: "houdaigi",
     text: "オープン：12/25（金）から営業開始",
-  },
-  {
-    date: "2026-12-25",
-    resortId: "akakura-onsen",
-    text: "オープン：12/25（金）からプレオープン（パノラマコースのみ）",
   },
   {
     date: "2026-12-25",
