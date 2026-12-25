@@ -159,8 +159,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "二本松",
     status: "planned",
     // 12/26（土）オープン予定。リフト2基・ゲレンデ3つ（公式 tohoku-safaripark.co.jp/ski/ 2026-12-01 のお知らせ。2026-12-12 確認）
-    openingDate: "2026-12-26",
-    updatedAt: "2026-12-24",
+    // 12/26（土）のオープンは積雪不足で延期、新しい日は未定（公式 http://tohoku-safaripark.co.jp/ski/ 2026-12-25付「オープン延期のお知らせ」。2026-12-25 夕方に確認）
+    openingLabel: POSTPONED_TBD,
+    updatedAt: "2026-12-25",
     // 今シーズンは第1ペアリフトのみ運行（公式 tohoku-safaripark.co.jp/ski/time/。2026-12-13 確認）
     stats: [{ label: "リフト数", value: "1（今季）" }],
     url: "http://tohoku-safaripark.co.jp/ski/",
