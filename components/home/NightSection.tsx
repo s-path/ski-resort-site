@@ -1,18 +1,16 @@
 import Link from "next/link";
 import { PrefChip } from "@/components/Badges";
 import { Chevron } from "@/components/Chevron";
-import { nightsByClosing } from "@/lib/night";
-import { getResort } from "@/lib/resorts";
+import { nightRows } from "@/lib/night-status";
 import { SEASON_LABEL } from "@/lib/season";
+import { todayInTokyo } from "@/lib/site";
 import { LoopCarousel } from "./LoopCarousel";
 import { SectionHeading } from "./SectionHeading";
 
-/** トップのナイター（夜遅くまで滑れる順） */
+/** トップのナイター（営業中 → これから始まる順。延期・休業・確認中は特集ページだけに出す） */
 export function NightSection() {
-  const nights = nightsByClosing().flatMap((n) => {
-    const r = getResort(n.id);
-    return r ? [{ n, r }] : [];
-  });
+  const { now, soon } = nightRows(todayInTokyo());
+  const nights = [...now, ...soon];
   if (nights.length === 0) return null;
   return (
     <section
@@ -25,7 +23,7 @@ export function NightSection() {
           eyebrow="NIGHT SKI"
           icon="moon"
           title="ナイター"
-          lead="夜遅くまで滑れる順。営業日はスキー場ごとに違うので要確認"
+          lead={`いま営業期間中は${now.length}か所。営業日はスキー場ごとに違うので要確認`}
         />
         <Link
           href="/night"
@@ -37,10 +35,10 @@ export function NightSection() {
       {/* PC・スマホとも横スクロール（スクロールバーは出さない）。5秒ごとに1枚進み、ループする。
           スマホは指で一気に流せるようにスナップしない（PCは1枚ずつ止まる）。自動で進むときはカードの左端を余白の位置にそろえる */}
       <LoopCarousel
-        label="夜遅くまで滑れるナイター"
+        label="営業中・これから始まるナイター"
         className="fade-right no-scrollbar -mx-4 flex max-w-[100vw] sm:snap-x sm:snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-4 sm:px-0"
         itemClassName="w-[64vw] max-w-[260px] shrink-0 sm:snap-start sm:w-[260px]"
-        items={nights.map(({ n, r }) => ({
+        items={nights.map(({ n, r, state, label }) => ({
           key: r.id,
           node: (
             <Link
@@ -49,7 +47,12 @@ export function NightSection() {
             >
               <span className="flex items-center gap-2 text-xs text-white/70">
                 <PrefChip prefecture={r.prefecture} />
-                {r.areaLabel}
+                <span className="min-w-0 truncate">{r.areaLabel}</span>
+                <span
+                  className={`ml-auto shrink-0 rounded-full px-2 py-0.5 font-semibold ${state === "now" ? "bg-[#DCFCE7] text-[#166534]" : "bg-white/15 text-white"}`}
+                >
+                  {label}
+                </span>
               </span>
               <span className="flex min-h-[2.6em] items-start justify-between gap-1">
                 <span className="line-clamp-2 text-[15px] font-bold leading-snug group-hover:underline">
