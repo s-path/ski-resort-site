@@ -12,7 +12,6 @@ import {
 import { createPortal } from "react-dom";
 
 export type ResortTip = {
-  name: string;
   /** リフトの時間（平日と土日祝が違えば2行）。公式で確かめていなければ空 */
   hours: { label?: string; time: string }[];
   /** 大人1日券（「6,000〜7,500円」） */
@@ -121,7 +120,7 @@ export function ResortTips({
             id={id}
             role="tooltip"
             aria-hidden={!shown}
-            className={`pointer-events-none fixed z-50 w-max min-w-[188px] max-w-[260px] rounded-xl border border-line bg-white px-3.5 py-3 text-navy-950 shadow-[0_10px_30px_-8px_rgba(15,35,71,0.28)] transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
+            className={`pointer-events-none fixed z-50 w-max rounded-xl border border-line bg-white px-3.5 py-2 text-navy-950 shadow-[0_10px_30px_-8px_rgba(15,35,71,0.28)] transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
               shown
                 ? "visible translate-y-0 opacity-100"
                 : `invisible opacity-0 ${pos.above ? "translate-y-1.5" : "-translate-y-1.5"}`
@@ -129,48 +128,37 @@ export function ResortTips({
             style={{ left: pos.left, top: pos.top }}
           >
             {t && (
-              <>
-                <p className="text-[13px] font-bold leading-snug">{t.name}</p>
-                <dl className="mt-2 flex flex-col gap-2 text-[13px] leading-snug">
-                  <div>
-                    <dt className="text-[11px] text-sub">リフトの時間</dt>
-                    {t.hours.length > 0 ? (
-                      t.hours.map((h) => (
-                        <dd key={h.time} className="font-bold tabular-nums">
-                          {h.label && (
-                            <span className="mr-1.5 inline-block w-9 text-[11px] font-medium text-sub">
-                              {h.label}
-                            </span>
-                          )}
-                          {h.time}
-                        </dd>
-                      ))
-                    ) : (
-                      <dd className="text-[12px] text-sub">公式サイトで確認</dd>
-                    )}
-                  </div>
-                  <div>
+              <dl className="flex items-start gap-4 whitespace-nowrap text-[13px] leading-snug">
+                {(t.hours.length > 0
+                  ? t.hours
+                  : [{ label: undefined, time: undefined }]
+                ).map((h) => (
+                  <div key={h.time ?? "none"}>
                     <dt className="text-[11px] text-sub">
-                      リフト券（大人1日）
+                      リフト{h.label && `（${h.label}）`}
                     </dt>
-                    {t.price ? (
-                      <dd className="font-bold tabular-nums">
-                        {t.price}
-                        {t.priceNote && (
-                          <span className="ml-1 text-[11px] font-medium text-sub">
-                            （{t.priceNote}）
-                          </span>
-                        )}
-                      </dd>
-                    ) : (
-                      <dd className="text-[12px] text-sub">公式サイトで確認</dd>
-                    )}
+                    <dd
+                      className={
+                        h.time ? "font-bold tabular-nums" : "text-[12px]"
+                      }
+                    >
+                      {h.time ?? "公式で確認"}
+                    </dd>
                   </div>
-                </dl>
-                <p className="mt-2 text-[10px] leading-snug text-sub">
-                  時間・料金は日やリフトで変わります
-                </p>
-              </>
+                ))}
+                <div className="border-l border-line pl-4">
+                  <dt className="text-[11px] text-sub">
+                    大人1日券{t.priceNote && `（${t.priceNote}）`}
+                  </dt>
+                  <dd
+                    className={
+                      t.price ? "font-bold tabular-nums" : "text-[12px]"
+                    }
+                  >
+                    {t.price ?? "公式で確認"}
+                  </dd>
+                </div>
+              </dl>
             )}
           </div>,
           document.body,

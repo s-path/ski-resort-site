@@ -144,7 +144,6 @@ function tipOf(r: Resort, day: string): ResortTip {
   const h = liftHoursFor(r.id);
   const t = getTickets(r.id);
   return {
-    name: r.name,
     hours: h ? hoursRows(h, day) : [],
     price: t ? adultPriceLabel(t) : undefined,
     priceNote: t ? (SEASON_LABEL[t.season].info ?? undefined) : undefined,
