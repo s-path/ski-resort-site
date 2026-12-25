@@ -120,7 +120,7 @@ export function ResortTips({
             id={id}
             role="tooltip"
             aria-hidden={!shown}
-            className={`pointer-events-none fixed z-50 w-max rounded-xl border border-line bg-white px-3.5 py-2 text-navy-950 shadow-[0_10px_30px_-8px_rgba(15,35,71,0.28)] transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
+            className={`pointer-events-none fixed z-50 w-max rounded-xl border border-line bg-white px-3.5 py-2 text-navy-950 shadow-[0_4px_14px_-4px_rgba(15,35,71,0.16)] transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${
               shown
                 ? "visible translate-y-0 opacity-100"
                 : `invisible opacity-0 ${pos.above ? "translate-y-1.5" : "-translate-y-1.5"}`
