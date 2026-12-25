@@ -71,7 +71,8 @@ export function ResortTips({
     }, delay);
   };
 
-  // 箱の大きさが決まってから、チップの上（入らなければ下）に右端をそろえて、画面からはみ出さないように置く
+  // 箱の大きさが決まってから、チップの上（入らなければ下）に、画面からはみ出さないように置く。
+  // 横は、箱がチップの幅に収まれば左端、チップより広ければ右端をそろえる
   // biome-ignore lint/correctness/useExhaustiveDependencies: 中身（tip）が変わると箱の大きさも変わる
   useLayoutEffect(() => {
     if (!shown || !box.current || !anchor.current) return;
@@ -80,7 +81,7 @@ export function ResortTips({
     const max = document.documentElement.clientWidth - w - GAP;
     const above = a.top - h - GAP >= HEADER;
     setPos({
-      left: Math.max(GAP, Math.min(a.right - w, max)),
+      left: Math.max(GAP, Math.min(w <= a.width ? a.left : a.right - w, max)),
       top: above ? a.top - h - GAP : a.bottom + GAP,
       above,
     });
