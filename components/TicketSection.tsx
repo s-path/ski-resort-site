@@ -19,6 +19,15 @@ function todayInTokyo() {
   );
 }
 
+/** 料金の文字。「平日5,300円・土日祝6,000円」「5,300円（Web 5,200円）」のような長いものは、区切りの前でだけ折り返す */
+function PriceText({ text }: { text: string }) {
+  return text.split(/(?<=・|\/ )|(?=（)/).map((part) => (
+    <span key={part} className="inline-block whitespace-pre">
+      {part}
+    </span>
+  ));
+}
+
 /** 詳細ページのリフト券料金。料金表・お得な買い方・購入ページ */
 export function TicketSection({
   tickets: t,
@@ -76,14 +85,23 @@ export function TicketSection({
           <caption className="sr-only">1日券の料金</caption>
           <thead className="bg-mist text-left text-xs text-sub">
             <tr>
-              <th scope="col" className="px-3 py-3 font-medium sm:px-5">
+              <th
+                scope="col"
+                className="whitespace-nowrap px-3 py-3 font-medium sm:px-5"
+              >
                 1日券
               </th>
-              <th scope="col" className="px-3 py-3 font-medium sm:px-5">
+              <th
+                scope="col"
+                className="whitespace-nowrap px-3 py-3 font-medium sm:px-5"
+              >
                 大人
               </th>
               {hasChild && (
-                <th scope="col" className="px-3 py-3 font-medium sm:px-5">
+                <th
+                  scope="col"
+                  className="whitespace-nowrap px-3 py-3 font-medium sm:px-5"
+                >
                   こども
                 </th>
               )}
@@ -94,17 +112,17 @@ export function TicketSection({
               <tr key={r.label} className="border-t border-line">
                 <th
                   scope="row"
-                  className="px-3 py-3 text-left font-normal sm:px-5"
+                  className="min-w-[6.5em] px-3 py-3 text-left font-normal sm:px-5"
                 >
                   {r.label}
                 </th>
-                {/* 料金は「7,000円」が途中で折り返さないよう1行に（項目名の列で折り返す） */}
-                <td className="whitespace-nowrap px-3 py-3 font-bold tabular-nums text-navy-950 sm:px-5">
-                  {r.adult}
+                {/* 「7,000円」の途中では折り返さず、区切り（・／（）でだけ折り返す */}
+                <td className="px-3 py-3 font-bold tabular-nums text-navy-950 sm:px-5">
+                  <PriceText text={r.adult} />
                 </td>
                 {hasChild && (
-                  <td className="whitespace-nowrap px-3 py-3 tabular-nums sm:px-5">
-                    {r.child ?? "—"}
+                  <td className="px-3 py-3 tabular-nums sm:px-5">
+                    <PriceText text={r.child ?? "—"} />
                   </td>
                 )}
               </tr>

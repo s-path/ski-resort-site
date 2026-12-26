@@ -29,12 +29,13 @@ export function GroupSection({ resort: r }: { resort: Resort }) {
                 <span className="text-sm font-semibold text-navy-950">
                   {x.name}
                 </span>
-                <span className="text-xs text-sub">{x.areaLabel}</span>
+                {/* 延期の説明が長いとき名前を潰さないよう、バッジは名前の下に置く */}
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-sub">
+                  {x.areaLabel}
+                  <StatusBadge resort={x} />
+                </span>
               </span>
-              <span className="flex shrink-0 items-center gap-1">
-                <StatusBadge resort={x} />
-                <Chevron />
-              </span>
+              <Chevron />
             </Link>
           </li>
         ))}

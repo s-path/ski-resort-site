@@ -92,22 +92,22 @@ export function SeasonPassCalc({
                   <Chevron size={16} />
                 </Link>
               </div>
-              <dl className="grid shrink-0 grid-cols-3 gap-3 text-left sm:w-[400px] sm:text-right">
+              <dl className="grid shrink-0 grid-cols-3 items-end gap-2 sm:gap-3 text-left sm:w-[400px] sm:text-right">
                 <div>
                   <dt className="text-[11px] text-sub">車で片道</dt>
-                  <dd className="font-bold tabular-nums text-navy-950">
+                  <dd className="whitespace-nowrap text-[15px] font-bold tabular-nums text-navy-950 max-[359px]:text-[13px] sm:text-base">
                     {d?.label ?? "—"}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[11px] text-sub">土日の高速代 往復</dt>
-                  <dd className="font-bold tabular-nums text-navy-950">
+                  <dd className="whitespace-nowrap text-[15px] font-bold tabular-nums text-navy-950 max-[359px]:text-[13px] sm:text-base">
                     {d ? yen(d.weekendRoundTrip) : "—"}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[11px] text-sub">元が取れる回数</dt>
-                  <dd className="font-bold tabular-nums text-navy-950">
+                  <dd className="whitespace-nowrap text-[15px] font-bold tabular-nums text-navy-950 max-[359px]:text-[13px] sm:text-base">
                     {breakEven ? `${breakEven}回` : "—"}
                   </dd>
                 </div>

@@ -112,7 +112,7 @@ export default function TicketsPage() {
               >
                 <span className="flex min-w-0 flex-col items-start gap-0.5">
                   <PrefChip prefecture={r.prefecture} />
-                  <span className="truncate text-sm font-bold text-navy-950">
+                  <span className="text-sm font-bold leading-snug text-navy-950">
                     {r.group ?? r.name}
                   </span>
                 </span>
@@ -142,10 +142,13 @@ export default function TicketsPage() {
           </caption>
           <thead className="bg-mist text-left text-xs text-sub">
             <tr>
-              <th scope="col" className="px-4 py-3 font-medium">
+              <th scope="col" className="px-3 py-3 font-medium sm:px-4">
                 スキー場
               </th>
-              <th scope="col" className="px-4 py-3 font-medium">
+              <th
+                scope="col"
+                className="whitespace-nowrap px-3 py-3 font-medium sm:px-4"
+              >
                 大人1日券
               </th>
               <th
@@ -169,7 +172,10 @@ export default function TicketsPage() {
               const note = SEASON_LABEL[t.season].short;
               return (
                 <tr key={r.id} className="border-t border-line align-top">
-                  <th scope="row" className="px-4 py-3 text-left font-normal">
+                  <th
+                    scope="row"
+                    className="px-3 py-3 text-left sm:px-4 font-normal"
+                  >
                     <span className="flex flex-col gap-1">
                       <Link
                         href={`/resorts/${r.id}`}
@@ -186,10 +192,12 @@ export default function TicketsPage() {
                       </span>
                     </span>
                   </th>
-                  <td className="px-4 py-3 font-bold tabular-nums text-navy-950">
-                    {adultPriceLabel(t)}
+                  <td className="px-3 py-3 font-bold sm:px-4 tabular-nums text-navy-950">
+                    <span className="mr-1 inline-block whitespace-nowrap">
+                      {adultPriceLabel(t)}
+                    </span>
                     {note && (
-                      <span className="ml-1 text-xs font-normal text-sub">
+                      <span className="block whitespace-nowrap text-xs sm:inline-block font-normal text-sub">
                         （{note}）
                       </span>
                     )}

@@ -52,8 +52,12 @@ export function ResortCard({
           </h3>
         </div>
         <span className="relative z-10 -mr-2 -mt-1.5 flex max-w-full items-center gap-1">
-          <StatusBadge resort={r} />
-          <FavoriteStar id={r.id} name={r.name} />
+          <span className="flex min-w-0">
+            <StatusBadge resort={r} />
+          </span>
+          <span className="shrink-0">
+            <FavoriteStar id={r.id} name={r.name} />
+          </span>
         </span>
       </div>
 

@@ -39,7 +39,7 @@ export function OpenNowPanel() {
             >
               <span>
                 {p.label}
-                <span className="ml-2 text-navy-700 tabular-nums">
+                <span className="ml-2 whitespace-nowrap text-navy-700 tabular-nums">
                   {p.count}か所
                 </span>
               </span>

@@ -84,9 +84,9 @@ export function OpenStatusList({
               <span className="text-[15px] font-semibold text-ink">
                 {r.name}
               </span>
-              <span className="inline-flex min-w-0 items-center gap-2 text-xs">
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 <PrefChip prefecture={r.prefecture} />
-                <span className="truncate text-sub">{r.areaLabel}</span>
+                <span className="text-sub">{r.areaLabel}</span>
                 {r.snow && (
                   <span className="shrink-0 tabular-nums text-sub">
                     積雪 {snowValue(r.snow)}

@@ -39,7 +39,7 @@ export function DriveSection({
           )}
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-          <dl className="grid grid-cols-2 gap-3 sm:gap-6">
+          <dl className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-6">
             <div className="flex flex-col gap-0.5">
               <dt className="text-xs text-sub">高速道路を使う</dt>
               {h ? (
@@ -84,7 +84,10 @@ export function DriveSection({
                       </tr>
                     </tbody>
                   </table>
-                  <span className="text-xs text-sub">{h.exit}で降りる</span>
+                  <span className="text-xs text-sub">
+                    {h.exit}
+                    <span className="inline-block">で降りる</span>
+                  </span>
                 </dd>
               ) : (
                 <dd className="text-[13px] text-[#4B5563]">

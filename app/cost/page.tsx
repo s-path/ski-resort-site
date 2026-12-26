@@ -164,8 +164,13 @@ export default function CostPage() {
                         </span>
                         {/* スマホは内訳を名前の下に出す */}
                         <span className="text-xs text-sub tabular-nums sm:hidden">
-                          リフト券 {yen(x.lift)}
-                          {season && `（${season}）`}・高速 {tollText(x)}
+                          <span className="inline-block">
+                            リフト券 {yen(x.lift)}
+                            {season && `（${season}）`}・
+                          </span>
+                          <span className="inline-block">
+                            高速 {tollText(x)}
+                          </span>
                         </span>
                       </span>
                     </th>
