@@ -31,7 +31,9 @@ export function SpecsSection({
   const d = r.detail;
   return (
     <section className="flex flex-col gap-4">
-      <IconHeading icon="mountain">ゲレンデ情報</IconHeading>
+      <IconHeading icon="mountain" id="specs-heading">
+        ゲレンデ情報
+      </IconHeading>
       {d?.description && (
         <p className="text-[15px] leading-[1.8] text-[#4B5563]">
           {d.description}
