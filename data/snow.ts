@@ -213,7 +213,8 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     resortId: "tambara",
     depth: 50,
     source: {
-      label: "たんばらスキーパーク 公式サイト（トップの運行情報・2026/12/26表示）",
+      label:
+        "たんばらスキーパーク 公式サイト（トップの運行情報・2026/12/26表示）",
       url: "https://www.tambara.co.jp/",
     },
     checkedAt: "2026-12-26T08:52",
@@ -432,7 +433,8 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     base: 15,
     observedAt: "2026-12-26T08:23",
     source: {
-      label: "ホワイトワールド尾瀬岩鞍 公式サイト（本日のゲレンデ情報：上部・ベース）",
+      label:
+        "ホワイトワールド尾瀬岩鞍 公式サイト（本日のゲレンデ情報：上部・ベース）",
       url: "https://www.oze-iwakura.co.jp/ski/slopeguide/today/",
     },
     checkedAt: "2026-12-26T09:01",
