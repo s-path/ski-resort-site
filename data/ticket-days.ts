@@ -131,5 +131,9 @@ export const TICKET_DAYS: Record<string, TicketDays[]> = {
       holidayPeriod: { from: "2026-12-29", until: "2027-01-03" },
     },
   ],
-  parada: [{ weekday: 5600, holiday: 5900 }],
+  parada: [
+    // 12/27（日）は一部だけの営業で初滑り特別料金（公式 https://saku-parada.jp/ski/news/detail.php?CN=451916 。2026-12-27 朝に確認）。確かめた日だけ入れる
+    { from: "2026-12-27", until: "2026-12-27", weekday: 2500 },
+    { weekday: 5600, holiday: 5900 },
+  ],
 };
