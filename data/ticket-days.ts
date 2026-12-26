@@ -90,7 +90,8 @@ export const TICKET_DAYS: Record<string, TicketDays[]> = {
   ],
   "chateraise-nobeyama": [{ until: "2027-03-22", weekday: 5300 }],
   "chateraise-koumi": [
-    { until: "2026-12-25", weekday: 3300 },
+    // Eコースだけの営業のあいだは初滑り期間を延長。12/26（土）はEコースのみ（公式 https://koumi.chateraiseski.jp/news/4127.html 、4120.html。2026-12-26 朝に確認）
+    { until: "2026-12-26", weekday: 3300 },
     { until: "2027-03-14", weekday: 5300 },
   ],
   grandeco: [{ weekday: 4300, holiday: 5500, holidayPeriod: NEW_YEAR }],

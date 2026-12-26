@@ -72,7 +72,8 @@ export const MORE_MYOKO: Resort[] = [
     stats: [{ label: "最長滑走", value: "8.5 km" }],
     tags: ["ゴンドラ", "小学生リフト無料"],
     url: "https://www.princehotels.co.jp/ski/myoko/winter/",
-    updatedAt: "2026-12-24",
+    // 2026-12-26 朝も、公式の営業開始予定は12/27（日）のまま
+    updatedAt: "2026-12-26",
   }),
   more({
     id: "charmant-hiuchi",

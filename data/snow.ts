@@ -426,4 +426,25 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     },
     checkedAt: "2026-12-26T08:50",
   },
+  {
+    resortId: "oze-iwakura",
+    top: 25,
+    base: 15,
+    observedAt: "2026-12-26T08:23",
+    source: {
+      label: "ホワイトワールド尾瀬岩鞍 公式サイト（本日のゲレンデ情報：上部・ベース）",
+      url: "https://www.oze-iwakura.co.jp/ski/slopeguide/today/",
+    },
+    checkedAt: "2026-12-26T09:01",
+  },
+  {
+    resortId: "norikura-hakuba",
+    depth: 30,
+    observedAt: "2026-12-26T08:08",
+    source: {
+      label: "白馬乗鞍温泉スキー場 公式サイト（天候／コンディション）",
+      url: "https://www.hakunori.com/",
+    },
+    checkedAt: "2026-12-26T09:02",
+  },
 ];

@@ -34,7 +34,7 @@ export const HISTORY: HistoryEntry[] = [
   {
     date: "2026-12-26",
     resortId: "norikura-hakuba",
-    text: "12/26（土）からシーズン開始と発表（延期・日程未定から）",
+    text: "12/26（土）オープン（延期・日程未定から。アルプス第1ペアリフトを運行）",
   },
   {
     date: "2026-12-26",

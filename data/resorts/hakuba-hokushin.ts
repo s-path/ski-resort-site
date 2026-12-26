@@ -63,10 +63,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "小谷",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は確認できず（公式 hakunori.com/news/ 2026-12-09「2027スキー場OPEN延期のお知らせ」。2026-12-14 確認）
-    // 12/26（土）からシーズン開始と発表（公式 https://www.nori-cor.com/news/ 2026-12-26付「HAKUBA NORTH シーズン開始！」。2026-12-26 朝に確認）
+    // 12/26（土）オープン。アルプス第1ペアリフトを運行（公式 https://www.nori-cor.com/news/ 2026-12-26付「HAKUBA NORTH シーズン開始！」、https://www.hakunori.com/guide/ の運行状況。2026-12-26 朝に確認）
     openingDate: "2026-12-26",
     url: "https://www.hakunori.com/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     // 2026-27から白馬コルチナと「HAKUBA NORTH」として連携。リフト券は共通
     group: "HAKUBA NORTH",
     tags: ["温泉"],
