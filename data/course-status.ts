@@ -581,4 +581,28 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
     observedAt: "2026-12-26T15:00",
     checkedAt: "2026-12-26T18:08",
   },
+  {
+    resortId: "shirakaba-2in1",
+    // 運営会社のコース状況（更新時刻の表示なし。12/26からの滑走可能コースの案内と同じ内容）。スノートレイルは表に載っていないため入れない
+    courses: {
+      ホリデーコース: "open",
+      プレジャーコース: "open",
+      スクールマスターコース: "closed",
+      ヘブンリーコース: "closed",
+      ピクニック: "closed",
+      ファンファン: "closed",
+      タイムチャレンジバーン: "closed",
+      "ラン＆ラーン": "closed",
+      パラダイス: "closed",
+      ヒルトップ: "closed",
+      パッション: "closed",
+      キャニオン: "closed",
+      "ラッツ・ラッツ": "closed",
+    },
+    source: {
+      label: "しらかば高原株式会社 公式サイト（しらかば2in1 コース状況）",
+      url: "https://whitebirch.co.jp/winter-season/shirakaba2in1/",
+    },
+    checkedAt: "2026-12-26T18:22",
+  },
 ];
