@@ -128,12 +128,12 @@ export const GELANDE_SNOW: GelandeSnow[] = [
   {
     resortId: "fujiten",
     depth: 20,
-    observedAt: "2026-12-24T08:14",
+    observedAt: "2026-12-26T15:14",
     source: {
       label: "ふじてんスノーリゾート 公式サイト（本日のゲレンデ情報）",
       url: "https://www.fujiten.net/slopeguide/condition/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T15:22",
   },
   {
     resortId: "togakushi",
@@ -448,5 +448,23 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       url: "https://www.hakunori.com/",
     },
     checkedAt: "2026-12-26T09:02",
+  },
+  {
+    resortId: "akakura-kanko",
+    depth: 80,
+    source: {
+      label: "赤倉観光リゾートスキー場 公式サイト（12/26 12:00更新）",
+      url: "https://akr-ski.com/",
+    },
+    checkedAt: "2026-12-26T15:21",
+  },
+  {
+    resortId: "myoko-runrun",
+    depth: 50,
+    source: {
+      label: "休暇村妙高ルンルンスキー場 公式サイト（12/26の情報）",
+      url: "https://www.qkamura.or.jp/myoukou/ski/index.asp",
+    },
+    checkedAt: "2026-12-26T15:21",
   },
 ];

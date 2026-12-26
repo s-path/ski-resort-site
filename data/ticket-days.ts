@@ -62,8 +62,23 @@ export const TICKET_DAYS: Record<string, TicketDays[]> = {
     { until: "2026-12-25", weekday: 5000 },
     { until: "2027-03-28", weekday: 6900 },
   ],
-  fujiten: [{ weekday: 5800, holiday: 6800 }],
+  fujiten: [
+    // 12/26（土）はスラロームコースだけの営業で特別料金（公式 https://www.fujiten.net/slopeguide/condition/ 。2026-12-26 午後に確認）。確かめた日だけ入れる
+    { from: "2026-12-26", until: "2026-12-26", weekday: 3500 },
+    { weekday: 5800, holiday: 6800 },
+  ],
+  // 12/27（日）は一部だけの営業で特別料金（公式 https://www.princehotels.co.jp/ski/myoko/winter/ 、https://www.yuzawa-nakazato.com/winter-season/2026.12.26_27689/ 。2026-12-26 午後に確認）。確かめた日だけ入れる
+  suginohara: [
+    { from: "2026-12-27", until: "2026-12-27", weekday: 6800 },
+    { weekday: 9000 },
+  ],
+  "yuzawa-nakazato": [
+    { from: "2026-12-27", until: "2026-12-27", weekday: 3500 },
+    { weekday: 6700 },
+  ],
   kandatsu: [
+    // オープンからの特別料金（公式 https://www.kandatsu.com/ 2026-12-26のお知らせ。同日午後に確認）
+    { from: "2026-12-27", until: "2026-12-29", weekday: 4000 },
     { from: "2027-01-12", until: "2027-01-15", weekday: 4400 },
     { from: "2027-03-23", until: "2027-03-26", weekday: 4400 },
     { weekday: 5800, saturday: 6800 },
@@ -75,7 +90,12 @@ export const TICKET_DAYS: Record<string, TicketDays[]> = {
     { weekday: 2500 },
   ],
   houdaigi: [{ weekday: 7100, holiday: 7400 }],
-  iwatake: [{ until: "2026-12-25", weekday: 5500 }, { weekday: 7500 }],
+  iwatake: [
+    { until: "2026-12-25", weekday: 5500 },
+    // オープンからの特別料金（公式 https://iwatake-mountain-resort.com/news 2026-12-26付。同日午後に確認）。終わる日が書かれていないので、27日だけ入れる
+    { from: "2026-12-27", until: "2026-12-27", weekday: 6000 },
+    { weekday: 7500 },
+  ],
   romance: [{ weekday: 5500, holiday: 6200 }],
   yunomaru: [{ until: "2027-03-22", weekday: 5600 }],
   ryuo: [

@@ -1,8 +1,4 @@
-import {
-  POSTPONED_TBD,
-  postponed,
-  sightseeingOnly,
-} from "@/lib/opening-labels";
+import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -48,10 +44,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "hakuba",
     areaLabel: "白馬",
     status: "planned",
-    openingLabel: sightseeingOnly("12/18"),
+    // 12/27（日）からスキー場の営業を開始。イースト・ノースが滑走可（公式 https://iwatake-mountain-resort.com/news 2026-12-26付「12月27日（日）～ ゲレンデオープン」。2026-12-26 午後に確認）
+    openingDate: "2026-12-27",
     url: "https://iwatake-mountain-resort.com/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     stats: [{ label: "コース数", value: "26" }],
     tags: ["ゴンドラ", "スノーパーク"],
   }),
@@ -110,8 +107,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "斑尾",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 madarao.jp/14324 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-24",
-    openingLabel: POSTPONED_TBD,
+    updatedAt: "2026-12-26",
+    // 12/26（土）オープン。第1リフトを運行、パラダイス・初心者A・初心者B・ユートピアの4コース。ナイターは積雪不足で中止（公式 https://www.madarao.jp/14460 2026-12-26付。2026-12-26 午後に確認）
+    openingDate: "2026-12-26",
     stats: [{ label: "コース数", value: "32" }],
     tags: ["非圧雪パウダー", "ナイター", "キッズパーク"],
     url: "https://www.madarao.jp/",
@@ -123,11 +121,12 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaKey: "madarao",
     areaLabel: "斑尾",
     status: "planned",
+    // 12/24・25は滑走を休止、12/26（土）10時に営業再開。第3リフト・ハートランドのみ（公式 https://www.tangram.jp/ski/news/index.php 2026-12-26。2026-12-26 午後に確認）
     openingDate: "2026-12-22",
     url: "https://www.tangram.jp/",
     // 2026-12-21 午後に公式サイトで確認：「12月22日（火）より一部オープンいたします」。
     // キッズパーク・観光リフトは営業中
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-26",
     tags: ["キッズパーク"],
   }),
   more({
@@ -138,8 +137,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "木島平",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-14 確認）
-    updatedAt: "2026-12-24",
-    openingLabel: POSTPONED_TBD,
+    updatedAt: "2026-12-26",
+    // 12/27（日）のオープンが決定（公式 https://kijimadaira-ski.com/information/242 2026-12-26付。2026-12-26 午後に確認）
+    openingDate: "2026-12-27",
     url: "https://kijimadaira-ski.com/",
   }),
   more({
@@ -164,10 +164,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/23予定のオープンは積雪がないため延期、12/26（土）予定に（公式 2026-12-19付「オープン延期のお知らせ」。2026-12-20 確認）
     // 12/26予定のオープンを再延期、新しい日は未定（公式 x-jam.jp 2026-12-22付「オープン再延期」。2026-12-22 夜に確認）
+    // 全コースがクローズのまま（公式 https://x-jam.jp/ 12/26 9:19更新。2026-12-26 午後に確認）
     openingLabel: POSTPONED_TBD,
     tags: ["スノーパーク", "キッズパーク"],
     url: "https://x-jam.jp/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
   }),
   more({
     id: "yomase",
@@ -178,10 +179,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/23予定のオープンは積雪がないため延期、12/26（土）予定に（公式 2026-12-19付「オープン延期のお知らせ」。2026-12-20 確認）
     // 12/26予定のオープンを再延期、新しい日は未定（公式 x-jam.jp 2026-12-22付「オープン再延期」。2026-12-22 夜に確認）
+    // 全コースがクローズのまま（公式 https://x-jam.jp/ 12/26 9:19更新。2026-12-26 午後に確認）
     openingLabel: POSTPONED_TBD,
     tags: ["温泉"],
     url: "https://x-jam.jp/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
   }),
   more({
     id: "komaruyama",

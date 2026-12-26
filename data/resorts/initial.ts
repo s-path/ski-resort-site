@@ -181,7 +181,8 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 okutone.jp「本日の営業」2026-12-10 17:30更新。2026-12-14 確認）
     status: "planned",
     // 12/25（金）予定のプレオープン（向山ゲレンデのみ）も積雪不足で延期、新しい日は未定（公式 https://okutone.jp/ 2026-12-25 08:00更新。2026-12-25 15:45 確認）
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
+    // プレオープンは延期のまま、日程未定（公式 https://okutone.jp/ 12/26 8:30更新。2026-12-26 午後に確認）
     openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
@@ -407,11 +408,12 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "富士山麓",
     status: "planned",
     // 12/24（木）オープン決定。スラロームコース・クワッドリフトで営業（公式 https://www.fujiten.net/ 2026-12-23付。2026-12-23 夕方に確認）
+    // 12/25（金）はクローズ、12/26（土）11:00に再オープン（公式 https://www.fujiten.net/slopeguide/condition/ 12/26 15:14現在。2026-12-26 午後に確認）
     openingDate: "2026-12-24",
     url: "https://www.fujiten.net/",
     // オープン日は公式サイトで確認（2026-12-09）
     // 2026-12-24 朝、公式で営業開始を確認（スラロームコース。https://www.fujiten.net/slopeguide/condition/ 12/24 08:14更新）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     stats: [
       SNOW,
       { label: "標高", value: "1,285–1,485 m" },
@@ -486,7 +488,8 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-14 確認）
     updatedAt: "2026-12-26",
     // 12/26（土）までクローズ。27日（日）にオープンできるかは26日15:00ごろに判断（公式 https://www.kandatsu.com/ 2026-12-25のお知らせ。2026-12-26 朝に確認）
-    openingLabel: postponed("27日のオープン可否は12/26 15時ごろに判断"),
+    // 12/27（日）のオープンが決定。A・Cリフト、7:00〜16:00（公式 https://www.kandatsu.com/ 2026-12-26のお知らせ。2026-12-26 午後に確認）
+    openingDate: "2026-12-27",
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
@@ -504,7 +507,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "石打",
     // 12/18予定のオープンは降雪の見込みが立たず見合わせ、準備が整い次第オープン（観光ゴンドラは12/18から営業）（公式 https://ishiuchi.or.jp/winter/event-all/ 2026-12-11 08:00更新。2026-12-14 確認）
     status: "planned",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
+    // 12/26（土）は暴風雪で終日運休。27日の営業内容は26日夕方に発表の予定（公式 https://ishiuchi.or.jp/ 12/26。2026-12-26 午後に確認）
     openingLabel: POSTPONED_TBD,
     stats: [
       SNOW,
@@ -523,7 +527,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "越後湯沢",
     status: "planned",
     // 12/26（土）までは観光営業を継続。27日のオープン可否は26日14時に発表（公式「ゲレンデオープン延期について（最新情報）」12/25。2026-12-25 確認）
-    openingLabel: postponed("12/26まで観光営業・27日の可否は26日14時に発表"),
+    // 12/27（日）のゲレンデオープンを発表（公式 https://gala.co.jp/winter/information/openinfo/ 12/26。2026-12-26 午後に確認）
+    openingDate: "2026-12-27",
     stats: [
       SNOW,
       { label: "コース数", value: "16" },
