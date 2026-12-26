@@ -33,7 +33,9 @@ export function TicketSection({
   if (!t) {
     return (
       <section className="flex flex-col gap-4">
-        <IconHeading icon="ticket">リフト券料金</IconHeading>
+        <IconHeading icon="ticket" id="ticket-heading">
+          リフト券料金
+        </IconHeading>
         <p className={`${card} p-5 text-sm text-sub`}>
           今季の料金を確認中です。最新の料金は
           {officialUrl ? (
@@ -61,7 +63,9 @@ export function TicketSection({
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <IconHeading icon="ticket">リフト券料金</IconHeading>
+        <IconHeading icon="ticket" id="ticket-heading">
+          リフト券料金
+        </IconHeading>
         <span className="text-xs text-sub">
           {seasonNote ?? "2026-27シーズン"}
         </span>
