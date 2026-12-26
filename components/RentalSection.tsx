@@ -27,7 +27,7 @@ export function RentalSection({ rental: r }: { rental?: Rental }) {
     rows.push(["セット＋ウェアの合計", rentalYen(full, r.from)]);
   return (
     <section className="flex flex-col gap-4">
-      <IconHeading icon="rental">
+      <IconHeading icon="rental" id="rental-heading">
         レンタル料金
         {r.season === "previous" && (
           <span className="rounded-full bg-sun-100 px-2.5 py-0.5 text-xs font-semibold text-sun-700">

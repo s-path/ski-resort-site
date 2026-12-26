@@ -38,7 +38,9 @@ export function SeasonSection({
   if (r.longClosed)
     return (
       <section className="flex flex-col gap-4">
-        <IconHeading icon="calendar">営業状況</IconHeading>
+        <IconHeading icon="calendar" id="status-heading">
+          営業状況
+        </IconHeading>
         <div className={`${card} flex flex-col gap-2 p-5`}>
           <span className="text-lg font-bold">
             <StatusBadge resort={r} />
@@ -52,7 +54,9 @@ export function SeasonSection({
     );
   return (
     <section className="flex flex-col gap-4">
-      <IconHeading icon="calendar">2026-27シーズンの営業</IconHeading>
+      <IconHeading icon="calendar" id="status-heading">
+        2026-27シーズンの営業
+      </IconHeading>
       <dl
         className={`grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line bg-line ${
           hours ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"

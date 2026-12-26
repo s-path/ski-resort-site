@@ -21,6 +21,7 @@ import { ResortSidebar } from "@/components/resort/ResortSidebar";
 import { SchoolSection } from "@/components/resort/SchoolSection";
 import { SeasonEndSection } from "@/components/resort/SeasonEndSection";
 import { SeasonSection } from "@/components/resort/SeasonSection";
+import { SectionNav } from "@/components/resort/SectionNav";
 import { ShuttleSection } from "@/components/resort/ShuttleSection";
 import { SpecsSection } from "@/components/resort/SpecsSection";
 import { TicketAffiliateSection } from "@/components/resort/TicketAffiliateSection";
@@ -110,6 +111,7 @@ export default async function ResortPage({ params }: Props) {
         updatedAt={resortUpdatedAt(r)}
       />
 
+      <SectionNav />
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-start gap-8 px-4 pb-16 pt-8 sm:px-6 sm:pb-[88px] sm:pt-10">
         <div
           className="resort-main reveal flex min-w-0 flex-[999_1_560px] flex-col gap-8"
