@@ -32,7 +32,7 @@ export type LiveCam = {
 
 const CHECKED = "2026-12-15";
 /** YouTube の配信を確かめた日 */
-const STREAMS_CHECKED = "2026-12-23";
+const STREAMS_CHECKED = "2026-12-26";
 
 export const LIVE_CAMS: LiveCam[] = [
   {
@@ -188,7 +188,7 @@ export const LIVE_CAMS: LiveCam[] = [
   {
     resortId: "marunuma",
     url: "https://www.marunuma.jp/winter/live/",
-    label: "ライブ映像（ゲレンデ・ロープウェイ山頂・国道120号）",
+    label: "ライブ映像（ゲレンデ・ロープウェイ山頂）",
     streams: [
       { label: "バイオレットコース（標高1,500m）", videoId: "ssElC7fQZYI" },
       { label: "イエローB・Cコース（標高1,400m）", videoId: "3hgMep15-6M" },
@@ -199,10 +199,6 @@ export const LIVE_CAMS: LiveCam[] = [
       {
         label: "ロープウェイ山頂駅・天空テラス（標高2,000m）",
         videoId: "9jCIRhmuvJc",
-      },
-      {
-        label: "丸沼高原入口・国道120号線（標高1,400m）",
-        videoId: "frotEQ3I470",
       },
     ],
     checkedAt: STREAMS_CHECKED,
