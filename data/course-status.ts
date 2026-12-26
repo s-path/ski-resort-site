@@ -605,4 +605,37 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
     },
     checkedAt: "2026-12-26T18:22",
   },
+  {
+    resortId: "madarao",
+    // 公式の「滑走可能コース」（12/27 6:53 発表）。チャンピオン・ジャイアントは下部だけのため一部可とした。公式の「ポールA」はポールバーンAのこと
+    // ツリーラン・パークは公式で13か所すべてクローズ。ボード初心者専用エリアは一覧にない。どちらの欄にも名前がないコースは入れない
+    courses: {
+      パラダイス: "open",
+      初心者Aコース: "open",
+      初心者Bコース: "open",
+      ユートピア: "open",
+      白樺コース: "open",
+      カービング: "open",
+      ポールバーンA: "open",
+      チャンピオン: "partial",
+      ジャイアント: "partial",
+      ラビットコース: "closed",
+      パウダーシアター: "closed",
+      カモシカコース: "closed",
+      パウダーウェーブ2: "closed",
+      リバーライン: "closed",
+      ベアーコース: "closed",
+      クリスタルボウル: "closed",
+      NINJA: "closed",
+      SAWA: "closed",
+      "SAWA II": "closed",
+      "SAWA III": "closed",
+    },
+    source: {
+      label: "斑尾高原スキー場 公式サイト（本日のゲレンデコンディション）",
+      url: "https://www.madarao.jp/ski/conditions",
+    },
+    observedAt: "2026-12-27T06:53",
+    checkedAt: "2026-12-27T07:53",
+  },
 ];

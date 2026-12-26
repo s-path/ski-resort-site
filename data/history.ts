@@ -10,6 +10,12 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-27（8時前の確認）
+  {
+    date: "2026-12-27",
+    resortId: "madarao",
+    text: "12/27（日）から滑走エリアを拡大（第1リフト・第2クワッドの2基、10コース。ナイターは中止）",
+  },
   // 2026-12-26（23時すぎの確認）
   {
     date: "2026-12-26",
