@@ -25,7 +25,8 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/25（金）予定のプレオープンは積雪不足で延期、新しい日は未定（公式 https://akakura-ski.com/ 「プレオープン延期のお知らせ」2026-12-25 7:50更新。2026-12-25 昼に確認）
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
+    // 延期・日程未定のまま（公式 https://akakura-ski.com/ 12/26 8:10更新。2026-12-26 午後に確認）
     openingLabel: POSTPONED_TBD,
     tags: ["温泉"],
     url: "https://akakura-ski.com/",
@@ -39,10 +40,11 @@ export const MORE_MYOKO: Resort[] = [
     status: "planned",
     // 12/26（土）オープン予定（公式 akr-ski.com トップ「延期しておりましたスキー場の営業は12/26（土）オープンを予定」。2026-12-22 夜に確認）
     // 12/26の予定は変わらず。積雪が不足していて、最終判断が当日になる可能性あり（公式 https://akr-ski.com/ 12/24更新。2026-12-24 夕方に確認）
+    // 12/26（土）12:00にオープン。妙高高原スカイケーブルとホテル第5リフトを運行、ホテルA・ホテルCコース（公式 https://akr-ski.com/news/ 12/26 12:00更新。2026-12-26 午後に確認）
     openingDate: "2026-12-26",
     url: "https://akr-ski.com/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     tags: ["春スキー"],
     newsUrl: "https://akr-ski.com/news/",
   }),
@@ -68,6 +70,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/26（土）予定のオープンを再延期、営業開始予定は12/27（日）（公式 https://www.princehotels.co.jp/ski/myoko/winter/ 2026-12-24付「オープン日再延期のお知らせ」。2026-12-24 夕方に確認）
+    // 12/27（日）の杉ノ原ゴンドラの営業開始を発表。コースA1・A3・A5（公式 https://www.princehotels.co.jp/ski/myoko/winter/ 12/26 13:00。2026-12-26 午後に確認）
     openingDate: "2026-12-27",
     stats: [{ label: "最長滑走", value: "8.5 km" }],
     tags: ["ゴンドラ", "小学生リフト無料"],
@@ -83,6 +86,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "糸魚川",
     status: "planned",
     // 12/27（日）オープン予定。状況により変わる場合あり（公式 https://charmant-hiuchi.jp/ 2026-12-24のお知らせ。2026-12-26 朝に確認）
+    // 12/27（日）オープンが確定。少雪で夏の地形のまま、段差がある（公式 https://charmant-hiuchi.jp/ 12/26 13:05更新。2026-12-26 午後に確認）
     openingDate: "2026-12-27",
     url: "https://charmant-hiuchi.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
@@ -97,7 +101,8 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/19予定だったが、暖冬による雪不足の見込みで12/26(土)に変更。営業期間は12/26〜2027/3/22（公式 https://www.qkamura.or.jp/myoukou/ski/index.asp 2026-12-12 告知。2026-12-13 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
+    // 12/26（土）オープン。妙高山麓ペアリフトを運行、初心者コースが滑走可（公式 https://www.qkamura.or.jp/myoukou/ski/index.asp 。2026-12-26 午後に確認）
     openingDate: "2026-12-26",
     tags: ["初心者ゲレンデ"],
     url: "https://www.qkamura.or.jp/myoukou/ski/index.asp",
