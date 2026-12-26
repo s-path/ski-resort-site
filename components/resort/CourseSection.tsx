@@ -281,7 +281,23 @@ export function CourseSection({
           <span className="sr-only">（新しいタブで開く）</span>
         </a>
         （{formatJaDate(data.checkedAt)}
-        に確認）。その日に滑れるコースは公式のゲレンデ情報で確かめてください。
+        に確認）
+        {data.extraSource && (
+          <>
+            、
+            <a
+              href={data.extraSource.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tlink"
+            >
+              {data.extraSource.label}
+              <span className="sr-only">（新しいタブで開く）</span>
+            </a>
+            （{formatJaDate(data.extraSource.checkedAt)}に確認）
+          </>
+        )}
+        。その日に滑れるコースは公式のゲレンデ情報で確かめてください。
       </p>
     </section>
   );

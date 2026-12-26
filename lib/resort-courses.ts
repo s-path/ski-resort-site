@@ -2720,6 +2720,12 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
   },
   "shirakaba-2in1": {
     courses: [
+      // この4本は運営会社のコース表（extraSource）にだけ載っている。最大斜度の記載はない
+      // 初めに開くコースなので、「残りも見る」で隠れないよう先頭に置く
+      { name: "ホリデーコース", level: "beginner", length: 450 },
+      { name: "プレジャーコース", level: "beginner", length: 600 },
+      { name: "スクールマスターコース", level: "beginner", length: 300 },
+      { name: "ヘブンリーコース", level: "intermediate", length: 450 },
       { name: "ラッツ・ラッツ", level: "advanced", length: 700, maxSlope: 32 },
       {
         name: "ファンファン",
@@ -2759,6 +2765,11 @@ export const RESORT_COURSES: Record<string, ResortCourses> = {
     source: {
       label: "しらかば2in1スキー場 公式サイト",
       url: "http://www.2in1.jp/gerende",
+    },
+    extraSource: {
+      label: "しらかば高原株式会社 公式サイト（しらかば2in1）",
+      url: "https://whitebirch.co.jp/winter-season/shirakaba2in1/",
+      checkedAt: "2026-12-26",
     },
     checkedAt: "2026-12-13",
   },
