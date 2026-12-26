@@ -56,10 +56,11 @@ function shiga(o: {
 // 12/18 の公式のお知らせで営業しているのは一の瀬ファミリー（第2ペアA線）・高天ヶ原（第2トリプル）だけで、
 // 志賀高原索道協会のリフト運行情報でも各スキー場のリフトは運休（公式 shigakogen.co.jp「志賀高原中央エリア・営業についてのお知らせ」、
 // shigakogen-ski.or.jp/lift/。2026-12-19 確認）。新しいオープン日は出ていない
+// 2026-12-26 朝も、公式のリフト運行情報（https://shigakogen-ski.or.jp/lift/index.php 12/26更新）でコースはすべて閉鎖中
 const CENTRAL_LATER = {
   status: "planned",
   openingLabel: POSTPONED_TBD,
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-26",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 

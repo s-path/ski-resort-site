@@ -37,8 +37,8 @@ export const TICKET_DAYS: Record<string, TicketDays[]> = {
     { weekday: 5800, holiday: 6500 },
   ],
   katashina: [
-    // 12/26（土）はリフト1本だけの運行で、平日料金（公式 https://katashinakogen.co.jp/2027season/ 2026-12-25付。同日夕方に確認）
-    { from: "2026-12-26", until: "2026-12-26", weekday: 4200 },
+    // 12/26（土）・27（日）はリフト1本だけの運行で、平日料金（公式 https://katashinakogen.co.jp/2027today/ 2026-12-26付。同日朝に確認）
+    { from: "2026-12-26", until: "2026-12-27", weekday: 4200 },
     { until: "2027-02-28", weekday: 4200, holiday: 5400 },
     { weekday: 3700, holiday: 5400 },
   ],
@@ -82,10 +82,16 @@ export const TICKET_DAYS: Record<string, TicketDays[]> = {
     { until: "2027-03-22", weekday: 6000, holiday: 6200 },
     { weekday: 4700, holiday: 4900 },
   ],
-  nozawa: [{ until: "2027-03-28", weekday: 7800 }],
+  nozawa: [
+    // 12/26（土）はやまびこDコースだけの営業で特別料金。上ノ平ゲレンデ・日影ゴンドラの営業開始まで続く（公式 https://nozawaski.com/report/41877/ 。2026-12-26 朝に確認）。
+    // 終わる日が書かれていないので、確かめた日だけ入れる
+    { from: "2026-12-26", until: "2026-12-26", weekday: 5600 },
+    { until: "2027-03-28", weekday: 7800 },
+  ],
   "chateraise-nobeyama": [{ until: "2027-03-22", weekday: 5300 }],
   "chateraise-koumi": [
-    { until: "2026-12-25", weekday: 3300 },
+    // Eコースだけの営業のあいだは初滑り期間を延長。12/26（土）はEコースのみ（公式 https://koumi.chateraiseski.jp/news/4127.html 、4120.html。2026-12-26 朝に確認）
+    { until: "2026-12-26", weekday: 3300 },
     { until: "2027-03-14", weekday: 5300 },
   ],
   grandeco: [{ weekday: 4300, holiday: 5500, holidayPeriod: NEW_YEAR }],
