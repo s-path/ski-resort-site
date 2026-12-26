@@ -23,10 +23,11 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "湯沢",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/27（日）か28日（月）のオープンを目指し、26日の状況を見て判断（公式 https://www.yuzawa-nakazato.com/winter-season/2026.12.25_27685/ 2026-12-25付。2026-12-26 朝に確認）
+    openingLabel: postponed("12/27か12/28のオープンを目指す"),
     url: "https://www.yuzawa-nakazato.com/winter/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
     tags: ["キッズパーク", "新幹線で行ける"],
   }),
   more({
@@ -109,11 +110,12 @@ export const MORE_YUZAWA: Resort[] = [
     areaKey: "yuzawa",
     areaLabel: "南魚沼",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/27（日）の営業開始を目指して準備中（公式 https://www.princehotels.co.jp/ski/hakkaisan/winter/ 2026-12-25更新。2026-12-26 朝に確認）
+    openingLabel: postponed("12/27の営業開始を目指して準備中"),
     stats: [{ label: "コース数", value: "11" }],
     tags: ["ロープウェイ"],
     url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-26",
   }),
   more({
     id: "hakkaisan-sanroku",

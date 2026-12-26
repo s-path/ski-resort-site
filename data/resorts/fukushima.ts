@@ -118,8 +118,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "猪苗代",
     status: "planned",
     // 12/10 予定のオープンは延期、新しい日は未定（公式 inawashiro-minowa.com/information/10/ 2026-12-08 のお知らせ。2026-12-14 確認）
-    openingLabel: POSTPONED_TBD,
-    updatedAt: "2026-12-24",
+    // 12/26（土）オープン。Bリフトを運行（公式 https://www.inawashiro-minowa.com/information/12/ 2026-12-25付。2026-12-26 朝に確認）
+    openingDate: "2026-12-26",
+    updatedAt: "2026-12-26",
     stats: [
       { label: "コース数", value: "8" },
       { label: "リフト数", value: "2" },

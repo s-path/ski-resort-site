@@ -10,6 +10,107 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-26（朝の確認）
+  {
+    date: "2026-12-26",
+    resortId: "oze-iwakura",
+    text: "12/26（土）のオープンを公式で確認（ファミリーコースのみ）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "katashina",
+    text: "12/26（土）のオープンを公式で確認（あやめコース・第1リフトのみ）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "fujimi-panorama",
+    text: "12/26（土）のオープンを公式で確認（ゴンドラを運行、山頂エリアのみ）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "cortina",
+    text: "12/26（土）オープン（延期から）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "norikura-hakuba",
+    text: "12/26（土）オープン（延期・日程未定から。アルプス第1ペアリフトを運行）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "minowa",
+    text: "12/26（土）オープン（延期・日程未定から。Bリフトを運行）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "minenohara",
+    text: "12/26（土）のオープンを公式で確認（リフト1基・1コース）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "shirakaba-kokusai",
+    text: "12/26（土）のオープンを公式で確認（クワッドリフト、メインコースの下部のみ）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "blanche",
+    text: "12/26（土）のオープンを公式で確認（クワッドリフト1本）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "ikenotaira",
+    text: "12/26（土）の営業開始を公式で確認",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "chateraise-koumi",
+    text: "12/23（水）にオープンしていたことを公式で確認（Eコースのみ）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "nozawa",
+    text: "12/26（土）から滑走営業を再開（やまびこDコースのみ。下山はゴンドラ）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "sanosaka",
+    text: "12/26（土）から営業再開（パラダイス・パラダイスダウンヒル）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "fujiten",
+    text: "12/26（土）11:00から再オープンすると発表（スラロームコース）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "kurohime",
+    text: "12/26（土）は第3ペアリフトとファミリーパークのみ営業。圧雪なしで、滑走には向かないと案内",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "chateraise-nobeyama",
+    text: "オープン予定日が決定：12/28（月）。はじめはバレー1コースのみ",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "charmant-hiuchi",
+    text: "オープン予定日が決定：12/27（日）。状況により変わる場合あり",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "kandatsu",
+    text: "12/26（土）までクローズ。27日のオープン可否は26日15時ごろに判断",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "yuzawa-nakazato",
+    text: "12/27（日）か12/28（月）のオープンを目指すと発表",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "muikamachi-hakkaisan",
+    text: "12/27（日）の営業開始を目指して準備中と発表",
+  },
   {
     date: "2026-12-25",
     resortId: "gala",
