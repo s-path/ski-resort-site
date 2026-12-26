@@ -36,7 +36,9 @@ export function IconHeading({
       <IconTile name={icon} />
       {children}
       {count !== undefined && (
-        <span className="text-base font-semibold text-navy-700">{count}</span>
+        <span className="shrink-0 whitespace-nowrap text-base font-semibold text-navy-700">
+          {count}
+        </span>
       )}
     </h2>
   );

@@ -171,7 +171,7 @@ function AtAGlance({ items, label }: { items: Resort[]; label: string }) {
                   >
                     {r.name}
                     {note && (
-                      <span className="rounded-full bg-[#FEF9C3] px-1.5 text-[10px] font-bold text-[#713F12]">
+                      <span className="shrink-0 whitespace-nowrap rounded-full bg-[#FEF9C3] px-1.5 text-[10px] font-bold text-[#713F12]">
                         {note}
                       </span>
                     )}

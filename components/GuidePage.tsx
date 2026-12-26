@@ -388,13 +388,13 @@ export function ResortList({
                     compact ? "hidden" : "flex items-baseline gap-2 sm:block"
                   }
                 >
-                  <dt className="text-xs text-sub">オープン</dt>
+                  <dt className="shrink-0 text-xs text-sub">オープン</dt>
                   <dd className="font-semibold tabular-nums">
                     {openingSummary(r)}
                   </dd>
                 </div>
                 <div className="flex items-baseline gap-2 sm:block">
-                  <dt className="text-xs text-sub">大人1日券</dt>
+                  <dt className="shrink-0 text-xs text-sub">大人1日券</dt>
                   <dd className="font-semibold tabular-nums">
                     {t ? adultPriceLabel(t) : "確認中"}
                   </dd>

@@ -65,7 +65,7 @@ export function ShuttleSection({ shuttles }: { shuttles: Shuttle[] }) {
                 href={s.source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tlink inline-flex items-center gap-0.5 text-sub"
+                className="tlink text-sub [&>svg]:ml-0.5 [&>svg]:inline [&>svg]:align-[-1px]"
               >
                 {s.source.label}
                 <ExternalIcon />
