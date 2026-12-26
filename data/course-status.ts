@@ -11,7 +11,7 @@ import type { ResortCourseStatus } from "@/lib/course-types";
 export const COURSE_STATUS: ResortCourseStatus[] = [
   {
     resortId: "goryu",
-    // とおみゲレンデは公式で「滑走可能」、上部は「滑走不可」のため一部可とした（12/24 07:25 更新）。いいもりはすべて「滑走不可」（08:07 更新）
+    // とおみゲレンデは公式で「滑走可能」、上部は「滑走不可」のため一部可とした（12/26 16:19 更新）。いいもりはすべて「滑走不可」（17:07 更新）
     // アルプス平は公式がコース単位の表示で、一覧のゲレンデ名と対応づけられないため入れない
     courses: {
       とおみゲレンデ: "partial",
@@ -21,18 +21,31 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "エイブル白馬五竜 公式サイト（ゲレンデ状況）",
       url: "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
     },
-    observedAt: "2026-12-24T07:25",
-    checkedAt: "2026-12-24T09:20",
+    observedAt: "2026-12-26T16:19",
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "norikura-hakuba",
+    // 公式トップの「オープン状況」で○はファミリーだけ（12/26 17:08 の表示）。ほかは△（未定）のため入れない
+    courses: {
+      はくのりファミリーコース: "open",
+    },
+    source: {
+      label: "白馬乗鞍温泉スキー場 公式サイト（オープン状況）",
+      url: "https://www.hakunori.com/",
+    },
+    observedAt: "2026-12-26T17:08",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "grandeco",
-    // 公式のコース状況（Last Update 2026-12-24 07:45）
+    // 公式のコース状況（Last Update 2026-12-26 12:32）
     courses: {
-      Tree: "open",
-      "Main Street": "partial",
       "The Rock": "closed",
       View: "closed",
       Powder: "closed",
+      Tree: "open",
+      "Main Street": "open",
       Freeride: "closed",
       Alpen: "closed",
       Forest: "closed",
@@ -42,205 +55,36 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "EN RESORT Grandeco 公式サイト（コース・リフト状況）",
       url: "https://grandecoresort.co.jp/snow/course/",
     },
-    observedAt: "2026-12-24T07:45",
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "kawaba",
-    // 公式の「本日のコースコンディション」（2026.12.24）で滑走可能とあるのは桜川コースだけ。ほかのコースは載っていないため入れない
-    courses: {
-      桜川コース: "open",
-    },
-    source: {
-      label: "川場スキー場 公式サイト（本日のコースコンディション）",
-      url: "https://www.kawaba.co.jp/topics/475/",
-    },
-    checkedAt: "2026-12-24T09:20",
+    observedAt: "2026-12-26T12:32",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "nekoma",
-    // 公式のリフト・コース情報（最終更新 12/24 04:46）。北エリアのみ営業（コース7本）
+    // 公式のリフト・コース情報（最終更新 12/26 16:55）。北エリアのマップの色分けから取った
     // 南エリアは積雪不足でクローズ。コース名と対応づけた表示がないため入れない
     courses: {
       デビル1: "open",
       デビル2: "open",
       デビル3: "open",
+      フォレスト1: "open",
       フォレスト3: "open",
       フレンドリーゲレンデ: "open",
+      エキサイト1: "open",
       ディープ1: "open",
       ディープ2: "open",
-      フォレスト1: "closed",
       フォレスト2: "closed",
-      エキサイト1: "closed",
       エキサイト2: "closed",
     },
     source: {
       label: "星野リゾート ネコマ マウンテン 公式サイト（リフト・コース情報）",
       url: "https://www.nekoma.co.jp/liftguide/",
     },
-    observedAt: "2026-12-24T04:46",
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "karuizawa-prince",
-    // 公式の「コースオープン・リフト運行状況」。更新時刻の表示はない
-    courses: {
-      くりの木コース: "open",
-      プリンスゲレンデ: "open",
-      もみの木コース: "open",
-      うさぎ山コース: "open",
-      トップクルーズ: "closed",
-      ファミリーコース: "closed",
-      フリーバレー: "closed",
-      アリエスカ迂回コース: "closed",
-      パラレルコース: "closed",
-      パノラマコース: "closed",
-      林間コース: "closed",
-      スラロームバーン: "closed",
-      "アリエスカ Rコース": "closed",
-      "アリエスカ Lコース": "closed",
-    },
-    source: {
-      label:
-        "軽井沢プリンスホテルスキー場 公式サイト（コースオープン・リフト運行状況）",
-      url: "https://www.princehotels.co.jp/ski/karuizawa/winter/coursemap/",
-    },
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "kagura",
-    // 公式の「コースオープン・リフト運行状況」（コース1/29）。更新時刻の表示はない
-    courses: {
-      かぐらメインゲレンデ: "open",
-      ジャイアントコース: "closed",
-      テクニカルコース: "closed",
-      "かぐら第5ロマンスリフト～かぐらメインコース": "closed",
-      林間エキスパートコース: "closed",
-      かぐらメインゲレンデ迂回: "closed",
-      かぐら連絡コース: "closed",
-      パノラマコース: "closed",
-      "かぐら第1高速リフト～田代第1高速リフト連絡コース": "closed",
-      ゴンドラコース: "closed",
-      "下山コース（みつまた）": "closed",
-      大会バーン: "closed",
-      サンシャインコース: "closed",
-      ファミリーコース: "closed",
-      ゴンドララインコース: "closed",
-      チャレンジバーン: "closed",
-      田代第1ゲレンデB: "closed",
-      田代第1ゲレンデA: "closed",
-      こぶこぶコース: "closed",
-      ダイナミックコース: "closed",
-      かもしかコース: "closed",
-      らくらくコース: "closed",
-      田代レディースコース: "closed",
-      スカイラインコース: "closed",
-      ゴンドライーストコース: "closed",
-      田代アリエスカコース: "closed",
-      田代第1高速リフト連絡コース: "closed",
-      親切コース: "closed",
-      田代湖コース: "closed",
-    },
-    source: {
-      label: "かぐらスキー場 公式サイト（コースオープン・リフト運行状況）",
-      url: "https://www.princehotels.co.jp/ski/kagura/winter/coursemap/",
-    },
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "naeba",
-    // 公式の「コースオープン・リフト運行状況」。更新時刻の表示はない
-    courses: {
-      筍平ゲレンデ: "open",
-      第4高速リフト南側: "closed",
-      第5ゲレンデ: "closed",
-      第8高速リフト北側: "closed",
-      第8高速リフト南側: "closed",
-      ワールドカップモーグルバーン: "closed",
-      第3ゲレンデ: "closed",
-      第4ゲレンデ南側: "closed",
-      第4ゲレンデ北側: "closed",
-      ドラゴンドラ連絡コース: "closed",
-      第2ゲレンデ: "closed",
-      火打ゲレンデ: "closed",
-      火打第1ロマンスリフトゲレンデ: "closed",
-      "大斜面～一般コース": "closed",
-      スプラッシュボウル: "closed",
-      わくわくコース: "closed",
-      男子リーゼン: "closed",
-      女子リーゼン: "closed",
-      男子スラローム: "closed",
-      チャレンジ: "closed",
-      ジグザグコース: "closed",
-      筍平連絡コース: "closed",
-      筍山スカイライン: "closed",
-      筍山ゲレンデ: "closed",
-    },
-    source: {
-      label: "苗場スキー場 公式サイト（コースオープン・リフト運行状況）",
-      url: "https://www.princehotels.co.jp/ski/naeba/winter/coursemap/",
-    },
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "manza",
-    // 公式の「コースオープン・リフト運行状況」。更新時刻の表示はない
-    courses: {
-      プリンスゲレンデL: "partial",
-      プリンスゲレンデR: "closed",
-      どうぶつの森コース: "closed",
-      ハイクアップA: "closed",
-      パノラマゲレンデR: "closed",
-      パノラマゲレンデL: "closed",
-      ウェーブコース: "closed",
-      しゃくなげコース: "closed",
-      ハイクアップB: "closed",
-      万座山ゲレンデ: "closed",
-      万座山林間コース: "closed",
-      エキスパートコース: "closed",
-      チャレンジコース: "closed",
-      黒湯上級コース: "closed",
-    },
-    source: {
-      label: "万座温泉スキー場 公式サイト（コースオープン・リフト運行状況）",
-      url: "https://www.princehotels.co.jp/ski/manza/winter/coursemap/",
-    },
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "shiga-yakebitaiyama",
-    // 公式の「コースオープン・リフト運行状況」。更新時刻の表示はない
-    courses: {
-      サウスコース: "open",
-      ミドル連絡コース: "closed",
-      イースト連絡コース: "closed",
-      ジャイアントスラロームコース: "closed",
-      ゴンドラ連絡コース: "closed",
-      ゴンドラ迂回コース: "closed",
-      パノラマコース: "closed",
-      パノラマインコース: "closed",
-      唐松コース: "closed",
-      白樺コース: "closed",
-      ブナコース: "closed",
-      イーストコース: "closed",
-      奥志賀連絡コース: "closed",
-      オリンピックコース: "closed",
-      "YAKEBI WALL": "closed",
-      スーパージャイアントスラロームコース: "closed",
-      "YAKEBI VALLEY": "closed",
-      ミドルコース: "closed",
-      "YAKEBI COAST": "closed",
-    },
-    source: {
-      label:
-        "志賀高原 焼額山スキー場 公式サイト（コースオープン・リフト運行状況）",
-      url: "https://www.princehotels.co.jp/ski/shiga/winter/coursemap/",
-    },
-    checkedAt: "2026-12-24T09:20",
+    observedAt: "2026-12-26T16:55",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "shiga-yokoteyama",
-    // 志賀高原索道協会の「ゲレンデ(コース)別滑走状況」（12/24 更新・時刻の表示なし）。海和ゲレンデはAコース「閉鎖中」・Cコース「一部滑走可」のため一部可とした
+    // 志賀高原索道協会の「ゲレンデ(コース)別滑走状況」（12/26 更新・時刻の表示なし）。海和ゲレンデはAコース「閉鎖中」・Cコース「一部滑走可」のため一部可とした
     // クイーンコース・ジャンボコースは公式の区分と名前が対応づけられないため入れない
     courses: {
       第1ゲレンデ: "partial",
@@ -251,11 +95,11 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "志賀高原索道協会（横手山・渋峠スキー場 ゲレンデ別滑走状況）",
       url: "https://shigakogen-ski.or.jp/lift/yokoteyama-shibutoge/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "shiga-takamagahara",
-    // 志賀高原索道協会の表示：上部「閉鎖中」・下部「一部滑走可」（12/24 更新・時刻の表示なし）
+    // 志賀高原索道協会の表示：上部「閉鎖中」・下部「一部滑走可」（12/26 更新・時刻の表示なし）
     courses: {
       高天ヶ原マンモスゲレンデ: "partial",
     },
@@ -263,11 +107,11 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "志賀高原索道協会（高天ヶ原マンモススキー場 ゲレンデ別滑走状況）",
       url: "https://shigakogen-ski.or.jp/lift/takamagahara/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "shiga-ichinose-family",
-    // 志賀高原索道協会の表示：正面ゲレンデは一部滑走可（12/24 更新・時刻の表示なし）
+    // 志賀高原索道協会の表示：正面ゲレンデは上部「閉鎖中」・下部「一部滑走可」（12/26 更新・時刻の表示なし）
     courses: {
       一の瀬ファミリー正面ゲレンデ: "partial",
       天狗コース: "closed",
@@ -278,20 +122,20 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "志賀高原索道協会（一の瀬ファミリースキー場 ゲレンデ別滑走状況）",
       url: "https://shigakogen-ski.or.jp/lift/ichinosefamily/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "hunter",
-    // 公式の運行情報「コース情報」（2026/12/24 表示）。OPEN を滑走可、準備中を滑走不可とした
+    // 公式の運行情報「コース情報」（2026/12/26 表示）。OPEN を滑走可、準備中を滑走不可とした
     courses: {
       ブロードウェイ: "open",
       "セサミ・ストリート": "open",
-      "ウェストサイド・ストリート": "open",
-      "ウォール・ストリート": "open",
-      "マディソン・アベニュー": "open",
       "セブンス・アベニュー": "closed",
       "ファッション・アベニュー": "closed",
       "フォーティーセカンド・ストリート": "closed",
+      "ウェストサイド・ストリート": "open",
+      "ウォール・ストリート": "open",
+      "マディソン・アベニュー": "open",
       "ニュー・マディソン": "closed",
       "エフ・ディー・アール": "closed",
       "レキシントン・アベニュー": "closed",
@@ -301,11 +145,11 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "ハンターマウンテン塩原 公式サイト（運行情報）",
       url: "https://www.hunter.co.jp/winter/gelande/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "tambara",
-    // 公式の運行情報「コース・パーク状況」（2026/12/24 表示）。センターコースは上部・下部とも「滑走可」
+    // 公式の運行情報「コース・パーク状況」（2026/12/26 表示）。センターコースは上部・下部とも「滑走可」
     courses: {
       センターコース: "open",
       トライアルコース: "closed",
@@ -320,21 +164,125 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "たんばらスキーパーク 公式サイト（運行情報）",
       url: "https://www.tambara.co.jp/winter/gelande/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "oze-iwakura",
+    // 公式の「本日のゲレンデ情報」の「本日」の欄（12/26 12:37 更新）
+    courses: {
+      ファミリーコース: "open",
+      ロマンスコース: "closed",
+      チャンピオンAコース: "closed",
+      "チャンピオンBコース（非圧雪）": "closed",
+      "エキスパートコース上（非圧雪）": "closed",
+      エキスパートコース下: "closed",
+      "リーゼンコース（非圧雪）": "closed",
+      "国体女子コース（西山）": "closed",
+      "国体女子コース（沢）": "closed",
+      "国体男子コース（非圧雪）": "closed",
+      ミルキーウェイ: "closed",
+      しらかばコース: "closed",
+      ななかまどコース: "closed",
+      "ぶなの木コース（非圧雪）": "closed",
+      "みずならコース（非圧雪）": "closed",
+      "とちの木コース（非圧雪）": "closed",
+    },
+    source: {
+      label: "尾瀬岩鞍 公式サイト（本日のゲレンデ情報）",
+      url: "https://www.oze-iwakura.co.jp/ski/slopeguide/today/",
+    },
+    observedAt: "2026-12-26T12:37",
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "edelweiss",
+    // 公式の「今日の滑走可能コース＆運転リフト」（2026.12.26・時刻の表示なし）。「調整中」を滑走不可とした
+    courses: {
+      ファミリーゲレンデ: "closed",
+      センターコース: "closed",
+      スマイルコース: "closed",
+      スクランブルA: "closed",
+      プロムナードコース: "open",
+      テクニカルコース: "closed",
+      スクランブルB: "closed",
+      ロマンスコース: "closed",
+      ダイナミックコース: "closed",
+      チャレンジコース: "closed",
+    },
+    source: {
+      label: "エーデルワイススキーリゾート 公式サイト（今日の滑走可能コース）",
+      url: "https://edelsnow.com/",
+    },
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "nozawa",
+    // 公式の「滑走可能コース」（12/26 12:43 更新）
+    courses: {
+      やまびこゲレンデAコース: "closed",
+      やまびこゲレンデBコース: "closed",
+      やまびこゲレンデCコース: "open",
+      やまびこゲレンデDコース: "open",
+      やまびこゲレンデEコース: "open",
+      小毛無ゲレンデA: "open",
+      小毛無ゲレンデB: "open",
+      上ノ平ゲレンデ: "open",
+      上ノ平ゲレンデファミリーレーン: "closed",
+      パラダイスゲレンデ: "closed",
+      湯の峰ゲレンデ: "closed",
+      水無ゲレンデA: "closed",
+      水無ゲレンデB: "closed",
+      ブナ林コース: "closed",
+      シュナイダーコース: "closed",
+      チャレンジコース: "closed",
+      チャレンジ39度のカベ: "closed",
+      ユートピアA: "closed",
+      ユートピアB: "closed",
+      林間コース: "closed",
+      牛首コース: "closed",
+      黒鞍コース: "closed",
+      カンダハー西コース: "closed",
+      カンダハー東コース: "closed",
+      スカイラインコース: "closed",
+      グランプリコース: "closed",
+      ジャンピングコース: "closed",
+      日影ゲレンデA: "closed",
+      日影ゲレンデB: "closed",
+      日影の壁: "closed",
+      伊勢宮ゲレンデ: "closed",
+      長坂ゲレンデ: "closed",
+      向林: "closed",
+      柄沢ゲレンデ: "closed",
+      はちまん: "closed",
+      林間ショートカット: "closed",
+      長坂連絡: "closed",
+      クマタカコース: "closed",
+      キツネコース: "closed",
+      柄沢連絡: "closed",
+      カモシカコース: "closed",
+      タヌキコース: "closed",
+      ウサギコース: "closed",
+    },
+    source: {
+      label: "野沢温泉スキー場 公式サイト（コース・滑走可能コース）",
+      url: "https://nozawaski.com/winter/course/",
+    },
+    observedAt: "2026-12-26T12:43",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "ryuo",
-    // 公式のゲレンデ情報（12/24 表示）
+    // 公式のゲレンデ情報（12/26 表示）
     courses: {
-      Midゲレンデ: "open",
-      Aコース: "open",
-      Crystalコース: "open",
-      Baseゲレンデ: "closed",
+      Baseゲレンデ: "open",
       Redゲレンデ: "closed",
+      Midゲレンデ: "open",
       Greenゲレンデ: "closed",
       Blueゲレンデ: "closed",
+      Aコース: "open",
       Bコース: "closed",
       Cコース: "closed",
+      Crystalコース: "open",
       "木落しBowl a": "closed",
       "木落しBowl b": "closed",
       木落しBowlツリーラン: "closed",
@@ -344,105 +292,135 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "竜王スキーパーク 公式サイト（ゲレンデ情報）",
       url: "https://ryuoo.com/winter/gelande/",
     },
-    checkedAt: "2026-12-24T09:20",
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "akakura-kanko",
+    // 公式の「コース状況」。更新時刻の表示はない。12/26 12時オープンの案内（ホテルA・ホテルCを開放）と同じ内容
+    courses: {
+      ホテルビギナーコース: "closed",
+      ホテルメインスロープ: "closed",
+      ホテルBコース: "closed",
+      ホテルCコース: "open",
+      チャンピオンCコース: "closed",
+      女子国体コース: "closed",
+      ホテルAコース: "open",
+      チャンピオンAコース: "closed",
+      チャンピオンBコース: "closed",
+    },
+    source: {
+      label: "赤倉観光リゾートスキー場 公式サイト（コース状況）",
+      url: "https://akr-ski.com/slope/",
+    },
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "myoko-runrun",
+    // 公式の「リフト＆コース運行状況」（2026年12月26日更新）。公式の表示名は「初心者コース」（コースは1本だけ）
+    courses: {
+      "ファミリー向けゲレンデ（初級者コース）": "open",
+    },
+    source: {
+      label: "休暇村妙高 公式サイト（リフト＆コース運行状況）",
+      url: "https://www.qkamura.or.jp/myoukou/ski/index.asp",
+    },
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "tangram",
+    // 公式の運行状況（12/26 10:00 に第3クワッドの運行を始めた後の表示・更新時刻の表示なし）。レイクビューラインは公式の表に載っていないため入れない
+    courses: {
+      スカイラブライン: "closed",
+      プライマリーライン: "closed",
+      "ジャックダウンヒル（非圧雪）": "closed",
+      "キングスラローム（非圧雪）": "closed",
+      ファミリーライン: "closed",
+      マルチプレーライン: "closed",
+      ハートランドライン: "open",
+      クイーンズダウンヒル: "closed",
+      フォレストライン: "closed",
+      ジグザグライン: "closed",
+      "ビレッジライン（非圧雪）": "closed",
+    },
+    source: {
+      label: "タングラムスキーサーカス 公式サイト（運行状況）",
+      url: "https://www.tangram.jp/ski/ski/lift.php",
+    },
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "togakushi",
+    // 公式のコース情報（トップの表示は 2026.12.26「一部オープン」・時刻の表示なし）。「27日オープン」のコースは今日はまだ滑れないため滑走不可とした
+    courses: {
+      とがっきーC: "open",
+      越水中央バーン: "open",
+      お仙水コース: "closed",
+      メノウコース: "closed",
+      ドリームコース: "closed",
+      しゃくなげコース: "closed",
+      とがっきーA: "closed",
+      とがっきーB: "closed",
+      "岩戸コース（ポール専用）": "closed",
+      高妻コース: "closed",
+      林間コース: "closed",
+      しらかばコース: "closed",
+      パノラマコース: "closed",
+      アドベンチャーコース: "closed",
+      チャレンジコース: "closed",
+      チャンピオンコース: "closed",
+      シルバーコース: "closed",
+      スイートコース: "closed",
+      パラダイスコース: "closed",
+      フレッシュコース: "closed",
+      グランドコース: "closed",
+      中社中央バーン: "closed",
+    },
+    source: {
+      label: "戸隠スキー場 公式サイト（コース案内）",
+      url: "https://www.togakusi.com/ski/course/",
+    },
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "kazawa",
-    // 公式のゲレンデ情報（12/24 7:00）の表
+    // 公式のゲレンデ情報（12/26 6:30）の表。ファーストゲレンデは大会で貸切（一般の人は滑れない）のため入れない
     courses: {
-      ホームゲレンデ: "open",
-      ファーストゲレンデ: "open",
-      リリーフAゲレンデ: "open",
       センターゲレンデ: "closed",
       ライトAゲレンデ: "closed",
       ライトBゲレンデ: "closed",
       ショートゲレンデ: "closed",
       エースゲレンデ: "closed",
+      ホームゲレンデ: "open",
       セカンドゲレンデ: "closed",
+      リリーフAゲレンデ: "open",
       リリーフBゲレンデ: "closed",
     },
     source: {
       label: "鹿沢スノーエリア 公式サイト（ゲレンデ情報）",
       url: "http://www.kazawa.com/snow/",
     },
-    observedAt: "2026-12-24T07:00",
-    checkedAt: "2026-12-24T09:20",
+    observedAt: "2026-12-26T06:30",
+    checkedAt: "2026-12-26T18:08",
   },
   {
-    resortId: "kurumayama",
-    // 公式の「今日の車山」（12/24 8:00）で○はファミリーだけ。ほかは「ー」で滑走不可の表示ではないため入れない
+    resortId: "kusatsu",
+    // 公式の「本日のゲレンデ情報」（2026年12月26日 7:00）「一部滑走可能：ファミリーゲレンデ・天狗かもしかコース」
+    // 「天狗かもしかコース」は一覧のコース名と対応づけられないため入れない
     courses: {
-      ファミリー: "open",
+      ファミリーゲレンデ: "open",
     },
     source: {
-      label: "車山高原SKYPARKスキー場 公式サイト（今日の車山）",
-      url: "https://winter.kurumayama-skypark.com/today",
+      label: "草津温泉スキー場 公式サイト（本日のゲレンデ情報）",
+      url: "https://www.932-onsen.com/winter/news/339.php",
     },
-    observedAt: "2026-12-24T08:00",
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "togakushi",
-    // 公式のコース案内で○は越水中央バーン（非圧雪）だけ。ほかは空欄のため入れない
-    courses: {
-      越水中央バーン: "open",
-    },
-    source: {
-      label: "戸隠スキー場 公式サイト（コース案内）",
-      url: "https://www.togakusi.com/ski/course/",
-    },
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "fujiten",
-    // 公式の「本日のゲレンデ情報」（12/24 08:14）
-    courses: {
-      スラロームコース: "open",
-      ファミリーコース: "closed",
-      ウェーブ: "closed",
-      ダイナミックコース: "closed",
-      中級モーグルコース: "closed",
-      ダウンヒルEAST: "closed",
-      ダウンヒルWEST: "closed",
-      "スノーパーク・ロマンスコース": "closed",
-    },
-    source: {
-      label: "ふじてんスノーリゾート 公式サイト（本日のゲレンデ情報）",
-      url: "https://www.fujiten.net/slopeguide/condition/",
-    },
-    observedAt: "2026-12-24T08:14",
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "adatara",
-    // 公式の表示：ペガサス「△」。ほかは「－」で滑走不可の表示ではないため入れない（12/24 更新・時刻の表示なし）
-    courses: {
-      ペガサス: "partial",
-    },
-    source: {
-      label: "あだたら高原スキー場 公式サイト",
-      url: "https://www.adatara-resort.com/ski/",
-    },
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "yeti",
-    // 公式の案内（12/24 8:00）「Ａゲレンデのみ滑走可」。ほかのゲレンデは個別の表示がないため入れない
-    courses: {
-      Aゲレンデ: "open",
-    },
-    source: {
-      label: "スノーパーク イエティ 公式サイト",
-      url: "https://www.yeti-resort.com/",
-    },
-    observedAt: "2026-12-24T08:00",
-    checkedAt: "2026-12-24T09:20",
+    observedAt: "2026-12-26T07:00",
+    checkedAt: "2026-12-26T18:08",
   },
   {
     resortId: "norn",
-    // 公式の運行状況（2026/12/24 07:15 更新）。ベースエリアは表示がないため入れない
+    // 公式の運行状況（2026/12/26 07:15 更新）。Eコースは○だが、滑れるのは下部約400mだけのため一部可とした。ベースエリアは表示がないため入れない
     courses: {
-      Eコース: "open",
+      Eコース: "partial",
       Aコース: "closed",
       Bコース: "closed",
       Cコース: "closed",
@@ -452,20 +430,155 @@ export const COURSE_STATUS: ResortCourseStatus[] = [
       label: "ノルンみなかみスキー場 公式サイト（運行状況）",
       url: "https://norn.co.jp/winter/gerande/",
     },
-    observedAt: "2026-12-24T07:15",
-    checkedAt: "2026-12-24T09:30",
+    observedAt: "2026-12-26T07:15",
+    checkedAt: "2026-12-26T18:08",
   },
   {
-    resortId: "kusatsu",
-    // 公式の「本日のゲレンデ情報」（2026年12月24日 8:00 現在）「一部滑走可能：ファミリーゲレンデ」。ほかのコースは載っていないため入れない
+    resortId: "kurumayama",
+    // 公式の「今日の車山」（12/26 8:00）で○はファミリーだけ。ほかは「ー」で滑走不可の表示ではないため入れない
     courses: {
-      ファミリーゲレンデ: "open",
+      ファミリー: "open",
     },
     source: {
-      label: "草津温泉スキー場 公式サイト（本日のゲレンデ情報）",
-      url: "https://www.932-onsen.com/winter/news/339.php",
+      label: "車山高原SKYPARKスキー場 公式サイト（今日の車山）",
+      url: "https://winter.kurumayama-skypark.com/today",
     },
-    observedAt: "2026-12-24T08:00",
-    checkedAt: "2026-12-24T09:32",
+    observedAt: "2026-12-26T08:00",
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "shirakaba-kokusai",
+    // 公式のコース状況（12/26 オープン・時刻の表示なし）。メインコースは「下部のみOPEN」
+    courses: {
+      メインコース: "partial",
+      ラビットコース: "closed",
+      サラブレッドコース: "closed",
+      ホワイトホースコース: "closed",
+      "クロカン&チャレンジコース": "closed",
+      林間コース: "closed",
+    },
+    source: {
+      label: "白樺高原国際スキー場 公式サイト（コース状況）",
+      url: "https://whitebirch.co.jp/winter-season/kokusai/",
+    },
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "royal-hill",
+    // 公式の「コースオープン状況」（2026/12/26 12:30 更新）
+    courses: {
+      ファミリーコース: "closed",
+      パノラマＣコース: "closed",
+      アルペンコース: "open",
+      雷鳥コース: "closed",
+      パノラマＢコース: "closed",
+      パノラマＡコース: "closed",
+      ジャイアントコース: "closed",
+    },
+    source: {
+      label: "白樺湖ロイヤルヒル 公式サイト（コースオープン状況）",
+      url: "https://royalhill.co.jp/gelande/",
+    },
+    observedAt: "2026-12-26T12:30",
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "blanche",
+    // 公式の「本日のリフト・コース営業状況」（2026年12月26日・時刻の表示なし）
+    courses: {
+      モミの木樹氷コース: "closed",
+      キッズファンコース: "closed",
+      フェアリーコース: "closed",
+      ジャイアントコース: "closed",
+      ロマンチックコース: "open",
+      ファンタジーコース: "open",
+      パノラマコース: "closed",
+      スラロームコース: "closed",
+      エキスパートコース: "closed",
+    },
+    source: {
+      label: "ブランシュたかやまスキーリゾート 公式サイト（本日の営業状況）",
+      url: "https://blanche-ski.com/winter/today/",
+    },
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "yachiho",
+    // 公式の「施設OPEN状況」（時刻の表示なし。同じページの積雪情報は 12/26 更新）。「OPEN準備中」の第3コースは滑走不可とした
+    // 公式の「ファミリーゲレンデ（200m）」は、長さが同じファミリーコースのこと
+    courses: {
+      第4コース: "open",
+      ファミリーコース: "open",
+      "第1コース（バンプス8）": "closed",
+      第2コース: "closed",
+      アゼリアコース: "closed",
+      "アニカコース（8パーク）": "closed",
+      トライアルコース: "closed",
+      第3コース: "closed",
+    },
+    source: {
+      label: "八千穂高原スキー場 公式サイト（施設OPEN状況）",
+      url: "https://yachiho-kogen.com/ski/",
+    },
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "fujimi-panorama",
+    // 公式の「マップ・運行情報」（2026年12月26日 08:18 更新）
+    courses: {
+      コナシゲレンデ: "open",
+      アルパインゲレンデ: "partial",
+      ラーチゲレンデ: "closed",
+      リンデンゲレンデ: "closed",
+      シーダーゲレンデ: "closed",
+      センターゲレンデ: "closed",
+      ファミリーゲレンデ: "closed",
+    },
+    source: {
+      label: "富士見パノラマリゾート 公式サイト（マップ・運行情報）",
+      url: "https://www.fujimipanorama.com/snow/course/",
+    },
+    observedAt: "2026-12-26T08:18",
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "fujiten",
+    // 公式の「本日のゲレンデ情報」（12/26 17:56）のコメント「スラロームコース1本で営業中」。コースの欄は営業終了後の表示のため、ほかのコースは入れない
+    courses: {
+      スラロームコース: "open",
+    },
+    source: {
+      label: "ふじてんスノーリゾート 公式サイト（本日のゲレンデ情報）",
+      url: "https://www.fujiten.net/slopeguide/condition/",
+    },
+    observedAt: "2026-12-26T17:56",
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "adatara",
+    // 公式の表示：ペガサス「△」、ジェミニは右だけ「△」。ほかは「－」で滑走不可の表示ではないため入れない（12/26 更新・時刻の表示なし）
+    courses: {
+      ペガサス: "partial",
+      ジェミニ: "partial",
+    },
+    source: {
+      label: "あだたら高原スキー場 公式サイト",
+      url: "https://www.adatara-resort.com/ski/",
+    },
+    checkedAt: "2026-12-26T18:08",
+  },
+  {
+    resortId: "yeti",
+    // 公式の案内（12/26 15:00）。Aゲレンデと「Bゲレンデ上部」が滑走可（Aは16〜17時に整備）。ほかのゲレンデは表示がないため入れない
+    courses: {
+      Aゲレンデ: "open",
+      Bゲレンデ: "partial",
+    },
+    source: {
+      label: "スノーパーク イエティ 公式サイト",
+      url: "https://www.yeti-resort.com/",
+    },
+    observedAt: "2026-12-26T15:00",
+    checkedAt: "2026-12-26T18:08",
   },
 ];
