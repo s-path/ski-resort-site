@@ -167,7 +167,7 @@ function NightCard({ row: { n, r, state, label } }: { row: NightRow }) {
             href={n.hold.source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="tlink inline-flex items-center gap-1"
+            className="tlink [&>svg]:ml-0.5 [&>svg]:inline [&>svg]:align-[-1px]"
           >
             {n.hold.source.label}
             <ExternalIcon />
@@ -193,7 +193,7 @@ function NightCard({ row: { n, r, state, label } }: { row: NightRow }) {
             href={n.source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="tlink inline-flex items-center gap-1 text-sub"
+            className="tlink text-sub [&>svg]:ml-0.5 [&>svg]:inline [&>svg]:align-[-1px]"
           >
             {n.source.label}
             <ExternalIcon />

@@ -46,10 +46,10 @@ export function SpecsSection({
           {specs.map((s, i) => (
             <div
               key={s.label}
-              className={`-mb-px -mr-px border-b border-r border-line p-5 ${lastCellSpan(i, specs.length)}`}
+              className={`-mb-px -mr-px border-b border-r border-line px-4 py-5 sm:px-5 ${lastCellSpan(i, specs.length)}`}
             >
               <dt className="text-xs text-sub">{s.label}</dt>
-              <dd className="mt-1.5 text-lg font-bold tabular-nums">
+              <dd className="mt-1.5 text-base font-bold tabular-nums sm:text-lg">
                 {s.value}
               </dd>
             </div>
@@ -86,17 +86,21 @@ function DriveSummary({
       </p>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-0.5 tabular-nums sm:grid-cols-3">
         {sorted.map((e) => (
-          <li key={e.station.id} className="whitespace-nowrap">
+          <li key={e.station.id}>
             <a
               href={routeFromUrl(resort, e.station.name)}
               target="_blank"
               rel="noopener noreferrer"
               className="tlink text-navy-700"
             >
-              {e.station.name}→
-              {e.highway
-                ? formatMinutes(e.highway.minutes)
-                : `${formatMinutes(e.local.minutes)}（下道）`}
+              {/* 狭い画面で長くなるときは「（下道）」だけ次の行へ */}
+              <span className="inline-block whitespace-nowrap">
+                {e.station.name}→
+                {formatMinutes(e.highway?.minutes ?? e.local.minutes)}
+              </span>
+              {!e.highway && (
+                <span className="inline-block whitespace-nowrap">（下道）</span>
+              )}
               <span className="sr-only">
                 （{e.station.name}から{resort.name}
                 までの道のりをGoogleマップで開く・新しいタブ）

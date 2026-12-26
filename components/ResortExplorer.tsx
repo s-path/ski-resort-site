@@ -77,7 +77,7 @@ export function ResortExplorer({
         <div
           className={`grid gap-4 ${
             two
-              ? "grid-cols-[repeat(auto-fill,minmax(340px,1fr))]"
+              ? "grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))]"
               : "grid-cols-1"
           }`}
         >
