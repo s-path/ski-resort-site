@@ -12,12 +12,14 @@ test("平日と土日祝で料金が変わる", () => {
   assert.equal(adultPriceOn("hunter", "2026-12-26"), 6500);
   assert.equal(adultPriceOn("hunter", "2027-01-11"), 6500); // 成人の日（月）
   assert.equal(adultPriceOn("kandatsu", "2026-12-26"), 6800); // 土曜だけ高い
-  assert.equal(adultPriceOn("kandatsu", "2026-12-27"), 5800);
+  assert.equal(adultPriceOn("kandatsu", "2027-01-17"), 5800); // 日曜
 });
 
 test("期間で料金が変わる", () => {
   assert.equal(adultPriceOn("kusatsu", "2026-12-25"), 3500);
   assert.equal(adultPriceOn("kusatsu", "2026-12-26"), 6000);
+  assert.equal(adultPriceOn("kandatsu", "2026-12-27"), 4000); // オープンからの特別料金
+  assert.equal(adultPriceOn("kandatsu", "2026-12-30"), 5800);
   assert.equal(adultPriceOn("happo", "2027-03-22"), 9800);
   assert.equal(adultPriceOn("happo", "2027-03-23"), 6400);
   assert.equal(adultPriceOn("shiga-yokoteyama", "2026-12-25"), 9500);

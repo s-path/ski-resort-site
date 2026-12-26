@@ -10,6 +10,77 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-26（15時すぎの確認）
+  {
+    date: "2026-12-26",
+    resortId: "akakura-kanko",
+    text: "12/26（土）12:00にオープン（妙高高原スカイケーブルとホテル第5リフトを運行）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "myoko-runrun",
+    text: "12/26（土）のオープンを公式で確認（ペアリフト1本・初心者コース）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "madarao",
+    text: "12/26（土）オープン（延期・日程未定から。第1リフトを運行、4コース。ナイターは中止）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "fujiten",
+    text: "12/26（土）11:00の再オープンを公式で確認（スラロームコース）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "tangram",
+    text: "12/26（土）10:00から営業再開（第3リフト・ハートランドのみ）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "kandatsu",
+    text: "オープン日が決定：12/27（日）（A・Cリフト）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "gala",
+    text: "オープン日が決定：12/27（日）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "yuzawa-nakazato",
+    text: "オープン日が決定：12/27（日）11:00から（第3リフトとスノーエスカレーター）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "muikamachi-hakkaisan",
+    text: "オープン日が決定：12/27（日）（ロープウェーと第3高速リフト）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "iwatake",
+    text: "スキー営業の開始日が決定：12/27（日）（イースト・ノース）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "romance",
+    text: "オープン日が決定：12/27（日）（延期・日程未定から）",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "joetsu-kokusai",
+    text: "オープン予定日を発表：12/27（日）。一部滑走の予定で、雪の状況により変わる場合あり",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "naspa",
+    text: "12/27（日）正午の状況を見て、オープンを判断すると発表",
+  },
+  {
+    date: "2026-12-26",
+    resortId: "chateau-shiozawa",
+    text: "12/26・27はクローズ。年末の営業に向けて準備中と発表",
+  },
   // 2026-12-26（朝の確認）
   {
     date: "2026-12-26",

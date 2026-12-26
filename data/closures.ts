@@ -7,17 +7,6 @@ import type { Closure } from "@/lib/resort-types";
 
 export const CLOSURES: Closure[] = [
   {
-    resortId: "tangram",
-    from: "2026-12-24",
-    reason:
-      "融雪で滑走できるコースを確保できず、12月24日（木）から26日（土）まで滑走営業を休止。12月27日（日）の営業再開を目指して準備中で、再開するかどうかは12月26日（土）の夕方に発表される予定です。キッズパーク・観光リフトは営業しています（公式で再開を確認するまで休業と表示します）。",
-    source: {
-      label: "タングラムスキーサーカス 公式サイト（お知らせ）",
-      url: "https://www.tangram.jp/ski/news/index.php",
-    },
-    checkedAt: "2026-12-26T08:50",
-  },
-  {
     resortId: "kamui-misaka",
     from: "2026-12-24",
     reason:
@@ -26,18 +15,7 @@ export const CLOSURES: Closure[] = [
       label: "カムイみさかスキー場 公式サイト（臨時休業のお知らせ）",
       url: "https://misaka.kamuisp.com/",
     },
-    checkedAt: "2026-12-26T08:50",
-  },
-  {
-    resortId: "fujiten",
-    from: "2026-12-25",
-    reason:
-      "コースコンディションの悪化のため、12月25日（金）はクローズ。12月26日（土）は11:00から再オープンすると発表されています（スラロームコース・クワッドリフト。公式で再開を確認するまで休業と表示します）。26日・27日のナイターは中止です。",
-    source: {
-      label: "ふじてんスノーリゾート 公式サイト（12/26 再オープンのお知らせ）",
-      url: "https://www.fujiten.net/",
-    },
-    checkedAt: "2026-12-26T08:50",
+    checkedAt: "2026-12-26T15:20",
   },
   {
     resortId: "kurohime",
