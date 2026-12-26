@@ -89,7 +89,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     status: "planned",
     // 12/25（金）予定のオープンは積雪不足で延期、新しい日は未定（目途が立ち次第、公式サイト・SNSで案内）
     // （公式 https://k-hotaka.jp/ogna/news/3124/ 2026-12-23付「オープン日延期のお知らせ」。2026-12-23 夕方に確認）
-    // 延期のまま、日程未定（公式 https://k-hotaka.jp/ogna/ 12/26 8:13更新。2026-12-26 午後に確認）
+    // 12/28（月）を目指していたオープンも見送り、日程未定のまま（同じお知らせの12/26更新。2026-12-26 23時すぎに確認）
     openingLabel: POSTPONED_TBD,
     stats: [
       { label: "コース数", value: "13" },
