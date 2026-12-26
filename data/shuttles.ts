@@ -764,7 +764,7 @@ export const SHUTTLES: Shuttle[] = [
     kind: "station",
     from: "JR佐久平駅",
     fare: "無料",
-    schedule: "2026/12/19〜2027/3/22（予定）",
+    schedule: "2026/12/28〜2027/3/22（予定）",
     season: "current",
     source: src(
       "佐久スキーガーデン パラダ 公式サイト（シャトルバス）",

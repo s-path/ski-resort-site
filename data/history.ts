@@ -10,6 +10,12 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-27（8時すぎの確認）
+  {
+    date: "2026-12-27",
+    resortId: "parada",
+    text: "オープン日が決定：12/27（日）10:00から（北パラダの第1リフト・ラルゴコース。初滑り特別料金2,500円）",
+  },
   // 2026-12-27（8時前の確認）
   {
     date: "2026-12-27",
