@@ -66,10 +66,11 @@ export const MORE_TOSHIN: Resort[] = [
     // 12/26（土）のオープンを目標に準備中。整い次第、平日でもオープンする予定。正式な日は決まり次第発表
     // （公式 https://saku-parada.jp/ski/ 12/20現在。2026-12-20 確認）
     // 12/26の目標をさらに延期。見通しは12/27（日）午後か12/28（月）、正式な日時は後日発表（公式 https://saku-parada.jp/ski/ 2026-12-24付「オープン再延期のお知らせ」。2026-12-24 夕方に確認）
-    openingLabel: postponed("12/27午後か12/28の予定・正式な日時は後日発表"),
+    // 12/27（日）10:00にオープン。北パラダの第1リフト・ラルゴコースと北キッズランド（公式 https://saku-parada.jp/ski/news/detail.php?CN=451916 2026-12-26付。2026-12-27 朝に確認）
+    openingDate: "2026-12-27",
     url: "https://saku-parada.jp/ski/",
     tags: ["キッズパーク", "初心者ゲレンデ"],
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
   }),
   more({
     id: "yachiho",

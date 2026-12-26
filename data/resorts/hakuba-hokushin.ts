@@ -107,8 +107,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "斑尾",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 madarao.jp/14324 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     // 12/26（土）オープン。第1リフトを運行、パラダイス・初心者A・初心者B・ユートピアの4コース。ナイターは積雪不足で中止（公式 https://www.madarao.jp/14460 2026-12-26付。2026-12-26 午後に確認）
+    // 12/27（日）は第1リフト・第2クワッドの2基、10コース。ナイターは中止（公式 https://www.madarao.jp/ski/conditions 12/27 6:53発表。2026-12-27 朝に確認）
     openingDate: "2026-12-26",
     stats: [{ label: "コース数", value: "32" }],
     tags: ["非圧雪パウダー", "ナイター", "キッズパーク"],

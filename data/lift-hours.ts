@@ -212,12 +212,14 @@ export const LIFT_HOURS: LiftHours[] = [
     holidayStart: "8:30",
     weekdayStart: "9:00",
     end: "16:30",
-    note: "土休日は8:30から",
+    note: "12/27（日・オープン初日）は10:00から",
+    // 12/27（日）は10:00から（オープン初日。公式 https://saku-parada.jp/ski/news/detail.php?CN=451916 。2026-12-27 朝に確認）
+    early: { until: "2026-12-27", start: "10:00", end: "16:30" },
     source: src(
       "佐久スキーガーデンパラダ 公式サイト",
       "https://saku-parada.jp/ski/",
     ),
-    checkedAt: CHECKED,
+    checkedAt: "2026-12-27",
   },
   {
     resortId: "kashimayari",
