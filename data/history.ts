@@ -10,6 +10,12 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-26（23時すぎの確認）
+  {
+    date: "2026-12-26",
+    resortId: "oguna-hotaka",
+    text: "12/28（月）を目指していたオープンを見送り（積雪不足。新しい日は未定）",
+  },
   // 2026-12-26（15時すぎの確認）
   {
     date: "2026-12-26",
