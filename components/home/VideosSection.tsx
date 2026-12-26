@@ -3,7 +3,7 @@ import { publishedVideos } from "@/lib/videos";
 import { SectionHeading } from "./SectionHeading";
 import { VideoCarousel } from "./VideoCarousel";
 
-/** トップの動画まとめ（新しい順に8本。5秒ごとに次へ進む） */
+/** トップの動画まとめ（新しい順に12本。5秒ごとに次へ進む） */
 export function VideosSection() {
   const videos = publishedVideos();
   if (videos.length === 0) return null;
@@ -27,7 +27,7 @@ export function VideosSection() {
           すべて見る →
         </Link>
       </div>
-      <VideoCarousel videos={videos.slice(0, 8)} />
+      <VideoCarousel videos={videos.slice(0, 12)} />
     </section>
   );
 }

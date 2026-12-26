@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Icon } from "@/components/Icons";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
 import type { ShortVideo } from "@/lib/videos";
@@ -10,10 +11,16 @@ import type { ShortVideo } from "@/lib/videos";
 const INTERVAL = 5000;
 /** スムーズスクロールが終わるまでの目安（ミリ秒） */
 const SCROLL_MS = 700;
+/** 手でのスクロールが止まったとみなすまでの時間（ミリ秒） */
+const SETTLE_MS = 160;
+/** PCで一度に見える本数（4.6本）に、1本ずつ進める分を足した数 */
+const AHEAD = 6;
 
 /**
  * トップの動画まとめ。新しい順に横に並べ、5秒ごとに次の動画へスクロールする。
- * 右へ進んだら、左端から外れた動画を列の最後に回して、途切れずにループする。
+ * 選ばれている動画（左端）の前にも動画を何本か置き、左右どちらへもスクロールできる。
+ * スクロールが止まるたびに反対側の端から動画を回して、途切れずにループする。
+ * PCは左右の矢印ボタンでも1本ずつ動かせる（ふつうのマウスは横スクロールできないため）。
  * いま選ばれている動画は少し拡大し、サムネイルをゆっくりズームさせる。
  * 止めるボタンのほか、触っている間（ホバー・フォーカス・タッチ）、ポップアップで再生中、
  * 画面外、「視差効果を減らす」設定のときも自動では進めない
@@ -26,11 +33,25 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
   const [hovering, setHovering] = useState(false);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
-  // 先頭から回した直後は、スクロール位置を左端に戻す
-  const resetScroll = useRef(false);
-  const moving = useRef(false);
+  /** 選ばれている動画の前（左の見えないところ）に置いておく本数 */
+  const lead = Math.max(
+    0,
+    Math.min(Math.floor(videos.length / 3), videos.length - AHEAD),
+  );
+  // 並びを回した直後に合わせる位置（選ばれている動画の左端からのずれ。px）
+  const restore = useRef<number | null>(null);
+  /** スムーズスクロール中の行き先（動いていなければ null） */
+  const movingTo = useRef<number | null>(null);
+  const touching = useRef(false);
+  const settleTimer = useRef<number | undefined>(undefined);
   const rotateTimer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(rotateTimer.current), []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(rotateTimer.current);
+      window.clearTimeout(settleTimer.current);
+    },
+    [],
+  );
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -76,14 +97,83 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
     return best;
   };
 
-  // 回したあとの並びで、左端の動画（＝選ばれている動画）に位置を合わせる
+  /** target 番目の動画の前に lead 本が来るように、並びを回す（見た目の位置は変えない） */
+  const rotateTo = (target: number, shift = 0) => {
+    const by = target - lead;
+    if (by === 0) return;
+    restore.current = shift;
+    setOrder((o) => {
+      const k = (by + o.length) % o.length;
+      return [...o.slice(k), ...o.slice(0, k)];
+    });
+  };
+
+  // 回したあとの並びで、選ばれている動画に位置を合わせる
   // biome-ignore lint/correctness/useExhaustiveDependencies: 並びが変わったときだけ動かす
   useLayoutEffect(() => {
-    if (!resetScroll.current) return;
+    if (restore.current === null) return;
     const list = listRef.current;
-    if (list) list.scrollLeft = 0;
-    resetScroll.current = false;
+    if (list) list.scrollLeft = offsetOf(lead) + restore.current;
+    restore.current = null;
   }, [order]);
+
+  // 開いた直後：いちばん新しい動画を左端に見せたまま、前にも動画を置く
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 最初の1回だけ
+  useLayoutEffect(() => rotateTo(0), []);
+
+  // 画面の幅が変わったら、選ばれている動画に位置を合わせ直す
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 並び・選択が変わるたびに張り直す
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    let width = list.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (list.clientWidth === width) return;
+      width = list.clientWidth;
+      const i = order.findIndex((v) => v.id === activeId);
+      if (i >= 0) list.scrollLeft = offsetOf(i);
+    });
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, [order, activeId]);
+
+  /** 動いている途中なら、行き先に着いたことにして並びを回す */
+  const finishMove = () => {
+    const target = movingTo.current;
+    if (target === null) return;
+    window.clearTimeout(rotateTimer.current);
+    movingTo.current = null;
+    rotateTo(target);
+  };
+
+  /** 前（-1）・次（1）の動画へ動かす */
+  const go = (dir: 1 | -1) => {
+    window.clearTimeout(settleTimer.current);
+    // 続けて押されたら、前の動きを終わらせてから次へ動かす。
+    // 手で動かした直後（並びを回す前）も、先に回して行き先の動画を用意する
+    let base = movingTo.current ?? nearestIndex();
+    const current = order[base];
+    if (base !== lead) {
+      flushSync(() => {
+        if (movingTo.current !== null) finishMove();
+        else rotateTo(base);
+      });
+      base = lead;
+    }
+    const list = listRef.current;
+    const target = base + dir;
+    const at = order.findIndex((v) => v.id === current?.id);
+    const next = order[(at + dir + order.length) % order.length];
+    if (!list || !next || target < 0) return;
+    movingTo.current = target;
+    setActiveId(next.id);
+    list.scrollTo({
+      left: offsetOf(target),
+      behavior: reduced ? "auto" : "smooth",
+    });
+    // 選択の切り替えで再描画されても止まらないよう、ref に持つ
+    rotateTimer.current = window.setTimeout(finishMove, SCROLL_MS);
+  };
 
   const paused = stopped || hovering || !visible || reduced;
 
@@ -91,31 +181,38 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
   useEffect(() => {
     if (paused || order.length < 2) return;
     const id = window.setTimeout(() => {
-      const list = listRef.current;
       // ポップアップで再生しているときは進めない
-      if (!list || document.querySelector("dialog[open]")) return;
-      const target = nearestIndex() + 1;
-      const next = order[target];
-      if (!next) return;
-      moving.current = true;
-      setActiveId(next.id);
-      list.scrollTo({ left: offsetOf(target), behavior: "smooth" });
-      // 選択の切り替えでこの effect が張り直されても止まらないよう、ref に持つ
-      rotateTimer.current = window.setTimeout(() => {
-        // 左端より前に出た動画を、列の最後に回す
-        resetScroll.current = true;
-        moving.current = false;
-        setOrder((o) => [...o.slice(target), ...o.slice(0, target)]);
-      }, SCROLL_MS);
+      if (document.querySelector("dialog[open]")) return;
+      go(1);
     }, INTERVAL);
     return () => window.clearTimeout(id);
   }, [paused, order, activeId]);
 
   // 手でスクロールしたら、左端にいちばん近い動画を選ぶ
   const onScroll = () => {
-    if (moving.current || resetScroll.current) return;
+    if (movingTo.current !== null || restore.current !== null) return;
     const id = order[nearestIndex()]?.id;
     if (id && id !== activeId) setActiveId(id);
+    settleSoon();
+  };
+
+  /** 手でのスクロールが止まったら、左右どちらへも続けて動かせるように並びを回す */
+  const settleSoon = () => {
+    window.clearTimeout(settleTimer.current);
+    settleTimer.current = window.setTimeout(() => {
+      const list = listRef.current;
+      if (!list || touching.current || movingTo.current !== null) return;
+      // Tabキーで選んでいる途中や再生中に並びを変えると、選んでいる場所を見失うため回さない
+      if (list.querySelector(":focus-visible, dialog[open]")) return;
+      const i = nearestIndex();
+      rotateTo(i, list.scrollLeft - offsetOf(i));
+    }, SETTLE_MS);
+  };
+
+  const endTouch = () => {
+    touching.current = false;
+    setHovering(false);
+    settleSoon();
   };
 
   /** 自動で進められる状態か（止めるボタン以外の一時停止も含む） */
@@ -149,6 +246,17 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
     </div>
   );
 
+  const arrow = (dir: 1 | -1) => (
+    <button
+      type="button"
+      onClick={() => go(dir)}
+      aria-label={dir === 1 ? "次の動画へ" : "前の動画へ"}
+      className={`chip absolute top-[calc(12px+(100cqw-80px)/4.6*8/9)] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-navy-700 shadow-[0_4px_16px_rgba(30,41,59,0.18)] sm:flex ${dir === 1 ? "-right-5" : "-left-5"}`}
+    >
+      <Icon name={dir === 1 ? "chevronRight" : "chevronLeft"} size={20} />
+    </button>
+  );
+
   return (
     <div className="-mt-2 flex flex-col gap-1 sm:-mt-3">
       {/* スマホは「すべて見る」をメーターの行の右に置き、説明文のすぐ下にメーターが来るようにする */}
@@ -161,31 +269,42 @@ export function VideoCarousel({ videos }: { videos: ShortVideo[] }) {
           すべて見る →
         </Link>
       </div>
-      <ul
-        ref={listRef}
-        onScroll={onScroll}
+      {/* 矢印の高さは、動画の幅（下のカードと同じ指定）からサムネイルの中央を計算する */}
+      <div
+        className="sm:@container relative"
         onPointerEnter={() => setHovering(true)}
         onPointerLeave={() => setHovering(false)}
-        onFocus={() => setHovering(true)}
-        onBlur={() => setHovering(false)}
-        onTouchStart={() => setHovering(true)}
-        onTouchEnd={() => setHovering(false)}
-        aria-label="新しい順の動画"
-        className="fade-right no-scrollbar -mx-4 flex max-w-[100vw] sm:snap-x sm:snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
       >
-        {order.map((v) => {
-          const active = v.id === activeId;
-          return (
-            <li
-              key={v.id}
-              data-active={active}
-              className="video-slide w-[42vw] max-w-[200px] shrink-0 sm:snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
-            >
-              <ShortVideoCard video={v} />
-            </li>
-          );
-        })}
-      </ul>
+        {lead > 0 && arrow(-1)}
+        <ul
+          ref={listRef}
+          onScroll={onScroll}
+          onFocus={() => setHovering(true)}
+          onBlur={() => setHovering(false)}
+          onTouchStart={() => {
+            touching.current = true;
+            setHovering(true);
+          }}
+          onTouchEnd={endTouch}
+          onTouchCancel={endTouch}
+          aria-label="新しい順の動画"
+          className="fade-right no-scrollbar -mx-4 flex max-w-[100vw] sm:snap-x sm:snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 py-3 sm:mx-0 sm:max-w-none sm:scroll-px-0 sm:gap-5 sm:px-0"
+        >
+          {order.map((v) => {
+            const active = v.id === activeId;
+            return (
+              <li
+                key={v.id}
+                data-active={active}
+                className="video-slide w-[42vw] max-w-[200px] shrink-0 sm:snap-start sm:w-[calc((100%-4*20px)/4.6)] sm:max-w-none"
+              >
+                <ShortVideoCard video={v} />
+              </li>
+            );
+          })}
+        </ul>
+        {lead > 0 && arrow(1)}
+      </div>
     </div>
   );
 }
