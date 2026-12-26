@@ -15,6 +15,8 @@ export type Course = {
 export type ResortCourses = {
   courses: Course[];
   source: { label: string; url: string };
+  /** 一部のコースを別の公式ページで確かめたときの、もう1つの出典 */
+  extraSource?: { label: string; url: string; checkedAt: string };
   /** 出典で確かめた日（YYYY-MM-DD） */
   checkedAt: string;
 };
