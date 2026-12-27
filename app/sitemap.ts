@@ -44,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       "/early-bird",
       "/season-pass",
       "/tickets",
+      "/short-ticket",
       "/rental",
       "/shops",
       "/shops/kanda",
