@@ -18,7 +18,7 @@ import {
 
 const title = "電車で行けるスキー場【2026-27】東京駅からの時間が短い順";
 const description =
-  "新幹線と駅からのバス・徒歩で行ける関東近郊のスキー場を、東京駅からの最速の所要時間が短い順にまとめました。駅直結・徒歩圏から、無料シャトルバスや長野駅からの特急バスで行く白馬のスキー場まで。駅からの行き方は各スキー場・バス会社の公式サイト、新幹線の時間はJR東日本の時刻表で確認。";
+  "新幹線と駅からのバス・徒歩で行ける関東近郊のスキー場を、東京駅からの最速の所要時間が短い順にまとめました。駅直結・徒歩圏から、無料シャトルバス、長野駅からのバスで行く白馬・志賀高原のスキー場まで。駅からの行き方は各スキー場・バス会社の公式サイト、新幹線の時間はJR東日本の時刻表で確認。";
 
 export const metadata: Metadata = pageMetadata("/train", title, description);
 
@@ -100,6 +100,21 @@ export default function TrainPage() {
       title={title}
       lead={`車がなくても、新幹線と駅からのバスで行けるスキー場は${all.length}か所あります。いちばん早いのは${getResort(fastest.resortId)?.name}で、東京駅から最速 約${formatTrainMinutes(fastest.total ?? 0)}。駅直結・駅から歩けるスキー場は${walk.length}か所です。時間は乗り継ぎの待ちを含まない目安なので、バスの時刻表とあわせて確かめてください。`}
       items={all}
+      top={
+        <Panel icon="train" title="駅から探す">
+          <div className="flex flex-wrap gap-2">
+            {STATION_PAGES.map((st) => (
+              <Link
+                key={st.id}
+                href={stationPath(st)}
+                className="chip inline-flex min-h-9 items-center rounded-lg border border-line bg-white px-3 text-[13px] font-semibold text-navy-700"
+              >
+                {st.name}
+              </Link>
+            ))}
+          </div>
+        </Panel>
+      }
       prefFilter
     >
       {GROUPS.map((g) => {
@@ -114,20 +129,6 @@ export default function TrainPage() {
           </section>
         );
       })}
-
-      <Panel icon="train" title="駅から探す">
-        <div className="flex flex-wrap gap-2">
-          {STATION_PAGES.map((st) => (
-            <Link
-              key={st.id}
-              href={stationPath(st)}
-              className="chip inline-flex min-h-9 items-center rounded-lg border border-line bg-white px-3 text-[13px] font-semibold text-navy-700"
-            >
-              {st.name}
-            </Link>
-          ))}
-        </div>
-      </Panel>
 
       <Panel icon="sparkle" title="電車で行くときのコツ" tone="mist">
         <BulletList>
@@ -148,7 +149,7 @@ export default function TrainPage() {
       </Panel>
 
       <p className="text-[11px] leading-relaxed text-muted">
-        駅からの行き方は各スキー場・バス会社（白馬の特急バスはアルピコ交通）の公式サイトで確認。新幹線の時間は
+        駅からの行き方は各スキー場・バス会社（白馬はアルピコ交通、志賀高原・斑尾・赤倉温泉は長電バス、野沢温泉はのざわ温泉交通、杉ノ原は妙高市）の公式サイトで確認。新幹線の時間は
         <a
           href={JR_TIMETABLE.url}
           target="_blank"
