@@ -27,7 +27,8 @@ function openingValue(r: Resort): string {
   if (r.openingDate) return formatJaDate(r.openingDate).replace(/^\d+年/, "");
   // 営業状況の欄と同じ長い文を繰り返さず、期日だけを出す
   const outlook = outlookFor(r);
-  if (outlook) return `日程は未発表（${formatShortDate(outlook.by)}までが目標）`;
+  if (outlook)
+    return `日程は未発表（${formatShortDate(outlook.by)}までが目標）`;
   return r.openingLabel ?? "確認中";
 }
 
@@ -154,8 +155,8 @@ function OutlookNotice({ outlook: o }: { outlook?: OpeningOutlook }) {
           )}
           <p className="text-xs text-sub">
             出典：
-            <OfficialLink source={m.source} />（
-            {formatShortDate(o.checkedAt)}に確認）
+            <OfficialLink source={m.source} />（{formatShortDate(o.checkedAt)}
+            に確認）
           </p>
         </div>
       )}

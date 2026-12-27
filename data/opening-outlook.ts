@@ -47,7 +47,8 @@ export const OPENING_OUTLOOK: OpeningOutlook[] = [
       text: "同じグループのイナワシロ箕輪スキー場へ、JR猪苗代駅から無料のシャトルバスが出ます。猪苗代駅9:15発・箕輪16:00発の1日1往復で、事前のWeb予約が必要です（行きと帰りは別々に予約）。滑るには箕輪のリフト券が必要で、猪苗代のシーズン券は使えません。",
       resortId: "minowa",
       source: {
-        label: "絶景・猪苗代スキー場 公式サイト（無料シャトルバス追加運行・12/26）",
+        label:
+          "絶景・猪苗代スキー場 公式サイト（無料シャトルバス追加運行・12/26）",
         url: "https://www.inawashiro-ski.com/information/119/",
       },
     },

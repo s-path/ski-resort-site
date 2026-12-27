@@ -84,7 +84,8 @@ export const RESORT_HIGHLIGHTS: ResortHighlights[] = [
         title: "土曜の夜は、花火を見ながらナイター",
         text: "ナイターは12/19〜3/13の土曜と、12/30・31、1/1・10に予定されています。営業日は毎回、ゲレンデで「雪花火」が上がります。滑れるのはベースエリアです。スキー場がまだ始まっていない日は、花火も中止になります。",
         source: {
-          label: "絶景・猪苗代スキー場 公式サイト（早朝の雲海スキー・ナイトゲレンデ）",
+          label:
+            "絶景・猪苗代スキー場 公式サイト（早朝の雲海スキー・ナイトゲレンデ）",
           url: "https://www.inawashiro-ski.com/gelande/asaminero/",
         },
       },
@@ -100,7 +101,8 @@ export const RESORT_HIGHLIGHTS: ResortHighlights[] = [
         title: "日曜の早朝に滑る「雲海スキー」",
         text: "1/24〜3/7の日曜だけ、朝6:30から8:30までミネロエリアの第1クワッドが動く予定です。通常の1日券とは別のチケットが必要です。雪の状況で変わることがあるので、行く前に公式で確かめてください。",
         source: {
-          label: "絶景・猪苗代スキー場 公式サイト（早朝の雲海スキー・ナイトゲレンデ）",
+          label:
+            "絶景・猪苗代スキー場 公式サイト（早朝の雲海スキー・ナイトゲレンデ）",
           url: "https://www.inawashiro-ski.com/gelande/asaminero/",
         },
       },
