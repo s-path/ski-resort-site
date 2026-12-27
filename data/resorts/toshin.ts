@@ -1,4 +1,3 @@
-import { checking } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -161,7 +160,8 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "蓼科",
     status: "planned",
     // 12/27（日）の午後にオープンの予定。スノーエスカレーター横のアゼリアコースだけで、リフトは運休（公式 https://www.tateshina-tokyu.com/ski/info/info-244/ 2026-12-26付。2026-12-27 朝に確認）
-    openingLabel: checking("12/27の午後にオープン予定と発表・リフトは運休"),
+    // 12/27（日）13:00にオープン、「本日の営業：営業中」。アゼリアコースとスノーエスカレーターだけで、リフトは運休（公式 https://www.tateshina-tokyu.com/ski/info/247/ 2026-12-27付。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-27",
     // 12/25 にオープンできるかは 12/23（水）に判断（公式 https://www.tateshina-tokyu.com/ski/info/info-230/ 2026-12-21付。2026-12-22 確認）
     tags: ["キッズパーク", "初心者ゲレンデ"],
     url: "https://www.tateshina-tokyu.com/ski/",

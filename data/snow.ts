@@ -163,16 +163,6 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     checkedAt: "2026-12-14T06:30",
   },
   {
-    resortId: "mt-t",
-    depth: 1,
-    observedAt: "2026-12-13T12:05",
-    source: {
-      label: "Mt.T by 星野リゾート 公式サイト（コンディション）",
-      url: "https://tanigawadake-joch.com/mt-t/conditions/",
-    },
-    checkedAt: "2026-12-14T06:30",
-  },
-  {
     resortId: "yachiho",
     depth: 45,
     source: {
@@ -529,16 +519,6 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     checkedAt: "2026-12-27T09:13",
   },
   {
-    resortId: "kurohime",
-    top: 30,
-    base: 20,
-    source: {
-      label: "黒姫高原スノーパーク 公式サイト（ゲレンデ情報・12/27表示）",
-      url: "https://kurohime-kogen.co.jp/winter/",
-    },
-    checkedAt: "2026-12-27T09:14",
-  },
-  {
     resortId: "kandatsu",
     depth: 30,
     source: {
@@ -546,5 +526,74 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       url: "https://www.kandatsu.com/",
     },
     checkedAt: "2026-12-27T09:17",
+  },
+  {
+    resortId: "mt-t",
+    depth: 55,
+    observedAt: "2026-12-27T13:38",
+    source: {
+      label:
+        "Mt.T by 星野リゾート 公式サイト（コンディション・12/27 13:38更新）",
+      url: "https://tanigawadake-joch.com/mt-t/conditions/",
+    },
+    checkedAt: "2026-12-27T14:08",
+  },
+  {
+    resortId: "kurohime",
+    top: 30,
+    base: 20,
+    source: {
+      label: "黒姫高原スノーパーク 公式サイト（ゲレンデ情報・12/27表示）",
+      url: "https://kurohime-kogen.co.jp/winter/",
+    },
+    checkedAt: "2026-12-27T14:08",
+  },
+  {
+    resortId: "togari",
+    top: 40,
+    base: 20,
+    source: {
+      label: "戸狩温泉スキー場 公式サイト（12/27表示）",
+      url: "https://togari.jp/winter/",
+    },
+    checkedAt: "2026-12-27T14:08",
+  },
+  {
+    resortId: "tateshina-tokyu",
+    depth: 20,
+    source: {
+      label: "蓼科東急スキー場 公式サイト（TODAY’S CONDITION・12/27）",
+      url: "https://www.tateshina-tokyu.com/ski/",
+    },
+    checkedAt: "2026-12-27T14:08",
+  },
+  {
+    resortId: "akakura-onsen",
+    depth: 60,
+    observedAt: "2026-12-27T13:40",
+    source: {
+      label: "赤倉温泉スキー場 公式サイト（12/27 13:40更新）",
+      url: "https://akakura-ski.com/gelande/",
+    },
+    checkedAt: "2026-12-27T14:08",
+  },
+  {
+    resortId: "fujiwara",
+    depth: 40,
+    source: {
+      label: "藤原スキー場 公式サイト（本日のゲレンデ状況・12/27）",
+      url: "https://fujiwaraski.com/",
+    },
+    checkedAt: "2026-12-27T14:08",
+  },
+  {
+    resortId: "maiko",
+    depth: 40,
+    observedAt: "2026-12-27T11:00",
+    source: {
+      label: "舞子スノーリゾート 公式サイト（12/27 11:00時点）",
+      url: "https://www.maiko-resort.com/news/202627openinfo.html",
+    },
+    checkedAt: "2026-12-27T14:08",
   },
 ];

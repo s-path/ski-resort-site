@@ -25,9 +25,10 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/25（金）予定のプレオープンは積雪不足で延期、新しい日は未定（公式 https://akakura-ski.com/ 「プレオープン延期のお知らせ」2026-12-25 7:50更新。2026-12-25 昼に確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     // 延期・日程未定のまま（公式 https://akakura-ski.com/ 12/26 8:10更新。2026-12-26 午後に確認）
-    openingLabel: POSTPONED_TBD,
+    // 営業を公式で確認。リフト5本・5コース、「一部滑走不可」（公式 https://akakura-ski.com/gelande/ 12/27 13:40更新。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-27",
     tags: ["温泉"],
     url: "https://akakura-ski.com/",
   }),

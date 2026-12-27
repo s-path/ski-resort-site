@@ -1,4 +1,4 @@
-import { checking, POSTPONED_TBD } from "@/lib/opening-labels";
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -154,7 +154,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     status: "planned",
     // 12/28（月）のオープンを目指して準備中。可否は12/27（日）のゲレンデ状況などで最終判断（公式 https://togari.jp/winter/1363/ 。2026-12-24 夕方に確認）
     // 12/27（日）10:00から営業開始と発表。全山営業の予定だが、積雪不足で滑れないコースがある（公式 https://togari.jp/winter/1375/ 2026-12-26付。2026-12-27 朝に確認）
-    openingLabel: checking("12/27の10:00から営業開始と発表"),
+    // 営業開始を公式で確認。リフト4本すべて「運行中」（公式 https://togari.jp/winter/ 2026-12-27表示。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-27",
     tags: ["ナイター", "温泉"],
     url: "https://togari.jp/winter/",
     updatedAt: "2026-12-27",
@@ -202,7 +203,8 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     id: "kurohime",
     // 12/24（木）オープン。第3リフトとファミリーパークのみ。圧雪できず「スキー・スノーボードでの滑走には適さない」と案内、レンタルは休止
     // （公式 https://kurohime-kogen.co.jp/winter/ 。2026-12-24 朝に確認）
-    updatedAt: "2026-12-24",
+    // 12/27（日）に営業を再開。第2リフトを除く全リフトを運行中（公式 https://kurohime-kogen.co.jp/winter/ 「12月27日(日)：営業中」。2026-12-27 14時すぎに確認）
+    updatedAt: "2026-12-27",
     name: "黒姫高原スノーパーク",
     prefecture: "長野",
     areaKey: "togakushi",

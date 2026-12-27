@@ -5,17 +5,4 @@ import type { Closure } from "@/lib/resort-types";
 // until を過ぎると自動で「営業中」に戻る。再開日が未定、または「予定」で可否が後日発表のときは until を入れず、
 // 公式で再開を確かめてから消す（確かめる前に「営業中」と表示しないため）。
 
-export const CLOSURES: Closure[] = [
-  {
-    resortId: "kurohime",
-    from: "2026-12-25",
-    reason:
-      "気温の上昇で融雪が進み、12月25日（金）から通常の滑走営業を休止。12月27日（日）は第2リフトを除く全リフトを運行する予定と発表されています（公式で運行を確認するまで休業と表示します）。",
-    source: {
-      label:
-        "黒姫高原スノーパーク 公式サイト（12/26更新「12月27日の営業についてのお知らせ」）",
-      url: "https://kurohime-kogen.co.jp/winter/",
-    },
-    checkedAt: "2026-12-27T09:14",
-  },
-];
+export const CLOSURES: Closure[] = [];

@@ -1,8 +1,4 @@
-import {
-  POSTPONED_TBD,
-  postponed,
-  sightseeingOnly,
-} from "@/lib/opening-labels";
+import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
 import { NO_VALUE, type Resort } from "@/lib/resort-types";
 import { SNOW } from "./helpers";
 import { SHIGA_RESORTS } from "./shiga";
@@ -275,13 +271,14 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "北軽井沢",
     status: "planned",
     // 12/24（木）はキッズパークとちびっこゲレンデだけ営業。第3ペアリフト・エッグコースは12/26（土）からの予定（公式 karuizawa-snowpark.com「2026年12月24日スキー場OPENについて」。2026-12-22 夜に確認）
+    // 12/27（日）もキッズパークとちびっこゲレンデだけ。第3ペアリフト・エッグコースは12/28（月）以降の営業を予定（公式 https://karuizawa-snowpark.com/news/ 2026-12-26付「スキー場営業予定（2026年12月27日）」。2026-12-27 14時すぎに確認）
     openingLabel: postponed(
-      "リフト・コースの営業開始は未定、12/24からキッズパークのみ",
+      "第3ペアリフト・エッグコースは12/28以降の予定、今はキッズパークなどのみ",
     ),
     // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
     // 2026-12-24 朝、公式で確認：営業はキッズパークとちびっこゲレンデだけ。A〜Fコースは「滑走不可」、第3ペアリフト・エッグコースの営業開始は「現在のところ未定」
     // （公式 https://karuizawa-snowpark.com/ 9:13現在。12/26開始の予定は取り消し）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
     stats: [
       SNOW,
       { label: "標高", value: "1,300 m" },
@@ -299,8 +296,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "越後湯沢",
     // 12/18はロープウェイの冬季観光営業のみ開始。スキー営業の開始は降雪・ゲレンデの状況を見て告知（公式 https://www.yuzawakogen.com/topics/winter-info-topics/ 2026-12-11 17:00更新。2026-12-12 確認）
     status: "planned",
-    updatedAt: "2026-12-24",
-    openingLabel: sightseeingOnly("12/18"),
+    updatedAt: "2026-12-27",
+    // 12/28（月）からスキー営業を開始の予定。コスモス・パノラマの2コース（公式 https://www.yuzawakogen.com/topics/winter-info-topics/ 2026-12-27付。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-28",
     stats: [
       SNOW,
       { label: "標高", value: "370–1,170 m" },
@@ -551,7 +549,8 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "舞子",
     status: "planned",
     // 12/28（月）の営業開始を目指して準備中。降雪状況で変わる場合あり（公式 https://www.maiko-resort.com/news/20261224popup.html 2026-12-24付。2026-12-24 夕方に確認）
-    openingLabel: postponed("12/28の営業開始を目指して準備中"),
+    // 12/28（月）から営業開始。舞子エリアのセンタークワッドリフトのみ（公式 https://www.maiko-resort.com/news/202627openinfo.html 2026-12-27付。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-28",
     stats: [
       SNOW,
       { label: "コース数", value: "26" },
@@ -560,7 +559,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "ナイター", "キッズパーク"],
     url: "https://www.maiko-resort.com/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
     newsUrl: "https://www.maiko-resort.com/news/",
   },
   {
