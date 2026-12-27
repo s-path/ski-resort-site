@@ -1,4 +1,3 @@
-import { postponed } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -160,12 +159,14 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "yatsu",
     areaLabel: "蓼科",
     status: "planned",
-    openingLabel: postponed("12/27のオープン可否を12/26に判断"),
+    // 12/27（日）の午後にオープンの予定。スノーエスカレーター横のアゼリアコースだけで、リフトは運休（公式 https://www.tateshina-tokyu.com/ski/info/info-244/ 2026-12-26付。2026-12-27 朝に確認）
+    // 12/27（日）13:00にオープン、「本日の営業：営業中」。アゼリアコースとスノーエスカレーターだけで、リフトは運休（公式 https://www.tateshina-tokyu.com/ski/info/247/ 2026-12-27付。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-27",
     // 12/25 にオープンできるかは 12/23（水）に判断（公式 https://www.tateshina-tokyu.com/ski/info/info-230/ 2026-12-21付。2026-12-22 確認）
     tags: ["キッズパーク", "初心者ゲレンデ"],
     url: "https://www.tateshina-tokyu.com/ski/",
     // 12/25予定から再延期。12/27（日）にオープンできるかは12/26（土）に判断（公式 https://www.tateshina-tokyu.com/ski/info/info-239/ 2026-12-23付。2026-12-24 朝に確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
     newsUrl: "https://www.tateshina-tokyu.com/ski/info/",
   }),
 ];

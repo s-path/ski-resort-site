@@ -117,8 +117,9 @@ export const SHIGA_RESORTS: Resort[] = [
     url: "https://okushigakogenresort.com/winter/ski/",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 okushigakogenresort.com 2026-12-08 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-24",
-    openingLabel: POSTPONED_TBD,
+    updatedAt: "2026-12-27",
+    // 12/28（月）オープン予定。第3・第4ゲレンデ、下山はゴンドラ（公式 https://okushigakogenresort.com/winter/information/571 2026-12-26付。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-28",
   }),
   shiga({
     id: "shiga-ichinose-family",
