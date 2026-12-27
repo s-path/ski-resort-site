@@ -105,9 +105,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "猪苗代",
     status: "planned",
     // 雪不足でオープンを延期。12/28（月）のオープンに向けて準備中（公式 listel-inawashiro.jp トップ。2026-12-22 夜に確認）
-    openingLabel: postponed("12/28のオープンに向けて準備中"),
+    // 12/28から12/29（火）に変わった（公式 https://www.listel-inawashiro.jp/ トップ。2026-12-27 14時すぎに確認）
+    openingLabel: postponed("12/29のオープンに向けて準備中"),
     // 12/19 オープン予定（公式 listel-inawashiro.jp/snow_season/。2026-12-12 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
     url: "https://www.listel-inawashiro.jp/",
   }),
   more({
@@ -208,9 +209,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "minamiaizu",
     areaLabel: "南会津",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/30（水）のオープンを目指して準備中。降雪状況で変わる場合あり（公式 https://daikura.net/ 2026-12-27付「2026-2027シーズン オープン予定」。2026-12-27 14時すぎに確認）
+    openingLabel: postponed("12/30のオープンを目指して準備中"),
     // 12コース・リフト6基（公式 daikura.net）。今季のオープン日は公式サイトに見当たらない（2026-12-12 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "6" },

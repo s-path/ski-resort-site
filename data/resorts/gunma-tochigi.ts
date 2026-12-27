@@ -30,10 +30,11 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "minakami",
     areaLabel: "水上",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/27（日）オープン。第一・第二リフトを運行中（公式 https://fujiwaraski.com/ 「本日のゲレンデ状況」2026-12-27。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-27",
     tags: ["キッズパーク", "温泉"],
     url: "https://fujiwaraski.com/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
   }),
   more({
     id: "norn",
@@ -75,10 +76,11 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     areaKey: "minakami",
     areaLabel: "谷川岳",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/27（日）オープン。谷川岳ロープウェイと天神平ペアリフトを運行中（公式 https://tanigawadake-joch.com/mt-t/conditions/ 12/27 13:38更新。2026-12-27 14時すぎに確認）
+    openingDate: "2026-12-27",
     tags: ["ロープウェイ", "非圧雪パウダー"],
     url: "https://tanigawadake-joch.com/mt-t/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
   }),
   more({
     id: "oguna-hotaka",
