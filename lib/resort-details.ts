@@ -309,16 +309,21 @@ export const RESORT_DETAILS: Record<string, ResortDetail> = {
   },
   inawashiro: {
     description:
-      "磐梯山の南斜面にあり、猪苗代湖を見下ろしながら滑れるスキー場。中央とミネロの2エリアに18コース。土曜のナイターでは毎回ゲレンデ花火が上がります。",
+      "磐梯山の南斜面にあり、猪苗代湖を見下ろしながら滑れるスキー場。スカイ・ベース・ミネロの3エリアに18コース。土曜のナイターでは毎回ゲレンデ花火が上がります。",
     specs: [
       { label: "コース数", value: "18" },
       { label: "最大斜度", value: "42°" },
     ],
+    levels: { beginner: 50, intermediate: 35, advanced: 15 },
+    lifts: [
+      { label: "クワッドリフト", count: 3 },
+      { label: "ペアリフト", count: 6 },
+    ],
     source: {
-      label: "絶景・猪苗代スキー場 公式サイト",
-      url: "https://www.inawashiro-ski.com/gelande/",
+      label: "絶景・猪苗代スキー場 公式サイト（営業案内）",
+      url: "https://www.inawashiro-ski.com/business/",
     },
-    checkedAt: "2026-12-13",
+    checkedAt: "2026-12-27",
   },
   urabandai: {
     specs: [

@@ -1,8 +1,13 @@
 import { AREA_GROUPS } from "@/data/areas";
 import { CLOSURES } from "@/data/closures";
+import { OPENING_OUTLOOK } from "@/data/opening-outlook";
 import { RESORT_DATA } from "@/data/resorts";
 import { GELANDE_SNOW } from "@/data/snow";
-import { isCheckingLabel, isSightseeingOnlyLabel } from "./opening-labels";
+import {
+  isCheckingLabel,
+  isSightseeingOnlyLabel,
+  postponed,
+} from "./opening-labels";
 import { RESORT_DETAILS } from "./resort-details";
 import {
   type Closure,
@@ -166,6 +171,30 @@ export function unconfirmedOpening(r: Resort, today: string): boolean {
   return !r.updatedAt || r.updatedAt < r.openingDate;
 }
 
+/** 公式の「〇日までに始められるよう準備中」（data/opening-outlook.ts）の期日を過ぎ、確かめ直していないときの表示 */
+const OUTLOOK_EXPIRED = postponed("新しい日程は確認中");
+
+/** 期日を過ぎたのに、その日より後に公式で確かめていない */
+export function outlookExpired(
+  by: string,
+  updatedAt: string | undefined,
+  today: string,
+): boolean {
+  return today > by && (!updatedAt || updatedAt <= by);
+}
+
+/** 「12/30までの営業開始を目指して準備中」のような目安を、期日を過ぎたまま出し続けないようにする */
+function dateDependentLabel(r: Resort): void {
+  const by = OPENING_OUTLOOK.find((o) => o.resortId === r.id)?.by;
+  const label = r.openingLabel;
+  if (!by || !label) return;
+  Object.defineProperty(r, "openingLabel", {
+    enumerable: true,
+    get: (): string =>
+      outlookExpired(by, r.updatedAt, todayInTokyo()) ? OUTLOOK_EXPIRED : label,
+  });
+}
+
 /** data/closures.ts の誤り（知らない id・期間が逆）は build を止める */
 function checkClosures(): void {
   const ids = new Set(RESORT_DATA.map((r) => r.id));
@@ -181,6 +210,7 @@ for (const r of resorts) {
   attachDetail(r);
   attachShuttleTag(r);
   dateDependentStatus(r);
+  dateDependentLabel(r);
 }
 
 export function getResort(id: string): Resort | undefined {

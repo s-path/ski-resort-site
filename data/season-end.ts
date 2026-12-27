@@ -213,7 +213,7 @@ export const SEASON_END: SeasonEnd[] = [
       "猪苗代スキー場 よくある質問",
       "https://www.inawashiro-ski.com/faq/",
     ),
-    checkedAt: CHECKED,
+    checkedAt: "2026-12-27",
   },
   {
     resortId: "ryuo",
