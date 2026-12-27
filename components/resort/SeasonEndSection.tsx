@@ -6,7 +6,14 @@ import { formatJaDate } from "@/lib/site";
 import { card } from "./styles";
 
 /** スキー場ページの「今季の営業期間」。公式で営業終了（予定）日を確かめたときだけ出す */
-export function SeasonEndSection({ season: s }: { season?: SeasonEnd }) {
+export function SeasonEndSection({
+  season: s,
+  startPostponed = false,
+}: {
+  season?: SeasonEnd;
+  /** 営業開始が延期中か。延期中は、過ぎた開始予定日を期間の先頭に出さない */
+  startPostponed?: boolean;
+}) {
   if (!s) return null;
   return (
     <section className="flex flex-col gap-4" aria-labelledby="season-heading">
@@ -15,9 +22,14 @@ export function SeasonEndSection({ season: s }: { season?: SeasonEnd }) {
       </IconHeading>
       <div className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
         <p className="text-[15px] font-bold text-navy-950">
-          {s.startDate && `${monthDay(s.startDate)}〜`}
+          {s.startDate && !startPostponed && `${monthDay(s.startDate)}〜`}
           {endText(s)}
         </p>
+        {s.startDate && startPostponed && (
+          <p className="text-xs leading-relaxed text-sub">
+            当初は{monthDay(s.startDate)}に始まる予定でしたが、延期しています
+          </p>
+        )}
         {s.area && <p className="text-xs text-sub">{s.area}の営業期間</p>}
         {s.note && <p className="text-xs leading-relaxed text-sub">{s.note}</p>}
         <a

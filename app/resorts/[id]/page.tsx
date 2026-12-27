@@ -34,6 +34,7 @@ import { getSnowReport } from "@/lib/amedas";
 import { driveEstimates } from "@/lib/drive";
 import { liftHoursFor } from "@/lib/lift-hours";
 import { liveCamsFor } from "@/lib/livecams";
+import { outlookFor } from "@/lib/opening-outlook";
 import { parkingFor } from "@/lib/parking";
 import { parkFor } from "@/lib/parks";
 import { getRental } from "@/lib/rentals";
@@ -134,7 +135,10 @@ export default async function ResortPage({ params }: Props) {
             highlights={highlightsFor(r.id)}
             resortName={r.name}
           />
-          <SeasonEndSection season={seasonEndFor(r.id)} />
+          <SeasonEndSection
+            season={seasonEndFor(r.id)}
+            startPostponed={outlookFor(r) !== undefined}
+          />
           <CourseSection
             data={coursesFor(r.id)}
             status={courseStatusFor(r.id, todayInTokyo())}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { outlookFor } from "./opening-outlook";
 import { resortFaqs } from "./resort-faq";
 import {
   formatShortDate,
@@ -24,7 +25,8 @@ export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
     return r.longClosed
       ? `${r.name} 休業中`
       : `${r.name} 2026-27 今季は営業休止`;
-  const parts = [openingTitlePart(r)];
+  const outlook = outlookTitlePart(r, today);
+  const parts = [outlook || openingTitlePart(r)];
   // 営業中は「今日滑れるか」を探す人向けに、公式のゲレンデ積雪があれば入れる
   if (r.status === "open" && r.snow) parts.push("積雪");
   if (t) {
@@ -34,7 +36,21 @@ export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
       parts.push("早割");
     else if (deals.length > 0) parts.push("割引");
   }
-  return `${r.name} 2026-27 ${parts.join("・")}`;
+  // 検索結果では後ろが切れるので、期日が出ているときは「2026-27」を後ろに回して答えを先に見せる
+  return outlook
+    ? `${r.name} ${parts.join("・")} 2026-27`
+    : `${r.name} 2026-27 ${parts.join("・")}`;
+}
+
+/**
+ * 延期中でも公式が期日を出しているとき（data/opening-outlook.ts）の title の先頭。
+ * 例：「オープンはいつから？12/30までに開始予定（12/27確認）」
+ */
+function outlookTitlePart(r: Resort, today?: string): string {
+  const o = outlookFor(r, today);
+  if (!o) return "";
+  const checked = recentCheck(r);
+  return `オープンはいつから？${formatShortDate(o.by)}までに開始予定${checked ? `（${checked}確認）` : ""}`;
 }
 
 /** 「5/5まで」：公式で営業終了（予定）日を確かめたときだけ */
@@ -126,6 +142,9 @@ export function openingSentence(r: Resort) {
     return `${formatShortDate(r.openingDate)}から営業中です。`;
   if (r.status === "planned" && r.openingDate)
     return `今季は${formatShortDate(r.openingDate)}にオープン予定です。`;
+  const outlook = outlookFor(r);
+  if (outlook)
+    return `今季のオープン日はまだ決まっていませんが、公式は${formatShortDate(outlook.by)}までの営業開始を予定しています。`;
   if (isPostponed(r)) {
     const detail = postponedDetail(r);
     return detail
@@ -165,15 +184,34 @@ function confirmedSentence(r: Resort): string {
   return checked ? `この内容は${checked}に公式サイトで確かめたものです。` : "";
 }
 
+/** 公式のお知らせの補足と、昨季の営業開始日（data/opening-outlook.ts にあるときだけ） */
+function outlookSentence(r: Resort): string {
+  const o = outlookFor(r);
+  if (!o) return "";
+  const last = o.lastSeasonStart
+    ? `昨季（2025-26）は${formatShortDate(o.lastSeasonStart)}に営業を始めました。`
+    : "";
+  return `${o.note ?? ""}${last}`;
+}
+
 /** 「いつから？」への答え（ページの本文と構造化データで同じ文） */
 export function openingAnswer(r: Resort): string {
-  return `${openingSentence(r)}${originalPlanSentence(r)}${confirmedSentence(r)}オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。`;
+  return `${openingSentence(r)}${originalPlanSentence(r)}${outlookSentence(r)}${confirmedSentence(r)}オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。`;
 }
 
 /** 「（12/21に公式サイトで確認）」：description の営業状況の直後に添える */
 function checkedNote(r: Resort): string {
   const checked = recentCheck(r);
   return checked ? `（${checked}に公式サイトで確認）` : "";
+}
+
+/** description の営業状況。期日が出ているときは、検索結果で切れないように短く言い切る */
+function descriptionOpening(r: Resort): string {
+  const o = outlookFor(r);
+  if (!o) return `${openingSentence(r)}${checkedNote(r)}`;
+  const start = seasonEndFor(r.id)?.startDate;
+  const from = start ? `${formatShortDate(start)}から` : "";
+  return `オープン日は${from}延期中で、公式は${formatShortDate(o.by)}までの営業開始を予定${checkedNote(r)}。`;
 }
 
 /** 詳細ページの description。データから自動で組み立てる（120字前後） */
@@ -183,7 +221,7 @@ export function resortDescription(r: Resort, t?: TicketInfo, today?: string) {
       ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}`
       : r.status === "open" || r.status === "paused"
         ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}${seasonEndSentence(r)}${snowSentence(r)}`
-        : `${openingQuestion(r)}${openingSentence(r)}${checkedNote(r)}${r.prefecture}・${r.areaLabel}のスキー場です。`,
+        : `${openingQuestion(r)}${descriptionOpening(r)}${r.prefecture}・${r.areaLabel}のスキー場です。`,
   ];
   // 今季休業のスキー場は昨季の料金を出さない
   if (r.status !== "closed") {

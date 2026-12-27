@@ -320,12 +320,12 @@ export const PARKING: Parking[] = [
     resortId: "inawashiro",
     kind: "free",
     summary: "無料",
-    note: "はやま中央・はやま西・さんすいなどの駐車場が無料",
+    note: "はやま中央・はやま西・さんすいなどの駐車場が無料。土日祝と12/30〜1/3は「世界のガラス館」の駐車場も使え、スキー場まで送迎バスが約10分間隔で走る（雪道に不慣れな人向けに公式が案内）",
     source: src(
       "猪苗代スキー場 公式サイト（駐車場）",
       "https://www.inawashiro-ski.com/parking/",
     ),
-    checkedAt: "2026-12-16",
+    checkedAt: "2026-12-27",
   },
   {
     resortId: "edelweiss",
