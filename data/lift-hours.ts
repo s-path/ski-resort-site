@@ -291,6 +291,18 @@ export const LIFT_HOURS: LiftHours[] = [
     checkedAt: CHECKED,
   },
   {
+    resortId: "inawashiro",
+    holidayStart: "8:30",
+    weekdayStart: "8:30",
+    end: "16:30",
+    note: "リフトによって違い、スカイエリアは9:00〜15:30。土曜と指定日のナイターはベースエリアの第1クワッドが16:00〜22:00",
+    source: src(
+      "絶景・猪苗代スキー場 営業案内",
+      "https://www.inawashiro-ski.com/business/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
     resortId: "adatara",
     holidayStart: "8:30",
     weekdayStart: "9:00",

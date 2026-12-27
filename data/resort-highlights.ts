@@ -77,6 +77,46 @@ export const RESORT_HIGHLIGHTS: ResortHighlights[] = [
     ],
     checkedAt: "2026-12-21",
   },
+  {
+    resortId: "inawashiro",
+    points: [
+      {
+        title: "土曜の夜は、花火を見ながらナイター",
+        text: "ナイターは12/19〜3/13の土曜と、12/30・31、1/1・10に予定されています。営業日は毎回、ゲレンデで「雪花火」が上がります。滑れるのはベースエリアです。スキー場がまだ始まっていない日は、花火も中止になります。",
+        source: {
+          label:
+            "絶景・猪苗代スキー場 公式サイト（早朝の雲海スキー・ナイトゲレンデ）",
+          url: "https://www.inawashiro-ski.com/gelande/asaminero/",
+        },
+      },
+      {
+        title: "動く歩道つきの無料キッズパーク",
+        text: "センターハウスばんだいの前にあり、フード付きの動く歩道で斜面を上がれます。そり遊びや、はじめてのスキー・スノーボードの練習に使えます。入場は無料ですが、リフト券売り場で入場券を受け取ります。そりなどのレンタルは有料です。",
+        source: {
+          label: "絶景・猪苗代スキー場 公式サイト（キッズ&ファミリー）",
+          url: "https://www.inawashiro-ski.com/kids/",
+        },
+      },
+      {
+        title: "日曜の早朝に滑る「雲海スキー」",
+        text: "1/24〜3/7の日曜だけ、朝6:30から8:30までミネロエリアの第1クワッドが動く予定です。通常の1日券とは別のチケットが必要です。雪の状況で変わることがあるので、行く前に公式で確かめてください。",
+        source: {
+          label:
+            "絶景・猪苗代スキー場 公式サイト（早朝の雲海スキー・ナイトゲレンデ）",
+          url: "https://www.inawashiro-ski.com/gelande/asaminero/",
+        },
+      },
+      {
+        title: "はじめての人は、幅の広い中央ゲレンデから",
+        text: "公式は初心者に、ベースエリアの中央ゲレンデをすすめています。幅が140〜200mあり、最大斜度は14度です。ミネロエリアは中級者向きのコースが中心で、上部には最大34度の国体コースがあります。",
+        source: {
+          label: "絶景・猪苗代スキー場 公式サイト（ゲレンデのご案内）",
+          url: "https://www.inawashiro-ski.com/gelande/",
+        },
+      },
+    ],
+    checkedAt: "2026-12-27",
+  },
 ];
 
 export function highlightsFor(resortId: string): ResortHighlights | undefined {
