@@ -131,13 +131,13 @@ function RowsTable({ name, rows }: { name: string; rows: StationRow[] }) {
             </th>
             <th
               scope="col"
-              className="hidden px-4 py-3 font-medium sm:table-cell"
+              className="hidden whitespace-nowrap px-4 py-3 font-medium sm:table-cell"
             >
               運賃
             </th>
             <th
               scope="col"
-              className="hidden px-4 py-3 font-medium sm:table-cell"
+              className="hidden whitespace-nowrap px-4 py-3 font-medium sm:table-cell"
             >
               予約
             </th>
@@ -182,7 +182,7 @@ function RowsTable({ name, rows }: { name: string; rows: StationRow[] }) {
               <td className="hidden px-4 py-3 sm:table-cell">
                 {r.fare ?? "—"}
               </td>
-              <td className="hidden px-4 py-3 sm:table-cell">
+              <td className="hidden whitespace-nowrap px-4 py-3 sm:table-cell">
                 {r.reservation ?? "—"}
               </td>
             </tr>
@@ -247,7 +247,7 @@ export default async function StationPage({ params }: Props) {
         <p className="text-[11px] leading-relaxed text-muted">
           各スキー場・バス会社・自治体の公式サイトで確認（いちばん古い確認日：
           {formatJaDate(checkedAt)}
-          ）。「—」は、公式サイトで確かめられていない項目です。
+          ）。「—」は、便によって違うか、公式サイトで確かめられていない項目です。
           {guests.length > 0 &&
             `${guests.map((r) => r.name).join("、")}の送迎バスは宿泊者専用のため、表に入れていません。`}
         </p>

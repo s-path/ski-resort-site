@@ -193,9 +193,7 @@ export function stationFaqs(st: TrainStation): Faq[] {
   const free = freeNames(rows).map((name) => {
     // 無料の期間が途中で切れるバス（GALA湯沢など）は、期間も書く
     const s = rows.find((r) => r.resort.name === name && r.fare === "無料");
-    return s?.schedule?.match(SPLIT_PERIOD)
-      ? `${name}（${s.schedule}）`
-      : name;
+    return s?.schedule?.match(SPLIT_PERIOD) ? `${name}（${s.schedule}）` : name;
   });
   const guests = guestShuttleResorts(st).map((r) => r.name);
   const guestText =
