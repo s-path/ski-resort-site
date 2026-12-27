@@ -145,15 +145,6 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     checkedAt: "2026-12-24T09:20",
   },
   {
-    resortId: "gala",
-    depth: 0,
-    source: {
-      label: "GALA湯沢スキー場 公式サイト（トップの現況）",
-      url: "https://gala.co.jp/winter/",
-    },
-    checkedAt: "2026-12-13T07:02",
-  },
-  {
     resortId: "urabandai",
     depth: 0,
     source: {
@@ -235,16 +226,6 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     source: {
       label: "爺ガ岳スキー場 公式サイト（今日のゲレンデ状況）",
       url: "https://jiigatake.com/",
-    },
-    checkedAt: "2026-12-24T09:20",
-  },
-  {
-    resortId: "kurohime",
-    top: 10,
-    base: 5,
-    source: {
-      label: "黒姫高原スノーパーク 公式サイト（ゲレンデ情報・12/24表示）",
-      url: "https://kurohime-kogen.co.jp/winter/",
     },
     checkedAt: "2026-12-24T09:20",
   },
@@ -466,5 +447,104 @@ export const GELANDE_SNOW: GelandeSnow[] = [
       url: "https://www.qkamura.or.jp/myoukou/ski/index.asp",
     },
     checkedAt: "2026-12-26T15:21",
+  },
+  {
+    resortId: "gala",
+    depth: 50,
+    source: {
+      label: "GALA湯沢スキー場 公式サイト（トップの現況・12/27）",
+      url: "https://gala.co.jp/winter/",
+    },
+    checkedAt: "2026-12-27T09:11",
+  },
+  {
+    resortId: "ishiuchi",
+    depth: 50,
+    observedAt: "2026-12-27T07:30",
+    source: {
+      label: "石打丸山スキー場 公式サイト（中腹の積雪・12/27 7:30更新）",
+      url: "https://ishiuchi.or.jp/winter/",
+    },
+    checkedAt: "2026-12-27T09:12",
+  },
+  {
+    resortId: "joetsu-kokusai",
+    depth: 60,
+    observedAt: "2026-12-27T08:00",
+    source: {
+      label: "上越国際スキー場 公式サイト（ゲレンデ情報・12/27 8時現在）",
+      url: "https://jkokusai.co.jp/ski/gelande/",
+    },
+    checkedAt: "2026-12-27T09:11",
+  },
+  {
+    resortId: "muikamachi-hakkaisan",
+    top: 50,
+    base: 20,
+    observedAt: "2026-12-27T07:30",
+    source: {
+      label: "六日町八海山スキー場 公式サイト（12/27 7:30現在）",
+      url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
+    },
+    checkedAt: "2026-12-27T09:12",
+  },
+  {
+    resortId: "suginohara",
+    top: 60,
+    base: 30,
+    observedAt: "2026-12-27T07:30",
+    source: {
+      label: "妙高杉ノ原スキー場 公式サイト（12/27 7:30現在）",
+      url: "https://www.princehotels.co.jp/ski/myoko/winter/",
+    },
+    checkedAt: "2026-12-27T09:14",
+  },
+  {
+    resortId: "charmant-hiuchi",
+    depth: 70,
+    observedAt: "2026-12-27T08:01",
+    source: {
+      label: "シャルマン火打スキー場 公式サイト（12/27 8:01更新）",
+      url: "https://charmant-hiuchi.jp/",
+    },
+    checkedAt: "2026-12-27T09:12",
+  },
+  {
+    resortId: "romance",
+    depth: 40,
+    observedAt: "2026-12-27T07:43",
+    source: {
+      label: "スノーリゾートロマンスの神様 公式サイト（12/27 7:43更新）",
+      url: "https://kijimadaira-ski.com/",
+    },
+    checkedAt: "2026-12-27T09:12",
+  },
+  {
+    resortId: "kamui-misaka",
+    depth: 30,
+    source: {
+      label: "カムイみさかスキー場 公式サイト（本日の情報・12/27）",
+      url: "https://misaka.kamuisp.com/",
+    },
+    checkedAt: "2026-12-27T09:13",
+  },
+  {
+    resortId: "kurohime",
+    top: 30,
+    base: 20,
+    source: {
+      label: "黒姫高原スノーパーク 公式サイト（ゲレンデ情報・12/27表示）",
+      url: "https://kurohime-kogen.co.jp/winter/",
+    },
+    checkedAt: "2026-12-27T09:14",
+  },
+  {
+    resortId: "kandatsu",
+    depth: 30,
+    source: {
+      label: "神立スノーリゾート 公式サイト（トップの現況・12/27更新）",
+      url: "https://www.kandatsu.com/",
+    },
+    checkedAt: "2026-12-27T09:17",
   },
 ];

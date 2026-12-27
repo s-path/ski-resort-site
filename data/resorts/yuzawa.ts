@@ -75,10 +75,11 @@ export const MORE_YUZAWA: Resort[] = [
     // 少雪のため12/24（木）までオープンを見合わせ。12/25（金）以降は降雪状況を見て案内（公式 https://jkokusai.co.jp/ski/news/20261210/ 12/22 8:00現在。2026-12-22 夜に確認）
     // 少雪のため12/25（金）までオープンを見合わせ。12/26（土）以降は降雪状況を見て案内（公式 https://jkokusai.co.jp/ski/ 「スキー場営業予定（12月23日）」12/23 8:00現在。2026-12-23 夕方に確認）
     // 12/27（日）に一部滑走でオープンの予定。最新の情報は26日17時ごろに案内（公式 https://jkokusai.co.jp/ski/news/20261226_2/ 12/26 10:00現在。2026-12-26 午後に確認）
+    // 12/27（日）オープンを確認。リフト6本・4コース、8:00〜17:00（公式 https://jkokusai.co.jp/ski/gelande/ 12/27 8:00現在。2026-12-27 朝に確認）
     openingDate: "2026-12-27",
     url: "https://jkokusai.co.jp/ski/",
     // 少雪のため12/26（土）までオープンを見合わせ。12/27（日）以降は降雪状況を見て案内（公式 https://jkokusai.co.jp/ski/news/20261210/ 12/24 8:00現在。2026-12-24 朝に確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     tags: ["キッズパーク", "ナイター", "駅直結"],
   }),
   more({
@@ -118,11 +119,12 @@ export const MORE_YUZAWA: Resort[] = [
     status: "planned",
     // 12/27（日）の営業開始を目指して準備中（公式 https://www.princehotels.co.jp/ski/hakkaisan/winter/ 2026-12-25更新。2026-12-26 朝に確認）
     // 12/27（日）から営業開始。ロープウェーと第3高速リフトを運行（公式 https://www.princehotels.co.jp/ski/hakkaisan/informations/2026-27OPEN_1226/ 2026-12-26付。2026-12-26 午後に確認）
+    // 12/27（日）の営業を確認。リフト2本・2コース（公式 https://www.princehotels.co.jp/ski/hakkaisan/winter/ 12/27 7:30現在。2026-12-27 朝に確認）
     openingDate: "2026-12-27",
     stats: [{ label: "コース数", value: "11" }],
     tags: ["ロープウェイ"],
     url: "https://www.princehotels.co.jp/ski/hakkaisan/winter/",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
   }),
   more({
     id: "hakkaisan-sanroku",

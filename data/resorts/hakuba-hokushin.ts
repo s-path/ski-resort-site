@@ -1,4 +1,4 @@
-import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
+import { checking, POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -45,10 +45,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "白馬",
     status: "planned",
     // 12/27（日）からスキー場の営業を開始。イースト・ノースが滑走可（公式 https://iwatake-mountain-resort.com/news 2026-12-26付「12月27日（日）～ ゲレンデオープン」。2026-12-26 午後に確認）
+    // 12/27（日）の営業を確認。ゴンドラと第3ノース・第4イースト・第5サウスの各リフトを運行（公式 https://iwatake-mountain-resort.com/ 12/27 9:05更新。2026-12-27 朝に確認）
     openingDate: "2026-12-27",
     url: "https://iwatake-mountain-resort.com/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     stats: [{ label: "コース数", value: "26" }],
     tags: ["ゴンドラ", "スノーパーク"],
   }),
@@ -138,8 +139,9 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "木島平",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 kijimadaira-ski.com 2026-12-11 のお知らせ https://kijimadaira-ski.com/information/241 。2026-12-14 確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     // 12/27（日）のオープンが決定（公式 https://kijimadaira-ski.com/information/242 2026-12-26付。2026-12-26 午後に確認）
+    // 12/27（日）の営業を確認。8:00〜16:30（公式 https://kijimadaira-ski.com/ 12/27 7:43更新。2026-12-27 朝に確認）
     openingDate: "2026-12-27",
     url: "https://kijimadaira-ski.com/",
   }),
@@ -151,10 +153,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "飯山",
     status: "planned",
     // 12/28（月）のオープンを目指して準備中。可否は12/27（日）のゲレンデ状況などで最終判断（公式 https://togari.jp/winter/1363/ 。2026-12-24 夕方に確認）
-    openingLabel: postponed("12/28のオープンを目標・可否は12/27に判断"),
+    // 12/27（日）10:00から営業開始と発表。全山営業の予定だが、積雪不足で滑れないコースがある（公式 https://togari.jp/winter/1375/ 2026-12-26付。2026-12-27 朝に確認）
+    openingLabel: checking("12/27の10:00から営業開始と発表"),
     tags: ["ナイター", "温泉"],
     url: "https://togari.jp/winter/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
   }),
   more({
     id: "x-jam",

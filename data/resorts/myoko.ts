@@ -71,12 +71,13 @@ export const MORE_MYOKO: Resort[] = [
     status: "planned",
     // 12/26（土）予定のオープンを再延期、営業開始予定は12/27（日）（公式 https://www.princehotels.co.jp/ski/myoko/winter/ 2026-12-24付「オープン日再延期のお知らせ」。2026-12-24 夕方に確認）
     // 12/27（日）の杉ノ原ゴンドラの営業開始を発表。コースA1・A3・A5（公式 https://www.princehotels.co.jp/ski/myoko/winter/ 12/26 13:00。2026-12-26 午後に確認）
+    // 12/27（日）の営業を確認。杉ノ原ゴンドラが「運行」（公式 https://www.princehotels.co.jp/ski/myoko/winter/coursemap/?tab=lift 。2026-12-27 朝に確認）
     openingDate: "2026-12-27",
     stats: [{ label: "最長滑走", value: "8.5 km" }],
     tags: ["ゴンドラ", "小学生リフト無料"],
     url: "https://www.princehotels.co.jp/ski/myoko/winter/",
     // 2026-12-26 朝も、公式の営業開始予定は12/27（日）のまま
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
   }),
   more({
     id: "charmant-hiuchi",
@@ -87,10 +88,11 @@ export const MORE_MYOKO: Resort[] = [
     status: "planned",
     // 12/27（日）オープン予定。状況により変わる場合あり（公式 https://charmant-hiuchi.jp/ 2026-12-24のお知らせ。2026-12-26 朝に確認）
     // 12/27（日）オープンが確定。少雪で夏の地形のまま、段差がある（公式 https://charmant-hiuchi.jp/ 12/26 13:05更新。2026-12-26 午後に確認）
+    // 12/27（日）オープンを確認。第2・第3ペアリフトを運行、第1クワッドは運休（公式 https://charmant-hiuchi.jp/ 12/27 8:01更新。2026-12-27 朝に確認）
     openingDate: "2026-12-27",
     url: "https://charmant-hiuchi.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     tags: ["非圧雪パウダー", "春スキー"],
   }),
   more({

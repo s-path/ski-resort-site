@@ -429,10 +429,11 @@ export const INITIAL_RESORTS: Resort[] = [
     areaKey: "fuji",
     areaLabel: "御坂",
     status: "planned",
+    // 12/27（日）に再オープン。レインボーコースのみ、第1ペアリフト 9:00〜16:30（公式 https://misaka.kamuisp.com/ 12/27。2026-12-27 朝に確認）
     openingDate: "2026-12-19",
     url: "https://misaka.kamuisp.com/",
     // 12/19 オープン。第1ペアリフト運行・レインボーコースのみ・積雪30cm（公式 misaka.kamuisp.com 本日のリフト運行状況。2026-12-19 確認）
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-27",
     stats: [
       SNOW,
       { label: "標高", value: "850–1,050 m" },
@@ -486,9 +487,10 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "越後湯沢",
     status: "planned",
     // 12/11（金）のプレOPENは高温・降雨で延期、新しい日は未定（公式 kandatsu.com 2026-12-09 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     // 12/26（土）までクローズ。27日（日）にオープンできるかは26日15:00ごろに判断（公式 https://www.kandatsu.com/ 2026-12-25のお知らせ。2026-12-26 朝に確認）
     // 12/27（日）のオープンが決定。A・Cリフト、7:00〜16:00（公式 https://www.kandatsu.com/ 2026-12-26のお知らせ。2026-12-26 午後に確認）
+    // 12/27（日）の営業を確認。A・Cリフトが「運行中」、5コース（公式 https://www.kandatsu.com/today/ 。2026-12-27 朝に確認）
     openingDate: "2026-12-27",
     stats: [
       SNOW,
@@ -507,9 +509,10 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "石打",
     // 12/18予定のオープンは降雪の見込みが立たず見合わせ、準備が整い次第オープン（観光ゴンドラは12/18から営業）（公式 https://ishiuchi.or.jp/winter/event-all/ 2026-12-11 08:00更新。2026-12-14 確認）
     status: "planned",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
     // 12/26（土）は暴風雪で終日運休。27日の営業内容は26日夕方に発表の予定（公式 https://ishiuchi.or.jp/ 12/26。2026-12-26 午後に確認）
-    openingLabel: POSTPONED_TBD,
+    // 12/27（日）からスキー場の営業を開始。リフト・ゴンドラ5本、6コースの予定、9:00〜17:00（公式 https://ishiuchi.or.jp/winter/ 12/27 7:30更新。2026-12-27 朝に確認）
+    openingDate: "2026-12-27",
     stats: [
       SNOW,
       { label: "コース数", value: "23" },
@@ -528,6 +531,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     // 12/26（土）までは観光営業を継続。27日のオープン可否は26日14時に発表（公式「ゲレンデオープン延期について（最新情報）」12/25。2026-12-25 確認）
     // 12/27（日）のゲレンデオープンを発表（公式 https://gala.co.jp/winter/information/openinfo/ 12/26。2026-12-26 午後に確認）
+    // 12/27（日）ゲレンデオープンを確認。コースはメロディの一部・エンターテイメント・ジジ（公式 https://gala.co.jp/winter/information/today/ 12/27の営業情報。2026-12-27 朝に確認）
     openingDate: "2026-12-27",
     stats: [
       SNOW,
@@ -537,7 +541,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "春スキー", "新幹線で行ける"],
     url: "https://gala.co.jp/winter/",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-27",
   },
   {
     id: "maiko",
