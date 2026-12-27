@@ -4,17 +4,28 @@ import { notFound } from "next/navigation";
 import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { Panel } from "@/components/Panel";
+import { FaqSection } from "@/components/resort/FaqSection";
 import { legLabel } from "@/components/resort/TrainSection";
+import { StayAreaLinks } from "@/components/StayAreaLinks";
 import { AREA_GROUPS } from "@/data/areas";
+import type { TrainStation } from "@/data/trains";
 import { areaPathFor } from "@/lib/area-pages";
 import type { Resort } from "@/lib/resorts";
 import { formatJaDate } from "@/lib/site";
 import {
+  durationFrom,
+  freeNames,
+  guestShuttleResorts,
+  noReservationNames,
   STATION_PAGES,
   type StationResort,
+  type StationRow,
+  stationFaqs,
   stationPage,
   stationPath,
   stationResorts,
+  stationRows,
+  stationWays,
 } from "@/lib/station-pages";
 import { formatTrainMinutes, JR_CHECKED, JR_TIMETABLE } from "@/lib/trains";
 
@@ -28,10 +39,13 @@ export const dynamicParams = false;
 
 export const revalidate = 21600;
 
-function texts(name: string, count: number) {
+function texts(st: TrainStation, count: number) {
+  const ways = stationWays(stationRows(st));
+  // 日帰りで乗れるシャトルバスのない駅（長野駅）は「直通バス」と書く
+  const bus = ways.includes("シャトルバス") ? "シャトルバス" : "直通バス";
   return {
-    title: `${name}から行けるスキー場${count}か所【2026-27】シャトルバス・所要時間`,
-    description: `${name}からシャトルバス・特急バス・徒歩で行けるスキー場${count}か所を、駅からの時間が短い順にまとめました。運賃・予約の要否と、東京駅からの最速の所要時間も。行き方は各スキー場・バス会社の公式サイトで確認。`,
+    title: `${st.name}から行けるスキー場${count}か所【2026-27】${bus}・所要時間`,
+    description: `${st.name}から${ways}で行けるスキー場${count}か所を、駅からの時間が短い順にまとめました。運賃・予約の要否・運行期間の早見表${st.fromTokyo !== undefined ? "と、東京駅からの最速の所要時間も" : "つき"}。行き方は各スキー場・バス会社の公式サイトで確認。`,
   };
 }
 
@@ -39,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { station } = await params;
   const st = stationPage(station);
   if (!st) return {};
-  const { title, description } = texts(st.name, stationResorts(st).length);
+  const { title, description } = texts(st, stationResorts(st).length);
   const path = stationPath(st);
   return {
     title,
@@ -49,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function Note({ x }: { x: StationResort }) {
+function Note({ x, st }: { x: StationResort; st: TrainStation }) {
   const r = x.route;
   if (r) {
     return (
@@ -76,7 +90,8 @@ function Note({ x }: { x: StationResort }) {
         <span key={s.from} className="flex flex-col gap-0.5">
           <span>
             <strong className="font-bold text-navy-950">
-              シャトルバス{s.duration ? `で${s.duration}` : ""}
+              シャトルバス
+              {durationFrom(s, st) ? `で${durationFrom(s, st)}` : ""}
             </strong>
             （{s.from}から）
           </span>
@@ -98,23 +113,111 @@ function areaLabel(r: Resort) {
   return undefined;
 }
 
+/** 早見表。スマホでは運賃と予約を行き方の下に入れる */
+function RowsTable({ name, rows }: { name: string; rows: StationRow[] }) {
+  return (
+    <div className="overflow-hidden rounded-xl border border-line">
+      <table className="w-full text-sm">
+        <caption className="sr-only">
+          {name}から行けるスキー場の行き方・運賃・予約（駅から近い順）
+        </caption>
+        <thead className="bg-mist text-left text-xs text-sub">
+          <tr>
+            <th scope="col" className="px-4 py-3 font-medium">
+              スキー場
+            </th>
+            <th scope="col" className="px-4 py-3 font-medium">
+              行き方
+            </th>
+            <th
+              scope="col"
+              className="hidden whitespace-nowrap px-4 py-3 font-medium sm:table-cell"
+            >
+              運賃
+            </th>
+            <th
+              scope="col"
+              className="hidden whitespace-nowrap px-4 py-3 font-medium sm:table-cell"
+            >
+              予約
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line">
+          {rows.map((r) => (
+            <tr key={r.key} className="align-top">
+              <th scope="row" className="px-4 py-3 text-left font-semibold">
+                <Link
+                  href={`/resorts/${r.resort.id}`}
+                  className="tlink text-navy-950"
+                >
+                  {r.resort.name}
+                </Link>
+              </th>
+              <td className="px-4 py-3">
+                <span className="flex flex-col gap-1">
+                  <span className="font-semibold text-navy-950">{r.way}</span>
+                  {(r.fare || r.reservation) && (
+                    <span className="text-xs text-[#4B5563] sm:hidden">
+                      {[r.fare, r.reservation].filter(Boolean).join("・")}
+                    </span>
+                  )}
+                  {r.schedule && (
+                    <span className="text-xs leading-relaxed text-sub">
+                      {r.schedule}
+                      {r.unverified && "（今季分か未確認）"}
+                    </span>
+                  )}
+                  <a
+                    href={r.source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tlink self-start text-xs text-navy-700"
+                  >
+                    {r.source.label}
+                    <span className="sr-only">（新しいタブで開く）</span>
+                  </a>
+                </span>
+              </td>
+              <td className="hidden px-4 py-3 sm:table-cell">
+                {r.fare ?? "—"}
+              </td>
+              <td className="hidden whitespace-nowrap px-4 py-3 sm:table-cell">
+                {r.reservation ?? "—"}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default async function StationPage({ params }: Props) {
   const { station } = await params;
   const st = stationPage(station);
   if (!st) notFound();
   const list = stationResorts(st);
   const items = list.map((x) => x.resort);
-  const { title } = texts(st.name, list.length);
+  const { title } = texts(st, list.length);
   const nearest = list.find((x) => x.route);
+  const rows = stationRows(st);
+  const free = freeNames(rows);
+  const easy = noReservationNames(rows);
+  const guests = guestShuttleResorts(st);
+  // 行き方ごとに確かめた日が違うので、いちばん古い日を出す
+  const checkedAt = rows.map((r) => r.checkedAt).sort()[0];
   const lead = [
     st.fromTokyo !== undefined
       ? `${st.name}は東京駅から${st.line}で最速${st.fromTokyo}分（土曜休日ダイヤ）。`
-      : `${st.name}は在来線の駅で、新幹線の駅から乗り換えて行きます。`,
-    `駅からシャトルバス・特急バス・徒歩で行けるスキー場は${list.length}か所です。`,
-    nearest
-      ? `駅からいちばん近いのは${nearest.resort.name}（${legLabel(nearest.route as NonNullable<StationResort["route"]>)}）。`
+      : `${st.name}は${st.access ?? "在来線の駅で、新幹線の駅から乗り換えて行きます"}。`,
+    `駅から${stationWays(rows)}で行けるスキー場は${list.length}か所です。`,
+    nearest?.route
+      ? `駅からいちばん近いのは${nearest.resort.name}（${legLabel(nearest.route)}）。`
       : "",
-    "予約制のバスや、運行日の限られるバスがあるので、乗る前に各スキー場の公式サイトで時刻表を確かめてください。",
+    free.length > 0 ? `無料のバスで行けるのは${free.length}か所です。` : "",
+    easy.length > 0 ? `${easy.length}か所は予約なしで乗れます。` : "",
+    "運行日や時刻は時期で変わるので、乗る前に公式サイトで時刻表を確かめてください。",
   ].join("");
   // 同じ駅から行けるスキー場のエリア（エリアのページがあるものだけ）
   const areas = [
@@ -137,6 +240,20 @@ export default async function StationPage({ params }: Props) {
       icon="train"
     >
       <section className="flex flex-col gap-4">
+        <IconHeading icon="clock">
+          {st.name}からの行き方・運賃・予約の早見表
+        </IconHeading>
+        <RowsTable name={st.name} rows={rows} />
+        <p className="text-[11px] leading-relaxed text-muted">
+          各スキー場・バス会社・自治体の公式サイトで確認（いちばん古い確認日：
+          {formatJaDate(checkedAt)}
+          ）。「—」は、便によって違うか、公式サイトで確かめられていない項目です。
+          {guests.length > 0 &&
+            `${guests.map((r) => r.name).join("、")}の送迎バスは宿泊者専用のため、表に入れていません。`}
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4">
         <IconHeading icon="bus" count={`${list.length}か所`}>
           {st.name}から行けるスキー場（駅から近い順）
         </IconHeading>
@@ -144,7 +261,7 @@ export default async function StationPage({ params }: Props) {
           items={items}
           note={(r) => {
             const x = list.find((y) => y.resort.id === r.id);
-            return x ? <Note x={x} /> : null;
+            return x ? <Note x={x} st={st} /> : null;
           }}
         />
         <p className="text-[11px] leading-relaxed text-muted">
@@ -166,6 +283,17 @@ export default async function StationPage({ params }: Props) {
           )}
         </p>
       </section>
+
+      <FaqSection faqs={stationFaqs(st)} />
+
+      <StayAreaLinks
+        id="station-stay-heading"
+        title={`${st.name}から行けるスキー場の近くの宿を探す`}
+        lead="朝いちばんのバスに間に合わないときや、2日続けて滑りたいときは、スキー場の近くに泊まるとラクです。"
+        resorts={items}
+        rowLabel="この駅から"
+        max={4}
+      />
 
       {areas.length > 0 && (
         <Panel icon="pin" title="このあたりのエリア">

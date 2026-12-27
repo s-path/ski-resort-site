@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { ExternalIcon } from "@/components/Badges";
 import { IconHeading } from "@/components/IconHeading";
 import { formatJaDate } from "@/lib/site";
+import { legText, stationPage, stationPath } from "@/lib/station-pages";
 import {
   formatTrainMinutes,
   JR_CHECKED,
@@ -10,10 +12,7 @@ import {
 import { card } from "./styles";
 
 /** 駅からスキー場までの行き方の表示（例：「無料バスで約7分」） */
-export function legLabel(r: TrainRoute) {
-  if (r.kind === "直結" || r.kind === "徒歩") return r.time;
-  return `${r.kind}で${r.time}`;
-}
+export const legLabel = (r: TrainRoute) => legText(r);
 
 /** スキー場ページの「電車で」。公式で確かめた行き方があるときだけ出す */
 export function TrainSection({
@@ -25,6 +24,8 @@ export function TrainSection({
 }) {
   if (routes.length === 0) return null;
   const hasTokyo = routes.some((r) => r.total !== undefined);
+  // 行き方ごとに確かめた日が違うときは、古いほうを出す
+  const checkedAt = routes.map((r) => r.checkedAt).sort()[0];
   return (
     <section className="flex flex-col gap-4" aria-labelledby="train-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -76,14 +77,20 @@ export function TrainSection({
               <ExternalIcon />
               <span className="sr-only">（新しいタブで開く）</span>
             </a>
+            {stationPage(r.stationId) && (
+              <Link
+                href={stationPath(r.station)}
+                className="tlink self-start text-xs font-semibold text-navy-700"
+              >
+                {r.station.name}から行けるスキー場の一覧
+              </Link>
+            )}
           </li>
         ))}
       </ul>
       <p className="text-[11px] leading-relaxed text-muted">
         駅からの行き方は
-        <time dateTime={routes[0].checkedAt}>
-          {formatJaDate(routes[0].checkedAt)}
-        </time>
+        <time dateTime={checkedAt}>{formatJaDate(checkedAt)}</time>
         に公式サイトで確認。
         {hasTokyo && (
           <>

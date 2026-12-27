@@ -127,7 +127,7 @@ export default async function AreaDetailPage({ params }: Props) {
             車がなくても行けるスキー場
           </IconHeading>
           <p className="text-sm leading-[1.8] text-[#4B5563]">
-            新幹線の駅からシャトルバス・特急バス・徒歩で行けるスキー場です。ほかのエリアも含めた一覧は
+            駅からシャトルバス・特急バス・急行バス・徒歩などで行けるスキー場です。ほかのエリアも含めた一覧は
             <Link href="/train" className="tlink font-semibold">
               電車で行けるスキー場
             </Link>

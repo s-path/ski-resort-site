@@ -3,7 +3,9 @@
 // - 東京駅から駅までの時間は、JR東日本の公式時刻表（東京駅・土曜休日ダイヤ）でいちばん早い列車の所要時間
 // - 宿泊者だけが乗れる送迎しかないスキー場は入れない
 // - 駅から路線バス・特急バスで行くスキー場は、バス会社の公式時刻表で確かめた所要時間を入れ、kind を「特急バス」にする
-//   （バス停の名前がスキー場の名前と同じものだけ。バス停からゲレンデまでの徒歩は含まない）
+//   （バス停の名前がスキー場の名前と同じものか、スキー場の公式サイトがその路線を案内しているものだけ。
+//   バス停からゲレンデまでの徒歩は含まない）
+// - 急行バス・市営バスなどは、kind を運行会社の呼び方に合わせて「急行バス」「路線バス」にする
 
 export type TrainStation = {
   id: string;
@@ -12,6 +14,8 @@ export type TrainStation = {
   line?: string;
   /** 東京駅からの所要時間（分）。土曜休日ダイヤでいちばん早い列車。新幹線の駅だけ */
   fromTokyo?: number;
+  /** 在来線・私鉄の駅への行き方（駅別ページの最初の文。「○○駅は」に続ける）。公式サイトにある内容だけ */
+  access?: string;
 };
 
 /** JR東日本 時刻表（東京駅 上越・北陸・東北新幹線 下り 土曜・休日）で確かめた日 */
@@ -46,6 +50,21 @@ export const STATIONS: TrainStation[] = [
   { id: "numata", name: "沼田駅" },
   { id: "joetsu-kokusai-mae", name: "上越国際スキー場前駅" },
   { id: "sekiyama", name: "関山駅" },
+  {
+    id: "inawashiro",
+    name: "猪苗代駅",
+    access: "JR磐越西線の駅で、郡山駅から約40分",
+  },
+  {
+    id: "yudanaka",
+    name: "湯田中駅",
+    access: "長野駅から長野電鉄に乗り換えて行く駅",
+  },
+  {
+    id: "myoko-kogen",
+    name: "妙高高原駅",
+    access: "長野駅から北しなの線で行く駅",
+  },
 ];
 
 /** 駅からスキー場までの手段 */
@@ -54,7 +73,9 @@ export type TrainLegKind =
   | "徒歩"
   | "無料バス"
   | "有料バス"
-  | "特急バス";
+  | "特急バス"
+  | "急行バス"
+  | "路線バス";
 
 export type TrainAccess = {
   resortId: string;
@@ -67,6 +88,8 @@ export type TrainAccess = {
   /** 運賃（有料バスのとき。公式の書き方どおり） */
   fare?: string;
   reservation?: "要予約" | "予約不要";
+  /** 運行期間・運行日。data/shuttles.ts に同じ駅からの便があるものは、そちらを使うので入れない */
+  schedule?: string;
   note?: string;
   source: { label: string; url: string };
   /** 公式サイトで確かめた日（YYYY-MM-DD） */
@@ -81,6 +104,18 @@ const ALPICO = src(
 );
 const ALPICO_NOTE =
   "長野駅東口からアルピコ交通の特急バス（冬ダイヤ 2026/12/12〜2027/3/26）。予約制の便と予約なしの便がある";
+const ALPICO_SCHEDULE = "2026/12/12〜2027/3/26";
+
+const NAGADEN_SHIGA = src(
+  "長電バス 公式サイト（急行 長野-志賀高原線 冬季）",
+  "https://www.nagadenbus.co.jp/express/winter/shigakogen/",
+);
+const NAGADEN_SHIGA_NOTE = "長野駅東口から長電バスの急行バス";
+const NAGADEN_SHIGA_SCHEDULE = "2026/12/5〜2027/4/5 毎日";
+const NAGADEN_IIYAMA = src(
+  "長電バス 公式サイト（急行 飯山駅-斑尾高原-タングラム線 冬季）",
+  "https://www.nagadenbus.co.jp/express/winter/iiyamaeki/",
+);
 
 export const TRAIN_ACCESS: TrainAccess[] = [
   // ---- 新潟（湯沢・南魚沼） ----
@@ -384,6 +419,7 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     minutes: 70,
     time: "約1時間10分〜1時間25分",
     note: `${ALPICO_NOTE}。「白馬八方バスターミナル」バス停まで`,
+    schedule: ALPICO_SCHEDULE,
     source: ALPICO,
     checkedAt: "2026-12-15",
   },
@@ -394,6 +430,7 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     minutes: 62,
     time: "約1時間2分〜1時間12分",
     note: `${ALPICO_NOTE}。「白馬五竜」バス停まで`,
+    schedule: ALPICO_SCHEDULE,
     source: ALPICO,
     checkedAt: "2026-12-15",
   },
@@ -404,6 +441,7 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     minutes: 75,
     time: "約1時間15分〜1時間35分",
     note: `${ALPICO_NOTE}。「白馬岩岳マウンテンリゾート」バス停まで`,
+    schedule: ALPICO_SCHEDULE,
     source: ALPICO,
     checkedAt: "2026-12-15",
   },
@@ -414,6 +452,7 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     minutes: 85,
     time: "約1時間25分〜1時間35分",
     note: `${ALPICO_NOTE}。「栂池高原」バス停まで`,
+    schedule: ALPICO_SCHEDULE,
     source: ALPICO,
     checkedAt: "2026-12-15",
   },
@@ -424,6 +463,7 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     minutes: 90,
     time: "約1時間30分",
     note: `${ALPICO_NOTE}。「白馬乗鞍」バス停まで。この区間を走る便は1日1本`,
+    schedule: ALPICO_SCHEDULE,
     source: ALPICO,
     checkedAt: "2026-12-15",
   },
@@ -434,7 +474,265 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     minutes: 110,
     time: "約1時間50分",
     note: `${ALPICO_NOTE}。「白馬コルチナ」バス停まで。この区間を走る便は1日1本`,
+    schedule: ALPICO_SCHEDULE,
     source: ALPICO,
     checkedAt: "2026-12-15",
+  },
+  // ---- 志賀高原・赤倉温泉（長野駅から急行バス） ----
+  {
+    resortId: "shiga-sunvalley",
+    stationId: "nagano",
+    kind: "急行バス",
+    minutes: 72,
+    time: "約1時間12分",
+    fare: "片道3,000円",
+    schedule: NAGADEN_SHIGA_SCHEDULE,
+    note: `${NAGADEN_SHIGA_NOTE}。「サンバレー」バス停まで`,
+    source: NAGADEN_SHIGA,
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "shiga-maruike",
+    stationId: "nagano",
+    kind: "急行バス",
+    minutes: 74,
+    time: "約1時間14分",
+    fare: "片道3,000円",
+    schedule: NAGADEN_SHIGA_SCHEDULE,
+    note: `${NAGADEN_SHIGA_NOTE}。「丸池」バス停まで`,
+    source: NAGADEN_SHIGA,
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "shiga-takamagahara",
+    stationId: "nagano",
+    kind: "急行バス",
+    minutes: 88,
+    time: "約1時間28分〜1時間38分",
+    fare: "片道3,000円",
+    schedule: NAGADEN_SHIGA_SCHEDULE,
+    note: `${NAGADEN_SHIGA_NOTE}。「高天ヶ原」バス停まで`,
+    source: NAGADEN_SHIGA,
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "shiga-ichinose-family",
+    stationId: "nagano",
+    kind: "急行バス",
+    minutes: 91,
+    time: "約1時間31分〜1時間41分",
+    fare: "片道3,000円",
+    schedule: NAGADEN_SHIGA_SCHEDULE,
+    note: `${NAGADEN_SHIGA_NOTE}。「一の瀬スキー場」バス停まで`,
+    source: NAGADEN_SHIGA,
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "shiga-okushiga",
+    stationId: "nagano",
+    kind: "急行バス",
+    minutes: 103,
+    time: "約1時間43分〜1時間53分",
+    fare: "片道3,000円",
+    schedule: NAGADEN_SHIGA_SCHEDULE,
+    note: `${NAGADEN_SHIGA_NOTE}。「奥志賀ゴンドラ前」バス停まで`,
+    source: NAGADEN_SHIGA,
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "shiga-kumanoyu",
+    stationId: "nagano",
+    kind: "急行バス",
+    minutes: 91,
+    time: "約1時間31分",
+    fare: "片道3,000円",
+    schedule: NAGADEN_SHIGA_SCHEDULE,
+    note: `${NAGADEN_SHIGA_NOTE}。「熊の湯」バス停まで行くのは1日1便（長野駅13:10発）`,
+    source: NAGADEN_SHIGA,
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "akakura-onsen",
+    stationId: "nagano",
+    kind: "急行バス",
+    minutes: 97,
+    time: "約1時間37分",
+    fare: "片道3,000円",
+    schedule: "2026/12/5〜2027/3/31（1日4便）",
+    note: "長野駅東口から長電バスの急行バス。「赤倉温泉スキー場」バス停まで",
+    source: src(
+      "長電バス 公式サイト（急行 妙高高原線 冬季）",
+      "https://www.nagadenbus.co.jp/express/winter/myoko/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  // ---- 飯山駅から（野沢温泉・斑尾） ----
+  {
+    resortId: "nozawa",
+    stationId: "iiyama",
+    kind: "路線バス",
+    minutes: 25,
+    time: "約25分",
+    fare: "片道 おとな600円・こども300円",
+    reservation: "予約不要",
+    schedule: "2026/12/1〜2027/3/31の冬ダイヤ（飯山駅発は1日10便）",
+    note: "直通バス「野沢温泉ライナー」。千曲川口の4番乗り場から、終点の野沢温泉（中央ターミナル）まで。村内は無料シャトルバスがある",
+    source: src(
+      "のざわ温泉交通 公式サイト（野沢温泉ライナー）",
+      "https://nozawaonsen.info/nozawa-onsen-liner/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "madarao",
+    stationId: "iiyama",
+    kind: "急行バス",
+    minutes: 22,
+    time: "約22〜30分",
+    fare: "片道800円",
+    reservation: "予約不要",
+    schedule: "2026/12/12〜2027/3/31 毎日",
+    note: "1番のりばから「斑尾高原ホテル」バス停まで",
+    source: NAGADEN_IIYAMA,
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "tangram",
+    stationId: "iiyama",
+    kind: "急行バス",
+    minutes: 45,
+    time: "約45分",
+    fare: "片道1,200円",
+    reservation: "予約不要",
+    schedule: "2026/12/12〜2027/3/31 毎日（1日3便）",
+    note: "1番のりばから「タングラム斑尾」バス停まで。飯山駅10:05・12:45・15:15発",
+    source: NAGADEN_IIYAMA,
+    checkedAt: "2026-12-27",
+  },
+  // ---- 猪苗代駅・湯田中駅・妙高高原駅から ----
+  {
+    resortId: "inawashiro",
+    stationId: "inawashiro",
+    kind: "無料バス",
+    minutes: 15,
+    time: "約15分",
+    reservation: "予約不要",
+    note: "猪苗代駅9:15・10:10・11:00・12:10発。スキー場の営業が始まってから運行",
+    source: src(
+      "絶景・猪苗代スキー場 公式サイト（アクセス）",
+      "https://www.inawashiro-ski.com/access/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "inawashiro",
+    stationId: "koriyama",
+    kind: "無料バス",
+    minutes: 80,
+    time: "約1時間20分",
+    reservation: "要予約",
+    note: "西口の団体バス用停留所から9:00発の1日1往復。前日16時までにWeb予約。スキー場の営業が始まってから運行",
+    source: src(
+      "絶景・猪苗代スキー場 公式サイト（アクセス）",
+      "https://www.inawashiro-ski.com/access/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "grandeco",
+    stationId: "inawashiro",
+    kind: "無料バス",
+    minutes: 50,
+    time: "約50分",
+    reservation: "要予約",
+    note: "前日17時まで。Web予約は一時停止中のため、ホテルに電話で予約",
+    source: src(
+      "グランデコスノーリゾート 公式サイト（アクセス）",
+      "https://grandecoresort.co.jp/snow/access/",
+    ),
+    checkedAt: "2026-12-13",
+  },
+  {
+    resortId: "ryuo",
+    stationId: "yudanaka",
+    kind: "無料バス",
+    minutes: 30,
+    time: "約30分",
+    note: "長野電鉄 湯田中駅前から1日7便（土日祝は8便）",
+    source: src(
+      "竜王スキーパーク 公式サイト（アクセス）",
+      "https://ryuoo.com/access/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "shiga-yokoteyama",
+    stationId: "yudanaka",
+    kind: "無料バス",
+    minutes: 40,
+    time: "約40分",
+    reservation: "要予約",
+    note: "1日1往復（湯田中駅9:00発・スキー場16:00発）。途中の乗り降りはできない",
+    source: src(
+      "横手山・渋峠スキー場 公式サイト（無料シャトルバス）",
+      "https://yokoteyama2307.com/shuttle_bus/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "shiga-shibutoge",
+    stationId: "yudanaka",
+    kind: "無料バス",
+    minutes: 40,
+    time: "約40分",
+    reservation: "要予約",
+    note: "1日1往復（湯田中駅9:00発・スキー場16:00発）。途中の乗り降りはできない",
+    source: src(
+      "横手山・渋峠スキー場 公式サイト（無料シャトルバス）",
+      "https://yokoteyama2307.com/shuttle_bus/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "ikenotaira",
+    stationId: "myoko-kogen",
+    kind: "無料バス",
+    minutes: 18,
+    time: "約18〜21分",
+    note: "妙高高原駅8:45発から1日6便",
+    source: src(
+      "池の平温泉アルペンブリックスキー場 公式サイト（アクセス）",
+      "https://alpenblick-resort.com/access/",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "suginohara",
+    stationId: "myoko-kogen",
+    kind: "路線バス",
+    minutes: 16,
+    time: "約16〜27分",
+    fare: "片道480円",
+    schedule: "2026/12/1〜2027/3月中旬（スキー場まで行くのは1日3便）",
+    note: "妙高市営バス 杉野沢線。スキー場まで行くのは妙高高原駅8:15・9:30・11:45発",
+    source: src(
+      "妙高市 公式サイト（市営バス 杉野沢線）",
+      "https://www.city.myoko.niigata.jp/docs/892.html",
+    ),
+    checkedAt: "2026-12-27",
+  },
+  {
+    resortId: "norn",
+    stationId: "minakami",
+    kind: "無料バス",
+    minutes: 20,
+    time: "約20分",
+    reservation: "予約不要",
+    note: "水上駅7:45〜10:45の毎時発。団体は利用不可",
+    source: src(
+      "ノルンみなかみスキー場 公式サイト（アクセス）",
+      "https://www.norn.co.jp/winter/access/",
+    ),
+    checkedAt: "2026-12-13",
   },
 ];
