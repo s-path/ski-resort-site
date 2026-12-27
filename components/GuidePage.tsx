@@ -48,6 +48,11 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
   { href: "/cost", label: "1日の費用（総額で比較）", icon: "deal" },
   { href: "/early-bird", label: "早割リフト券まとめ", icon: "deal" },
   { href: "/season-pass", label: "共通シーズン券まとめ", icon: "layers" },
+  {
+    href: "/short-ticket",
+    label: "4時間券・半日券があるスキー場",
+    icon: "ticket",
+  },
   { href: "/rental", label: "レンタル料金の比較", icon: "rental" },
   { href: "/shops", label: "スノーボードショップ特集", icon: "shop" },
   { href: "/shops/kanda", label: "神田のスノボショップ", icon: "shop" },
