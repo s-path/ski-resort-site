@@ -1031,7 +1031,7 @@ export const HISTORY: HistoryEntry[] = [
   {
     date: "2026-12-17",
     resortId: "inawashiro",
-    text: "オープンを延期（12/30までの営業開始を予定）",
+    text: "オープンを延期（12/30までの営業開始を目指して準備中）",
   },
   ...[
     "gala",

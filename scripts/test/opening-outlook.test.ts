@@ -1,5 +1,5 @@
 /**
- * 延期中の「〇日までに開始予定」（data/opening-outlook.ts）のテスト。
+ * 延期中の「〇日までが目標」（data/opening-outlook.ts）のテスト。
  *   使い方: pnpm test
  */
 import assert from "node:assert/strict";
@@ -18,7 +18,7 @@ function resort(o: Partial<Resort>): Resort {
     areaKey: "bandai",
     areaLabel: "猪苗代",
     status: "planned",
-    openingLabel: postponed("12/30までの営業開始を予定"),
+    openingLabel: postponed("12/30までの営業開始を目指して準備中"),
     stats: [],
     tags: [],
     ...o,

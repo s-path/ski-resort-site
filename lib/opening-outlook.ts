@@ -28,7 +28,7 @@ export type { OpeningOutlook, OutlookSource };
     throw new Error(`data/opening-outlook.ts の誤り：${bad.join(", ")}`);
 })();
 
-/** 延期中で、公式の「〇日までに始める予定」の期日がまだ来ていないときだけ返す */
+/** 延期中で、公式の「〇日までに始められるよう準備中」の期日がまだ来ていないときだけ返す */
 export function outlookFor(
   r: Resort,
   today = todayInTokyo(),

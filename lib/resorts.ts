@@ -171,7 +171,7 @@ export function unconfirmedOpening(r: Resort, today: string): boolean {
   return !r.updatedAt || r.updatedAt < r.openingDate;
 }
 
-/** 公式の「〇日までに始める予定」（data/opening-outlook.ts）の期日を過ぎ、確かめ直していないときの表示 */
+/** 公式の「〇日までに始められるよう準備中」（data/opening-outlook.ts）の期日を過ぎ、確かめ直していないときの表示 */
 const OUTLOOK_EXPIRED = postponed("新しい日程は確認中");
 
 /** 期日を過ぎたのに、その日より後に公式で確かめていない */
@@ -183,7 +183,7 @@ export function outlookExpired(
   return today > by && (!updatedAt || updatedAt <= by);
 }
 
-/** 「12/30までの営業開始を予定」のような目安を、期日を過ぎたまま出し続けないようにする */
+/** 「12/30までの営業開始を目指して準備中」のような目安を、期日を過ぎたまま出し続けないようにする */
 function dateDependentLabel(r: Resort): void {
   const by = OPENING_OUTLOOK.find((o) => o.resortId === r.id)?.by;
   const label = r.openingLabel;

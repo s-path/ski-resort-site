@@ -44,13 +44,13 @@ export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
 
 /**
  * 延期中でも公式が期日を出しているとき（data/opening-outlook.ts）の title の先頭。
- * 例：「オープンはいつから？12/30までに開始予定（12/27確認）」
+ * 例：「オープンはいつから？12/30までが目標、日程は未発表（12/27確認）」。公式は決まった予定としては書いていないので「予定」とは言わない
  */
 function outlookTitlePart(r: Resort, today?: string): string {
   const o = outlookFor(r, today);
   if (!o) return "";
   const checked = recentCheck(r);
-  return `オープンはいつから？${formatShortDate(o.by)}までに開始予定${checked ? `（${checked}確認）` : ""}`;
+  return `オープンはいつから？${formatShortDate(o.by)}までが目標、日程は未発表${checked ? `（${checked}確認）` : ""}`;
 }
 
 /** 「5/5まで」：公式で営業終了（予定）日を確かめたときだけ */
@@ -144,7 +144,7 @@ export function openingSentence(r: Resort) {
     return `今季は${formatShortDate(r.openingDate)}にオープン予定です。`;
   const outlook = outlookFor(r);
   if (outlook)
-    return `今季のオープン日はまだ決まっていませんが、公式は${formatShortDate(outlook.by)}までの営業開始を予定しています。`;
+    return `今季のオープン日はまだ発表されていません。公式は${formatShortDate(outlook.by)}までの営業開始を目指して準備を進めています。`;
   if (isPostponed(r)) {
     const detail = postponedDetail(r);
     return detail
@@ -156,7 +156,7 @@ export function openingSentence(r: Resort) {
   return "今季のオープン日は確認中です。";
 }
 
-/** 「オープン延期（12/30までの営業開始を予定）」の、かっこの中（公式の見込み）。「日程未定」だけのときは空 */
+/** 「オープン延期（12/23前後を予定）」の、かっこの中（公式の見込み）。「日程未定」だけのときは空 */
 function postponedDetail(r: Resort): string {
   const m = r.openingLabel?.match(/（(.+)）\s*$/);
   if (!m || m[1].startsWith("日程未定")) return "";
@@ -210,8 +210,8 @@ function descriptionOpening(r: Resort): string {
   const o = outlookFor(r);
   if (!o) return `${openingSentence(r)}${checkedNote(r)}`;
   const start = seasonEndFor(r.id)?.startDate;
-  const from = start ? `${formatShortDate(start)}から` : "";
-  return `オープン日は${from}延期中で、公式は${formatShortDate(o.by)}までの営業開始を予定${checkedNote(r)}。`;
+  const from = start ? `（当初の${formatShortDate(start)}から延期）` : "";
+  return `オープン日は未発表${from}。公式は${formatShortDate(o.by)}までの営業開始を目指して準備中です${checkedNote(r)}。`;
 }
 
 /** 詳細ページの description。データから自動で組み立てる（120字前後） */

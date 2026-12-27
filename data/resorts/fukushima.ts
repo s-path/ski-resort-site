@@ -51,7 +51,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "猪苗代",
     status: "planned",
-    openingLabel: postponed("12/30までの営業開始を予定"),
+    openingLabel: postponed("12/30までの営業開始を目指して準備中"),
     // 営業予定 2026/12/18〜2027/3/22。ナイトゲレンデは 12/19〜3/13 の土曜と指定日（公式 inawashiro-ski.com/information/113/。2026-12-12 確認）
     // 12/15の公式のお知らせ（information/117）「12/30までに営業を開始できるよう準備」から変わりなし（2026-12-27 夕方に確認）。期日の表示は data/opening-outlook.ts
     updatedAt: "2026-12-27",
