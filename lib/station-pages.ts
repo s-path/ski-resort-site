@@ -84,6 +84,8 @@ export type StationRow = {
   fare?: string;
   reservation?: string;
   schedule?: string;
+  /** 乗り場。駅名だけのときは入れない（出口や「土日祝だけ」などの条件がわかるもの） */
+  from?: string;
   /** 今季の情報か確かめられていない */
   unverified?: boolean;
   /** バスに乗らない（駅直結・徒歩） */
@@ -122,6 +124,7 @@ export function stationRows(st: TrainStation): StationRow[] {
         fare: s.fare,
         reservation: s.reservation,
         schedule: s.schedule,
+        from: s.from.replace(/^JR/, "") === st.name ? undefined : s.from,
         unverified: s.season === "unverified",
         source: s.source,
         checkedAt: s.checkedAt,

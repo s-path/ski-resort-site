@@ -165,7 +165,16 @@ function RowsTable({ name, rows }: { name: string; rows: StationRow[] }) {
                   {r.schedule && (
                     <span className="text-xs leading-relaxed text-sub">
                       {r.schedule}
-                      {r.unverified && "（今季分か未確認）"}
+                    </span>
+                  )}
+                  {r.from && (
+                    <span className="text-xs leading-relaxed text-sub">
+                      乗り場：{r.from}
+                    </span>
+                  )}
+                  {r.unverified && (
+                    <span className="text-xs font-semibold text-sub">
+                      今季の運行か未確認
                     </span>
                   )}
                   <a

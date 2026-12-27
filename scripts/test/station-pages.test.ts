@@ -63,3 +63,10 @@ test("無料・予約不要と書くのは、データにそうあるスキー�
     assert.ok(stationFaqs(st).length >= 2, st.name);
   }
 });
+
+test("曜日の限られる乗り場は、早見表に条件が出る（上毛高原駅のたんばら）", () => {
+  const st = STATION_PAGES.find((x) => x.id === "jomo-kogen");
+  assert.ok(st);
+  const row = stationRows(st).find((r) => r.resort.id === "tambara");
+  assert.match(row?.from ?? "", /土日祝/);
+});
