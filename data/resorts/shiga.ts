@@ -57,10 +57,11 @@ function shiga(o: {
 // 志賀高原索道協会のリフト運行情報でも各スキー場のリフトは運休（公式 shigakogen.co.jp「志賀高原中央エリア・営業についてのお知らせ」、
 // shigakogen-ski.or.jp/lift/。2026-12-19 確認）。新しいオープン日は出ていない
 // 2026-12-26 朝も、公式のリフト運行情報（https://shigakogen-ski.or.jp/lift/index.php 12/26更新）でコースはすべて閉鎖中
+// 2026-12-28 朝も、丸池・発哺ブナ平（12/27〜）のほかは営業開始を延期中（公式 https://shigakogen.co.jp/news/ 2026-12-27付「志賀高原中央エリア 滑走エリア拡大のお知らせ」）
 const CENTRAL_LATER = {
   status: "planned",
   openingLabel: POSTPONED_TBD,
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-28",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -117,8 +118,9 @@ export const SHIGA_RESORTS: Resort[] = [
     url: "https://okushigakogenresort.com/winter/ski/",
     status: "planned",
     // 12/12予定のオープンは延期、新しい日は未定（公式 okushigakogenresort.com 2026-12-08 のお知らせ。2026-12-14 確認）
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
     // 12/28（月）オープン予定。第3・第4ゲレンデ、下山はゴンドラ（公式 https://okushigakogenresort.com/winter/information/571 2026-12-26付。2026-12-27 14時すぎに確認）
+    // 12/28（月）の営業を確認。ゴンドラ・第3高速ペア・第4ペアが運行中（公式 志賀高原索道協会 https://shigakogen-ski.or.jp/lift/okushigakogen/ 12/28更新。2026-12-28 朝に確認）
     openingDate: "2026-12-28",
   }),
   shiga({
@@ -158,7 +160,10 @@ export const SHIGA_RESORTS: Resort[] = [
     nav: 2,
     lift: "maruike",
     url: `${SHIGA_URL}maruike-ski/`,
-    ...CENTRAL_LATER,
+    status: "planned",
+    // 12/27（日）に営業開始。第1トリプルリフトとCコースのみ（公式 https://shigakogen.co.jp/ 12/28 8:00更新、志賀高原索道協会 https://shigakogen-ski.or.jp/lift/maruike/ で12/28の運行も確認。2026-12-28 朝に確認）
+    openingDate: "2026-12-27",
+    updatedAt: "2026-12-28",
   }),
   shiga({
     id: "shiga-hasuike",
@@ -185,7 +190,10 @@ export const SHIGA_RESORTS: Resort[] = [
     nav: 5,
     lift: "hoppobunadaira",
     url: `${SHIGA_URL}happo-bunadaira-ski/`,
-    ...CENTRAL_LATER,
+    status: "planned",
+    // 12/27（日）12時から滑走できる。ブナ平ゴンドラとブナ平ゲレンデ（公式 https://shigakogen.co.jp/news/ 2026-12-27付「志賀高原中央エリア 滑走エリア拡大のお知らせ」、志賀高原索道協会 https://shigakogen-ski.or.jp/lift/hoppobunadaira/ で12/28の運行も確認。2026-12-28 朝に確認）
+    openingDate: "2026-12-27",
+    updatedAt: "2026-12-28",
   }),
   shiga({
     id: "shiga-higashitateyama",

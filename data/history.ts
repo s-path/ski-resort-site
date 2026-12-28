@@ -10,6 +10,57 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-28（朝の確認）
+  {
+    date: "2026-12-28",
+    resortId: "iwappara",
+    text: "12/28（月）の営業開始を公式で確認（中腹エリアの6コース、リフト3本）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "yuzawa-kogen",
+    text: "12/28（月）のスキー営業開始を公式で確認（コスモス・パノラマの2コース）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "maiko",
+    text: "12/28（月）の営業開始を公式で確認（センタークワッドリフトとパラダイスコースのみ）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "muika",
+    text: "12/28（月）の営業開始を公式で確認（第1クワッドと第2ペア）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "chateraise-nobeyama",
+    text: "12/28（月）の営業開始を公式で確認（バレーリフトとバレー1コースのみ）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "shiga-okushiga",
+    text: "12/28（月）の営業開始を公式で確認（ゴンドラとリフト2本）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "shiga-maruike",
+    text: "12/27（日）オープン（延期・日程未定から。第1トリプルリフトとCコースのみ）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "shiga-hoppo-bunadaira",
+    text: "12/27（日）オープン（延期・日程未定から。ブナ平ゴンドラとブナ平ゲレンデ）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "yuzawa-park",
+    text: "オープン日が決定：12/28（月）（大源太第7シングルリフトのみ）",
+  },
+  {
+    date: "2026-12-28",
+    resortId: "karuizawa-snowpark",
+    text: "第3ペアリフトの営業開始日が決定：12/28（月）（エッグコースのみ）",
+  },
   // 2026-12-27（14時すぎの確認）
   {
     date: "2026-12-27",
