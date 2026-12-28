@@ -1,4 +1,4 @@
-import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import { NO_VALUE, type Resort } from "@/lib/resort-types";
 import { SNOW } from "./helpers";
 import { SHIGA_RESORTS } from "./shiga";
@@ -272,9 +272,8 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     // 12/24（木）はキッズパークとちびっこゲレンデだけ営業。第3ペアリフト・エッグコースは12/26（土）からの予定（公式 karuizawa-snowpark.com「2026年12月24日スキー場OPENについて」。2026-12-22 夜に確認）
     // 12/27（日）もキッズパークとちびっこゲレンデだけ。第3ペアリフト・エッグコースは12/28（月）以降の営業を予定（公式 https://karuizawa-snowpark.com/news/ 2026-12-26付「スキー場営業予定（2026年12月27日）」。2026-12-27 14時すぎに確認）
-    openingLabel: postponed(
-      "第3ペアリフト・エッグコースは12/28以降の予定、今はキッズパークなどのみ",
-    ),
+    // 12/28（月）に第3ペアリフトの営業を開始。滑れるのはエッグコースのみ（公式 https://karuizawa-snowpark.com/news/ 2026-12-27付「12/28（月）第3ペアリフト営業開始いたします！」。2026-12-28 朝に確認）
+    openingDate: "2026-12-28",
     // 12/12予定から雪不足で延期し12/19（土）（公式 karuizawa-snowpark.com 2026-12-04 のお知らせ。2026-12-10 確認）
     // 2026-12-24 朝、公式で確認：営業はキッズパークとちびっこゲレンデだけ。A〜Fコースは「滑走不可」、第3ペアリフト・エッグコースの営業開始は「現在のところ未定」
     // （公式 https://karuizawa-snowpark.com/ 9:13現在。12/26開始の予定は取り消し）
@@ -296,8 +295,9 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "越後湯沢",
     // 12/18はロープウェイの冬季観光営業のみ開始。スキー営業の開始は降雪・ゲレンデの状況を見て告知（公式 https://www.yuzawakogen.com/topics/winter-info-topics/ 2026-12-11 17:00更新。2026-12-12 確認）
     status: "planned",
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
     // 12/28（月）からスキー営業を開始の予定。コスモス・パノラマの2コース（公式 https://www.yuzawakogen.com/topics/winter-info-topics/ 2026-12-27付。2026-12-27 14時すぎに確認）
+    // 12/28（月）のスキー営業開始を確認（公式トップ https://www.yuzawakogen.com/ 12/28 9:00更新。2026-12-28 朝に確認）
     openingDate: "2026-12-28",
     stats: [
       SNOW,
@@ -550,6 +550,7 @@ export const INITIAL_RESORTS: Resort[] = [
     status: "planned",
     // 12/28（月）の営業開始を目指して準備中。降雪状況で変わる場合あり（公式 https://www.maiko-resort.com/news/20261224popup.html 2026-12-24付。2026-12-24 夕方に確認）
     // 12/28（月）から営業開始。舞子エリアのセンタークワッドリフトのみ（公式 https://www.maiko-resort.com/news/202627openinfo.html 2026-12-27付。2026-12-27 14時すぎに確認）
+    // 12/28（月）の営業開始を確認。パラダイスコース、9:00〜16:45（公式 https://www.maiko-resort.com/news/20261228info.html 12/28 7:00更新。2026-12-28 朝に確認）
     openingDate: "2026-12-28",
     stats: [
       SNOW,
@@ -559,7 +560,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "ナイター", "キッズパーク"],
     url: "https://www.maiko-resort.com/",
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
     newsUrl: "https://www.maiko-resort.com/news/",
   },
   {
@@ -684,6 +685,7 @@ export const INITIAL_RESORTS: Resort[] = [
     areaLabel: "野辺山",
     status: "planned",
     // 12/28（月）オープン予定に変更。はじめはバレー1コースのみ（公式 https://nobeyama.chateraiseski.jp/news/information/4159.html 2026-12-24付。2026-12-26 朝に確認）
+    // 12/28（月）の営業を確認。バレーリフト・バレー1コース（公式 https://nobeyama.chateraiseski.jp/ 12/28 6:53更新。2026-12-28 朝に確認）
     openingDate: "2026-12-28",
     stats: [
       SNOW,
@@ -693,7 +695,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ナイター", "キッズパーク"],
     url: "https://nobeyama.chateraiseski.jp/",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-28",
     newsUrl: "https://nobeyama.chateraiseski.jp/news/",
   },
   {
