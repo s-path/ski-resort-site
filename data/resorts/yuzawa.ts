@@ -61,7 +61,8 @@ export const MORE_YUZAWA: Resort[] = [
     // （公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-21付。2026-12-21 午後に確認）
     // 12/27（日）12:00時点のゲレンデの状況を見て、オープンを判断（公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-26更新。2026-12-26 午後に確認）
     // 12/27の判断で、ゲレンデのオープンは引き続き見合わせ。新しい日は未定。キッズガーデン（雪あそび）だけ12/28（月）から（公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-27更新。2026-12-27 14時すぎに確認。2026-12-28 朝も変わりなし）
-    openingLabel: POSTPONED_TBD,
+    // 12/29（火）10:00にプレオープン。第4リフトとFコース（初級）だけ（公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-28更新。2026-12-28 夜に確認）
+    openingDate: "2026-12-29",
     url: "https://www.naspa.co.jp/ski/",
     updatedAt: "2026-12-28",
     tags: ["初心者ゲレンデ", "ナイター"],
@@ -95,9 +96,10 @@ export const MORE_YUZAWA: Resort[] = [
     // 積雪不足でスキー場の営業を延期、営業日は未定（公式トップ 2026-12-19付のお知らせ。2026-12-20 確認）
     // 12/26・27はクローズ。年末の営業に向けて準備中（公式 https://chateau-shiozawa.jp/7017/ 2026-12-26付。2026-12-26 午後に確認）
     // 12/28（月）から一部オープンの予定。山頂・吉里第四・一本杉第一リフト。積雪で変わる場合あり（公式 https://chateau-shiozawa.jp/7017/ 2026-12-26付。2026-12-27 14時すぎに確認）
-    openingDate: "2026-12-28",
+    // 12/29（火）に一部滑走可の予定。山頂・吉里第四・一本杉第一リフト。積雪で変わる場合あり。12/28に営業したかは公式に案内がない（公式 https://chateau-shiozawa.jp/7017/ 2026-12-28付。2026-12-28 夜に確認）
+    openingDate: "2026-12-29",
     url: "https://chateau-shiozawa.jp/",
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
   }),
   more({
     id: "muika",
