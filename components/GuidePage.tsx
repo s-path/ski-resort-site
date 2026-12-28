@@ -38,6 +38,11 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
     label: "積雪が多いスキー場（公式発表）",
     icon: "snow",
   },
+  {
+    href: "/open-courses",
+    label: "滑れるコースが多いスキー場",
+    icon: "mountain",
+  },
   { href: "/new-year", label: "年末年始に滑れるスキー場", icon: "sparkle" },
   {
     href: "/january-holiday",

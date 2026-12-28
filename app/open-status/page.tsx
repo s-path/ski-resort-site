@@ -223,6 +223,13 @@ export default function OpenStatusPage() {
         items={open}
         empty="いま営業中のスキー場はありません。"
       />
+      <p className="text-sm leading-[1.8] text-[#4B5563]">
+        滑れるコースの本数で選ぶなら
+        <Link href="/open-courses" className="tlink font-semibold">
+          滑れるコースが多いスキー場
+        </Link>
+        で比べられます。
+      </p>
       <OpenStayAreas open={open} />
       <AdSlot place="openStatusMid" client={adsenseClient()} />
       <Section
