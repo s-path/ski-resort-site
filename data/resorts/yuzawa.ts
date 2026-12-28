@@ -1,4 +1,4 @@
-import { checking, POSTPONED_TBD } from "@/lib/opening-labels";
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -13,10 +13,11 @@ export const MORE_YUZAWA: Resort[] = [
     status: "planned",
     // 12/26も滑走できる雪がなく延期のまま、日程未定（公式 https://iwa-ppara.com/ 12/26。2026-12-26 午後に確認）
     // 12/28（月）に中腹エリアでオープン（公式 https://iwa-ppara.com/ トップの案内。2026-12-27 14時すぎに確認）
+    // 12/28（月）の営業を確認。中腹エリアの6コース、リフト3本、17:00まで（公式 https://iwa-ppara.com/gelandecond/20261228/ 。2026-12-28 朝に確認）
     openingDate: "2026-12-28",
     url: "https://iwa-ppara.com/",
     tags: ["キッズパーク", "ナイター", "駅から無料バス"],
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
   }),
   more({
     id: "yuzawa-nakazato",
@@ -40,15 +41,14 @@ export const MORE_YUZAWA: Resort[] = [
     prefecture: "新潟",
     areaKey: "yuzawa",
     areaLabel: "湯沢",
-    status: "unknown",
+    status: "planned",
     // 公式の予定表は「12/19 スキー場オープン」のままだが、当日の営業案内・リフト運行情報は出ていない（公式 park-resort.com/ski/。2026-12-19 確認）
-    openingLabel: checking(
-      "公式の予定は12/19オープン。当日の営業案内は出ていない",
-    ),
+    // 12/28（月）オープン決定。大源太第7シングルリフトのみ（公式 https://www.park-resort.com/notice/notice-805/ 2026-12-27付。2026-12-28 朝に確認）
+    openingDate: "2026-12-28",
     stats: [{ label: "コース数", value: "11" }],
     tags: ["駅から無料バス"],
     url: "https://www.park-resort.com/ski/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-27",
   }),
   more({
     id: "naspa",
@@ -60,10 +60,10 @@ export const MORE_YUZAWA: Resort[] = [
     // 12/24（木）のオープンは少雪で延期。新しい日は未定（整い次第、公式サイト・SNSで案内）
     // （公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-21付。2026-12-21 午後に確認）
     // 12/27（日）12:00時点のゲレンデの状況を見て、オープンを判断（公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-26更新。2026-12-26 午後に確認）
-    // 12/27の判断で、ゲレンデのオープンは引き続き見合わせ。新しい日は未定。キッズガーデン（雪あそび）だけ12/28（月）から（公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-27更新。2026-12-27 14時すぎに確認）
+    // 12/27の判断で、ゲレンデのオープンは引き続き見合わせ。新しい日は未定。キッズガーデン（雪あそび）だけ12/28（月）から（公式 https://www.naspa.co.jp/ski/news/news/entry-1162.html 2026-12-27更新。2026-12-27 14時すぎに確認。2026-12-28 朝も変わりなし）
     openingLabel: POSTPONED_TBD,
     url: "https://www.naspa.co.jp/ski/",
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
     tags: ["初心者ゲレンデ", "ナイター"],
   }),
   more({
@@ -110,10 +110,11 @@ export const MORE_YUZAWA: Resort[] = [
     // （公式 https://www.muikamachi.com/info/ 2026-12-21付「【2026-27シーズン オープン延期のお知らせ】」。2026-12-21 夜に確認）
     // 営業開始日は決まり次第、案内（公式 https://www.muikamachi.com/ski/ 「12月26日9時現在の降雪状況」。2026-12-26 午後に確認）
     // 12/28（月）から営業開始。第1クワッド・第2ペア、4コースの予定（公式 https://www.muikamachi.com/info/ 2026-12-26付「12月28日（月）よりウィンターシーズンの営業を開始します！」。2026-12-27 14時すぎに確認）
+    // 12/28（月）の営業開始を確認。第1クワッド・第2ペア、16:00まで（公式 https://www.muikamachi.com/ski/ 12/28 6:30現在。2026-12-28 朝に確認）
     openingDate: "2026-12-28",
     url: "https://www.muikamachi.com/ski/",
     tags: ["キッズ向け緩斜面"],
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
   }),
   more({
     id: "muikamachi-hakkaisan",

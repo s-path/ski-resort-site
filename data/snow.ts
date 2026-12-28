@@ -596,4 +596,60 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     },
     checkedAt: "2026-12-27T14:08",
   },
+  {
+    resortId: "yuzawa-kogen",
+    depth: 20,
+    source: {
+      label: "湯沢高原スキー場 公式サイト（12/28 9:00更新）",
+      url: "https://www.yuzawakogen.com/",
+    },
+    checkedAt: "2026-12-28T09:15",
+  },
+  {
+    resortId: "iwappara",
+    depth: 20,
+    source: {
+      label: "岩原スキー場 公式サイト（12/28のゲレンデコンディション）",
+      url: "https://iwa-ppara.com/gelandecond/20261228/",
+    },
+    checkedAt: "2026-12-28T09:15",
+  },
+  {
+    resortId: "muika",
+    depth: 30,
+    observedAt: "2026-12-28T06:30",
+    source: {
+      label: "ムイカスノーリゾート 公式サイト（12/28 6:30現在）",
+      url: "https://www.muikamachi.com/ski/",
+    },
+    checkedAt: "2026-12-28T09:15",
+  },
+  {
+    resortId: "chateraise-nobeyama",
+    top: 40,
+    base: 40,
+    source: {
+      label: "シャトレーゼスキーバレー野辺山 公式サイト（12/28 6:53更新）",
+      url: "https://nobeyama.chateraiseski.jp/",
+    },
+    checkedAt: "2026-12-28T09:15",
+  },
+  {
+    resortId: "shiga-okushiga",
+    depth: 20,
+    source: {
+      label: "志賀高原索道協会（奥志賀高原・12/28更新）",
+      url: "https://shigakogen-ski.or.jp/lift/okushigakogen/",
+    },
+    checkedAt: "2026-12-28T09:15",
+  },
+  {
+    resortId: "shiga-maruike",
+    depth: 20,
+    source: {
+      label: "志賀高原索道協会（丸池・12/28更新）",
+      url: "https://shigakogen-ski.or.jp/lift/maruike/",
+    },
+    checkedAt: "2026-12-28T09:15",
+  },
 ];
