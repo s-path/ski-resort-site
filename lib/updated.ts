@@ -1,5 +1,6 @@
 import { TEST_RIDES_CHECKED_AT } from "@/data/test-rides";
 import { GEAR_CHECKED_AT } from "./gear";
+import { openCoursesUpdatedAt } from "./open-courses";
 import { RENTAL_CHECKED_AT } from "./rentals";
 import { courseStatusFor } from "./resort-courses";
 import { type Resort, resorts } from "./resorts";
@@ -51,6 +52,7 @@ export function resortsUpdatedAt(
 
 /** 独自のデータを持つ特集ページ。ここにないページはスキー場一覧の更新日を使う */
 const PAGE_UPDATED: Record<string, string> = {
+  "/open-courses": openCoursesUpdatedAt(),
   "/early-bird": TICKETS_CHECKED_AT,
   "/season-pass": SEASON_PASSES_CHECKED_AT,
   "/rental": RENTAL_CHECKED_AT,
