@@ -652,4 +652,31 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     },
     checkedAt: "2026-12-28T09:15",
   },
+  {
+    resortId: "karuizawa-snowpark",
+    depth: 25,
+    source: {
+      label: "軽井沢スノーパーク 公式サイト（12/28 20:29現在）",
+      url: "https://karuizawa-snowpark.com/",
+    },
+    checkedAt: "2026-12-28T20:30",
+  },
+  {
+    resortId: "x-jam",
+    depth: 10,
+    source: {
+      label: "X-JAM高井富士 公式サイト（12/28 7:44更新）",
+      url: "https://x-jam.jp/",
+    },
+    checkedAt: "2026-12-28T20:30",
+  },
+  {
+    resortId: "yomase",
+    depth: 15,
+    source: {
+      label: "よませ温泉スキー場 公式サイト（12/28 7:44更新）",
+      url: "https://x-jam.jp/",
+    },
+    checkedAt: "2026-12-28T20:30",
+  },
 ];

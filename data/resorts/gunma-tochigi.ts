@@ -15,13 +15,12 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     // （公式 https://www.minakami-ski.jp/ 2026-12-20 確認）
     // オープン延期の第3報：12/26（土）までゲレンデはクローズ。2つのキッズパークだけ12/25（金）から営業開始予定
     // （公式 https://www.minakami-ski.jp/ 12/23 5:00現在。2026-12-23 夕方に確認）
-    openingLabel: postponed(
-      "12/26までゲレンデはクローズ・キッズパークのみ12/25から",
-    ),
+    // 12/27以降の案内は公式に出ていない。運行状況の表も空欄（公式 https://www.minakami-ski.jp/information/ 2026-12-28 夜に確認）
+    openingLabel: postponed("新しい日程は確認中"),
     stats: [{ label: "コース数", value: "12" }],
     tags: ["キッズパーク"],
     url: "https://www.minakami-ski.jp/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-28",
   }),
   more({
     id: "fujiwara",

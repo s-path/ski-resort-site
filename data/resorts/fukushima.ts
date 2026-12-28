@@ -88,9 +88,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "猪苗代",
     status: "planned",
+    // 臨時休業中。営業カレンダーは12/29まで「臨時休業」（公式 https://www.numajiri-ski.jp/gelande.html 2026-12-28 夜に確認）
     openingLabel: POSTPONED_TBD,
     // 営業期間 12/19〜3/22、月曜定休（公式 numajiri-ski.jp/price.html。2026-12-12 確認）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-28",
     stats: [
       { label: "コース数", value: "7" },
       { label: "最長滑走", value: "1.3 km" },
@@ -107,9 +108,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 雪不足でオープンを延期。12/28（月）のオープンに向けて準備中（公式 listel-inawashiro.jp トップ。2026-12-22 夜に確認）
     // 12/28から12/29（火）に変わった（公式 https://www.listel-inawashiro.jp/ トップ。2026-12-27 14時すぎに確認）
+    // 12/28 も「12月29日（火）を目標に準備」、リフトは運休中（公式 https://www.listel-inawashiro.jp/snow_season/ 12/28付。2026-12-28 夜に確認）
     openingLabel: postponed("12/29のオープンに向けて準備中"),
     // 12/19 オープン予定（公式 listel-inawashiro.jp/snow_season/。2026-12-12 確認）
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
     url: "https://www.listel-inawashiro.jp/",
   }),
   more({
@@ -179,8 +181,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "南会津",
     status: "planned",
     // 12/18予定の営業開始は延期（公式 takatsue.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）。旧称「会津高原たかつえスキー場」
+    // リフトはすべて運休中（公式 https://takatsue.jp/gelande/ 12/28。2026-12-28 夜に確認）
     openingLabel: postponed("新しい日程は確認中"),
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-28",
     // リフトはトップページの稼働状況に8基（2026-12-13 確認）
     stats: [{ label: "リフト数", value: "8" }],
     tags: ["ハーフパイプ", "パウダー"],
@@ -193,9 +196,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "minamiaizu",
     areaLabel: "南会津",
     status: "planned",
+    // リフト・コースとも休止中（公式 https://www.takahata-ski.net/ 12/28付。2026-12-28 夜に確認）
     openingLabel: POSTPONED_TBD,
     // 今シーズンの営業 12/19〜3/22、水・木定休（祝日と 1/1〜1/12 は営業）。全10コース（公式 takahata-ski.net。2026-12-12 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-28",
     stats: [
       { label: "コース数", value: "10" },
       { label: "最長滑走", value: "3.5 km" },
@@ -227,10 +231,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "minamiaizu",
     areaLabel: "南会津",
     status: "planned",
-    openingLabel: POSTPONED_TBD,
+    // 12/30（水）のオープンを目指して準備中。降雪の状況で変わる場合あり（公式 https://www.nango-ski.com/information/3802/ 2026-12-28付。2026-12-28 夜に確認）
+    openingLabel: postponed("12/30のオープンを目指して準備中"),
     // 12コース・ペアリフト3基・最長3,000m（公式 nango-ski.com/management/）。
     // 同じページの開場期間「12月20日〜3月22日」は年の記載がなく今季の値か分からないため入れていない（2026-12-12 確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-28",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "3" },
