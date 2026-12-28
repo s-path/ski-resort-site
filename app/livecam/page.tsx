@@ -5,6 +5,7 @@ import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { LiveStreamGrid } from "@/components/LiveStreamGrid";
 import { BulletList, Panel } from "@/components/Panel";
+import { StayAreaLine, StayPixel } from "@/components/StayAreaLinks";
 import { LIVE_CAMS, type LiveCam, STREAM_COUNT } from "@/lib/livecams";
 import { type Resort, resorts } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
@@ -54,6 +55,9 @@ export default function LiveCamPage() {
         <p className="text-xs text-sub">
           最初は、いま営業中のスキー場のカメラだけを出しています。県を選ぶと、その県の営業中だけに絞れます。「営業中だけ」を外すと、営業前のスキー場も出ます。画像を押すと再生します（音は出ません）。配信は天候や機器の都合で止まっていることがあります。
         </p>
+        <p className="text-xs text-sub">
+          各カードの下にある「宿を探す」（PR）は、楽天トラベルのエリアの宿一覧へのリンクです。予約すると、当サイトに紹介料が入ることがあります。
+        </p>
         <ul data-pref-list className="flex flex-col gap-4">
           {withStreams.map(({ resort: r, cams }) => (
             <li
@@ -91,9 +95,12 @@ export default function LiveCamPage() {
                   <span className="sr-only">（新しいタブで開く）</span>
                 </a>
               ))}
+              {/* 延期中・休業中のスキー場には出さない（滑れない所の宿をすすめないように） */}
+              {r.status === "open" && <StayAreaLine resort={r} />}
             </li>
           ))}
         </ul>
+        <StayPixel />
       </section>
 
       {others.length > 0 && (
