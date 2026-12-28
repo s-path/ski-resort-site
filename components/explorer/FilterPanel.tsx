@@ -11,7 +11,12 @@ const section = (gap: string) =>
   `flex flex-col ${gap} border-t border-line pt-5`;
 const legend = "mb-2.5 text-xs font-semibold text-sub";
 
-/** 左（スマホでは上）の絞り込み欄 */
+/**
+ * 左（920px より狭い画面では上）の絞り込み欄。
+ * 左に置くときは、一覧をスクロールしてもヘッダーの下に固定する。
+ * 画面の高さに入りきらない分は、欄の中だけをスクロールして選べる
+ * （上の 85px はヘッダー 69px＋すき間 16px、高さはさらに下のすき間 16px を引く）
+ */
 export function FilterPanel({ f }: { f: ResortFilters }) {
   const [open, setOpen] = useState(false);
   const { query } = f.state;
@@ -19,7 +24,7 @@ export function FilterPanel({ f }: { f: ResortFilters }) {
   return (
     <aside
       aria-label="絞り込み"
-      className="reveal flex w-full flex-col gap-6 rounded-xl border border-line p-5 md:max-w-[300px] md:flex-[1_1_260px] md:p-6"
+      className="reveal thin-scroll flex w-full flex-col gap-6 rounded-xl border border-line p-5 md:max-w-[300px] md:p-6 min-[920px]:sticky min-[920px]:top-[85px] min-[920px]:max-h-[calc(100dvh-101px)] min-[920px]:w-[260px] min-[920px]:shrink-0 min-[920px]:overflow-y-auto"
       style={{ animationDelay: "0.1s" }}
     >
       <div className="flex items-center justify-between">
