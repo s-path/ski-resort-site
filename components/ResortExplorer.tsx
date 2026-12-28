@@ -14,7 +14,10 @@ export type { FeatureKey, SortKey } from "@/lib/resort-filters";
 
 import { DRIVE_SORT_STATIONS } from "@/lib/resort-filters";
 
-/** 「スキー場を探す」：絞り込み欄・県などのボタン・結果の一覧 */
+/**
+ * 「スキー場を探す」：絞り込み欄・県などのボタン・結果の一覧。
+ * 絞り込み欄と一覧は、ページ側のグリッド（app/resorts/page.tsx）に並べる
+ */
 export function ResortExplorer({
   resorts,
   ...init
@@ -22,7 +25,7 @@ export function ResortExplorer({
   const f = useResortFilters(resorts, init);
   const { list } = f;
   const { sort } = f.state;
-  // 5件以上は複数列（PC は3列、幅が足りなければ2列・1列）。4件までは1列で大きく見せる
+  // 5件以上は複数列（1281px 以上は3列、それより狭いと幅に合わせて2列・1列）。4件までは1列で大きく見せる
   const grid = list.length >= 5;
   const results = useRef<HTMLElement>(null);
   // カードの登場アニメーションは最初の表示だけ。絞り込みのたびに全カードを作り直して
@@ -57,14 +60,13 @@ export function ResortExplorer({
   };
 
   return (
-    // 920px 以上は左に絞り込み欄・右に一覧。それより狭いと縦に並べる
-    <div className="flex flex-col items-start gap-8 min-[920px]:flex-row">
+    <>
       <FilterPanel f={panel} />
 
       <section
         ref={results}
         aria-label="検索結果"
-        className="flex w-full min-w-0 scroll-mt-4 flex-col gap-4 min-[920px]:w-auto min-[920px]:flex-1"
+        className="mt-2 flex min-w-0 scroll-mt-4 flex-col gap-4 sm:mt-1 min-[920px]:mt-0 min-[1400px]:col-start-2 min-[1400px]:mx-auto min-[1400px]:w-full min-[1400px]:max-w-[1200px] min-[1400px]:px-6 min-[1400px]:pb-[88px]"
       >
         <ScopeChips f={f} total={resorts.length} />
 
@@ -105,7 +107,7 @@ export function ResortExplorer({
         <div
           className={`grid gap-4 ${
             grid
-              ? "grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] xl:grid-cols-3"
+              ? "grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] min-[1281px]:grid-cols-3"
               : "grid-cols-1"
           }`}
         >
@@ -135,6 +137,6 @@ export function ResortExplorer({
           </div>
         )}
       </section>
-    </div>
+    </>
   );
 }
