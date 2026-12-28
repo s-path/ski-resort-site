@@ -63,8 +63,12 @@ export default async function ResortsPage({ searchParams }: Props) {
     .filter((k): k is FeatureKey => FEATURE_KEYS.has(k));
 
   return (
-    <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pb-16 pt-6 sm:gap-7 sm:px-6 sm:pb-[88px] sm:pt-10">
-      <div className="reveal flex flex-col gap-2">
+    // 見出し・絞り込み欄・一覧の並べ方（絞り込み欄と一覧は ResortExplorer が出す）
+    // - 920px 未満：縦に並べる
+    // - 920px 以上：見出しの下に、左から絞り込み欄・一覧
+    // - 1400px 以上：絞り込み欄を画面の左端に付け、見出しと一覧はその右に置く
+    <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-6 px-4 pb-16 pt-6 sm:gap-y-7 sm:px-6 sm:pb-[88px] sm:pt-10 min-[920px]:grid-cols-[260px_minmax(0,1fr)] min-[1400px]:max-w-none min-[1400px]:grid-rows-[auto_1fr] min-[1400px]:gap-x-0 min-[1400px]:p-0">
+      <div className="reveal flex flex-col gap-2 min-[920px]:col-span-2 min-[1400px]:col-span-1 min-[1400px]:col-start-2 min-[1400px]:mx-auto min-[1400px]:w-full min-[1400px]:max-w-[1200px] min-[1400px]:px-6 min-[1400px]:pt-10">
         <p className="text-[13px] text-sub">
           <Link href="/" className="tlink text-sub">
             トップ

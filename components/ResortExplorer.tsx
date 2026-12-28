@@ -14,7 +14,10 @@ export type { FeatureKey, SortKey } from "@/lib/resort-filters";
 
 import { DRIVE_SORT_STATIONS } from "@/lib/resort-filters";
 
-/** 「スキー場を探す」：絞り込み欄・県などのボタン・結果の一覧 */
+/**
+ * 「スキー場を探す」：絞り込み欄・県などのボタン・結果の一覧。
+ * 絞り込み欄と一覧は、ページ側のグリッド（app/resorts/page.tsx）に並べる
+ */
 export function ResortExplorer({
   resorts,
   ...init
@@ -22,7 +25,9 @@ export function ResortExplorer({
   const f = useResortFilters(resorts, init);
   const { list } = f;
   const { sort } = f.state;
-  const two = list.length >= 5;
+  // 5件以上は複数列（1281px 以上は3列、それより狭いと幅に合わせて2列・1列）。4件までは1列で大きく見せる
+  const grid = list.length >= 5;
+  const results = useRef<HTMLElement>(null);
   // カードの登場アニメーションは最初の表示だけ。絞り込みのたびに全カードを作り直して
   // アニメーションさせると、スマホで切り替わりが遅く見える（押しても変わらないように見える）ため
   const firstKey = useRef(f.filterKey);
@@ -30,13 +35,38 @@ export function ResortExplorer({
   if (f.filterKey !== firstKey.current) changed.current = true;
   const animate = !changed.current;
 
+  // 左の欄は固定なので、一覧の途中からでも条件を変えられる。件数が減ったときに
+  // 一覧の終わりやフッターが映らないよう、一覧の先頭まで戻す（先頭が見えていれば動かさない）
+  const thenToTop =
+    <A extends unknown[]>(action: (...args: A) => void) =>
+    (...args: A) => {
+      action(...args);
+      const el = results.current;
+      if (el && el.getBoundingClientRect().top < 0)
+        el.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+  const a = f.actions;
+  const panel = {
+    ...f,
+    actions: {
+      ...a,
+      setQuery: thenToTop(a.setQuery),
+      choosePref: thenToTop(a.choosePref),
+      toggleArea: thenToTop(a.toggleArea),
+      toggleGroup: thenToTop(a.toggleGroup),
+      toggleFeature: thenToTop(a.toggleFeature),
+      clear: thenToTop(a.clear),
+    },
+  };
+
   return (
-    <div className="flex flex-wrap items-start gap-8">
-      <FilterPanel f={f} />
+    <>
+      <FilterPanel f={panel} />
 
       <section
+        ref={results}
         aria-label="検索結果"
-        className="flex min-w-0 flex-[999_1_560px] flex-col gap-4"
+        className="mt-2 flex min-w-0 scroll-mt-4 flex-col gap-4 sm:mt-1 min-[920px]:mt-0 min-[1400px]:col-start-2 min-[1400px]:mx-auto min-[1400px]:w-full min-[1400px]:max-w-[1200px] min-[1400px]:px-6 min-[1400px]:pb-[88px]"
       >
         <ScopeChips f={f} total={resorts.length} />
 
@@ -76,8 +106,8 @@ export function ResortExplorer({
 
         <div
           className={`grid gap-4 ${
-            two
-              ? "grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))]"
+            grid
+              ? "grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] min-[1281px]:grid-cols-3"
               : "grid-cols-1"
           }`}
         >
@@ -91,7 +121,7 @@ export function ResortExplorer({
                   : undefined
               }
             >
-              <ResortCard resort={r} compact={two} />
+              <ResortCard resort={r} compact={grid} narrow={grid} />
             </div>
           ))}
         </div>
@@ -107,6 +137,6 @@ export function ResortExplorer({
           </div>
         )}
       </section>
-    </div>
+    </>
   );
 }

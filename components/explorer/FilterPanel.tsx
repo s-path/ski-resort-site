@@ -11,7 +11,13 @@ const section = (gap: string) =>
   `flex flex-col ${gap} border-t border-line pt-5`;
 const legend = "mb-2.5 text-xs font-semibold text-sub";
 
-/** 左（スマホでは上）の絞り込み欄 */
+/**
+ * 左（920px より狭い画面では上）の絞り込み欄。
+ * 左に置くときは、一覧をスクロールしてもヘッダー（69px）の下に固定する。
+ * 1400px 以上では、画面の左端にすき間なく付けて、画面の下まで伸ばす（WordPress の管理画面のメニューと同じ置き方）。
+ * 画面の高さに入りきらない分は、欄の中だけをスクロールして選べる。
+ * fixed ではなく sticky にしているのは、一番下のフッターに重ならないようにするため
+ */
 export function FilterPanel({ f }: { f: ResortFilters }) {
   const [open, setOpen] = useState(false);
   const { query } = f.state;
@@ -19,7 +25,7 @@ export function FilterPanel({ f }: { f: ResortFilters }) {
   return (
     <aside
       aria-label="絞り込み"
-      className="reveal flex w-full flex-col gap-6 rounded-xl border border-line p-5 md:max-w-[300px] md:flex-[1_1_260px] md:p-6"
+      className="reveal thin-scroll flex w-full flex-col gap-6 rounded-xl border border-line p-5 md:max-w-[300px] md:p-6 min-[920px]:sticky min-[920px]:top-[85px] min-[920px]:max-h-[calc(100dvh-101px)] min-[920px]:self-start min-[920px]:overflow-y-auto min-[1400px]:top-[69px] min-[1400px]:col-start-1 min-[1400px]:row-span-2 min-[1400px]:row-start-1 min-[1400px]:h-[calc(100dvh-69px)] min-[1400px]:max-h-none min-[1400px]:rounded-none min-[1400px]:border-0 min-[1400px]:border-r"
       style={{ animationDelay: "0.1s" }}
     >
       <div className="flex items-center justify-between">
