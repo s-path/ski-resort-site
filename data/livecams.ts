@@ -32,7 +32,7 @@ export type LiveCam = {
 
 const CHECKED = "2026-12-15";
 /** YouTube の配信を確かめた日 */
-const STREAMS_CHECKED = "2026-12-26";
+const STREAMS_CHECKED = "2026-12-28";
 
 export const LIVE_CAMS: LiveCam[] = [
   {
@@ -283,7 +283,7 @@ export const LIVE_CAMS: LiveCam[] = [
     url: "https://ryuoo.com/",
     label: "山頂ソラテラスのライブカメラ",
     note: "公式サイトのトップにあります",
-    streams: [{ label: "山頂ソラテラス", videoId: "htnJ1BxeD0k" }],
+    streams: [{ label: "山頂ソラテラス", videoId: "WUnusmDYr40" }],
     checkedAt: STREAMS_CHECKED,
   },
   {
