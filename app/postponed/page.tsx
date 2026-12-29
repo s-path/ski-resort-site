@@ -118,7 +118,7 @@ export default function PostponedPage() {
           </Link>
         </div>
         <p className="text-xs text-sub">
-          休業・延期の情報は、毎朝と昼に各スキー場の公式サイトで確かめて更新しています。
+          休業・延期の情報は、各スキー場の公式サイトで確かめて更新しています。
         </p>
       </section>
     </GuidePage>
