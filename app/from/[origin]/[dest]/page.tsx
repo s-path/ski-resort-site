@@ -29,7 +29,10 @@ export function generateStaticParams() {
 type Params = { params: Promise<{ origin: string; dest: string }> };
 
 function titleFor(r: FromRoute) {
-  return `${r.originLabel}から行きやすい${r.prefecture}のスキー場【2026-27】${r.stationName.replace(/駅$/, "")}から車で近い順`;
+  // 「東京から行きやすい…東京から」と同じ言葉が並ばないよう、県名と同じときは駅名のまま出す
+  const city = r.stationName.replace(/駅$/, "");
+  const start = city === r.originLabel ? r.stationName : city;
+  return `${r.originLabel}から行きやすい${r.prefecture}のスキー場【2026-27】${start}から車で近い順`;
 }
 
 function descriptionFor(r: FromRoute) {
@@ -131,7 +134,7 @@ export default async function FromRoutePage({ params }: Params) {
   const nearest = all[0];
   const openNow = all.filter((x) => x.resort.status === "open");
   const scope = route.maxMinutes
-    ? `${route.stationName}から${formatMinutes(route.maxMinutes)}以内の${all.length}か所`
+    ? `のうち、${route.stationName}から${formatMinutes(route.maxMinutes)}以内の${all.length}か所`
     : `${all.length}か所`;
   const alsoNames = route.alsoFrom.map((a) => a.stationName).join("・");
   const lead = `${route.originLabel}から車で行きやすい${route.prefecture}のスキー場${scope}を、${route.stationName}からの所要時間の目安が短い順に並べました。${alsoNames ? `${alsoNames}からの時間も出しています。` : ""}${nearest ? `いちばん近いのは${nearest.resort.name}（約${formatMinutes(nearest.minutes)}）で、` : ""}多くは${route.highway}を使います。${openNow.length > 0 ? `いま営業中なのは${openNow.length}か所です。` : "いま営業中のスキー場はありません。"}時間は渋滞や雪道を含まない目安なので、土日の朝夕は1〜2時間ほど余裕をみてください。`;
@@ -275,8 +278,9 @@ export default async function FromRoutePage({ params }: Params) {
         所要時間・高速料金は、地図をもとにした概算（
         {formatJaDate(DRIVE_MADE_AT)}
         作成）で、{route.stationName}
-        を起点にしています（{alsoNames}
-        からの時間は2026年12月19日に追加）。渋滞・積雪・チェーン規制は含みません。高速料金はETC・普通車です。各スキー場のページに、主要駅からの目安とGoogleマップの道のりへのリンクがあります。
+        を起点にしています
+        {alsoNames && `（${alsoNames}からの時間は2026年12月19日に追加）`}
+        。渋滞・積雪・チェーン規制は含みません。高速料金はETC・普通車です。各スキー場のページに、主要駅からの目安とGoogleマップの道のりへのリンクがあります。
       </p>
     </GuidePage>
   );
