@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { preload } from "react-dom";
 import { Icon, type IconName } from "@/components/Icons";
 import { RotatingPlace } from "@/components/RotatingPlace";
 import { Snowfall } from "@/components/Snowfall";
@@ -17,6 +18,8 @@ const QUICK: { key: string; label: string; icon: IconName; href?: string }[] = [
 
 /** トップの最初の画面：キャッチコピー・検索への入口・よく使う絞り込み */
 export function HomeHero() {
+  // 背景の山の絵は CSS（.hero-bg）で指定しているので、CSS を読むまで取りに行けない。先に取りに行かせて最初の表示（LCP）を早める
+  preload("/snow-mountains.svg", { as: "image", fetchPriority: "high" });
   return (
     <section className="hero-bg relative overflow-hidden border-b border-line">
       <div
@@ -109,7 +112,7 @@ export function HomeHero() {
             href="/livecam"
             className="btn inline-flex h-9 min-w-[160px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-field bg-white px-2 text-xs font-semibold text-navy-950 shadow-[0_1px_2px_rgba(10,31,68,0.04)] sm:w-fit sm:min-w-0 sm:flex-none sm:justify-start sm:gap-1.5 sm:px-3.5"
           >
-            <span className="inline-flex items-center gap-1 rounded bg-[#E5484D] px-1 py-px text-[10px] font-bold tracking-wide text-white">
+            <span className="inline-flex items-center gap-1 rounded bg-[#D5343A] px-1 py-px text-[10px] font-bold tracking-wide text-white">
               <span className="h-1 w-1 rounded-full bg-white" />
               LIVE
             </span>

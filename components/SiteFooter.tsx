@@ -152,7 +152,7 @@ export function SiteFooter() {
             <span className="mb-1 text-[13px] font-semibold text-white">
               県から探す
             </span>
-            <div className="grid grid-cols-2 gap-x-3">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-0.5">
               {prefs.map((l) => (
                 <Link key={l.href} href={l.href} className={linkClass}>
                   {l.label.replace("のスキー場", "")}

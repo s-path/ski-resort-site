@@ -193,7 +193,7 @@ export function LiveStreamCard({
                 <Icon name="playCircle" size={26} />
               </span>
             </span>
-            <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-[#E5484D] px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-white">
+            <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-[#D5343A] px-1.5 py-0.5 text-[11px] font-bold tracking-wide text-white">
               <span className="h-1.5 w-1.5 rounded-full bg-white" />
               LIVE
             </span>
