@@ -4,6 +4,7 @@ import { Icon, type IconName } from "@/components/Icons";
 import { RotatingPlace } from "@/components/RotatingPlace";
 import { Snowfall } from "@/components/Snowfall";
 import { resorts } from "@/lib/resorts";
+import "./hero-fonts.css";
 
 /** href があるものはそのページへ、ないものは「スキー場を探す」の絞り込みへ送る */
 const QUICK: { key: string; label: string; icon: IconName; href?: string }[] = [
