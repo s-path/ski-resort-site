@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { lastCheckedText } from "./last-check";
+import { openCoursesFor, shortDateTime } from "./open-courses";
 import { outlookFor } from "./opening-outlook";
 import { resortFaqs } from "./resort-faq";
 import {
@@ -17,7 +19,7 @@ const EARLY_DEAL = /早割|前売/;
 
 /**
  * 詳細ページの title（「| SNOWLINE 関東」はレイアウトのテンプレートで付く）。
- * ページに載っている情報だけを並べる：料金はリフト券のデータがあるとき、
+ * ページに載っている情報だけを並べる：料金はリフト券のデータがあるとき（営業中で今季の料金なら金額まで）、
  * 「早割」は今買える早割・前売り券があるとき、「割引」はそれ以外のお得な買い方があるときだけ
  */
 export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
@@ -30,7 +32,11 @@ export function resortTitle(r: Resort, t?: TicketInfo, today?: string) {
   // 営業中は「今日滑れるか」を探す人向けに、公式のゲレンデ積雪があれば入れる
   if (r.status === "open" && r.snow) parts.push("積雪");
   if (t) {
-    parts.push("リフト券料金");
+    parts.push(
+      r.status === "open" && t.season === "current"
+        ? `リフト券${adultPriceLabel(t)}`
+        : "リフト券料金",
+    );
     const deals = today ? activeDeals(t, today) : t.deals;
     if (deals.some((d) => EARLY_DEAL.test(`${d.title}${d.detail}`)))
       parts.push("早割");
@@ -130,6 +136,32 @@ export function openingQuestion(r: Resort): string {
   return `${r.name}は今季いつから？`;
 }
 
+/** 営業中のスキー場の最初の問い。オープン後は「いつから」より「今日滑れるか」を知りたい人が多い */
+export function todayQuestion(r: Resort): string {
+  return `${r.name}は今日滑れる？`;
+}
+
+/** 滑れるコースの本数の1文。いつの公式発表かを必ず書く。新しい値がなければ空 */
+function openCoursesSentence(r: Resort, today = todayInTokyo()): string {
+  const c = openCoursesFor(r, today);
+  if (!c) return "";
+  const lead = c.undated
+    ? `${shortDateTime(c.asOf)}に公式サイトで確かめたときは`
+    : `${shortDateTime(c.asOf)}の公式発表では`;
+  return `${lead}、全${c.total}本のうち${c.open}本のコースが滑れます${c.partial ? `（うち${c.partial}本は一部だけ）` : ""}。`;
+}
+
+/** 「今日滑れる？」への答え（ページの本文と構造化データで同じ文）。営業中のときだけ使う */
+export function todayAnswer(r: Resort, today = todayInTokyo()): string {
+  const courses = openCoursesSentence(r, today);
+  const checked = lastCheckedText(r);
+  return [
+    `営業中です${checked ? `（${checked}）` : ""}。`,
+    courses || "滑れるコースの本数は確かめられていません。",
+    "雪や風の状況で変わるので、出かける前に公式サイトで最新の情報を確認してください。",
+  ].join("");
+}
+
 /** 今季の営業状況を1文で */
 export function openingSentence(r: Resort) {
   if (r.status === "closed")
@@ -196,6 +228,8 @@ function outlookSentence(r: Resort): string {
 
 /** 「いつから？」への答え（ページの本文と構造化データで同じ文） */
 export function openingAnswer(r: Resort): string {
+  if (r.status === "open")
+    return `${openingSentence(r)}滑れる範囲は雪の状況で変わるので、出かける前に公式サイトで最新の情報を確認してください。`;
   return `${openingSentence(r)}${originalPlanSentence(r)}${outlookSentence(r)}${confirmedSentence(r)}オープン日は積雪によって変わることがあるので、出かける前に公式サイトで最新の情報を確認してください。`;
 }
 
@@ -220,7 +254,7 @@ export function resortDescription(r: Resort, t?: TicketInfo, today?: string) {
     r.status === "closed"
       ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}`
       : r.status === "open" || r.status === "paused"
-        ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}${seasonEndSentence(r)}${snowSentence(r)}`
+        ? `${r.prefecture}・${r.areaLabel}の${r.name}。${openingSentence(r)}${openCoursesSentence(r, today)}${seasonEndSentence(r)}${snowSentence(r)}`
         : `${openingQuestion(r)}${descriptionOpening(r)}${r.prefecture}・${r.areaLabel}のスキー場です。`,
   ];
   // 今季休業のスキー場は昨季の料金を出さない

@@ -13,6 +13,7 @@ import { HighlightsSection } from "@/components/resort/HighlightsSection";
 import { HistorySection } from "@/components/resort/HistorySection";
 import { LiftHoursSection } from "@/components/resort/LiftHoursSection";
 import { LiveCamSection } from "@/components/resort/LiveCamSection";
+import { NightSection } from "@/components/resort/NightSection";
 import { OpenNearbySection } from "@/components/resort/OpenNearbySection";
 import { ParkingSection } from "@/components/resort/ParkingSection";
 import { ParkSection } from "@/components/resort/ParkSection";
@@ -34,6 +35,8 @@ import { getSnowReport } from "@/lib/amedas";
 import { driveEstimates } from "@/lib/drive";
 import { liftHoursFor } from "@/lib/lift-hours";
 import { liveCamsFor } from "@/lib/livecams";
+import { nightRowFor } from "@/lib/night-status";
+import { openCoursesAsOf, openCoursesFor } from "@/lib/open-courses";
 import { outlookFor } from "@/lib/opening-outlook";
 import { parkingFor } from "@/lib/parking";
 import { parkFor } from "@/lib/parks";
@@ -96,6 +99,7 @@ export default async function ResortPage({ params }: Props) {
   const tickets = getTickets(r.id);
   const snow = await getSnowReport();
   const drive = driveEstimates(r);
+  const openCourses = openCoursesFor(r, todayInTokyo());
 
   return (
     <>
@@ -122,6 +126,7 @@ export default async function ResortPage({ params }: Props) {
             resort={r}
             tickets={tickets}
             hours={liftHoursFor(r.id)}
+            courses={openCourses}
           />
           <LiftHoursSection hours={liftHoursFor(r.id)} />
           <OpenNearbySection resort={r} />
@@ -138,14 +143,26 @@ export default async function ResortPage({ params }: Props) {
           <SeasonEndSection
             season={seasonEndFor(r.id)}
             startPostponed={outlookFor(r) !== undefined}
+            openedOn={
+              r.status === "open" || r.status === "paused"
+                ? r.openingDate
+                : undefined
+            }
           />
           <CourseSection
             data={coursesFor(r.id)}
             status={courseStatusFor(r.id, todayInTokyo())}
             openToday={r.status === "open"}
-            statusSource={courseStatusSource(r.id)}
+            statusSource={openCourses?.source ?? courseStatusSource(r.id)}
+            openCount={
+              openCourses &&
+              `${openCoursesAsOf(openCourses)}では、全${openCourses.total}本のうち${openCourses.open}本`
+            }
           />
           <ParkSection park={parkFor(r.id)} today={todayInTokyo()} />
+          {!r.longClosed && (
+            <NightSection row={nightRowFor(r, todayInTokyo())} />
+          )}
           {!r.longClosed && (
             <TicketSection
               tickets={tickets}
