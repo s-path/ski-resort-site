@@ -50,10 +50,10 @@ export function FeatureTicker({ items }: { items: Feature[] }) {
         <Icon
           name={f.icon}
           size={14}
-          className="shrink-0 text-[#8a929e] group-hover:text-navy-700"
+          className="shrink-0 text-[#6b7280] group-hover:text-navy-700"
         />
       )}
-      <span className="truncate text-[12px] font-medium text-[#8a929e] group-hover:text-navy-700 xl:text-[13px]">
+      <span className="truncate text-[12px] font-medium text-[#6b7280] group-hover:text-navy-700 xl:text-[13px]">
         {/* 「（2026-27）」のような補足は狭いヘッダーでは省く */}
         {f.label.replace(/（[^）]*）/g, "")}
       </span>

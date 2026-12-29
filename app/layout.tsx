@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { AdSenseLoader } from "@/components/AdSenseLoader";
 import { BottomNav } from "@/components/BottomNav";
 import { GUIDE_LINKS } from "@/components/GuidePage";
 import { OpenDaysBottom } from "@/components/OpenDaysBottom";
@@ -21,7 +22,6 @@ import "@fontsource/inter/700.css";
 import "@fontsource/noto-sans-jp/400.css";
 import "@fontsource/noto-sans-jp/500.css";
 import "@fontsource/noto-sans-jp/700.css";
-import "@fontsource/shippori-mincho/600.css";
 import "@fontsource/shippori-mincho/700.css";
 import "@fontsource/allura/400.css";
 import "./globals.css";
@@ -57,16 +57,6 @@ export default function RootLayout({
   const adsense = adsenseClient();
   return (
     <html lang="ja">
-      {/* Google AdSense のコード。サイトの確認と広告の配信に使うので、全ページの head に入れる */}
-      {adsense && (
-        <head>
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense}`}
-            crossOrigin="anonymous"
-          />
-        </head>
-      )}
       <body className="flex min-h-screen flex-col bg-white pb-[calc(4.2rem+env(safe-area-inset-bottom)/2)] font-sans text-ink sm:pb-0">
         <SiteHeader guides={GUIDE_LINKS} />
         <main className="flex-1">{children}</main>
@@ -74,6 +64,8 @@ export default function RootLayout({
         <SiteFooter />
         <BottomNav />
         <SiteAnalytics gaId={gaId()} officialHosts={officialHosts()} />
+        {/* Google AdSense のコード。全ページで、読み込みが終わってから入れる（表示を遅らせず、レイアウトをずらさないため） */}
+        {adsense && <AdSenseLoader client={adsense} />}
       </body>
     </html>
   );
