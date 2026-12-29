@@ -151,7 +151,8 @@ export function StayAreaStrip({
         </IconHeading>
         <PrBadge />
       </div>
-      <ul className="no-scrollbar -mx-4 -my-1 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:my-0 sm:grid sm:grid-cols-3 sm:px-0 sm:py-0">
+      {/* relative：読み上げ用の文字（sr-only）が段の外に出て、ページ全体が横にはみ出すのを防ぐ */}
+      <ul className="no-scrollbar relative -mx-4 -my-1 flex max-w-[100vw] gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:my-0 sm:grid sm:max-w-full sm:grid-cols-3 sm:px-0 sm:py-0">
         {areas.map(({ area, resorts: rs, open }) => (
           <li key={area.url} className="shrink-0 sm:min-w-0">
             <a
