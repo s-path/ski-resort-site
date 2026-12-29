@@ -23,7 +23,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaLabel: "菅平",
     // 12/12・12/19予定から雪不足で再延期し、新しいオープン予定日は12/26（土）（公式 minenoharakogen.com「【オープン再延期のお詫び】」2026-12-16 のお知らせ。2026-12-19 確認）
     // 土日祝と12/28〜1/5、一部の平日のみ営業（公式 minenoharakogen.com/news26110102/）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-28",
     status: "planned",
     // 2026-12-26 朝、公式で営業を確認。リフト1基・1コース、8:30から予定どおり運行（公式 https://minenoharakogen.com/ 2026-12-26付「【営業情報】本日のリフト運行は8:30より予定通り」）
     openingDate: "2026-12-26",
@@ -49,7 +49,7 @@ export const MORE_TOSHIN: Resort[] = [
     areaKey: "saku",
     areaLabel: "小諸",
     // 11/23（月祝）プレオープン、11/28（土）グランドオープン（公式 asama2000.com 2026-11-26 のお知らせ。2026-12-04 確認）
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-28",
     status: "open",
     openingDate: "2026-11-23",
     url: "https://asama2000.com/",
@@ -73,6 +73,7 @@ export const MORE_TOSHIN: Resort[] = [
   }),
   more({
     id: "yachiho",
+    updatedAt: "2026-12-28",
     name: "八千穂高原スキー場",
     prefecture: "長野",
     areaKey: "saku",
@@ -85,6 +86,7 @@ export const MORE_TOSHIN: Resort[] = [
   }),
   more({
     id: "shirakaba-2in1",
+    updatedAt: "2026-12-28",
     name: "しらかば2in1スキー場",
     prefecture: "長野",
     areaKey: "yatsu",
@@ -109,7 +111,7 @@ export const MORE_TOSHIN: Resort[] = [
     status: "planned",
     // 12/26（土）をオープン予定日に設定（メインコース1本・クワッドリフト1本から）。正式な決定は 12/24（木）ごろ
     // （公式 whitebirch.co.jp「白樺高原国際スキー場のオープンについて」2026-12-21付。2026-12-22 確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-28",
     // 2026-12-26 朝、公式で営業を確認。クワッドリフト、メインコースの下部のみ（公式 https://whitebirch.co.jp/winter-season/kokusai/ ）
     openingDate: "2026-12-26",
     url: "https://whitebirch.co.jp/winter-season/kokusai/",
@@ -124,7 +126,7 @@ export const MORE_TOSHIN: Resort[] = [
     // 12/12のオープンを雪不足で延期、安全に滑れる積雪がそろい次第オープン（新しい日は未定）（公式 https://royalhill.co.jp/ 。2026-12-14 確認）
     // 12/25（金）プレオープン予定。アルペンコース・第1クワッドのみ（公式 https://royalhill.co.jp/ 2026-12-23 08:50更新。2026-12-24 朝に確認）
     // 予定どおり12/25（金）にプレオープン、一部滑走可（公式 https://royalhill.co.jp/ 2026-12-25 08:45更新。2026-12-25 夕方に確認）
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-28",
     openingDate: "2026-12-25",
     url: "https://royalhill.co.jp/",
   }),

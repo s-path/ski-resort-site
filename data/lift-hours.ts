@@ -710,9 +710,9 @@ export const LIFT_HOURS: LiftHours[] = [
     holidayStart: "10:00",
     weekdayStart: "10:00",
     end: "21:00",
-    note: "1日券（ワンデー）が使える時間",
-    source: src("狭山スキー場 各種料金", "https://sayamaski.jp/price/"),
-    checkedAt: "2026-12-25",
+    note: "1日券（ワンデー）が使える時間。12/31と1/1は10:00〜17:00、1/23は14:00から",
+    source: src("狭山スキー場 公式サイト", "https://sayamaski.jp/"),
+    checkedAt: "2026-12-29",
   },
   {
     resortId: "sunmeadows",
