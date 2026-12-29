@@ -564,6 +564,20 @@ export const SHUTTLES: Shuttle[] = [
     ),
     checkedAt: CHECKED,
   },
+  {
+    resortId: "tsugaike",
+    kind: "town",
+    from: "白馬八方尾根・白馬岩岳（3つのスキー場を回る）",
+    fare: "無料",
+    schedule: "2026/12/18〜2027/3/28",
+    note: "八方尾根・白馬岩岳・栂池高原のどれかを利用する当日に限る",
+    season: "current",
+    source: src(
+      "つがいけマウンテンリゾート 公式サイト（アクセス・シャトルバス時刻表）",
+      "https://www.tsugaike.gr.jp/snow/access/",
+    ),
+    checkedAt: "2026-12-29",
+  },
   ...["norikura-hakuba", "cortina"].map(
     (resortId): Shuttle => ({
       resortId,
