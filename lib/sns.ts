@@ -300,7 +300,7 @@ const SNS: Record<string, ResortSns> = {
     x: "https://x.com/kurohime_kogen",
   },
   kurumayama: {
-    instagram: "https://www.instagram.com/kurumayama_skypark/",
+    instagram: "https://www.instagram.com/kurumayama_skyplaza/",
     x: "https://x.com/skypark1925",
     youtube: "https://www.youtube.com/@kurumayamaTV",
     tiktok: "https://www.tiktok.com/@kurumayama_skypark",
