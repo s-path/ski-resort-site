@@ -679,4 +679,22 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     },
     checkedAt: "2026-12-28T20:30",
   },
+  {
+    resortId: "naspa",
+    depth: 20,
+    source: {
+      label: "NASPAスキーガーデン 公式サイト（12/29 10:00更新）",
+      url: "https://www.naspa.co.jp/ski/",
+    },
+    checkedAt: "2026-12-29T10:20",
+  },
+  {
+    resortId: "listel",
+    depth: 20,
+    source: {
+      label: "リステルスキーファンタジア 公式サイト（12/29付）",
+      url: "https://www.listel-inawashiro.jp/snow_season/",
+    },
+    checkedAt: "2026-12-29T10:20",
+  },
 ];
