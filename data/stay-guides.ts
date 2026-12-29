@@ -41,7 +41,12 @@ export type StayGuide = {
   titleTail: string;
   /** ページのリード文に入れる、このスキー場の泊まり方のまとめ（1〜2文） */
   summary: string;
-  sections: { kind: StaySectionKind; points: StayPoint[] }[];
+  sections: {
+    kind: StaySectionKind;
+    points: StayPoint[];
+    /** 一覧に出す特徴の言葉。区分ごとの決まった言葉（FEATURE_LABEL）が合わないときだけ入れる */
+    feature?: string;
+  }[];
   /** 公式サイトで確かめた日（YYYY-MM-DD） */
   checkedAt: string;
 };
@@ -632,6 +637,206 @@ export const STAY_GUIDES: StayGuide[] = [
     ],
     checkedAt: "2026-12-21",
   },
+  {
+    resortId: "kurumayama",
+    titleTail: "スキー場に近い宿・温泉・上野からの直行バス",
+    summary:
+      "車山高原は、リフト乗り場まで歩ける小さな宿と、巡回バスで通うスキー場直営のスカイパークホテルから、泊まる場所を選べます。直営ホテルにはリフト券付きのプランがあり、上野からの直行バスはホテルまで行きます。",
+    sections: [
+      {
+        kind: "lodging",
+        points: [
+          {
+            title: "リフト乗り場のすぐ近く（ネーベルハウゼ）",
+            text: "観光協会の宿の紹介で「ゲレンデ（リフト乗り場）に一番近い宿泊施設」と案内されています。バス停の裏から宿へ下りる階段があり、玄関まで1分です。大浴場はなく、客室のお風呂を使います。",
+            source: {
+              label: "車山高原観光協会 公式サイト（ネーベルハウゼ）",
+              url: "https://kurumayama.com/tourism/hotellist/67",
+            },
+          },
+          {
+            title: "リフト乗り場まで徒歩3分の温泉付きの宿（ホテルローザンヌ）",
+            text: "全10室の小さな宿で、リフト乗り場まで約200m、歩いて3分です。天然温泉の貸切風呂と、スキー用のチューンナップルームがあります。",
+            source: {
+              label: "ホテルローザンヌ 公式サイト",
+              url: "https://www.kurumayama-hotel.com/",
+            },
+          },
+          {
+            title: "スキー場の直営ホテル（車山高原スカイパークホテル）",
+            text: "ゲレンデまで車で約5分の場所にあり、スキー場とのあいだを巡回バスが走っています。部屋を出てすぐには滑れませんが、リフト券付きのプランと駅からの無料送迎があります。",
+            source: {
+              label: "車山高原スカイパークホテル 公式サイト",
+              url: "https://www.sph.jp/",
+            },
+          },
+          {
+            title: "ペンションやロッジから探す",
+            text: "観光協会の宿一覧に、車山高原のペンション、リゾートイン、ホテル・ロッジが24件載っています（2026年12月時点）。ゲレンデまでの距離は宿によって違うので、予約の前に確かめてください。",
+            source: {
+              label: "車山高原観光協会 公式サイト（おすすめ宿一覧）",
+              url: "https://kurumayama.com/tourism/hotellist/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "plan",
+        points: [
+          {
+            title: "リフト1日券・2日券が付く宿泊プラン",
+            text: "スカイパークホテルに、リフトの1日券か2日券を選べる宿泊プランがあります。30日前までに予約すると、リフト1日券付きのプランが安くなる早割もあります。",
+            source: {
+              label: "車山高原スカイパークホテル 公式サイト",
+              url: "https://www.sph.jp/",
+            },
+          },
+          {
+            title: "公式サイトの予約でリフト券が10%引き",
+            text: "スカイパークホテルの冬の基本プランは、公式サイトから予約すると、リフト券の10%引き、温水プールの無料券、星空観測会のチケットが付きます。",
+            source: {
+              label: "車山高原スカイパークホテル 公式サイト",
+              url: "https://www.sph.jp/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "access",
+        points: [
+          {
+            title: "上野からの直行バスがホテルまで行く",
+            text: "上野から乗り換えなしの直行バスが、スキー場を通ってスカイパークホテルまで行きます（2027年3月28日までの金土日祝と年末年始）。片道ずつ買えるので、次の日以降の運行日に帰れます。帰りの便はスキー場のバス停から出ます。Webで3日前までの予約制で、予約が10名に満たない便は運休です。乗り場は、京成上野駅のそばの上野公園前交番の前です。",
+            source: {
+              label: "車山高原SKYPARKスキー場 公式サイト（上野からの直行バス）",
+              url: "https://winter.kurumayama-skypark.com/access-ueno/",
+            },
+          },
+          {
+            title: "茅野駅・佐久平駅から宿泊者の無料送迎バス",
+            text: "スカイパークホテルに個人で泊まる人は、JR茅野駅とJR佐久平駅からの無料送迎バスに乗れます（2026年12月〜2027年3月）。使えるのはチェックインの日とチェックアウトの日だけで、前の日までに予約します。定員になると締め切られます。",
+            source: {
+              label: "車山高原スカイパークホテル 公式サイト（交通案内）",
+              url: "https://www.sph.jp/access/",
+            },
+          },
+          {
+            title: "ホテルとゲレンデを結ぶ巡回バス",
+            text: "スカイパークホテルとスキー場のあいだを巡回バスが走っています（2026年12月12日〜2027年3月28日）。昼前後の便は予約が必要なので、早めに切り上げたい日は先にホテルへ連絡してください。",
+            source: {
+              label: "車山高原スカイパークホテル 公式サイト（交通案内）",
+              url: "https://www.sph.jp/access/",
+            },
+          },
+          {
+            title: "ほかの宿に泊まるなら茅野駅から路線バス",
+            text: "JR茅野駅から諏訪バスの車山高原行きに乗り、「車山高原」で降ります。約60分です。",
+            source: {
+              label: "車山高原SKYPARKスキー場 公式サイト（アクセス）",
+              url: "https://winter.kurumayama-skypark.com/access",
+            },
+          },
+        ],
+      },
+      {
+        kind: "pre",
+        feature: "車中泊できる駐車場",
+        points: [
+          {
+            title: "第2駐車場の車中泊（申込制・有料）",
+            text: "スキー場の第2駐車場で車中泊ができます。先に公式サイトのフォームから申し込み、利用料は当日、スカイプラザ1階のインフォメーションで払います。フォームで選べるチェックインの時間には限りがあるので、夜遅くに着く人は先にスキー場へ確かめてください。",
+            source: {
+              label:
+                "車山高原SKYPARKスキー場 公式サイト（第2駐車場 車中泊申込み）",
+              url: "https://winter.kurumayama-skypark.com/shachuhaku-form",
+            },
+          },
+        ],
+      },
+      {
+        kind: "onsen",
+        points: [
+          {
+            title: "ホテルローザンヌの貸切の天然温泉",
+            text: "芹が沢温泉の湯を使った貸切風呂が2つあります。部屋ごとの貸切で、入る時間はチェックインのときに決めます。",
+            source: {
+              label: "ホテルローザンヌ 公式サイト（貸切風呂・温泉）",
+              url: "https://www.kurumayama-hotel.com/bath.html",
+            },
+          },
+          {
+            title: "オーベルジュ ボヌールの温泉ジャグジー",
+            text: "芹ケ沢温泉から引いた天然温泉の、約12畳の広いジャグジーがある宿です。夕食は本格フレンチです。",
+            source: {
+              label: "車山高原観光協会 公式サイト（オーベルジュ ボヌール）",
+              url: "https://kurumayama.com/tourism/hotellist/54",
+            },
+          },
+          {
+            title: "スカイパークホテルの露天風呂「びゅう湯」",
+            text: "蓼科から八ヶ岳へ続く山並みを見渡せる露天風呂と、サウナ付きの大浴場があります。お湯は湧き水の「天狗水」で、公式の案内に温泉とは書かれていません。温泉に入りたい人は、上の2軒が候補になります。",
+            source: {
+              label: "車山高原スカイパークホテル 公式サイト（絶景の湯）",
+              url: "https://www.sph.jp/bath/",
+            },
+          },
+        ],
+      },
+      {
+        kind: "activity",
+        points: [
+          {
+            title: "スカイパークホテルの星空ナイトツアー",
+            text: "泊まる人だけが参加できるツアーです。送迎バスで星の見える場所へ行き、ガイドが星座を解説します。予約はできず、泊まる日にフロントで整理券を受け取ります。星が見えない天気の日は、室内のセミナーに変わります。",
+            source: {
+              label:
+                "車山高原スカイパークホテル 公式サイト（星空ナイトツアー）",
+              url: "https://www.sph.jp/hoshizora/",
+            },
+          },
+          {
+            title: "スノーシューのツアーとレンタル",
+            text: "スキー場の裏手に広がる雪原を歩くツアーが、半日コースと1日コースで案内されています。スノーシューだけを借りることもできます。",
+            source: {
+              label: "車山高原SKYPARKスキー場 公式サイト（スノーシュー）",
+              url: "https://winter.kurumayama-skypark.com/snowshoe",
+            },
+          },
+          {
+            title: "子どものそり遊び「アドベンチャーランド」",
+            text: "ファミリーゲレンデの下に、そりやチュービングで遊べる子ども向けのエリアがあります。雪の状況で営業が変わるので、行く日の営業を公式サイトで確かめてください。",
+            source: {
+              label:
+                "車山高原SKYPARKスキー場 公式サイト（アドベンチャーランド）",
+              url: "https://winter.kurumayama-skypark.com/kidspark",
+            },
+          },
+        ],
+      },
+      {
+        kind: "food",
+        points: [
+          {
+            title: "スカイパークホテルの夕食・朝食バイキング",
+            text: "レストラン「YOHO」の夕食と朝食は、和洋中のバイキングです。夕食は予約制です。フランス料理、鉄板焼き、中華のコースが付くプランもあります。",
+            source: {
+              label: "車山高原スカイパークホテル 公式サイト",
+              url: "https://www.sph.jp/",
+            },
+          },
+          {
+            title: "ゲレンデのレストラン",
+            text: "スカイプラザ2階のメインレストランでは、信州名物の山賊焼きを食べられます。リフト「スカイライナー」の終点には「TOP'S360°」があります。",
+            source: {
+              label: "車山高原SKYPARKスキー場 公式サイト（レストラン）",
+              url: "https://winter.kurumayama-skypark.com/restaurant",
+            },
+          },
+        ],
+      },
+    ],
+    checkedAt: "2026-12-29",
+  },
 ];
 
 export function stayGuideFor(resortId: string): StayGuide | undefined {
@@ -649,7 +854,7 @@ const FEATURE_LABEL: Partial<Record<StaySectionKind, string>> = {
 
 /** 一覧に出す、そのスキー場の泊まり方の特徴（載せている区分から作る） */
 export function stayFeatures(g: StayGuide): string[] {
-  return g.sections.flatMap((s) => FEATURE_LABEL[s.kind] ?? []);
+  return g.sections.flatMap((s) => s.feature ?? FEATURE_LABEL[s.kind] ?? []);
 }
 
 /** ほかのスキー場の宿泊ガイド（同じ県のものを先に） */
