@@ -103,6 +103,20 @@ export const SNOW_PARKS: SnowPark[] = [
     checkedAt: "2026-12-21",
   },
   {
+    resortId: "houdaigi",
+    parks: ["ぐんまちゃんパーク", "メインパーク", "ミニパーク"],
+    features:
+      "最大3つのパークに、キッカー（5m・8m）、レール、ボックス、塩ビパイプなど。積雪やコースの状況で、開くパークやアイテムは変わる",
+    beginner: "パーク初心者から楽しめるアイテムもある",
+    rules: "ヘルメットなどの防護具の着用を推奨",
+    season: "unverified",
+    source: {
+      label: "群馬みなかみほうだいぎスキー場 公式サイト（ゲレンデガイド）",
+      url: "https://hodaigi.jp/gelande-guide/",
+    },
+    checkedAt: "2026-12-29",
+  },
+  {
     resortId: "ishiuchi",
     parks: ["メインパーク", "ビギナーパーク"],
     features:
