@@ -43,8 +43,38 @@ const SAITAMA = {
 
 const SAITAMA_START_TIP =
   "並び順は大宮駅からの時間です。川越駅・所沢駅・熊谷駅からの目安も、各スキー場の行に出しています。関越道のICに近い所から出るほど短くなります。";
+const TRAFFIC_TIP =
+  "ほとんどのスキー場は関越道の沼田IC・水上IC・渋川伊香保ICで降ります。土日の朝は関越道の下りが、夕方は上りが混みやすく、帰りは1〜2時間多くかかることもあります。";
+const AGATSUMA_TIP =
+  "嬬恋・万座・草津は、関越道と上信越道のどちらからも行けます。ICを降りてからの一般道が長いので、ほかのエリアより時間に余裕をみてください。";
+const YUZAWA_TIP =
+  "湯沢・南魚沼のスキー場は、関越道の湯沢IC・塩沢石打IC・六日町ICで降ります。ICから近い所が多く、新潟の中では日帰りしやすいエリアです。";
+const KANETSU_TUNNEL_TIP =
+  "関越トンネルを抜けると雪の量が大きく変わります。群馬側が晴れていても新潟側は雪のことがあり、トンネルの前後でチェーン規制が出ることもあります。";
 const SNOW_ROAD_TIP =
   "ICからスキー場までは山道です。雪や凍結で時間が延びるので、スタッドレスタイヤかチェーンは必ず用意してください。チェーン規制の区間では、スタッドレスでもチェーンが必要になることがあります。";
+
+const TOKYO = {
+  origin: "tokyo",
+  originLabel: "東京",
+  stationId: "tokyo",
+  stationName: "東京駅",
+  alsoFrom: [],
+} satisfies Partial<FromRoute>;
+const KANAGAWA = {
+  origin: "kanagawa",
+  originLabel: "神奈川",
+  stationId: "yokohama",
+  stationName: "横浜駅",
+  alsoFrom: [],
+} satisfies Partial<FromRoute>;
+const CHIBA = {
+  origin: "chiba",
+  originLabel: "千葉",
+  stationId: "chiba",
+  stationName: "千葉駅",
+  alsoFrom: [],
+} satisfies Partial<FromRoute>;
 
 export const FROM_ROUTES: FromRoute[] = [
   {
@@ -54,12 +84,7 @@ export const FROM_ROUTES: FromRoute[] = [
     prefecture: "群馬",
     bands: [150, 165],
     highway: "関越道",
-    tips: [
-      SAITAMA_START_TIP,
-      "ほとんどのスキー場は関越道の沼田IC・水上IC・渋川伊香保ICで降ります。土日の朝は関越道の下りが、夕方は上りが混みやすく、帰りは1〜2時間多くかかることもあります。",
-      SNOW_ROAD_TIP,
-      "嬬恋・万座・草津は、関越道と上信越道のどちらからも行けます。ICを降りてからの一般道が長いので、ほかのエリアより時間に余裕をみてください。",
-    ],
+    tips: [SAITAMA_START_TIP, TRAFFIC_TIP, SNOW_ROAD_TIP, AGATSUMA_TIP],
     train:
       "大宮駅からは上越新幹線で上毛高原駅へ行けます。駅からバスで行けるスキー場もあります。",
   },
@@ -72,8 +97,8 @@ export const FROM_ROUTES: FromRoute[] = [
     highway: "関越道",
     tips: [
       SAITAMA_START_TIP,
-      "湯沢・南魚沼のスキー場は、関越道の湯沢IC・塩沢石打IC・六日町ICで降ります。ICから近い所が多く、新潟の中では日帰りしやすいエリアです。",
-      "関越トンネルを抜けると雪の量が大きく変わります。群馬側が晴れていても新潟側は雪のことがあり、トンネルの前後でチェーン規制が出ることもあります。",
+      YUZAWA_TIP,
+      KANETSU_TUNNEL_TIP,
       "妙高のスキー場は、関越道から藤岡JCTで上信越道に入り、妙高高原ICで降ります。大宮駅から3時間45分ほどかかるので、泊まりで行く人が多いエリアです。",
       SNOW_ROAD_TIP,
     ],
@@ -96,6 +121,116 @@ export const FROM_ROUTES: FromRoute[] = [
       SNOW_ROAD_TIP,
     ],
     train: "大宮駅からは北陸新幹線で軽井沢駅・佐久平駅・長野駅へ行けます。",
+  },
+  {
+    ...TOKYO,
+    dest: "gunma",
+    prefecture: "群馬",
+    bands: [180, 195],
+    highway: "関越道",
+    tips: [
+      "並び順は東京駅からの時間です。関越道の入口に近い所から出るほど短くなります。",
+      TRAFFIC_TIP,
+      AGATSUMA_TIP,
+      SNOW_ROAD_TIP,
+    ],
+    train:
+      "東京駅からは上越新幹線で上毛高原駅へ行けます。駅からバスで行けるスキー場もあります。",
+  },
+  {
+    ...TOKYO,
+    dest: "niigata",
+    prefecture: "新潟",
+    bands: [185, 210],
+    highway: "関越道",
+    tips: [
+      "並び順は東京駅からの時間です。関越道の入口に近い所から出るほど短くなります。",
+      YUZAWA_TIP,
+      KANETSU_TUNNEL_TIP,
+      "妙高のスキー場は、関越道から藤岡JCTで上信越道に入り、妙高高原ICで降ります。東京駅から4時間ほどかかるので、日帰りなら湯沢・南魚沼のほうが向いています。",
+      SNOW_ROAD_TIP,
+    ],
+    train:
+      "東京駅からは上越新幹線で越後湯沢駅へ行けます。駅から無料のシャトルバスが出ているスキー場もあります。",
+  },
+  {
+    ...TOKYO,
+    dest: "nagano",
+    prefecture: "長野",
+    maxMinutes: 215,
+    bands: [180, 195],
+    highway: "中央道か上信越道",
+    tips: [
+      "並び順は東京駅からの時間です。長野は行き先で使う高速道路が分かれるので、家から乗りやすいほうで選ぶと時間を短くできます。",
+      "富士見・白樺湖・蓼科・車山は中央道で、諏訪南ICか諏訪ICで降ります。白樺湖や車山はICから峠道が続くので、余裕をみてください。",
+      "軽井沢・佐久・湯の丸・菅平は、関越道から藤岡JCTで上信越道に入ります。",
+      "白馬・野沢温泉・志賀高原など、東京駅から3時間35分を超えるスキー場はこのページに載せていません。長野のスキー場一覧から探してください。",
+      SNOW_ROAD_TIP,
+    ],
+    train: "東京駅からは北陸新幹線で軽井沢駅・佐久平駅・長野駅へ行けます。",
+  },
+  {
+    ...KANAGAWA,
+    dest: "gunma",
+    prefecture: "群馬",
+    bands: [195, 210],
+    highway: "関越道",
+    tips: [
+      "並び順は横浜駅からの時間です。東京駅から出る場合より、20分ほど長くみています。各スキー場のページからGoogleマップを開くと、家からの道のりを確かめられます。",
+      TRAFFIC_TIP,
+      AGATSUMA_TIP,
+      SNOW_ROAD_TIP,
+    ],
+    train:
+      "横浜駅からは、東京駅で上越新幹線に乗り換えて上毛高原駅へ行けます。駅からバスで行けるスキー場もあります。",
+  },
+  {
+    ...KANAGAWA,
+    dest: "nagano",
+    prefecture: "長野",
+    maxMinutes: 235,
+    bands: [190, 205],
+    highway: "中央道か上信越道",
+    tips: [
+      "並び順は横浜駅からの時間です。長野は行き先で使う高速道路が分かれるので、家から乗りやすいほうで選ぶと時間を短くできます。",
+      "富士見・白樺湖・蓼科・車山は中央道で、諏訪南ICか諏訪ICで降ります。横浜駅からいちばん近いのは、中央道で行く富士見や野辺山のあたりです。",
+      "軽井沢・佐久・湯の丸・菅平は、関越道から藤岡JCTで上信越道に入ります。",
+      "白馬・野沢温泉・志賀高原など、横浜駅から3時間55分を超えるスキー場はこのページに載せていません。長野のスキー場一覧から探してください。",
+      SNOW_ROAD_TIP,
+    ],
+    train:
+      "横浜駅からは、東京駅で北陸新幹線に乗り換えて軽井沢駅・佐久平駅・長野駅へ行けます。",
+  },
+  {
+    ...CHIBA,
+    dest: "gunma",
+    prefecture: "群馬",
+    bands: [210, 220],
+    highway: "関越道",
+    tips: [
+      "並び順は千葉駅からの時間です。東京駅から出る場合より、30分ほど長くみています。",
+      TRAFFIC_TIP,
+      AGATSUMA_TIP,
+      SNOW_ROAD_TIP,
+    ],
+    train:
+      "千葉駅からは、東京駅で上越新幹線に乗り換えて上毛高原駅へ行けます。駅からバスで行けるスキー場もあります。",
+  },
+  {
+    ...CHIBA,
+    dest: "niigata",
+    prefecture: "新潟",
+    bands: [220, 240],
+    highway: "関越道",
+    tips: [
+      "並び順は千葉駅からの時間です。東京駅から出る場合より、30分ほど長くみています。",
+      YUZAWA_TIP,
+      KANETSU_TUNNEL_TIP,
+      "妙高のスキー場は、関越道から藤岡JCTで上信越道に入り、妙高高原ICで降ります。千葉駅から4時間30分ほどかかるので、泊まりで考えるのがおすすめです。",
+      SNOW_ROAD_TIP,
+    ],
+    train:
+      "千葉駅からは、東京駅で上越新幹線に乗り換えて越後湯沢駅へ行けます。駅から無料のシャトルバスが出ているスキー場もあります。",
   },
 ];
 
