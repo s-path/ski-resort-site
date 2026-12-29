@@ -811,7 +811,7 @@ export const SHUTTLES: Shuttle[] = [
   {
     resortId: "kurumayama",
     kind: "direct",
-    from: "上野（上野公園入口）",
+    from: "上野（上野公園前交番の前）",
     fare: "片道 大人4,400円・小学生以下2,200円（往復割引あり）",
     schedule: "2026/12/19〜2027/3/28の金土日祝と年末年始",
     duration: "約3時間50分",
@@ -822,7 +822,7 @@ export const SHUTTLES: Shuttle[] = [
       "車山高原SKYPARK 公式サイト（上野からの直行バス）",
       "https://winter.kurumayama-skypark.com/access-ueno/",
     ),
-    checkedAt: CHECKED,
+    checkedAt: "2026-12-29",
   },
   {
     resortId: "fujiten",
