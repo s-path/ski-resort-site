@@ -31,7 +31,7 @@ export function ResortCard({
   const train = fastestTrainRoute(r.id);
   return (
     <div
-      className={`lift group relative flex min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-xl border border-line bg-white px-5 pb-5 pt-10 sm:px-6 sm:pb-6 ${narrow ? "min-[1281px]:max-[1400px]:px-5" : ""}`}
+      className={`lift group relative flex min-w-0 flex-1 flex-col gap-4 overflow-hidden rounded-xl border border-line bg-white px-5 pb-5 pt-10 sm:px-6 sm:pb-6 ${narrow ? "min-[80.0625rem]:max-[87.5rem]:px-5" : ""}`}
     >
       <span
         className="absolute right-0 top-0 inline-flex h-7 items-center px-4 text-xs font-bold tracking-[0.08em]"
@@ -71,7 +71,7 @@ export function ResortCard({
           compact
             ? "grid-cols-2 gap-x-4 gap-y-3"
             : "grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 sm:gap-4"
-        } ${narrow ? "min-[1281px]:max-[1400px]:gap-x-2" : ""}`}
+        } ${narrow ? "min-[80.0625rem]:max-[87.5rem]:gap-x-2" : ""}`}
       >
         {cardStats(r)
           .filter((s) => !s.value.startsWith(NO_VALUE))
@@ -79,7 +79,7 @@ export function ResortCard({
             <div key={s.label} className="flex flex-col gap-1">
               <dt className="text-xs text-sub">{s.label}</dt>
               <dd
-                className={`font-bold tabular-nums ${compact ? "text-base" : "text-base sm:text-lg"} ${narrow ? "min-[1281px]:max-[1400px]:text-sm" : ""}`}
+                className={`font-bold tabular-nums ${compact ? "text-base" : "text-base sm:text-lg"} ${narrow ? "min-[80.0625rem]:max-[87.5rem]:text-sm" : ""}`}
               >
                 {s.value}
               </dd>

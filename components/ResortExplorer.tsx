@@ -66,7 +66,7 @@ export function ResortExplorer({
       <section
         ref={results}
         aria-label="検索結果"
-        className="mt-2 flex min-w-0 scroll-mt-4 flex-col gap-4 sm:mt-1 min-[920px]:mt-0 min-[1400px]:col-start-2 min-[1400px]:mx-auto min-[1400px]:w-full min-[1400px]:max-w-[1200px] min-[1400px]:px-6 min-[1400px]:pb-[88px]"
+        className="mt-2 flex min-w-0 scroll-mt-4 flex-col gap-4 sm:mt-1 min-[57.5rem]:mt-0 min-[87.5rem]:col-start-2 min-[87.5rem]:mx-auto min-[87.5rem]:w-full min-[87.5rem]:max-w-[1200px] min-[87.5rem]:px-6 min-[87.5rem]:pb-[88px]"
       >
         <ScopeChips f={f} total={resorts.length} />
 
@@ -107,7 +107,7 @@ export function ResortExplorer({
         <div
           className={`grid gap-4 ${
             grid
-              ? "grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] min-[1281px]:grid-cols-3"
+              ? "grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] min-[80.0625rem]:grid-cols-3"
               : "grid-cols-1"
           }`}
         >

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { BottomNav } from "@/components/BottomNav";
 import { GUIDE_LINKS } from "@/components/GuidePage";
+import { OpenDaysBottom } from "@/components/OpenDaysBottom";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -69,6 +70,7 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-white pb-[calc(4.2rem+env(safe-area-inset-bottom)/2)] font-sans text-ink sm:pb-0">
         <SiteHeader guides={GUIDE_LINKS} />
         <main className="flex-1">{children}</main>
+        <OpenDaysBottom />
         <SiteFooter />
         <BottomNav />
         <SiteAnalytics gaId={gaId()} officialHosts={officialHosts()} />
