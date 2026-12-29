@@ -110,7 +110,8 @@ const BASE_STATUS = new WeakMap<Resort, ResortStatus>();
 
 /**
  * ある日の状態（今日以外の日を見るとき用。中身は status のゲッターと同じ判定）。
- * 先の日を見るときは、まだ確かめようがないので「予定日を過ぎたのに未確認」の判定はしない
+ * 「予定日を過ぎたのに未確認」の所は、先の日も営業予定に数えない（確かめて updatedAt を直すまで「確認中」）。
+ * 予定日が今日より先の所は、まだ確かめようがないので、発表どおりに始まるものとして見る
  */
 export function statusOn(r: Resort, day: string): ResortStatus {
   const planned = BASE_STATUS.get(r) ?? r.status;
@@ -120,11 +121,8 @@ export function statusOn(r: Resort, day: string): ResortStatus {
       r.openingDate !== undefined &&
       r.openingDate <= day);
   if (!opened) return planned;
-  if (
-    planned === "planned" &&
-    day <= todayInTokyo() &&
-    unconfirmedOpening(r, day)
-  )
+  const today = todayInTokyo();
+  if (planned === "planned" && unconfirmedOpening(r, day < today ? day : today))
     return "unknown";
   return activeClosure(r.id, day) ? "paused" : "open";
 }

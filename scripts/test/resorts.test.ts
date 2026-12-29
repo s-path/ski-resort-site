@@ -3,7 +3,7 @@
  *   使い方: pnpm test
  */
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { mock, test } from "node:test";
 import {
   checking,
   OPENING_CHECKING,
@@ -16,7 +16,9 @@ import {
   isPostponed,
   openingSortKey,
   openingSummary,
+  openThisWeekend,
   statusLabel,
+  statusOn,
   unconfirmedOpening,
 } from "../../lib/resorts";
 
@@ -45,6 +47,37 @@ test("オープン予定日を過ぎても、その日以降に確かめてい�
   assert.equal(unconfirmedOpening(r, "2026-12-17"), false);
   // 7日を過ぎたら、以前に確かめたものとして扱う
   assert.equal(unconfirmedOpening(r, "2026-12-26"), false);
+});
+
+test("予定日を過ぎて未確認の所は、明日や週末の営業予定にも入れない", () => {
+  // 2026-12-29（火）の昼（日本時間）。週末は 1/2・1/3
+  mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-12-29T03:00Z") });
+  try {
+    const today = "2026-12-29";
+    const unchecked = resort({
+      id: "unchecked",
+      openingDate: "2026-12-29",
+      updatedAt: "2026-12-28",
+    });
+    const checked = { ...unchecked, id: "checked", updatedAt: "2026-12-29" };
+    // これから開く所は、まだ確かめようがないので発表どおりに数える
+    const upcoming = resort({
+      id: "upcoming",
+      openingDate: "2026-12-31",
+      updatedAt: "2026-12-28",
+    });
+    assert.equal(statusOn(unchecked, today), "unknown");
+    assert.equal(statusOn(unchecked, "2026-12-30"), "unknown");
+    assert.equal(statusOn(checked, "2026-12-30"), "open");
+    assert.equal(statusOn(upcoming, "2026-12-30"), "planned");
+    assert.equal(statusOn(upcoming, "2026-12-31"), "open");
+    assert.deepEqual(
+      openThisWeekend([unchecked, checked, upcoming], today).map((r) => r.id),
+      ["checked", "upcoming"],
+    );
+  } finally {
+    mock.timers.reset();
+  }
 });
 
 test("延期の判定と表示", () => {
