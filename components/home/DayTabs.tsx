@@ -77,7 +77,7 @@ export function DayTabs({
               >
                 {t.label}
                 <span
-                  className={`text-[11px] font-semibold tabular-nums ${on ? "text-white/85" : "text-sub"}`}
+                  className={`text-[11px] font-semibold tabular-nums ${on ? "text-white" : "text-sub"}`}
                 >
                   {t.count}
                 </span>
