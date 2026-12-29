@@ -66,7 +66,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
       { label: "コース数", value: "16" },
       { label: "リフト数", value: "7" },
     ],
-    tags: ["キッズパーク"],
+    tags: ["キッズパーク", "スノーパーク"],
   }),
   more({
     id: "mt-t",
