@@ -225,7 +225,7 @@ export function GelandeSnowSection({ snow }: { snow?: GelandeSnow }) {
           ? `公式の発表：${shortDateTime(snow.observedAt)}。`
           : ""}
         {shortDateTime(snow.checkedAt)}
-        に公式の発表を確認した値です（毎朝更新。{SNOW_MAX_AGE_DAYS}
+        に公式の発表を確認した値です（{SNOW_MAX_AGE_DAYS}
         日たっても更新がなければ表示しません）。出かける前に公式サイトで最新の情報を確認してください。出典：
         <a
           href={snow.source.url}

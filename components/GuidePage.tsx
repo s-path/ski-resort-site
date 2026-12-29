@@ -426,9 +426,12 @@ export function ResortList({
  */
 export function ResortPager({
   items,
+  note,
   perPage = 4,
 }: {
   items: Resort[];
+  /** スキー場の名前の下に出す補足 */
+  note?: (r: Resort) => ReactNode;
   perPage?: number;
 }) {
   const first = items.slice(0, perPage);
@@ -436,7 +439,7 @@ export function ResortPager({
   return (
     <>
       <div className="flex flex-col gap-2 sm:hidden">
-        <ResortList items={first} compact />
+        <ResortList items={first} note={note} compact />
         {rest.length > 0 && (
           <details className="group flex flex-col gap-2">
             <summary className="chip flex min-h-11 cursor-pointer list-none items-center justify-center rounded-full border border-line bg-white px-4 text-[13px] font-semibold text-navy-700 [&::-webkit-details-marker]:hidden">
@@ -446,13 +449,13 @@ export function ResortPager({
               <span className="hidden group-open:inline">閉じる</span>
             </summary>
             <div className="mt-2">
-              <ResortList items={rest} compact />
+              <ResortList items={rest} note={note} compact />
             </div>
           </details>
         )}
       </div>
       <div className="hidden sm:block">
-        <ResortList items={items} />
+        <ResortList items={items} note={note} />
       </div>
     </>
   );

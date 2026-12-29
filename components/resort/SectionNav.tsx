@@ -9,6 +9,7 @@ const ITEMS: { label: string; ids: string[] }[] = [
   { label: "ゲレンデ", ids: ["specs-heading"] },
   { label: "コース", ids: ["course-heading"] },
   { label: "パーク", ids: ["park-heading"] },
+  { label: "ナイター", ids: ["night-heading"] },
   { label: "リフト券", ids: ["ticket-heading"] },
   { label: "レンタル", ids: ["rental-heading"] },
   { label: "スクール", ids: ["school-heading"] },
