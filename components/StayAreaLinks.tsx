@@ -154,11 +154,12 @@ export function StayAreaStrip({
       <ul className="no-scrollbar -mx-4 -my-1 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:my-0 sm:grid sm:grid-cols-3 sm:px-0 sm:py-0">
         {areas.map(({ area, resorts: rs, open }) => (
           <li key={area.url} className="shrink-0 sm:min-w-0">
+            {/* relative：sr-only の文字を段の中に収める（外すと、スマホでページ全体が横に動く） */}
             <a
               href={stayLink(area)}
               target="_blank"
               rel="sponsored noopener noreferrer"
-              className="flex h-full min-h-11 items-center justify-between gap-3 rounded-lg border border-line bg-white px-3.5 py-2 hover:border-navy-700"
+              className="relative flex h-full min-h-11 items-center justify-between gap-3 rounded-lg border border-line bg-white px-3.5 py-2 hover:border-navy-700"
             >
               <span className="flex min-w-0 flex-col">
                 <span className="whitespace-nowrap text-[13px] font-semibold text-navy-950 sm:whitespace-normal">
