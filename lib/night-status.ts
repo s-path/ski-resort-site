@@ -1,4 +1,4 @@
-import { type NightInfo, nightsByClosing } from "./night";
+import { type NightInfo, nightOf, nightsByClosing } from "./night";
 import {
   formatShortDate,
   getResort,
@@ -39,6 +39,12 @@ function stateOf(
     return { state: "soon", label: `${formatShortDate(n.start)}から` };
   if (r.status === "open") return { state: "now", label: "営業期間中" };
   return waiting("スキー場のオープンを確認中");
+}
+
+/** そのスキー場のナイター（スキー場のページ用）。データがなければ undefined */
+export function nightRowFor(r: Resort, today: string): NightRow | undefined {
+  const n = nightOf(r.id);
+  return n && { n, r, ...stateOf(n, r, today) };
 }
 
 /** ナイターのあるスキー場を状態で分ける。営業中・確認中は閉まるのが遅い順、これからは始まる日の順 */

@@ -1,3 +1,5 @@
+import { lastCheckedAt } from "@/lib/last-check";
+import { openCoursesAsOf, openCoursesFor } from "@/lib/open-courses";
 import { AREA_GROUPS, openingSummary, resorts } from "@/lib/resorts";
 import {
   SITE_DESCRIPTION,
@@ -15,7 +17,7 @@ const PAGES: [string, string, string][] = [
   [
     "/open-status",
     "いまのオープン状況",
-    "営業中・今週オープン・延期のスキー場を県ごとに（毎朝公式サイトで確認）",
+    "営業中・今週オープン・延期のスキー場を県ごとに（公式サイトで確認。確認日つき）",
   ],
   ["/opening", "オープン日一覧", "2026-27シーズンのオープン予定日"],
   [
@@ -55,7 +57,7 @@ export function GET() {
     "",
     `## スキー場ごとの営業状況（${today} 時点）`,
     "",
-    "各行：スキー場名（県・エリア）: 営業状況 / 大人1日券 / 最後に公式で確認した日 / 公式サイト",
+    "各行：スキー場名（県・エリア）: 営業状況 / 滑れるコースの本数（公式の発表があるとき） / 大人1日券 / 最後に公式で確認した日 / 公式サイト",
   ];
   for (const g of AREA_GROUPS) {
     const list = resorts.filter((r) => r.prefecture === g.label);
@@ -66,10 +68,13 @@ export function GET() {
       const price = t
         ? `大人1日券 ${t.adultMin.toLocaleString("ja-JP")}円${t.adultMax !== t.adultMin ? `〜${t.adultMax.toLocaleString("ja-JP")}円` : ""}${t.season === "current" ? "" : "（今季分は未確認）"}`
         : "大人1日券 確認中";
+      const c = openCoursesFor(r, today);
+      const checked = lastCheckedAt(r) ?? r.updatedAt;
       const parts = [
         openingSummary(r),
+        c && `滑れるコース ${c.open}/${c.total}本（${openCoursesAsOf(c)}）`,
         price,
-        r.updatedAt ? `${r.updatedAt} 確認` : null,
+        checked ? `${checked} 確認` : null,
         r.url ? `公式 ${r.url}` : "公式サイト未確認",
       ].filter(Boolean);
       lines.push(

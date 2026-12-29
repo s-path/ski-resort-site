@@ -13,7 +13,9 @@ import {
   openCoursesMissing,
   openCoursesRows,
   openCoursesSources,
+  openLiftsText,
   shigaTotal,
+  shortDateTime,
 } from "@/lib/open-courses";
 import { formatShortDate, resorts } from "@/lib/resorts";
 import { pageMetadata } from "@/lib/seo";
@@ -23,14 +25,6 @@ const BASE_TITLE = "滑れるコースが多いスキー場ランキング";
 
 // 日付が変わったら前の日の値の出し方が変わるので、1時間ごとに作り直す
 export const revalidate = 3600;
-
-/** "2026-12-28T07:00" → "12/28 7:00"、"2026-12-28" → "12/28" */
-function shortDateTime(iso: string) {
-  const [date, time] = iso.split("T");
-  if (!time) return formatShortDate(date);
-  const [h, min] = time.split(":");
-  return `${formatShortDate(date)} ${Number(h)}:${min}`;
-}
 
 const dayOf = (x: OpenCoursesRow) => x.courses.asOf.slice(0, 10);
 
@@ -60,12 +54,7 @@ function toItem(x: OpenCoursesRow, newest?: string): RankingItem {
   const { resort: r, courses: c } = x;
   const tokyo = driveFrom(r, "tokyo");
   const date = shortDateTime(c.asOf);
-  const lifts =
-    c.liftsOpen === undefined
-      ? undefined
-      : c.liftsTotal === undefined
-        ? `リフト${c.liftsOpen}基`
-        : `リフト${c.liftsOpen}/${c.liftsTotal}基`;
+  const lifts = openLiftsText(c);
   return {
     id: r.id,
     name: r.name,
@@ -85,7 +74,7 @@ function toItem(x: OpenCoursesRow, newest?: string): RankingItem {
     olderDay:
       dayOf(x) === newest ? undefined : formatShortDate(c.asOf.slice(0, 10)),
     details: [
-      lifts,
+      lifts && `リフト${lifts}`,
       tokyo && `東京駅から車で約${formatMinutes(tokyo.minutes)}`,
     ].filter((s): s is string => Boolean(s)),
     source: c.source,

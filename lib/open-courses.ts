@@ -8,7 +8,7 @@ import type {
   OpenCoursesSkipReason,
   OpenCoursesTotal,
 } from "./open-courses-types";
-import { type Resort, resorts } from "./resorts";
+import { formatShortDate, type Resort, resorts } from "./resorts";
 
 /** 何日前の値まで出すか。1＝当日と前日だけ（朝の確認が済むまでは前日の値を日付つきで出す） */
 export const OPEN_COURSES_MAX_AGE_DAYS = 1;
@@ -80,6 +80,40 @@ export function isFresh(asOf: string, today: string): boolean {
   const oldest = new Date(`${today}T00:00:00Z`);
   oldest.setUTCDate(oldest.getUTCDate() - OPEN_COURSES_MAX_AGE_DAYS);
   return day <= today && day >= oldest.toISOString().slice(0, 10);
+}
+
+/** そのスキー場の、滑れるコースの本数（営業中で、当日か前日の値があるときだけ） */
+export function openCoursesFor(
+  r: Pick<Resort, "id" | "status">,
+  today: string,
+  list: OpenCourses[] = OPEN_COURSES,
+): OpenCourses | undefined {
+  if (r.status !== "open") return undefined;
+  const c = list.find((x) => x.resortId === r.id);
+  return c && isFresh(c.asOf, today) ? c : undefined;
+}
+
+/** "2026-12-28T07:00" → "12/28 7:00"、"2026-12-28" → "12/28" */
+export function shortDateTime(iso: string): string {
+  const [date, time] = iso.split("T");
+  if (!time) return formatShortDate(date);
+  const [h, min] = time.split(":");
+  return `${formatShortDate(date)} ${Number(h)}:${min}`;
+}
+
+/** いつの値か。公式の表に日付がないときは、確かめた日として書く */
+export function openCoursesAsOf(c: OpenCourses): string {
+  return c.undated
+    ? `${shortDateTime(c.asOf)}に確認（コース表に日付なし）`
+    : `${shortDateTime(c.asOf)}${c.asOf.includes("T") ? " " : ""}の公式発表`;
+}
+
+/** 動いているリフトの数（「11/16基」「3基」）。公式に数がなければ undefined */
+export function openLiftsText(c: OpenCourses): string | undefined {
+  if (c.liftsOpen === undefined) return undefined;
+  return c.liftsTotal === undefined
+    ? `${c.liftsOpen}基`
+    : `${c.liftsOpen}/${c.liftsTotal}基`;
 }
 
 export type OpenCoursesRow = { resort: Resort; courses: OpenCourses };
