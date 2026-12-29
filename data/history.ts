@@ -10,6 +10,17 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-29（朝の確認）
+  {
+    date: "2026-12-29",
+    resortId: "naspa",
+    text: "12/29（火）10:00のプレオープンを公式で確認（第4リフトとFコースのみ）",
+  },
+  {
+    date: "2026-12-29",
+    resortId: "listel",
+    text: "12/29（火）の営業開始を公式で確認（第一ペアリフトとロイヤルクリスティーコースのみ）",
+  },
   // 2026-12-28（夜の確認）
   {
     date: "2026-12-28",

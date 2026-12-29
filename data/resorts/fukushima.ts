@@ -109,9 +109,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 雪不足でオープンを延期。12/28（月）のオープンに向けて準備中（公式 listel-inawashiro.jp トップ。2026-12-22 夜に確認）
     // 12/28から12/29（火）に変わった（公式 https://www.listel-inawashiro.jp/ トップ。2026-12-27 14時すぎに確認）
     // 12/28 も「12月29日（火）を目標に準備」、リフトは運休中（公式 https://www.listel-inawashiro.jp/snow_season/ 12/28付。2026-12-28 夜に確認）
-    openingLabel: postponed("12/29のオープンに向けて準備中"),
+    // 12/29（火）オープン。「営業中」、第一ペアリフトA・Bが運行中、ロイヤルクリスティーコースが滑走可、積雪20cm（公式 https://www.listel-inawashiro.jp/snow_season/ 12/29付。2026-12-29 10時すぎに確認）
+    openingDate: "2026-12-29",
     // 12/19 オープン予定（公式 listel-inawashiro.jp/snow_season/。2026-12-12 確認）
-    updatedAt: "2026-12-28",
+    updatedAt: "2026-12-29",
     url: "https://www.listel-inawashiro.jp/",
   }),
   more({
