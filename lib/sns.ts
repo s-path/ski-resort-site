@@ -399,6 +399,7 @@ const SNS: Record<string, ResortSns> = {
     instagram: "https://www.instagram.com/tsugaike_kogen/",
     x: "https://x.com/gogotsugaike",
     youtube: "https://www.youtube.com/channel/UCoqB-h-vzcV__rp538kSmBQ",
+    tiktok: "https://www.tiktok.com/@tsugaike_kogen",
     facebook: "https://www.facebook.com/tsugaikeresort",
   },
   "x-jam": {
