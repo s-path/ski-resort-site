@@ -713,7 +713,7 @@ export const INITIAL_RESORTS: Resort[] = [
     stats: [
       SNOW,
       { label: "最長滑走", value: "2,500 m" },
-      { label: "営業", value: "12/15〜3/25" },
+      { label: "営業", value: "〜3/25" },
       { label: "長坂ICから", value: "約50分" },
     ],
     tags: ["キッズパーク"],

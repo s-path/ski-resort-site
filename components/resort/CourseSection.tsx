@@ -60,6 +60,7 @@ export function CourseSection({
   status,
   openToday = false,
   statusSource,
+  openCount,
 }: {
   data?: ResortCourses;
   /** 今日の滑走状況（今日確かめたものがあるときだけ渡す） */
@@ -68,6 +69,8 @@ export function CourseSection({
   openToday?: boolean;
   /** 滑走状況を確かめている公式ページ（未確認の案内のリンク先） */
   statusSource?: ResortCourseStatus["source"];
+  /** 滑れるコースの本数の文（「12/29 7:00 の公式発表では、全29本のうち20本」）。なければ「未確認」と案内する */
+  openCount?: string;
 }) {
   if (!data || data.courses.length === 0) return null;
   const { courses } = data;
@@ -217,7 +220,9 @@ export function CourseSection({
       )}
       {!status && openToday && (
         <p className="rounded-lg bg-mist px-3 py-2 text-xs leading-[1.7] text-sub">
-          今日のコースごとの滑走状況は、まだ公式で確認できていません（1日2回・朝と昼に確認しています）。
+          {openCount
+            ? `滑れるコースは、${openCount}です。どのコースが滑れるかは、この表には出していません。`
+            : "このサイトでは、今日滑れるコースを確かめられていません。"}
           {statusSource ? (
             <>
               最新の状況は
@@ -266,7 +271,7 @@ export function CourseSection({
             {status.source.label}
             <span className="sr-only">（新しいタブで開く）</span>
           </a>
-          ）です。1日2回（朝・昼）確認しています。最新の状況は公式で確かめてください。
+          ）です。最新の状況は公式で確かめてください。
         </p>
       )}
       <p className="text-xs leading-[1.7] text-sub">

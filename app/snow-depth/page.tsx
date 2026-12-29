@@ -16,7 +16,7 @@ import { formatJaDate, todayInTokyo } from "@/lib/site";
 
 const title = "積雪が多いスキー場ランキング【2026-27】公式発表のゲレンデ積雪";
 const description =
-  "関東から行けるスキー場を、各スキー場の公式サイトが発表しているゲレンデの積雪が多い順に並べました。山頂・山麓の積雪、発表の時刻、東京駅から車で行く時間の目安も比べられます。積雪は毎朝公式で確かめ、3日より古い値は出しません。";
+  "関東から行けるスキー場を、各スキー場の公式サイトが発表しているゲレンデの積雪が多い順に並べました。山頂・山麓の積雪、発表の時刻、東京駅から車で行く時間の目安も比べられます。積雪は公式で確かめた値だけで、3日より古い値は出しません。";
 
 export const metadata: Metadata = pageMetadata(
   "/snow-depth",
@@ -205,7 +205,7 @@ export default function SnowDepthPage() {
 
       <Panel icon="snow" title="載っていないスキー場があるのは">
         <p className="text-sm leading-[1.8] text-[#4B5563]">
-          このページには、各スキー場の公式サイト・公式SNSなどで毎朝確かめた積雪だけを載せています。確かめてから
+          このページには、各スキー場の公式サイト・公式SNSなどで確かめた積雪だけを載せています。確かめてから
           {SNOW_MAX_AGE_DAYS}
           日を過ぎた値や、天気予報・お天気サイトの値は出しません。そのため、営業中でも積雪を発表していないスキー場や、まだ確かめていないスキー場は載っていません。営業中のスキー場の一覧は
           <Link href="/open-status" className="tlink font-semibold">

@@ -2,7 +2,12 @@ import { hoursText, liftHoursFor } from "./lift-hours";
 import { parkingFor } from "./parking";
 import type { Resort } from "./resorts";
 import { monthDay, seasonEndFor } from "./season-end";
-import { openingAnswer, openingQuestion } from "./seo";
+import {
+  openingAnswer,
+  openingQuestion,
+  todayAnswer,
+  todayQuestion,
+} from "./seo";
 import { activeDeals, adultPriceLabel, type TicketInfo } from "./tickets";
 import { fastestTrainRoute, formatTrainMinutes } from "./trains";
 
@@ -19,6 +24,9 @@ export function resortFaqs(
 ): Faq[] {
   if (r.status === "closed") return [];
   const list: Faq[] = [{ q: openingQuestion(r), a: openingAnswer(r) }];
+  // 営業中は「今日滑れる？」を先頭にする
+  if (r.status === "open")
+    list.unshift({ q: todayQuestion(r), a: todayAnswer(r, today) });
 
   const end = seasonEndFor(r.id);
   if (end) {

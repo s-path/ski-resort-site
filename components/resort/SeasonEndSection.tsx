@@ -9,12 +9,16 @@ import { card } from "./styles";
 export function SeasonEndSection({
   season: s,
   startPostponed = false,
+  openedOn,
 }: {
   season?: SeasonEnd;
+  /** 営業を始めた日（営業中・一時休業中のとき）。当初の予定日ではなく、この日を期間の先頭に出す */
+  openedOn?: string;
   /** 営業開始が延期中か。延期中は、過ぎた開始予定日を期間の先頭に出さない */
   startPostponed?: boolean;
 }) {
   if (!s) return null;
+  const start = openedOn ?? (startPostponed ? undefined : s.startDate);
   return (
     <section className="flex flex-col gap-4" aria-labelledby="season-heading">
       <IconHeading icon="calendar" id="season-heading" className="scroll-mt-24">
@@ -22,12 +26,17 @@ export function SeasonEndSection({
       </IconHeading>
       <div className={`${card} flex flex-col gap-2 p-4 sm:p-5`}>
         <p className="text-[15px] font-bold text-navy-950">
-          {s.startDate && !startPostponed && `${monthDay(s.startDate)}〜`}
+          {start && `${monthDay(start)}〜`}
           {endText(s)}
         </p>
         {s.startDate && startPostponed && (
           <p className="text-xs leading-relaxed text-sub">
             当初は{monthDay(s.startDate)}に始まる予定でしたが、延期しています
+          </p>
+        )}
+        {openedOn && s.startDate && s.startDate < openedOn && (
+          <p className="text-xs leading-relaxed text-sub">
+            当初の予定は{monthDay(s.startDate)}から
           </p>
         )}
         {s.area && <p className="text-xs text-sub">{s.area}の営業期間</p>}

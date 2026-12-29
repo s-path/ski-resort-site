@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { AdSlot } from "@/components/AdSlot";
 import { GuidePage, ResortPager } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
@@ -9,7 +10,9 @@ import { OpenStayAreas } from "@/components/OpenStayAreas";
 import { ShortVideoCard } from "@/components/ShortVideoCard";
 import { isLowPriority } from "@/data/resorts";
 import { byOpening } from "@/lib/guides";
+import { openCoursesFor } from "@/lib/open-courses";
 import {
+  formatShortDate,
   isPostponed,
   openThisWeekend,
   type Resort,
@@ -79,6 +82,7 @@ function Section({
   note,
   items,
   empty,
+  itemNote,
 }: {
   id: string;
   icon: IconName;
@@ -86,6 +90,8 @@ function Section({
   note: string;
   items: Resort[];
   empty: string;
+  /** スキー場の名前の下に出す補足 */
+  itemNote?: (r: Resort) => ReactNode;
 }) {
   return (
     <section id={id} className="flex scroll-mt-4 flex-col gap-3">
@@ -96,13 +102,28 @@ function Section({
         <p className="text-[13px] text-sub">{note}</p>
       </div>
       {items.length > 0 ? (
-        <ResortPager items={items} />
+        <ResortPager items={items} note={itemNote} />
       ) : (
         <p className="rounded-xl border border-line bg-mist px-4 py-5 text-sm text-sub">
           {empty}
         </p>
       )}
     </section>
+  );
+}
+
+/** 「滑れるコース 20本（全29本・12/29の発表）」。新しい本数がなければ何も出さない */
+function openCoursesNote(r: Resort): ReactNode {
+  const c = openCoursesFor(r, todayInTokyo());
+  if (!c) return null;
+  return (
+    <>
+      滑れるコース <b className="tabular-nums text-navy-700">{c.open}本</b>
+      <span className="text-xs text-sub">
+        （全{c.total}本・{formatShortDate(c.asOf.slice(0, 10))}
+        {c.undated ? "に確認" : "の発表"}）
+      </span>
+    </>
   );
 }
 
@@ -222,6 +243,7 @@ export default function OpenStatusPage() {
         note="オープンが早かった順（山梨・静岡・埼玉は最後）。営業中でも、滑れるコースが一部だけのことがあります"
         items={open}
         empty="いま営業中のスキー場はありません。"
+        itemNote={openCoursesNote}
       />
       <p className="text-sm leading-[1.8] text-[#4B5563]">
         滑れるコースの本数で選ぶなら
