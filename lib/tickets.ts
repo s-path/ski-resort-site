@@ -930,12 +930,14 @@ export const tickets: Record<string, TicketInfo> = {
         adult: "7,400円",
         child: "4,700円",
       },
+      { label: "5時間券（当日限り）", adult: "6,900円" },
     ],
     deals: [],
     source: {
       label: "公式サイト",
       url: "https://hodaigi.jp/lift-price/",
     },
+    checkedAt: "2026-12-29",
   },
   iwappara: {
     season: "current",
