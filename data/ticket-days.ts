@@ -25,6 +25,23 @@ export const SHIGA_TICKET_DAYS: TicketDays[] = [
 
 const NEW_YEAR = { from: "2026-12-26", until: "2027-01-03" };
 
+/** 白馬乗鞍温泉・白馬コルチナの共通券（2026-12-29に公式サイトで確認） */
+const HAKUBA_NORTH: TicketDays[] = [
+  { until: "2026-12-18", weekday: 5500 },
+  { until: "2027-03-14", weekday: 6500 },
+  { weekday: 5500 },
+];
+
+/** 白樺高原国際・しらかば2in1の共通券（2026-12-29に公式サイトで確認） */
+const SHIRAKABA: TicketDays[] = [
+  {
+    until: "2027-03-28",
+    weekday: 5760,
+    holiday: 6400,
+    holidayPeriod: { from: "2026-12-29", until: "2027-01-03" },
+  },
+];
+
 export const TICKET_DAYS: Record<string, TicketDays[]> = {
   "karuizawa-prince": [{ until: "2027-03-22", weekday: 10000 }],
   yeti: [{ weekday: 4300, holiday: 5300 }],
@@ -136,4 +153,27 @@ export const TICKET_DAYS: Record<string, TicketDays[]> = {
     { from: "2026-12-27", until: "2026-12-27", weekday: 2500 },
     { weekday: 5600, holiday: 5900 },
   ],
+  "mt-t": [
+    { until: "2027-01-08", weekday: 9000 },
+    { until: "2027-02-28", weekday: 14000 },
+    { until: "2027-03-09", weekday: 9000 },
+    { weekday: 6000 },
+  ],
+  // 年末年始の日付は公式にないので入れない
+  "oze-tokura": [{ weekday: 4700, holiday: 5400 }],
+  "charmant-hiuchi": [{ until: "2027-03-31", weekday: 5000 }],
+  "norikura-hakuba": HAKUBA_NORTH,
+  cortina: HAKUBA_NORTH,
+  jigatake: [{ weekday: 4900, holiday: 5500 }],
+  takamine: [{ until: "2027-03-28", weekday: 5500 }],
+  yachiho: [
+    {
+      until: "2027-03-22",
+      weekday: 4300,
+      holiday: 4800,
+      holidayPeriod: { from: "2026-12-29", until: "2027-01-03" },
+    },
+  ],
+  "shirakaba-kokusai": SHIRAKABA,
+  "shirakaba-2in1": SHIRAKABA,
 };

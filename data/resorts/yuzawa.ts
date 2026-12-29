@@ -162,7 +162,7 @@ export const MORE_YUZAWA: Resort[] = [
     openingDate: "2026-11-28",
     url: "https://www.okutadami.co.jp/",
     // オープン日は公式サイトで確認（2026-12-09）
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-28",
     tags: ["春スキー"],
   }),
 ];

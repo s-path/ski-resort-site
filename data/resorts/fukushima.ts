@@ -35,7 +35,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "open",
     // 12/7 からゴンドラ・第2クワッド沿いのコースで一部営業中（公式 grandecoresort.co.jp/snow/。2026-12-12 確認）
     openingDate: "2026-12-07",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-29",
     stats: [
       { label: "最長滑走", value: "4.5 km" },
       { label: "標高差", value: "580 m" },
@@ -148,7 +148,7 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 12/24（木）にオープン（営業開始は9時予定）（公式 https://www.adatara-resort.com/ski/ 2026-12-23更新「スキー場オープンのお知らせ」。2026-12-23 夕方に確認）
     openingDate: "2026-12-24",
     // 2026-12-24 朝、公式で営業開始を確認（ブルーラインとペガサスの一部。https://www.adatara-resort.com/ski/ ）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-28",
     stats: [
       { label: "コース数", value: "5" },
       { label: "リフト数", value: "3" },

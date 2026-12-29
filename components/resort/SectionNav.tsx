@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 /** 目次に出す項目。ids は見出しの id で、ページにある最初のものへ飛ぶ（なければ項目ごと出さない） */
 const ITEMS: { label: string; ids: string[] }[] = [
   { label: "営業", ids: ["status-heading"] },
+  { label: "天気", ids: ["forecast-heading"] },
   { label: "積雪", ids: ["gelande-snow-heading", "snow-near-heading"] },
   { label: "ゲレンデ", ids: ["specs-heading"] },
   { label: "コース", ids: ["course-heading"] },
