@@ -25,7 +25,7 @@ export function FilterPanel({ f }: { f: ResortFilters }) {
   return (
     <aside
       aria-label="絞り込み"
-      className="reveal thin-scroll flex w-full flex-col gap-6 rounded-xl border border-line p-5 md:max-w-[300px] md:p-6 min-[920px]:sticky min-[920px]:top-[85px] min-[920px]:max-h-[calc(100dvh-101px)] min-[920px]:self-start min-[920px]:overflow-y-auto min-[1400px]:top-[69px] min-[1400px]:col-start-1 min-[1400px]:row-span-2 min-[1400px]:row-start-1 min-[1400px]:h-[calc(100dvh-69px)] min-[1400px]:max-h-none min-[1400px]:rounded-none min-[1400px]:border-0 min-[1400px]:border-r"
+      className="reveal thin-scroll flex w-full flex-col gap-6 rounded-xl border border-line p-5 md:max-w-[300px] md:p-6 min-[57.5rem]:sticky min-[57.5rem]:top-[85px] min-[57.5rem]:max-h-[calc(100dvh-101px)] min-[57.5rem]:self-start min-[57.5rem]:overflow-y-auto min-[87.5rem]:top-[69px] min-[87.5rem]:col-start-1 min-[87.5rem]:row-span-2 min-[87.5rem]:row-start-1 min-[87.5rem]:h-[calc(100dvh-69px)] min-[87.5rem]:max-h-none min-[87.5rem]:rounded-none min-[87.5rem]:border-0 min-[87.5rem]:border-r"
       style={{ animationDelay: "0.1s" }}
     >
       <div className="flex items-center justify-between">
