@@ -104,6 +104,9 @@ const ALPICO = src(
 );
 const ALPICO_NOTE =
   "長野駅東口からアルピコ交通の特急バス（冬ダイヤ 2026/12/12〜2027/3/26）。予約制の便と予約なしの便がある";
+/** 長野駅からの便がすべて予約制の停留所（岩岳・栂池高原・白馬乗鞍・白馬コルチナ）用 */
+const ALPICO_RESERVED_NOTE =
+  "長野駅東口からアルピコ交通の特急バス（冬ダイヤ 2026/12/12〜2027/3/26）。すべて予約制の便";
 const ALPICO_SCHEDULE = "2026/12/12〜2027/3/26";
 
 const NAGADEN_SHIGA = src(
@@ -440,10 +443,11 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     kind: "特急バス",
     minutes: 75,
     time: "約1時間15分〜1時間35分",
-    note: `${ALPICO_NOTE}。「白馬岩岳マウンテンリゾート」バス停まで`,
+    reservation: "要予約",
+    note: `${ALPICO_RESERVED_NOTE}。「白馬岩岳マウンテンリゾート」バス停まで`,
     schedule: ALPICO_SCHEDULE,
     source: ALPICO,
-    checkedAt: "2026-12-15",
+    checkedAt: "2026-12-29",
   },
   {
     resortId: "tsugaike",
@@ -451,10 +455,11 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     kind: "特急バス",
     minutes: 85,
     time: "約1時間25分〜1時間35分",
-    note: `${ALPICO_NOTE}。「栂池高原」バス停まで`,
+    reservation: "要予約",
+    note: `${ALPICO_RESERVED_NOTE}。「栂池高原」バス停まで`,
     schedule: ALPICO_SCHEDULE,
     source: ALPICO,
-    checkedAt: "2026-12-15",
+    checkedAt: "2026-12-29",
   },
   {
     resortId: "norikura-hakuba",
@@ -462,10 +467,11 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     kind: "特急バス",
     minutes: 90,
     time: "約1時間30分",
-    note: `${ALPICO_NOTE}。「白馬乗鞍」バス停まで。この区間を走る便は1日1本`,
+    reservation: "要予約",
+    note: `${ALPICO_RESERVED_NOTE}。「白馬乗鞍」バス停まで。この区間を走る便は1日1本`,
     schedule: ALPICO_SCHEDULE,
     source: ALPICO,
-    checkedAt: "2026-12-15",
+    checkedAt: "2026-12-29",
   },
   {
     resortId: "cortina",
@@ -473,10 +479,11 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     kind: "特急バス",
     minutes: 110,
     time: "約1時間50分",
-    note: `${ALPICO_NOTE}。「白馬コルチナ」バス停まで。この区間を走る便は1日1本`,
+    reservation: "要予約",
+    note: `${ALPICO_RESERVED_NOTE}。「白馬コルチナ」バス停まで。この区間を走る便は1日1本`,
     schedule: ALPICO_SCHEDULE,
     source: ALPICO,
-    checkedAt: "2026-12-15",
+    checkedAt: "2026-12-29",
   },
   // ---- 志賀高原・赤倉温泉（長野駅から急行バス） ----
   {
