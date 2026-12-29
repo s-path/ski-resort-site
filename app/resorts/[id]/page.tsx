@@ -8,6 +8,7 @@ import { ResortMap } from "@/components/ResortMap";
 import { CourseSection } from "@/components/resort/CourseSection";
 import { DriveSection } from "@/components/resort/DriveSection";
 import { FaqSection } from "@/components/resort/FaqSection";
+import { ForecastSection } from "@/components/resort/ForecastSection";
 import { GroupSection } from "@/components/resort/GroupSection";
 import { HighlightsSection } from "@/components/resort/HighlightsSection";
 import { HistorySection } from "@/components/resort/HistorySection";
@@ -33,6 +34,7 @@ import { highlightsFor } from "@/data/resort-highlights";
 import { stayGuideFor } from "@/data/stay-guides";
 import { getSnowReport } from "@/lib/amedas";
 import { driveEstimates } from "@/lib/drive";
+import { getForecast } from "@/lib/forecast";
 import { liftHoursFor } from "@/lib/lift-hours";
 import { liveCamsFor } from "@/lib/livecams";
 import { nightRowFor } from "@/lib/night-status";
@@ -67,7 +69,7 @@ import { resortUpdatedAt } from "@/lib/updated";
 type Props = { params: Promise<{ id: string }> };
 
 // お得情報の締め切りを過ぎたら消えるよう、1日1回作り直す
-// 積雪（アメダス）を1時間ごとに取り直す
+// 積雪（アメダス）と天気予報を1時間ごとに取り直す
 export const revalidate = 3600;
 
 export function generateStaticParams() {
@@ -97,7 +99,11 @@ export default async function ResortPage({ params }: Props) {
   const r = getResort(id);
   if (!r) notFound();
   const tickets = getTickets(r.id);
-  const snow = await getSnowReport();
+  const [snow, forecast] = await Promise.all([
+    getSnowReport(),
+    // 長く休業しているスキー場には出さない
+    r.longClosed ? null : getForecast(r),
+  ]);
   const drive = driveEstimates(r);
   const openCourses = openCoursesFor(r, todayInTokyo());
 
@@ -133,6 +139,7 @@ export default async function ResortPage({ params }: Props) {
           <HistorySection resortId={r.id} />
           <AdSlot place="resortMid" client={adsenseClient()} />
           <LiveCamSection cams={liveCamsFor(r.id)} resortName={r.name} />
+          <ForecastSection forecast={forecast} today={todayInTokyo()} />
           <GelandeSnowSection snow={r.snow} />
           <SnowNearResort report={snow} areaKey={r.areaKey} />
           <SpecsSection resort={r} specs={resortSpecs(r)} drive={drive} />
