@@ -24,12 +24,16 @@ test("期間で料金が変わる", () => {
   assert.equal(adultPriceOn("happo", "2027-03-23"), 6400);
   assert.equal(adultPriceOn("shiga-yokoteyama", "2026-12-25"), 9500);
   assert.equal(adultPriceOn("shiga-yokoteyama", "2027-04-01"), 7500);
+  assert.equal(adultPriceOn("mt-t", "2027-01-08"), 9000);
+  assert.equal(adultPriceOn("mt-t", "2027-01-09"), 14000);
+  assert.equal(adultPriceOn("yachiho", "2026-12-30"), 4800); // 12/29〜1/3 は土日祝の料金
+  assert.equal(adultPriceOn("yachiho", "2027-01-04"), 4300);
   assert.equal(adultPriceOn("adatara", "2026-12-30"), 4500); // 年末年始は土日祝の料金
 });
 
 test("区別がない所はいつも同じ料金、データがなければ undefined", () => {
   assert.equal(adultPriceOn("norn", "2026-12-26"), 6300);
-  assert.equal(adultPriceOn("okutadami", "2026-12-26"), undefined);
+  assert.equal(adultPriceOn("muikamachi-hakkaisan", "2026-12-26"), undefined);
 });
 
 test("リフトの時間も選んだ日に合わせる", () => {
