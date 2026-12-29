@@ -2,6 +2,7 @@ import {
   Baby,
   Backpack,
   BadgePercent,
+  Bath,
   BedDouble,
   Bus,
   CableCar,
@@ -84,6 +85,7 @@ export const ICONS = {
   link: Link2,
   share: Share2,
   check: Check,
+  onsen: Bath,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

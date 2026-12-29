@@ -47,6 +47,7 @@ const GROUPS: { title: string; hrefs: string[] }[] = [
       "/gondola",
       "/advanced",
       "/park",
+      "/onsen",
     ],
   },
   {
