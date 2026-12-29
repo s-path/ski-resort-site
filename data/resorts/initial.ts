@@ -129,7 +129,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["スキーヤー専用", "ファミリー向け"],
     url: "https://www.katashinakogen.co.jp/",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-29",
   },
   {
     id: "kawaba",
@@ -225,7 +225,7 @@ export const INITIAL_RESORTS: Resort[] = [
     ],
     tags: ["ゴンドラ", "温泉", "キッズパーク"],
     url: "https://www.932-onsen.com/winter/",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-29",
   },
   {
     id: "manza",
@@ -361,6 +361,7 @@ export const INITIAL_RESORTS: Resort[] = [
   },
   {
     id: "happo",
+    updatedAt: "2026-12-29",
     name: "白馬八方尾根スキー場",
     prefecture: "長野",
     areaKey: "hakuba",
@@ -388,7 +389,7 @@ export const INITIAL_RESORTS: Resort[] = [
     openingDate: "2026-12-24",
     // 12/12予定から延期し12/19（土）（公式 sunmeadows.co.jp/winter/。2026-12-10 確認）
     // 12/24（木）にG2コースでオープン。フラワーリフトのみ運行（公式 https://www.sunmeadows.co.jp/winter/today/ 。2026-12-24 朝に確認）
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-29",
     stats: [
       SNOW,
       { label: "山頂標高", value: "1,900 m" },
@@ -583,6 +584,7 @@ export const INITIAL_RESORTS: Resort[] = [
   },
   {
     id: "tsugaike",
+    updatedAt: "2026-12-29",
     name: "つがいけマウンテンリゾート",
     prefecture: "長野",
     areaKey: "hakuba",
@@ -600,6 +602,7 @@ export const INITIAL_RESORTS: Resort[] = [
   ...SHIGA_RESORTS,
   {
     id: "ryuo",
+    updatedAt: "2026-12-29",
     name: "竜王スキーパーク",
     prefecture: "長野",
     areaKey: "shiga",
@@ -646,7 +649,7 @@ export const INITIAL_RESORTS: Resort[] = [
     // 2026-12-26 朝、公式で営業を確認。ゴンドラを運行、滑れるのは山頂エリアの2コース（公式 https://www.fujimipanorama.com/snow/ 12/26 8:18更新）
     openingDate: "2026-12-26",
     // 12/12予定からオープン延期で12/19（土）（公式 fujimipanorama.com/snow/ 2026-12-08 のお知らせ。2026-12-09 確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-29",
     stats: [
       SNOW,
       { label: "コース数", value: "7" },
@@ -668,7 +671,7 @@ export const INITIAL_RESORTS: Resort[] = [
     openingDate: "2026-12-23",
     // 12/12予定から積雪状況により延期し12/19（土）（公式 winter.kurumayama-skypark.com。2026-12-12 確認）
     // 2026-12-23 朝、公式トップで営業を確認（8:00現在「スキー場オープン！」。オープンコースはファミリーコース）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-29",
     stats: [
       SNOW,
       { label: "標高", value: "1,560–1,925 m" },
@@ -709,7 +712,7 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/23（水）にオープン済み。滑れるのはEコース・第2ペアリフトのみ（公式 https://koumi.chateraiseski.jp/news/4120.html 、4127.html の12/26 7:10更新で運行中。2026-12-26 朝に確認）
     openingDate: "2026-12-23",
     // 12/15予定からオープン延期で12/19（土）予定（公式 koumi.chateraiseski.jp 12/7更新。2026-12-09 確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-29",
     stats: [
       SNOW,
       { label: "最長滑走", value: "2,500 m" },

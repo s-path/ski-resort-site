@@ -55,7 +55,7 @@ export const MORE_MYOKO: Resort[] = [
     prefecture: "新潟",
     areaKey: "myoko",
     areaLabel: "妙高",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-29",
     status: "planned",
     // 12/26（土）プレオープン予定。リフト3本・3コースの予定で、天候や積雪で変わる場合あり（公式 https://alpenblick-resort.com/eventcampaign/26-27preopen 2026-12-24のお知らせ。2026-12-25 昼に確認）
     // 2026-12-26 朝、公式で営業を確認（公式 https://alpenblick-resort.com/ski 「本日の営業 OPEN」8:30〜16:00）
@@ -104,7 +104,7 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/19予定だったが、暖冬による雪不足の見込みで12/26(土)に変更。営業期間は12/26〜2027/3/22（公式 https://www.qkamura.or.jp/myoukou/ski/index.asp 2026-12-12 告知。2026-12-13 確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-29",
     // 12/26（土）オープン。妙高山麓ペアリフトを運行、初心者コースが滑走可（公式 https://www.qkamura.or.jp/myoukou/ski/index.asp 。2026-12-26 午後に確認）
     openingDate: "2026-12-26",
     tags: ["初心者ゲレンデ"],

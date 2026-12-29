@@ -12,7 +12,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "小谷",
     status: "planned",
     // 12/12予定のオープンは積雪不足で延期、休場は12/12〜25に延長（公式 hgp.co.jp/cortina/ski/。2026-12-22 確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-28",
     // 12/26（土）オープン（公式 https://www.hgp.co.jp/cortina/ski/ 「【本日12/26（土）OPEN】決定！」。2026-12-26 朝に確認）
     openingDate: "2026-12-26",
     // 2026-27から白馬乗鞍温泉と「HAKUBA NORTH」として連携。リフト券は共通（公式 nori-cor.com。2026-12-09 確認）
@@ -35,7 +35,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     url: "https://sanosaka.jp/",
     // 2026-12-23 朝、公式トップのリフト運行情報で営業を確認（パラダイス・パラダイスダウンヒルが営業中、積雪15cm）
     // 12/25のクローズを終えて、12/26（土）から営業再開。第2クワッドリフトを運行（公式 https://sanosaka.jp/ 12/26 8:45現在。2026-12-26 朝に確認）
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-29",
   }),
   more({
     id: "iwatake",
@@ -96,7 +96,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     // 12/23（水）から営業開始。初日は第1ペアリフト・エコーゲレンデ（一部）
     // （公式 https://jiigatake.com/news/26-27-open/ 2026-12-21付。2026-12-21 午後に確認）
     // 2026-12-23 朝、公式トップで営業を確認（7:37更新「一部滑走可」）
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-29",
     openingDate: "2026-12-23",
     url: "https://jiigatake.com/",
   }),
@@ -128,7 +128,7 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     url: "https://www.tangram.jp/",
     // 2026-12-21 午後に公式サイトで確認：「12月22日（火）より一部オープンいたします」。
     // キッズパーク・観光リフトは営業中
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-28",
     tags: ["キッズパーク"],
   }),
   more({
