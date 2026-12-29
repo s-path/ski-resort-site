@@ -1832,6 +1832,418 @@ export const tickets: Record<string, TicketInfo> = {
     ],
     source: { label: "公式サイト", url: "https://sanosaka.jp/lift/" },
   },
+  // ここから 2026-12-29 に公式サイトで確認して足した分
+  fujiwara: {
+    season: "unverified",
+    adultMin: 4500,
+    adultMax: 4500,
+    ageNote: "こども＝小学生、未就学児は無料（保護者同伴）",
+    rows: [
+      { label: "1日券", adult: "4,500円", child: "2,800円" },
+      { label: "シニア1日券（55歳〜）", adult: "4,200円" },
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://fujiwaraski.com/charge/" },
+    checkedAt: "2026-12-29",
+  },
+  "mt-t": {
+    season: "current",
+    adultMin: 6000,
+    adultMax: 14000,
+    ageNote: "こども＝小学生",
+    rows: [
+      {
+        label: "1Day券（〜1/8・3/1〜3/9）",
+        adult: "9,000円",
+        child: "2,000円",
+      },
+      { label: "アルティメット券（1/9〜2/28）", adult: "14,000円" },
+      { label: "スプリング券（3/10〜4/4）", adult: "6,000円" },
+      { label: "午後券（〜4/4）", adult: "6,000円" },
+    ],
+    notes: ["1/9〜2/28のアルティメット券は1日150名までで、予約が必要"],
+    deals: [],
+    source: { label: "公式サイト", url: "https://tanigawadake-joch.com/mt-t/" },
+    checkedAt: "2026-12-29",
+  },
+  "oze-tokura": {
+    season: "current",
+    adultMin: 4700,
+    adultMax: 5400,
+    ageNote: "こども＝小学生、小学生未満は保護者同伴で不要",
+    rows: [
+      { label: "1日券（平日）", adult: "4,700円", child: "3,900円" },
+      {
+        label: "1日券（土日祝・年末年始）",
+        adult: "5,400円",
+        child: "3,900円",
+      },
+    ],
+    notes: [
+      "シニア（60歳以上）は平日4,200円・土日祝4,700円",
+      "動いているリフトが少ない間は、特別料金になることがある",
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://ozetokura.co.jp/" },
+    checkedAt: "2026-12-29",
+  },
+  muika: {
+    season: "current",
+    adultMin: 5600,
+    adultMax: 5600,
+    ageNote: "こども＝小学生、中高生は4,300円、未就学児は無料",
+    rows: [{ label: "1日券", adult: "5,600円", child: "2,900円" }],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.muikamachi.com/ski/lift.php",
+    },
+    checkedAt: "2026-12-29",
+  },
+  okutadami: {
+    season: "unverified",
+    adultMin: 5500,
+    adultMax: 5500,
+    ageNote: "こども＝小学生、中高生は4,200円、未就学児は無料",
+    rows: [
+      { label: "1日券（窓口）", adult: "5,500円", child: "2,000円" },
+      { label: "シニア（55歳〜・窓口）", adult: "4,700円" },
+      { label: "オンライン（平日）", adult: "5,000円" },
+      { label: "オンライン（土日祝・特定日）", adult: "5,500円" },
+    ],
+    deals: [
+      {
+        title: "オンライン購入",
+        detail: "平日の大人1日券が5,000円（窓口より500円安い）",
+      },
+    ],
+    source: {
+      label: "公式サイト",
+      url: "https://www.okutadami.co.jp/ski/price.html",
+    },
+    checkedAt: "2026-12-29",
+  },
+  "akakura-onsen": {
+    season: "current",
+    adultMin: 7000,
+    adultMax: 7000,
+    ageNote: "こども＝小学生まで、未就学児は無料",
+    rows: [
+      { label: "1日券（8:30〜17:00）", adult: "7,000円", child: "2,500円" },
+      { label: "シニア（60歳〜）・中学生", adult: "5,600円" },
+      { label: "1日＋ナイター（〜21:00）", adult: "8,500円" },
+    ],
+    notes: ["12/12〜3/31の料金"],
+    deals: [],
+    source: { label: "公式サイト", url: "https://akakura-ski.com/" },
+    checkedAt: "2026-12-29",
+  },
+  ikenotaira: {
+    season: "current",
+    adultMin: 7400,
+    adultMax: 7400,
+    ageNote: "こども＝小学生、未就学児は無料",
+    rows: [
+      { label: "1日券", adult: "7,400円", child: "4,400円" },
+      { label: "シニア（60歳〜）・中学生", adult: "6,200円" },
+    ],
+    deals: [
+      {
+        title: "マイナンバーカード割引",
+        detail: "カードを見せると大人1日券6,900円（500円引き）",
+      },
+    ],
+    source: { label: "公式サイト", url: "https://alpenblick-resort.com/ski" },
+    checkedAt: "2026-12-29",
+  },
+  "charmant-hiuchi": {
+    season: "unverified",
+    adultMin: 4500,
+    adultMax: 5000,
+    ageNote: "こども＝3歳〜中学生",
+    rows: [
+      { label: "1日券", adult: "5,000円", child: "3,500円" },
+      { label: "シニア1日券（60歳〜）", adult: "4,000円" },
+      { label: "春の1日券（4/1〜）", adult: "4,500円", child: "3,300円" },
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://charmant-hiuchi.jp/price/" },
+    checkedAt: "2026-12-29",
+  },
+  "myoko-runrun": {
+    season: "current",
+    adultMin: 2500,
+    adultMax: 2500,
+    ageNote: "こども＝小学生、未就学児は無料",
+    rows: [
+      { label: "1日券", adult: "2,500円", child: "2,000円" },
+      {
+        label: "1日券（休暇村に泊まる人）",
+        adult: "2,000円",
+        child: "1,500円",
+      },
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.qkamura.or.jp/myoukou/ski/",
+    },
+    checkedAt: "2026-12-29",
+  },
+  "norikura-hakuba": {
+    season: "current",
+    adultMin: 5500,
+    adultMax: 6500,
+    ageNote:
+      "白馬乗鞍温泉・白馬コルチナの共通券。こども＝小学生、未就学児は無料",
+    rows: [
+      { label: "共通1日券", adult: "6,500円", child: "3,800円" },
+      {
+        label: "初すべり（〜12/18）・春（3/15〜4/4）",
+        adult: "5,500円",
+        child: "3,300円",
+      },
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://www.hakunori.com/ticket/" },
+    checkedAt: "2026-12-29",
+  },
+  cortina: {
+    season: "current",
+    adultMin: 5500,
+    adultMax: 6500,
+    ageNote:
+      "白馬乗鞍温泉・白馬コルチナの共通券。こども＝小学生、未就学児は無料",
+    rows: [
+      { label: "共通1日券", adult: "6,500円", child: "3,800円" },
+      {
+        label: "初すべり（〜12/18）・春（3/15〜4/4）",
+        adult: "5,500円",
+        child: "3,300円",
+      },
+    ],
+    deals: [
+      {
+        title: "Web購入",
+        detail:
+          "共通1日券が大人6,100円・小学生3,600円（窓口より安い）。カードに入れる形なら5,800円・3,300円",
+        url: "https://www.nori-cor.com/",
+      },
+    ],
+    source: {
+      label: "白馬乗鞍温泉スキー場（共通券の料金表）",
+      url: "https://www.hakunori.com/ticket/",
+    },
+    checkedAt: "2026-12-29",
+  },
+  kashimayari: {
+    season: "current",
+    adultMin: 6200,
+    adultMax: 6200,
+    ageNote: "こども＝小学生、中高生は5,000円、未就学児は無料",
+    rows: [{ label: "1日券", adult: "6,200円", child: "3,500円" }],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.kashimayari.net/snow/tickets/",
+    },
+    checkedAt: "2026-12-29",
+  },
+  jigatake: {
+    season: "current",
+    adultMin: 4900,
+    adultMax: 5500,
+    ageNote: "こども＝3歳〜中学生",
+    rows: [
+      { label: "1日券（土日祝）", adult: "5,500円", child: "3,300円" },
+      { label: "1日券（平日）", adult: "4,900円", child: "2,900円" },
+    ],
+    notes: ["学生・シニア（60歳以上）は土日祝4,500円・平日3,900円"],
+    deals: [],
+    source: { label: "公式サイト", url: "https://jiigatake.com/beginner/" },
+    checkedAt: "2026-12-29",
+  },
+  togari: {
+    season: "unverified",
+    adultMin: 5800,
+    adultMax: 5800,
+    ageNote: "大人＝中学生以上、こども＝小学生",
+    rows: [
+      { label: "1日券", adult: "5,800円", child: "3,500円" },
+      { label: "シニア1日券（55歳〜）", adult: "5,300円" },
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://togari.jp/winter/price/" },
+    checkedAt: "2026-12-29",
+  },
+  togakushi: {
+    season: "current",
+    adultMin: 7000,
+    adultMax: 7000,
+    ageNote: "こども＝中学生以下、未就学児は無料",
+    rows: [
+      { label: "1日券（窓口）", adult: "7,000円", child: "4,500円" },
+      { label: "1日券（Web）", adult: "6,500円", child: "4,000円" },
+      { label: "シニア1日券（60歳〜）", adult: "6,000円" },
+    ],
+    deals: [
+      {
+        title: "Web購入",
+        detail: "大人1日券6,500円・こども4,000円（窓口より500円安い）",
+      },
+    ],
+    source: {
+      label: "公式サイト",
+      url: "https://www.togakusi.com/ski/charge/",
+    },
+    checkedAt: "2026-12-29",
+  },
+  minenohara: {
+    season: "unverified",
+    adultMin: 4900,
+    adultMax: 4900,
+    ageNote: "こども＝4歳〜小学生、中高生は3,500円",
+    rows: [
+      { label: "1日券（窓口）", adult: "4,900円", child: "2,500円" },
+      { label: "1日券（Web前売り）", adult: "4,600円" },
+      { label: "シニア1日券（60歳〜・窓口）", adult: "4,300円" },
+    ],
+    deals: [
+      { title: "Web前売り", detail: "大人1日券4,600円（窓口より300円安い）" },
+    ],
+    source: { label: "公式サイト", url: "https://minenoharakogen.com/price/" },
+    checkedAt: "2026-12-29",
+  },
+  takamine: {
+    season: "current",
+    adultMin: 4800,
+    adultMax: 5500,
+    ageNote:
+      "こども＝小学生。中高生は4,300円、シニアは4,800円（レギュラー期間）",
+    rows: [
+      { label: "1日券（12/5〜3/28）", adult: "5,500円", child: "3,500円" },
+      { label: "1日券（〜12/4・3/29〜）", adult: "4,800円", child: "3,000円" },
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://asama2000.com/lift.html" },
+    checkedAt: "2026-12-29",
+  },
+  yachiho: {
+    season: "current",
+    adultMin: 4300,
+    adultMax: 4800,
+    ageNote: "大人＝18〜49歳、こども＝小中学生、幼児は1,000円",
+    rows: [
+      { label: "1日券（平日）", adult: "4,300円", child: "2,000円" },
+      {
+        label: "1日券（土日祝・12/29〜1/3）",
+        adult: "4,800円",
+        child: "2,000円",
+      },
+      { label: "高校生・50歳以上", adult: "平日3,800円・土日祝4,300円" },
+    ],
+    notes: ["春（3/23〜）は料金が変わる"],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://yachiho-kogen.com/ski/charge.html",
+    },
+    checkedAt: "2026-12-29",
+  },
+  "shirakaba-kokusai": {
+    season: "current",
+    adultMin: 5760,
+    adultMax: 6400,
+    ageNote: "白樺高原国際・しらかば2in1の共通券。こども＝12歳以下",
+    rows: [
+      {
+        label: "1日券（土日祝・12/29〜1/3）",
+        adult: "6,400円",
+        child: "3,520円",
+      },
+      { label: "1日券（平日）", adult: "5,760円", child: "3,160円" },
+    ],
+    notes: [
+      "12/12〜3/28の料金",
+      "ユース（13〜22歳）は土日祝5,570円・平日5,010円",
+      "60〜69歳は土日祝5,760円・平日5,180円、70歳以上は4,800円・4,320円",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://whitebirch.co.jp/winter-season/ski-price2023-24/",
+    },
+    checkedAt: "2026-12-29",
+  },
+  "shirakaba-2in1": {
+    season: "current",
+    adultMin: 5760,
+    adultMax: 6400,
+    ageNote: "白樺高原国際・しらかば2in1の共通券。こども＝12歳以下",
+    rows: [
+      {
+        label: "1日券（土日祝・12/29〜1/3）",
+        adult: "6,400円",
+        child: "3,520円",
+      },
+      { label: "1日券（平日）", adult: "5,760円", child: "3,160円" },
+    ],
+    notes: [
+      "12/12〜3/28の料金",
+      "ユース（13〜22歳）は土日祝5,570円・平日5,010円",
+      "60〜69歳は土日祝5,760円・平日5,180円、70歳以上は4,800円・4,320円",
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://whitebirch.co.jp/winter-season/ski-price2023-24/",
+    },
+    checkedAt: "2026-12-29",
+  },
+  "royal-hill": {
+    season: "unverified",
+    adultMin: 6000,
+    adultMax: 6000,
+    ageNote: "こども＝小学生まで",
+    rows: [
+      { label: "1日券（8:30〜16:45）", adult: "6,000円", child: "1,300円" },
+      { label: "シニア（60歳〜）・中学生", adult: "4,800円" },
+      { label: "1日＋ナイター（〜21:30）", adult: "7,500円" },
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://royalhill.co.jp/" },
+    checkedAt: "2026-12-29",
+  },
+  blanche: {
+    season: "current",
+    adultMin: 6000,
+    adultMax: 6000,
+    ageNote: "大人＝中学生以上、こども＝小学生、幼児は無料",
+    rows: [
+      { label: "1日券", adult: "6,000円", child: "3,500円" },
+      { label: "シニア1日券（55〜69歳）", adult: "5,000円" },
+      { label: "シニア1日券（70歳〜）", adult: "4,500円" },
+    ],
+    deals: [],
+    source: { label: "公式サイト", url: "https://blanche-ski.com/winter/fee/" },
+    checkedAt: "2026-12-29",
+  },
+  "tateshina-tokyu": {
+    season: "unverified",
+    adultMin: 4600,
+    adultMax: 4600,
+    ageNote: "大人＝中学生以上、こども＝小学生、4歳〜未就学児は1,700円",
+    rows: [
+      { label: "1日券", adult: "4,600円", child: "3,800円" },
+      { label: "シニア1日券（60歳〜）", adult: "3,800円" },
+    ],
+    deals: [],
+    source: {
+      label: "公式サイト",
+      url: "https://www.tateshina-tokyu.com/ski/ski-slope/",
+    },
+    checkedAt: "2026-12-29",
+  },
 };
 
 export function getTickets(id: string): TicketInfo | undefined {
