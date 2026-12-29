@@ -1,5 +1,6 @@
 import { TEST_RIDES_CHECKED_AT } from "@/data/test-rides";
 import { GEAR_CHECKED_AT } from "./gear";
+import { ONSEN_CHECKED_AT } from "./onsen";
 import { openCoursesFor, openCoursesUpdatedAt } from "./open-courses";
 import { RENTAL_CHECKED_AT } from "./rentals";
 import { courseStatusFor } from "./resort-courses";
@@ -57,6 +58,7 @@ const PAGE_UPDATED: Record<string, string> = {
   "/early-bird": TICKETS_CHECKED_AT,
   "/season-pass": SEASON_PASSES_CHECKED_AT,
   "/rental": RENTAL_CHECKED_AT,
+  "/onsen": ONSEN_CHECKED_AT,
   "/shops": SHOPS_CHECKED_AT,
   "/gear": GEAR_CHECKED_AT,
   "/test-ride": TEST_RIDES_CHECKED_AT,
