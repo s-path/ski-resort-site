@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { AdSenseLoader } from "@/components/AdSenseLoader";
 import { BottomNav } from "@/components/BottomNav";
 import { GUIDE_LINKS } from "@/components/GuidePage";
+import { JapaneseFont } from "@/components/JapaneseFont";
 import { OpenDaysBottom } from "@/components/OpenDaysBottom";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -14,16 +15,12 @@ import {
   SITE_NAME,
   SITE_URL,
 } from "@/lib/site";
-// フォントは自前で配信（Google Fonts への外部リクエストをなくして表示を速くする）
+// フォントは自前で配信（Google Fonts への外部リクエストをなくして表示を速くする）。
+// ここで読むのは英数字だけ。日本語は JapaneseFont があとから読み、トップの見出しの明朝は HomeHero が読む
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
-import "@fontsource/noto-sans-jp/400.css";
-import "@fontsource/noto-sans-jp/500.css";
-import "@fontsource/noto-sans-jp/700.css";
-import "@fontsource/shippori-mincho/700.css";
-import "@fontsource/allura/400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -63,6 +60,7 @@ export default function RootLayout({
         <OpenDaysBottom />
         <SiteFooter />
         <BottomNav />
+        <JapaneseFont />
         <SiteAnalytics gaId={gaId()} officialHosts={officialHosts()} />
         {/* Google AdSense のコード。全ページで、読み込みが終わってから入れる（表示を遅らせず、レイアウトをずらさないため） */}
         {adsense && <AdSenseLoader client={adsense} />}
