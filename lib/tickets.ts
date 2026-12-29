@@ -1907,11 +1907,9 @@ export const tickets: Record<string, TicketInfo> = {
     ageNote: "こども＝小学生、中高生は4,200円、未就学児は無料",
     rows: [
       { label: "1日券（窓口）", adult: "5,500円", child: "2,000円" },
-      { label: "シニア1日券（55歳〜・窓口）", adult: "4,700円" },
-      {
-        label: "1日券（オンライン）",
-        adult: "平日5,000円・土日祝と特定日5,500円",
-      },
+      { label: "シニア（55歳〜・窓口）", adult: "4,700円" },
+      { label: "オンライン（平日）", adult: "5,000円" },
+      { label: "オンライン（土日祝・特定日）", adult: "5,500円" },
     ],
     deals: [
       {
