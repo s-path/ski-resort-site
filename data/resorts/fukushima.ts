@@ -51,10 +51,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaKey: "bandai",
     areaLabel: "猪苗代",
     status: "planned",
-    openingLabel: postponed("12/30までの営業開始を目指して準備中"),
+    openingDate: "2026-12-30",
     // 営業予定 2026/12/18〜2027/3/22。ナイトゲレンデは 12/19〜3/13 の土曜と指定日（公式 inawashiro-ski.com/information/113/。2026-12-12 確認）
     // 12/15の公式のお知らせ（information/117）「12/30までに営業を開始できるよう準備」から変わりなし（2026-12-27 夕方に確認）。期日の表示は data/opening-outlook.ts
-    updatedAt: "2026-12-27",
+    // 12/30（水）に営業開始。ベース第2クワッド（8:30〜16:30）と西ゲレンデの一部だけ（公式 information/120 2026-12-29付、トップの「本日12月30日オープン」。2026-12-30 朝に確認）
+    updatedAt: "2026-12-30",
     stats: [
       { label: "コース数", value: "18" },
       { label: "最大斜度", value: "42°" },
@@ -216,9 +217,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "南会津",
     status: "planned",
     // 12/30（水）のオープンを目指して準備中。降雪状況で変わる場合あり（公式 https://daikura.net/ 2026-12-27付「2026-2027シーズン オープン予定」。2026-12-27 14時すぎに確認）
-    openingLabel: postponed("12/30のオープンを目指して準備中"),
+    // 12/30のオープンは積雪が少なく延期。次のオープン予定日は1/2（土）、降雪状況で変わる場合あり（公式 https://daikura.net/news/ 2026-12-30付「2026-2027シーズン オープン予定 修正」。2026-12-30 朝に確認）
+    openingDate: "2027-01-02",
     // 12コース・リフト6基（公式 daikura.net）。今季のオープン日は公式サイトに見当たらない（2026-12-12 確認）
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-30",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "6" },
@@ -233,10 +235,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "南会津",
     status: "planned",
     // 12/30（水）のオープンを目指して準備中。降雪の状況で変わる場合あり（公式 https://www.nango-ski.com/information/3802/ 2026-12-28付。2026-12-28 夜に確認）
-    openingLabel: postponed("12/30のオープンを目指して準備中"),
+    // 12/30のオープンは積雪が少なく延期。次のオープン予定日は1/2（土）、降雪状況で変わる場合あり（公式 https://www.nango-ski.com/information/3802/ 2026-12-29付「2026-2027シーズン オープン予定 修正」。2026-12-30 朝に確認）
+    openingDate: "2027-01-02",
     // 12コース・ペアリフト3基・最長3,000m（公式 nango-ski.com/management/）。
     // 同じページの開場期間「12月20日〜3月22日」は年の記載がなく今季の値か分からないため入れていない（2026-12-12 確認）
-    updatedAt: "2026-12-28",
+    updatedAt: "2026-12-30",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "3" },

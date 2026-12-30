@@ -638,12 +638,12 @@ export const TRAIN_ACCESS: TrainAccess[] = [
     minutes: 80,
     time: "約1時間20分",
     reservation: "要予約",
-    note: "西口の団体バス用停留所から9:00発の1日1往復。前日16時までにWeb予約。スキー場の営業が始まってから運行",
+    note: "西口の団体バス用停留所から9:00発の1日1往復。前日16時までにWeb予約。12/30〜1/3は、行き先がイナワシロ箕輪スキー場に変わる（帰りは箕輪16:30発。猪苗代の予約のまま乗れる）",
     source: src(
-      "絶景・猪苗代スキー場 公式サイト（アクセス）",
-      "https://www.inawashiro-ski.com/access/",
+      "絶景・猪苗代スキー場 公式サイト（12/30〜1/3の行き先変更・12/29）",
+      "https://www.inawashiro-ski.com/information/121/",
     ),
-    checkedAt: "2026-12-27",
+    checkedAt: "2026-12-30",
   },
   {
     resortId: "grandeco",

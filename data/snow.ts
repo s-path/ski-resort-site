@@ -685,6 +685,24 @@ export const GELANDE_SNOW: GelandeSnow[] = [
     checkedAt: "2026-12-28T20:30",
   },
   {
+    resortId: "inawashiro",
+    depth: 20,
+    source: {
+      label: "絶景・猪苗代スキー場 公式サイト（ベースエリア・12/30）",
+      url: "https://www.inawashiro-ski.com/",
+    },
+    checkedAt: "2026-12-30T09:18",
+  },
+  {
+    resortId: "chateau-shiozawa",
+    depth: 60,
+    source: {
+      label: "シャトー塩沢スキー場 公式サイト（12/30）",
+      url: "https://chateau-shiozawa.jp/winter/",
+    },
+    checkedAt: "2026-12-30T09:18",
+  },
+  {
     resortId: "naspa",
     depth: 20,
     source: {
