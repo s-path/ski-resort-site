@@ -338,6 +338,14 @@ export const NIGHT: NightInfo[] = [
     price: { adult: "7,200円", child: "3,600円" },
     area: "ベースエリア 第1クワッド",
     note: "毎回ゲレンデ花火「雪花火」を打ち上げ。いなスキ！クラブ会員は半額。13:45〜19:00の雪花火ナイター券（大人3,600円）もあり",
+    hold: {
+      text: "いま動いているのはベース第2クワッドだけで、ナイターで使う第1クワッドは動いていない。12/30〜1/2の雪花火は中止",
+      source: {
+        label: "絶景・猪苗代スキー場 公式サイト（営業開始のお知らせ・12/29）",
+        url: "https://www.inawashiro-ski.com/information/120/",
+      },
+      checkedAt: "2026-12-30",
+    },
     // 2026-27シーズンの情報（公式 inawashiro-ski.com/lift/。2026-12-13 確認）
     season: "current",
     source: {
