@@ -16,11 +16,12 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     // オープン延期の第3報：12/26（土）までゲレンデはクローズ。2つのキッズパークだけ12/25（金）から営業開始予定
     // （公式 https://www.minakami-ski.jp/ 12/23 5:00現在。2026-12-23 夕方に確認）
     // 12/27以降の案内は公式に出ていない。運行状況の表も空欄（公式 https://www.minakami-ski.jp/information/ 2026-12-28 夜に確認）
+    // 新しい日程の発表なし。オープンのお知らせは12/18付の延期が最新（公式 https://www.minakami-ski.jp/news/ 2026-12-30 朝に確認）
     openingLabel: postponed("新しい日程は確認中"),
     stats: [{ label: "コース数", value: "12" }],
     tags: ["キッズパーク"],
     url: "https://www.minakami-ski.jp/",
-    updatedAt: "2026-12-28",
+    updatedAt: "2026-12-30",
   }),
   more({
     id: "fujiwara",
@@ -91,6 +92,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     // 12/25（金）予定のオープンは積雪不足で延期、新しい日は未定（目途が立ち次第、公式サイト・SNSで案内）
     // （公式 https://k-hotaka.jp/ogna/news/3124/ 2026-12-23付「オープン日延期のお知らせ」。2026-12-23 夕方に確認）
     // 12/28（月）を目指していたオープンも見送り、日程未定のまま（同じお知らせの12/26更新。2026-12-26 23時すぎに確認）
+    // 新しい日程の発表なし（公式 https://k-hotaka.jp/ogna/news/ 2026-12-30 朝に確認）
     openingLabel: POSTPONED_TBD,
     stats: [
       { label: "コース数", value: "13" },
@@ -99,7 +101,7 @@ export const MORE_GUNMA_TOCHIGI: Resort[] = [
     ],
     tags: ["キッズパーク", "スノーパーク", "非圧雪パウダー"],
     url: "https://k-hotaka.jp/ogna/",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-30",
     newsUrl: "https://k-hotaka.jp/ogna/news/",
   }),
   more({

@@ -1,4 +1,3 @@
-import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -12,8 +11,9 @@ export const MORE_MYOKO: Resort[] = [
     areaLabel: "妙高",
     status: "planned",
     // 12/12予定の営業開始は積雪不足で延期、新しい日は未定（公式 lottehotel.com/arai-resort/ja のお知らせ https://www.lottehotel.com/arai-resort/ja/promotion/notice/20261113-1 の追記。2026-12-14 確認）
-    updatedAt: "2026-12-23",
-    openingLabel: POSTPONED_TBD,
+    // 12/28（月）に正式オープン。膳棚エリアは準備でき次第（公式 https://www.lottehotel.com/arai-resort/ja 2026-12-27付「スキー場正式オープンのお知らせ」。12/30 7:00更新の表示で滑走の案内を2026-12-30 朝に確認）
+    openingDate: "2026-12-28",
+    updatedAt: "2026-12-30",
     url: "https://www.lottehotel.com/arai-resort/ja",
     tags: ["非圧雪パウダー", "ゴンドラ", "春スキー"],
   }),

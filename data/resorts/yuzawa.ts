@@ -149,10 +149,11 @@ export const MORE_YUZAWA: Resort[] = [
     // 12/25（金）予定のオープンは積雪不足で延期、新しい日は未定（滑走環境が整い次第、公式サイトで案内）
     // （公式 https://hakkai36.com/ 2026-12-23付「2026-27シーズン オープン延期のお知らせ」。2026-12-23 夕方に確認）
     // クローズのまま（公式 https://hakkai36.com/ 12/26 15:15更新。2026-12-26 午後に確認）
+    // クローズのまま（公式 https://hakkai36.com/ 12/30 7:30更新。2026-12-30 朝に確認）
     openingLabel: POSTPONED_TBD,
     tags: ["ソリ専用ゲレンデ"],
     url: "https://hakkai36.com/",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-30",
   }),
   more({
     id: "okutadami",
