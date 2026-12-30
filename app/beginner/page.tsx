@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FIRST_DAY_ID, FirstDayGuide } from "@/components/FirstDayGuide";
 import { GuidePage, ResortList } from "@/components/GuidePage";
 import { IconHeading } from "@/components/IconHeading";
 import { BulletList, Panel } from "@/components/Panel";
@@ -18,7 +19,7 @@ import { formatJaDate } from "@/lib/site";
 
 const title = "初心者におすすめのスキー場【2026-27】関東から行ける";
 const description =
-  "関東から行けるスキー場から、ゆるやかで長い初級コースがあるスキー場、初級コースが半分以上のスキー場、初心者向けのゲレンデがあるスキー場をまとめました。コースの長さ・最大斜度は各スキー場の公式サイトのコース紹介の値です。";
+  "関東から行けるスキー場から、ゆるやかで長い初級コースがあるスキー場、初級コースが半分以上のスキー場、初心者向けのゲレンデがあるスキー場をまとめました。スノボが初めての人向けに、初日の滑り方のコツも紹介しています。";
 
 export const metadata: Metadata = pageMetadata("/beginner", title, description);
 
@@ -86,6 +87,15 @@ export default function BeginnerPage() {
       lead={`初めてや久しぶりのスキー・スノーボードなら、ゆるやかな初級コースが長く続くか、初級コースがたくさんあるかで選ぶと安心です。長さ${km(LONG_BEGINNER_MIN_LENGTH)}以上・最大斜度${LONG_BEGINNER_MAX_SLOPE}度以下の初級コースがあるスキー場は${long.length}か所${top ? `で、いちばん長いのは${top.resort.name}の「${top.course.name}」（${meters(top.course.length)}）` : ""}です。初級コースが半分以上のスキー場は${share.length}か所あります。`}
       items={all}
       prefFilter
+      top={
+        <p className="text-sm leading-[1.8] text-[#4B5563]">
+          スノーボードが初めてなら、
+          <a href={`#${FIRST_DAY_ID}`} className="tlink font-semibold">
+            初日の滑り方のコツ
+          </a>
+          も先に見ておくと安心です。
+        </p>
+      }
     >
       <section className="flex flex-col gap-4">
         <IconHeading icon="mountain" count={`${long.length}か所`}>
@@ -125,6 +135,8 @@ export default function BeginnerPage() {
           <ResortList items={areas} />
         </section>
       )}
+
+      <FirstDayGuide />
 
       <Panel icon="sparkle" title="初心者が選ぶときのポイント" tone="mist">
         <BulletList>
