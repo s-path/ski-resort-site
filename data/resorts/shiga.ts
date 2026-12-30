@@ -58,10 +58,12 @@ function shiga(o: {
 // shigakogen-ski.or.jp/lift/。2026-12-19 確認）。新しいオープン日は出ていない
 // 2026-12-26 朝も、公式のリフト運行情報（https://shigakogen-ski.or.jp/lift/index.php 12/26更新）でコースはすべて閉鎖中
 // 2026-12-28 朝も、丸池・発哺ブナ平（12/27〜）のほかは営業開始を延期中（公式 https://shigakogen.co.jp/news/ 2026-12-27付「志賀高原中央エリア 滑走エリア拡大のお知らせ」）
+// 2026-12-30 朝：西館山（12/29〜）・一の瀬ダイヤモンド・一の瀬山の神（12/30〜）が営業開始。ほかの中央エリアは延期のまま
+// （公式 https://shigakogen.co.jp/news/ 12/30の営業状況と2026-12-29付のお知らせ、志賀高原索道協会のリフト運行情報 12/30更新）
 const CENTRAL_LATER = {
   status: "planned",
   openingLabel: POSTPONED_TBD,
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-30",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -214,7 +216,10 @@ export const SHIGA_RESORTS: Resort[] = [
     nav: 6,
     lift: "nishitateyma",
     url: `${SHIGA_URL}nishitateyama-ski/`,
-    ...CENTRAL_LATER,
+    status: "planned",
+    // 12/29（火）13時に西館山クワッドリフトが運行開始。滑れるのは下部コースだけ（公式 https://shigakogen.co.jp/news/ 2026-12-29付「西館山スキー場 滑走エリア拡大のお知らせ」、志賀高原索道協会 https://shigakogen-ski.or.jp/lift/index.php で12/30の運行も確認。2026-12-30 朝に確認）
+    openingDate: "2026-12-29",
+    updatedAt: "2026-12-30",
   }),
   shiga({
     id: "shiga-terakoya",
@@ -241,13 +246,19 @@ export const SHIGA_RESORTS: Resort[] = [
     nav: 12,
     lift: "ichinosediamond",
     url: `${SHIGA_URL}ichinose-diamond-ski/`,
-    ...CENTRAL_LATER,
+    status: "planned",
+    // 12/30（水）に営業開始。一の瀬ダイヤモンドのクワッドとペアリフト（公式 https://shigakogen.co.jp/news/ 2026-12-29付「一の瀬ダイヤモンド・山の神スキー場 オープンのお知らせ」、志賀高原索道協会 https://shigakogen-ski.or.jp/ で12/30の運行も確認。2026-12-30 朝に確認）
+    openingDate: "2026-12-30",
+    updatedAt: "2026-12-30",
   }),
   shiga({
     id: "shiga-ichinose-yamanokami",
     name: "一の瀬山の神スキー場",
     zone: "一の瀬",
     url: "https://shigakogen.co.jp/lift-price/",
-    ...CENTRAL_LATER,
+    status: "planned",
+    // 12/30（水）に営業開始。一の瀬山の神第2リフト（公式 https://shigakogen.co.jp/news/ 2026-12-29付「一の瀬ダイヤモンド・山の神スキー場 オープンのお知らせ」、志賀高原索道協会 https://shigakogen-ski.or.jp/ で12/30の運行も確認。2026-12-30 朝に確認）
+    openingDate: "2026-12-30",
+    updatedAt: "2026-12-30",
   }),
 ];

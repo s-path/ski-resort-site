@@ -1,4 +1,3 @@
-import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -198,7 +197,11 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     prefecture: "長野",
     areaKey: "shiga",
     areaLabel: "北志賀",
-    status: "unknown",
+    status: "planned",
+    // 12/27（日）に営業開始。12/30は第1〜第3リフトが運行予定で全コース開放（雪は少なめ）。公式サイトに載っている公式Facebookの12/22・27・30の投稿と、リフト・コース情報の表で確認
+    // （公式 https://www.komaruyama.jp/komaruyama/ 2026-12-30 朝に確認）
+    openingDate: "2026-12-27",
+    updatedAt: "2026-12-30",
     url: "https://www.komaruyama.jp/komaruyama-ski/",
   }),
   more({
@@ -245,9 +248,10 @@ export const MORE_HAKUBA_HOKUSHIN: Resort[] = [
     areaLabel: "飯綱",
     status: "planned",
     // 12/24（木）予定のオープンは延期。滑走に必要な積雪を確保できていないため。新しい日は準備が整い次第発表（公式 iizunaresort.com/news/1358/ 2026-12-21 のお知らせ。2026-12-21 確認）
-    openingLabel: POSTPONED_TBD,
+    // 12/30（水）に営業開始。第2高速ペアリフトだけの運行で、滑れるのはフォレストコースとファミリーゲレンデ（公式 https://iizunaresort.com/news/1370/ 2026-12-28付、トップの「本日のゲレンデ情報 2026/12/30」。2026-12-30 朝に確認）
+    openingDate: "2026-12-30",
     stats: [{ label: "コース数", value: "12" }],
     url: "https://iizunaresort.com/",
-    updatedAt: "2026-12-24",
+    updatedAt: "2026-12-30",
   }),
 ];
