@@ -31,6 +31,41 @@ export const HISTORY: HistoryEntry[] = [
     resortId: "nango",
     text: "オープン予定日を変更：1/2（土）（12/30から延期。降雪状況で変わる場合あり）",
   },
+  {
+    date: "2026-12-30",
+    resortId: "arai",
+    text: "12/28（月）の正式オープンを公式で確認（延期・日程未定から。膳棚エリアは準備でき次第）",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "iizuna",
+    text: "12/30（水）の営業開始を公式で確認（延期・日程未定から。第2高速ペアリフトのみ）",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "komaruyama",
+    text: "12/27（日）の営業開始を公式で確認（12/30は全コース開放。雪は少なめ）",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "shiga-nishitateyama",
+    text: "12/29（火）の営業開始を公式で確認（延期・日程未定から。西館山クワッドリフトと下部コースのみ）",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "shiga-ichinose-diamond",
+    text: "12/30（水）の営業開始を公式で確認（延期・日程未定から）",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "shiga-ichinose-yamanokami",
+    text: "12/30（水）の営業開始を公式で確認（延期・日程未定から）",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "takatsue",
+    text: "オープン予定日が決定：1/2（土）（延期・日程確認中から）",
+  },
   // 2026-12-29（朝の確認）
   {
     date: "2026-12-29",
