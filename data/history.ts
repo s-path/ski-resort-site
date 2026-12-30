@@ -10,6 +10,27 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-30（朝の確認）
+  {
+    date: "2026-12-30",
+    resortId: "inawashiro",
+    text: "12/30（水）の営業開始を公式で確認（ベース第2クワッドと西ゲレンデの一部のみ）",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "chateau-shiozawa",
+    text: "12/30（水）の一部滑走を公式で確認",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "daikura",
+    text: "オープン予定日を変更：1/2（土）（12/30から延期。降雪状況で変わる場合あり）",
+  },
+  {
+    date: "2026-12-30",
+    resortId: "nango",
+    text: "オープン予定日を変更：1/2（土）（12/30から延期。降雪状況で変わる場合あり）",
+  },
   // 2026-12-29（朝の確認）
   {
     date: "2026-12-29",
