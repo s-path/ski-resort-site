@@ -60,10 +60,12 @@ function shiga(o: {
 // 2026-12-28 朝も、丸池・発哺ブナ平（12/27〜）のほかは営業開始を延期中（公式 https://shigakogen.co.jp/news/ 2026-12-27付「志賀高原中央エリア 滑走エリア拡大のお知らせ」）
 // 2026-12-30 朝：西館山（12/29〜）・一の瀬ダイヤモンド・一の瀬山の神（12/30〜）が営業開始。ほかの中央エリアは延期のまま
 // （公式 https://shigakogen.co.jp/news/ 12/30の営業状況と2026-12-29付のお知らせ、志賀高原索道協会のリフト運行情報 12/30更新）
+// 2026-12-31 朝：サンバレー（12/31〜）が営業開始。ほかの中央エリアは延期のまま。東館山はゴンドラの観光営業だけ
+// （公式 https://shigakogen.co.jp/news/ 12/31 8:00更新の営業状況、志賀高原索道協会のリフト運行情報 12/31更新）
 const CENTRAL_LATER = {
   status: "planned",
   openingLabel: POSTPONED_TBD,
-  updatedAt: "2026-12-30",
+  updatedAt: "2026-12-31",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -153,7 +155,10 @@ export const SHIGA_RESORTS: Resort[] = [
     nav: 1,
     lift: "sunvalley",
     url: `${SHIGA_URL}sunvalley-ski/`,
-    ...CENTRAL_LATER,
+    status: "planned",
+    // 12/31（木）に法坂第1クワッドリフトが運行開始（公式 https://shigakogen.co.jp/news/ 12/31 8:00更新の営業状況、志賀高原索道協会 https://shigakogen-ski.or.jp/lift/index.php でも12/31の運行を確認。2026-12-31 朝に確認）
+    openingDate: "2026-12-31",
+    updatedAt: "2026-12-31",
   }),
   shiga({
     id: "shiga-maruike",
