@@ -10,6 +10,27 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2026-12-31（朝の確認）
+  {
+    date: "2026-12-31",
+    resortId: "urabandai",
+    text: "12/31（木）の営業開始を公式で確認（延期・日程確認中から。第1・第2リフトの運行）",
+  },
+  {
+    date: "2026-12-31",
+    resortId: "shiga-sunvalley",
+    text: "12/31（木）の営業開始を公式で確認（延期・日程未定から。法坂第1クワッドリフト）",
+  },
+  {
+    date: "2026-12-31",
+    resortId: "okutone",
+    text: "12/30（水）のプレオープンを公式で確認（延期・日程未定から。滑れるのは向山ゲレンデのみ）",
+  },
+  {
+    date: "2026-12-31",
+    resortId: "sannokura",
+    text: "オープン予定日を公式で確認：1/2（土）（延期・日程未定から。1/1に発表の予定）",
+  },
   // 2026-12-30（朝の確認）
   {
     date: "2026-12-30",

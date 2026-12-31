@@ -1,4 +1,3 @@
-import { POSTPONED_TBD } from "@/lib/opening-labels";
 import { NO_VALUE, type Resort } from "@/lib/resort-types";
 import { SNOW } from "./helpers";
 import { SHIGA_RESORTS } from "./shiga";
@@ -177,10 +176,11 @@ export const INITIAL_RESORTS: Resort[] = [
     // 12/12予定のオープンは積雪不足で延期、新しい日は未定（公式 okutone.jp「本日の営業」2026-12-10 17:30更新。2026-12-14 確認）
     status: "planned",
     // 12/25（金）予定のプレオープン（向山ゲレンデのみ）も積雪不足で延期、新しい日は未定（公式 https://okutone.jp/ 2026-12-25 08:00更新。2026-12-25 15:45 確認）
-    updatedAt: "2026-12-29",
+    updatedAt: "2026-12-31",
     // プレオープンは延期のまま、日程未定（公式 https://okutone.jp/ 12/26 8:30更新。2026-12-26 午後に確認）
     // プレオープンは延期のまま、日程未定（公式 https://okutone.jp/ 2026-12-29 昼の表示で確認）
-    openingLabel: POSTPONED_TBD,
+    // 12/30（水）にプレオープン。滑れるのは向山ゲレンデだけ（公式 https://okutone.jp/ 12/30 7:00更新「本日12月30日、プレオープンいたします！」、https://okutone.jp/gelande/ 12/31 7:30更新でも営業。2026-12-31 朝に確認）
+    openingDate: "2026-12-30",
     stats: [
       SNOW,
       { label: "コース数", value: NO_VALUE },
