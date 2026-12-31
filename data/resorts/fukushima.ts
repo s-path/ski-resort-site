@@ -1,4 +1,4 @@
-import { POSTPONED_TBD, postponed } from "@/lib/opening-labels";
+import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -74,8 +74,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 3コース・リフト3基・最長1,400m（公式 urabandai-ski.jp/business/。2026-12-12 確認）
     // 12/18予定の営業開始は積雪不足で延期（公式 urabandai-ski.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）
     // 新しい日程の発表なし。リフト3基とも延期の表示（公式 https://www.urabandai-ski.jp/ 2026-12-29 午後の表示で確認）
-    openingLabel: postponed("新しい日程は確認中"),
-    updatedAt: "2026-12-29",
+    // 12/31（木）に営業開始。第1・第2リフトの運行（公式 https://www.urabandai-ski.jp/ 2026-12-30付「【12月31日（木）OPEN！】営業開始のお知らせ」、12/31の最新ゲレンデ情報。2026-12-31 朝に確認）
+    openingDate: "2026-12-31",
+    updatedAt: "2026-12-31",
     stats: [
       { label: "コース数", value: "3" },
       { label: "リフト数", value: "3" },
@@ -186,8 +187,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 12/18予定の営業開始は延期（公式 takatsue.jp 2026-12-15「2026-2027シーズン 営業開始延期のお知らせ」。新しい日程は確認できず。2026-12-16 確認）。旧称「会津高原たかつえスキー場」
     // リフトはすべて運休中（公式 https://takatsue.jp/gelande/ 12/28。2026-12-28 夜に確認）
     // オープン予定日は1/2（土）（公式 https://takatsue.jp/ 2026-12-29付「2026-2027シーズン オープン予定日のお知らせ（1月2日予定）」。2026-12-30 朝に確認）
+    // 1/2（土）の予定のまま（公式 https://takatsue.jp/ 2026-12-31 朝に確認）
     openingDate: "2027-01-02",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     // リフトはトップページの稼働状況に8基（2026-12-13 確認）
     stats: [{ label: "リフト数", value: "8" }],
     tags: ["ハーフパイプ", "パウダー"],
@@ -220,9 +222,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 12/30（水）のオープンを目指して準備中。降雪状況で変わる場合あり（公式 https://daikura.net/ 2026-12-27付「2026-2027シーズン オープン予定」。2026-12-27 14時すぎに確認）
     // 12/30のオープンは積雪が少なく延期。次のオープン予定日は1/2（土）、降雪状況で変わる場合あり（公式 https://daikura.net/news/ 2026-12-30付「2026-2027シーズン オープン予定 修正」。2026-12-30 朝に確認）
+    // 1/2（土）オープンのお知らせ（公式 https://daikura.net/ 2026-12-31付「2026-2027シーズン オープン日のお知らせ」。2026-12-31 朝に確認）
     openingDate: "2027-01-02",
     // 12コース・リフト6基（公式 daikura.net）。今季のオープン日は公式サイトに見当たらない（2026-12-12 確認）
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "6" },
@@ -238,10 +241,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 12/30（水）のオープンを目指して準備中。降雪の状況で変わる場合あり（公式 https://www.nango-ski.com/information/3802/ 2026-12-28付。2026-12-28 夜に確認）
     // 12/30のオープンは積雪が少なく延期。次のオープン予定日は1/2（土）、降雪状況で変わる場合あり（公式 https://www.nango-ski.com/information/3802/ 2026-12-29付「2026-2027シーズン オープン予定 修正」。2026-12-30 朝に確認）
+    // 1/2（土）から営業開始の予定のまま（公式 https://www.nango-ski.com/information/ 2026-12-31 朝に確認）
     openingDate: "2027-01-02",
     // 12コース・ペアリフト3基・最長3,000m（公式 nango-ski.com/management/）。
     // 同じページの開場期間「12月20日〜3月22日」は年の記載がなく今季の値か分からないため入れていない（2026-12-12 確認）
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "3" },
@@ -259,9 +263,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     areaLabel: "檜枝岐",
     status: "planned",
     // 延期のまま（公式 https://www.oze-info.jp/ozh_shop/ski/ 2026-12-30 朝に確認）
+    // 延期のまま、オープン日は未定（公式 https://www.oze-info.jp/ozh_shop/ski/ 2026-12-31 朝に確認）
     openingLabel: POSTPONED_TBD,
     // 2026/12/19〜2027/3/22（予定）、土日祝・冬休みのみ営業。2コースの上級者向け（公式 oze-info.jp/ozh_shop/ski/。2026-12-12 確認）
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     stats: [{ label: "コース数", value: "2" }],
     url: "https://www.oze-info.jp/ozh_shop/ski/",
   }),
@@ -291,8 +296,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 12/19 オープン予定だったが、ゲレンデに十分な積雪がなくオープン延期。今季のリフト運行は第2リフトのみ（公式 sites.google.com/view/sannokura-area/。2026-12-19 確認）
     // ナイター営業あり（喜多方市 city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html。2026-12-12 確認）
     // 12/30はクローズ、12/31は未定（公式 https://sites.google.com/view/sannokura-area/ 12/29 17時発表。2026-12-30 朝に確認）
-    openingLabel: POSTPONED_TBD,
-    updatedAt: "2026-12-30",
+    // 12/31・1/1はクローズ、1/2（土）にオープン予定。1/1に発表される（公式 https://sites.google.com/view/sannokura-area/ 「1日降雪予報ですので2日にはオープン予定です」。2026-12-31 朝に確認）
+    openingDate: "2027-01-02",
+    updatedAt: "2026-12-31",
     tags: ["ナイター"],
     url: "https://sites.google.com/view/sannokura-area/",
     mapQuery: "三ノ倉スキー場 喜多方",
