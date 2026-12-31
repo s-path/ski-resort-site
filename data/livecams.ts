@@ -32,7 +32,7 @@ export type LiveCam = {
 
 const CHECKED = "2026-12-15";
 /** YouTube の配信を確かめた日 */
-const STREAMS_CHECKED = "2026-12-29";
+const STREAMS_CHECKED = "2027-01-01";
 
 export const LIVE_CAMS: LiveCam[] = [
   {
@@ -223,7 +223,6 @@ export const LIVE_CAMS: LiveCam[] = [
     streams: [
       { label: "ゴンドラとおみ駅", videoId: "Bvd_ywu_GXo" },
       { label: "エスカルプラザ玄関", videoId: "A9Ppm0hZ9js" },
-      { label: "第2駐車場", videoId: "SOUN3HgDiSU" },
     ],
     checkedAt: STREAMS_CHECKED,
   },
