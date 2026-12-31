@@ -43,6 +43,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
     label: "滑れるコースが多いスキー場",
     icon: "mountain",
   },
+  { href: "/weekend", label: "今週末滑れるスキー場", icon: "calendar" },
   { href: "/new-year", label: "年末年始に滑れるスキー場", icon: "sparkle" },
   {
     href: "/january-holiday",
