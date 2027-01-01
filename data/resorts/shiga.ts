@@ -62,10 +62,12 @@ function shiga(o: {
 // （公式 https://shigakogen.co.jp/news/ 12/30の営業状況と2026-12-29付のお知らせ、志賀高原索道協会のリフト運行情報 12/30更新）
 // 2026-12-31 朝：サンバレー（12/31〜）が営業開始。ほかの中央エリアは延期のまま。東館山はゴンドラの観光営業だけ
 // （公式 https://shigakogen.co.jp/news/ 12/31 8:00更新の営業状況、志賀高原索道協会のリフト運行情報 12/31更新）
+// 2027-01-01 朝：寺小屋（1/1〜）が営業開始。蓮池・ジャイアント・東館山・タンネの森オコジョは延期のまま（東館山はゴンドラだけ運行、スキー場内は滑走不可）
+// （公式 https://shigakogen.co.jp/news/ 2026-12-31付「滑走エリア拡大のお知らせ」、志賀高原索道協会のリフト運行情報 2027/01/01更新）
 const CENTRAL_LATER = {
   status: "planned",
   openingLabel: POSTPONED_TBD,
-  updatedAt: "2026-12-31",
+  updatedAt: "2027-01-01",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -89,7 +91,9 @@ export const SHIGA_RESORTS: Resort[] = [
     nav: 18,
     lift: "yokoteyama-shibutoge",
     url: "https://yokoteyama2307.com/course/",
-    status: "unknown",
+    // 営業中。渋峠第1ロマンスリフトが運行中（志賀高原索道協会 https://shigakogen-ski.or.jp/lift/index.php 2027/01/01更新。2027-01-01 朝に確認）。営業を始めた日は公式で確かめられないので openingDate は入れていない
+    status: "open",
+    updatedAt: "2027-01-01",
     tags: ["スノーパーク", "春スキー"],
   }),
   shiga({
@@ -233,7 +237,10 @@ export const SHIGA_RESORTS: Resort[] = [
     nav: 8,
     lift: "terakoya",
     url: `${SHIGA_URL}terakoya-ski/`,
-    ...CENTRAL_LATER,
+    status: "planned",
+    // 1/1（金）に営業開始。寺小屋クワッドと第1ペアの運行（公式 https://shigakogen.co.jp/news/ 2026-12-31付「滑走エリア拡大のお知らせ（１月１日（金）からオープンエリア）」、志賀高原索道協会 https://shigakogen-ski.or.jp/lift/terakoya/ で1/1 9:36に2基とも運行中、4コースとも一部滑走可を確認。2027-01-01 朝に確認）
+    openingDate: "2027-01-01",
+    updatedAt: "2027-01-01",
   }),
   shiga({
     id: "shiga-tanne",

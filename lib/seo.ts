@@ -169,7 +169,7 @@ export function openingSentence(r: Resort) {
       ? "営業を休止しています。"
       : "今季は営業を休止しています。";
   if (r.status === "paused")
-    return "今季は営業を始めていますが、現在は雨や雪不足などで一時休業中です。";
+    return `今季は営業を始めていますが、現在は一時休業中です${r.closure ? `（${r.closure.reason}）` : ""}。`;
   if (r.status === "open" && r.openingDate)
     return `${formatShortDate(r.openingDate)}から営業中です。`;
   if (r.status === "planned" && r.openingDate)

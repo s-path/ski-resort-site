@@ -188,8 +188,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // リフトはすべて運休中（公式 https://takatsue.jp/gelande/ 12/28。2026-12-28 夜に確認）
     // オープン予定日は1/2（土）（公式 https://takatsue.jp/ 2026-12-29付「2026-2027シーズン オープン予定日のお知らせ（1月2日予定）」。2026-12-30 朝に確認）
     // 1/2（土）の予定のまま（公式 https://takatsue.jp/ 2026-12-31 朝に確認）
+    // 1/2（土）の予定のまま（公式 https://takatsue.jp/ 2027-01-01 朝に確認）
     openingDate: "2027-01-02",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     // リフトはトップページの稼働状況に8基（2026-12-13 確認）
     stats: [{ label: "リフト数", value: "8" }],
     tags: ["ハーフパイプ", "パウダー"],
@@ -223,9 +224,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 12/30（水）のオープンを目指して準備中。降雪状況で変わる場合あり（公式 https://daikura.net/ 2026-12-27付「2026-2027シーズン オープン予定」。2026-12-27 14時すぎに確認）
     // 12/30のオープンは積雪が少なく延期。次のオープン予定日は1/2（土）、降雪状況で変わる場合あり（公式 https://daikura.net/news/ 2026-12-30付「2026-2027シーズン オープン予定 修正」。2026-12-30 朝に確認）
     // 1/2（土）オープンのお知らせ（公式 https://daikura.net/ 2026-12-31付「2026-2027シーズン オープン日のお知らせ」。2026-12-31 朝に確認）
+    // 1/2（土）オープンのお知らせのまま（公式 https://daikura.net/news/ 2026-12-31付 2027-01-01 朝に確認）
     openingDate: "2027-01-02",
     // 12コース・リフト6基（公式 daikura.net）。今季のオープン日は公式サイトに見当たらない（2026-12-12 確認）
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "6" },
@@ -242,10 +244,11 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // 12/30（水）のオープンを目指して準備中。降雪の状況で変わる場合あり（公式 https://www.nango-ski.com/information/3802/ 2026-12-28付。2026-12-28 夜に確認）
     // 12/30のオープンは積雪が少なく延期。次のオープン予定日は1/2（土）、降雪状況で変わる場合あり（公式 https://www.nango-ski.com/information/3802/ 2026-12-29付「2026-2027シーズン オープン予定 修正」。2026-12-30 朝に確認）
     // 1/2（土）から営業開始の予定のまま（公式 https://www.nango-ski.com/information/ 2026-12-31 朝に確認）
+    // 1/2（土）から営業開始の予定のまま（公式 https://www.nango-ski.com/information/ 2027-01-01 朝に確認）
     openingDate: "2027-01-02",
     // 12コース・ペアリフト3基・最長3,000m（公式 nango-ski.com/management/）。
     // 同じページの開場期間「12月20日〜3月22日」は年の記載がなく今季の値か分からないため入れていない（2026-12-12 確認）
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     stats: [
       { label: "コース数", value: "12" },
       { label: "リフト数", value: "3" },
@@ -264,9 +267,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 延期のまま（公式 https://www.oze-info.jp/ozh_shop/ski/ 2026-12-30 朝に確認）
     // 延期のまま、オープン日は未定（公式 https://www.oze-info.jp/ozh_shop/ski/ 2026-12-31 朝に確認）
+    // 延期のまま（公式 https://www.oze-info.jp/ozh_shop/ski/ 2027-01-01 朝に確認）
     openingLabel: POSTPONED_TBD,
     // 2026/12/19〜2027/3/22（予定）、土日祝・冬休みのみ営業。2コースの上級者向け（公式 oze-info.jp/ozh_shop/ski/。2026-12-12 確認）
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     stats: [{ label: "コース数", value: "2" }],
     url: "https://www.oze-info.jp/ozh_shop/ski/",
   }),
@@ -281,9 +285,10 @@ export const MORE_FUKUSHIMA: Resort[] = [
     status: "planned",
     // 公式は「ゲレンデオープンは 12/19（土）を予定」のままで、当日オープンしたかは出ていない（公式 tadamikousya.sakura.ne.jp/ski/。2026-12-19 確認）
     // 雪不足でゲレンデ閉鎖のまま（公式 https://tadamikousya.sakura.ne.jp/ski/ 2026-12-30 朝に確認）
+    // 雪不足でゲレンデ閉鎖のまま（公式 https://tadamikousya.sakura.ne.jp/ski/ 2026-12-31 の表示で確認）
     openingLabel: POSTPONED_TBD,
     // 雪不足のためゲレンデ閉鎖中。積雪がありゲレンデ整備が整い次第オープン（公式 https://tadamikousya.sakura.ne.jp/ski/ 。2026-12-24 朝に確認）
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     url: "https://tadamikousya.sakura.ne.jp/ski/",
   }),
   more({
@@ -297,8 +302,9 @@ export const MORE_FUKUSHIMA: Resort[] = [
     // ナイター営業あり（喜多方市 city.kitakata.fukushima.jp/soshiki/sangyo-a/59284.html。2026-12-12 確認）
     // 12/30はクローズ、12/31は未定（公式 https://sites.google.com/view/sannokura-area/ 12/29 17時発表。2026-12-30 朝に確認）
     // 12/31・1/1はクローズ、1/2（土）にオープン予定。1/1に発表される（公式 https://sites.google.com/view/sannokura-area/ 「1日降雪予報ですので2日にはオープン予定です」。2026-12-31 朝に確認）
+    // 1/2（土）の予定のまま。1/1の発表は朝の時点でまだ（公式 https://sites.google.com/view/sannokura-area/ 2027-01-01 朝に確認）
     openingDate: "2027-01-02",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     tags: ["ナイター"],
     url: "https://sites.google.com/view/sannokura-area/",
     mapQuery: "三ノ倉スキー場 喜多方",
