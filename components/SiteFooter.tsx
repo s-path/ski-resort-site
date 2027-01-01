@@ -32,6 +32,7 @@ const GROUPS: { title: string; hrefs: string[] }[] = [
       "/season-pass",
       "/kids-free",
       "/short-ticket",
+      "/weekday",
       "/rental",
       "/school",
     ],
