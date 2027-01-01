@@ -59,6 +59,7 @@ export const GUIDE_LINKS: { href: string; label: string; icon: IconName }[] = [
     label: "4時間券・半日券があるスキー場",
     icon: "ticket",
   },
+  { href: "/weekday", label: "平日が安いスキー場", icon: "ticket" },
   { href: "/rental", label: "レンタル料金の比較", icon: "rental" },
   { href: "/shops", label: "スノーボードショップ特集", icon: "shop" },
   { href: "/shops/kanda", label: "神田のスノボショップ", icon: "shop" },
