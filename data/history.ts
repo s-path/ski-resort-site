@@ -10,6 +10,22 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2027-01-01（朝の確認）
+  {
+    date: "2027-01-01",
+    resortId: "gala",
+    text: "1/1（金）は強風予報のため終日営業休止（公式で確認）",
+  },
+  {
+    date: "2027-01-01",
+    resortId: "shiga-terakoya",
+    text: "1/1（金）の営業開始を公式で確認（延期・日程未定から。寺小屋クワッドと第1ペア）",
+  },
+  {
+    date: "2027-01-01",
+    resortId: "shiga-shibutoge",
+    text: "営業中を公式で確認（確認中から。渋峠第1ロマンスリフトが運行）",
+  },
   // 2026-12-31（朝の確認）
   {
     date: "2026-12-31",
