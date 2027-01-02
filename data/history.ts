@@ -10,6 +10,42 @@ export type HistoryEntry = {
 };
 
 export const HISTORY: HistoryEntry[] = [
+  // 2027-01-02（朝の確認）
+  {
+    date: "2027-01-02",
+    resortId: "gala",
+    text: "1/2（土）の営業再開を公式で確認（1/1は強風予報で終日休止）",
+  },
+  {
+    date: "2027-01-02",
+    resortId: "daikura",
+    text: "1/2（土）のオープンを公式で確認（リフト4基、9コース）",
+  },
+  {
+    date: "2027-01-02",
+    resortId: "nango",
+    text: "1/2（土）の営業開始を公式で確認（第1・第3・第5ペアリフト）",
+  },
+  {
+    date: "2027-01-02",
+    resortId: "takatsue",
+    text: "1/2（土）の営業開始を公式で確認（第1・第2・第3ペアリフト）",
+  },
+  {
+    date: "2027-01-02",
+    resortId: "oguna-hotaka",
+    text: "1/2（土）のオープンを公式で確認（延期・日程未定から。第1ペアと第2ロマンス）",
+  },
+  {
+    date: "2027-01-02",
+    resortId: "hakkaisan-sanroku",
+    text: "1/2（土）のオープンを公式で確認（延期・日程未定から）",
+  },
+  {
+    date: "2027-01-02",
+    resortId: "shiga-hasuike",
+    text: "1/2（土）のオープンを公式で確認（延期・日程未定から。蓮池トリプル）",
+  },
   // 2027-01-01（朝の確認）
   {
     date: "2027-01-01",

@@ -64,10 +64,12 @@ function shiga(o: {
 // （公式 https://shigakogen.co.jp/news/ 12/31 8:00更新の営業状況、志賀高原索道協会のリフト運行情報 12/31更新）
 // 2027-01-01 朝：寺小屋（1/1〜）が営業開始。蓮池・ジャイアント・東館山・タンネの森オコジョは延期のまま（東館山はゴンドラだけ運行、スキー場内は滑走不可）
 // （公式 https://shigakogen.co.jp/news/ 2026-12-31付「滑走エリア拡大のお知らせ」、志賀高原索道協会のリフト運行情報 2027/01/01更新）
+// 2027-01-02 朝：蓮池（1/2〜）が営業開始。タンネの森オコジョはリフトが準備中、ジャイアントは七曲りコースとゴンドラだけでジャイアントペアは運休、東館山は全コース閉鎖。3つとも営業開始のお知らせはまだない
+// （志賀高原索道協会のリフト運行情報 2027/01/02更新、公式 https://shigakogen.co.jp/news/）
 const CENTRAL_LATER = {
   status: "planned",
   openingLabel: POSTPONED_TBD,
-  updatedAt: "2027-01-01",
+  updatedAt: "2027-01-02",
 } as const;
 const SHIGA_URL = "https://shigakogen.co.jp/winter/snow-slope/";
 
@@ -183,7 +185,10 @@ export const SHIGA_RESORTS: Resort[] = [
     nav: 3,
     lift: "hasuike",
     url: `${SHIGA_URL}hasuike-ski/`,
-    ...CENTRAL_LATER,
+    status: "planned",
+    // 1/2（土）にオープン。蓮池トリプルが運行中、3コースとも全面滑走可（志賀高原索道協会 https://shigakogen-ski.or.jp/lift/hasuike/ 2027/01/02更新「1月2日オープン！」。2027-01-02 朝に確認）
+    openingDate: "2027-01-02",
+    updatedAt: "2027-01-02",
   }),
   shiga({
     id: "shiga-giant",
