@@ -1,4 +1,3 @@
-import { POSTPONED_TBD } from "@/lib/opening-labels";
 import type { Resort } from "@/lib/resort-types";
 import { more } from "./helpers";
 
@@ -151,10 +150,11 @@ export const MORE_YUZAWA: Resort[] = [
     // クローズのまま（公式 https://hakkai36.com/ 12/26 15:15更新。2026-12-26 午後に確認）
     // クローズのまま（公式 https://hakkai36.com/ 12/30 7:30更新。2026-12-30 朝に確認）
     // クローズのまま（公式 https://hakkai36.com/ 12/31 7:25更新。2026-12-31 の表示で確認）
-    openingLabel: POSTPONED_TBD,
+    // 1/2（土）にオープン（公式 https://hakkai36.com/ 1/2 7:50更新「本日1月2日オープンいたします」。2027-01-02 朝に確認）
+    openingDate: "2027-01-02",
     tags: ["ソリ専用ゲレンデ"],
     url: "https://hakkai36.com/",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-02",
   }),
   more({
     id: "okutadami",
